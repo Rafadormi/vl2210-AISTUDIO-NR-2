@@ -11,20 +11,18 @@
 
 @layer base {
   :root {
-    --color-azul-vidro: #00AEEF;
-    --color-azul-profundo: #0090D6;
-    --color-azul-claro: #7ED6F7;
-    --color-navy-lideranca: #1B2F42;
-    --color-grafite: #2B343B;
-    --color-prata-aluminio: #C7CDD1;
-    --color-vermelho-acao: #D81822;
+    --color-vl-navy: #123B60;
+    --color-vl-blue: #45B8E8;
+    --color-vl-graphite: #343D46;
+    --color-vl-silver: #ADB8C2;
+    --color-vl-ice: #F5F8FA;
     --color-glass-white: #FFFFFF;
   }
 
   html {
     scroll-behavior: smooth;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    color: #1B2F42;
+    color: #123B60;
     background-color: #FFFFFF;
   }
 

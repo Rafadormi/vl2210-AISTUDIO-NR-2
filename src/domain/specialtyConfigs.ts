@@ -3053,10 +3053,10 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
       secondaryDefault: '2.10',
     },
     finishOptions: [
-      { id: 'box', label: 'Box de Banheiro', swatch: '#00AEEF' },
-      { id: 'porta', label: 'Porta Comercial/Residencial', swatch: '#1B2F42' },
-      { id: 'sacada', label: 'Sacada / Varanda', swatch: '#0090D6' },
-      { id: 'cobertura', label: 'Cobertura / Janela', swatch: '#64748B' },
+      { id: 'box', label: 'Box de Banheiro', swatch: '#45B8E8' },
+      { id: 'porta', label: 'Porta Comercial/Residencial', swatch: '#123B60' },
+      { id: 'sacada', label: 'Sacada / Varanda', swatch: '#343D46' },
+      { id: 'cobertura', label: 'Cobertura / Janela', swatch: '#ADB8C2' },
     ],
     secondaryOptions: [
       { id: 'pesado', label: 'Pesado / Enroscando no trilho' },

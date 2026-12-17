@@ -6,9 +6,11 @@ import { SERVICES_CATALOG, getServiceBySlug } from '../domain/catalogData';
 import {
   SPECIALTY_MEDIA_REGISTRY,
   EDITORIAL_FEATURED_ORDER,
+  HOME_HERO_MEDIA,
 } from '../domain/specialtyMedia';
 import { COMPANY_INFO } from '../domain/companyData';
 import { applyPageSeo } from '../utils/seo';
+import { TechnicalDirectiveNotice } from '../components/TechnicalDirectiveNotice';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -23,7 +25,7 @@ const COVERAGE_TIERS = [
     rate: 'Medição sem taxa de deslocamento',
     leadTime: 'Atendimento técnico em 24h',
     places: 'Umuarama · Serra dos Dourados · Lovat · Roberto Silveira · Santa Eliza · Vila Nova União',
-    accent: '#00AEEF',
+    accent: '#45B8E8',
   },
   {
     code: '02 · DIRETO',
@@ -31,7 +33,7 @@ const COVERAGE_TIERS = [
     rate: 'Deslocamento programado por rota',
     leadTime: 'Agendamento em 48–72h',
     places: 'Cruzeiro do Oeste · Altônia · Tapejara · Maria Helena · Douradina · Pérola · Iporã · Cianorte',
-    accent: '#7ED6F7',
+    accent: '#45B8E8',
   },
   {
     code: '03 · REGULAR',
@@ -39,7 +41,7 @@ const COVERAGE_TIERS = [
     rate: 'Roteiro técnico de obra e lazer',
     leadTime: 'Medição em 3–5 dias úteis',
     places: 'Porto Camargo · Porto Figueira · Vila Yara · Porto Brasílio · Ilha Grande · Porto São José',
-    accent: '#C7CDD1',
+    accent: '#ADB8C2',
   },
   {
     code: '04 · CONSULTA',
@@ -47,7 +49,7 @@ const COVERAGE_TIERS = [
     rate: 'Logística dedicada sob projeto',
     leadTime: 'Agenda técnica combinada',
     places: 'Porto Caiuá (MS) · Porto Santo Antônio · Prainha da Amizade · Obras Corporativas Regionais',
-    accent: '#C7CDD1',
+    accent: '#ADB8C2',
   },
 ];
 
@@ -145,10 +147,10 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
   };
 
   return (
-    <div className="min-h-screen bg-[#151515] text-[#EAEAEA] font-sans antialiased selection:bg-[#00AEEF] selection:text-[#FFFFFF]">
+    <div className="min-h-screen bg-[#151515] text-[#EAEAEA] font-sans antialiased selection:bg-[#45B8E8] selection:text-[#123B60]">
       {/* 1. HEADER MINIMALISTA FIXO (3 Zonas · Linha Única · Zero Quebra) */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-[#151515]/92 backdrop-blur-md border-b border-[#C7CDD1]/15">
-        <div aria-hidden="true" className="h-[2px] w-full bg-[#D81822]" />
+      <header className="fixed top-0 left-0 right-0 z-50 bg-[#151515]/92 backdrop-blur-md border-b border-[#ADB8C2]/15">
+        <div aria-hidden="true" className="h-[2px] w-full bg-[#45B8E8]" />
         <div className="max-w-[1440px] mx-auto h-16 sm:h-20 px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-6">
           {/* Zona 1: Assinatura Oficial VL */}
           <button
@@ -156,7 +158,7 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
             onClick={() => scrollToAnchor('hero-editorial')}
             className="flex items-center gap-3 text-left whitespace-nowrap shrink-0 cursor-pointer group"
           >
-            <span className="inline-flex items-center justify-center bg-white rounded-[3px] p-1 h-10 w-10 shrink-0 border border-[#C7CDD1]/40">
+            <span className="inline-flex items-center justify-center bg-white rounded-[3px] p-1 h-10 w-10 shrink-0 border border-[#ADB8C2]/40">
               <img
                 src={COMPANY_INFO.logoHorizontal}
                 alt="VL Vidraçaria Liderança"
@@ -164,10 +166,10 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
               />
             </span>
             <div className="flex flex-col leading-none">
-              <span className="font-display text-base sm:text-lg font-bold tracking-[0.14em] text-[#EAEAEA] group-hover:text-[#7ED6F7] transition-colors">
+              <span className="font-display text-base sm:text-lg font-bold tracking-[0.14em] text-[#EAEAEA] group-hover:text-[#45B8E8] transition-colors">
                 LIDERANÇA
               </span>
-              <span className="hidden sm:inline-block font-mono text-[9px] tracking-[0.16em] text-[#7ED6F7]/75 uppercase mt-1">
+              <span className="hidden sm:inline-block font-mono text-[9px] tracking-[0.16em] text-[#45B8E8]/85 uppercase mt-1">
                 TRANSPARÊNCIA QUE TRANSFORMA
               </span>
             </div>
@@ -176,44 +178,44 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
           {/* Zona 2: 4 Links em Linha Única */}
           <nav
             aria-label="Navegação Editorial"
-            className="hidden lg:flex items-center gap-8 font-mono text-xs tracking-[0.12em] uppercase text-[#C7CDD1]/80"
+            className="hidden lg:flex items-center gap-8 font-mono text-xs tracking-[0.12em] uppercase text-[#ADB8C2]/85"
           >
             <button
               type="button"
               onClick={() => scrollToAnchor('acm-destaque')}
-              className="hover:text-[#7ED6F7] transition-colors whitespace-nowrap cursor-pointer"
+              className="hover:text-[#45B8E8] transition-colors whitespace-nowrap cursor-pointer"
             >
               ACM Destaque
             </button>
             <button
               type="button"
               onClick={() => scrollToAnchor('works-section')}
-              className="hover:text-[#7ED6F7] transition-colors whitespace-nowrap cursor-pointer"
+              className="hover:text-[#45B8E8] transition-colors whitespace-nowrap cursor-pointer"
             >
               15 Especialidades
             </button>
             <button
               type="button"
               onClick={() => scrollToAnchor('studio-section')}
-              className="hover:text-[#7ED6F7] transition-colors whitespace-nowrap cursor-pointer"
+              className="hover:text-[#45B8E8] transition-colors whitespace-nowrap cursor-pointer"
             >
               Estúdio
             </button>
             <button
               type="button"
               onClick={() => scrollToAnchor('cobertura-section')}
-              className="hover:text-[#7ED6F7] transition-colors whitespace-nowrap cursor-pointer"
+              className="hover:text-[#45B8E8] transition-colors whitespace-nowrap cursor-pointer"
             >
               41 Cidades
             </button>
           </nav>
 
-          {/* Zona 3: 1 CTA Principal de Ação (#D81822) + Hambúrguer Mobile */}
+          {/* Zona 3: 1 CTA Principal Azul Vidro (#45B8E8) + Hambúrguer Mobile */}
           <div className="flex items-center gap-3 shrink-0">
             <button
               type="button"
               onClick={() => navigate('/servicos/revestimento-acm')}
-              className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 bg-[#D81822] hover:bg-[#b5121b] text-[#FFFFFF] font-mono text-[11px] sm:text-xs font-medium tracking-[0.08em] uppercase rounded-[3px] transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] font-mono text-[11px] sm:text-xs font-bold tracking-[0.08em] uppercase rounded-[3px] transition-colors whitespace-nowrap cursor-pointer"
             >
               <span>Iniciar Triagem</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -234,39 +236,39 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
         {/* Menu Mobile */}
         {mobileMenuOpen && (
           <div className="lg:hidden bg-[#151515] border-b border-white/10 px-6 py-6 space-y-4">
-            <div className="flex flex-col gap-3 font-mono text-xs tracking-[0.12em] uppercase text-[#C7CDD1]">
+            <div className="flex flex-col gap-3 font-mono text-xs tracking-[0.12em] uppercase text-[#ADB8C2]">
               <button
                 type="button"
                 onClick={() => scrollToAnchor('acm-destaque')}
-                className="text-left py-2 hover:text-[#7ED6F7] cursor-pointer"
+                className="text-left py-2 hover:text-[#45B8E8] cursor-pointer"
               >
                 14 · Revestimento em ACM (Carro-Chefe)
               </button>
               <button
                 type="button"
                 onClick={() => scrollToAnchor('works-section')}
-                className="text-left py-2 hover:text-[#7ED6F7] cursor-pointer"
+                className="text-left py-2 hover:text-[#45B8E8] cursor-pointer"
               >
                 15 Especialidades Sob Medida
               </button>
               <button
                 type="button"
                 onClick={() => scrollToAnchor('studio-section')}
-                className="text-left py-2 hover:text-[#7ED6F7] cursor-pointer"
+                className="text-left py-2 hover:text-[#45B8E8] cursor-pointer"
               >
                 Estúdio &amp; Oficina Umuarama
               </button>
               <button
                 type="button"
                 onClick={() => scrollToAnchor('cobertura-section')}
-                className="text-left py-2 hover:text-[#7ED6F7] cursor-pointer"
+                className="text-left py-2 hover:text-[#45B8E8] cursor-pointer"
               >
                 Cobertura 41 Cidades
               </button>
               <button
                 type="button"
                 onClick={() => navigate('/inicio')}
-                className="text-left py-2 text-[#7ED6F7] hover:text-white cursor-pointer border-t border-white/10 pt-3"
+                className="text-left py-2 text-[#45B8E8] hover:text-white cursor-pointer border-t border-white/10 pt-3"
               >
                 Alternar para Site Institucional Claro →
               </button>
@@ -278,12 +280,22 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
       {/* 2. HERO IMERSIVO EDITORIAL BLACKOUT */}
       <section
         id="hero-editorial"
-        className="relative min-h-screen pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8 lg:px-12 flex flex-col justify-between border-b border-white/[0.08]"
+        className="relative min-h-screen pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8 lg:px-12 flex flex-col justify-between border-b border-white/[0.08] overflow-hidden"
       >
-        <div className="max-w-[1440px] w-full mx-auto flex-1 flex flex-col justify-center">
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          <img
+            src={HOME_HERO_MEDIA.imageUrl}
+            alt={HOME_HERO_MEDIA.alt}
+            className="w-full h-full object-cover object-right opacity-25"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#151515] via-[#151515]/90 to-[#151515]/60" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#151515] via-transparent to-[#151515]/50" />
+        </div>
+
+        <div className="relative z-10 max-w-[1440px] w-full mx-auto flex-1 flex flex-col justify-center">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-end">
             <div className="lg:col-span-8 space-y-7">
-              <p className="font-mono text-xs tracking-[0.16em] uppercase text-[#7ED6F7]">
+              <p className="font-mono text-xs tracking-[0.16em] uppercase text-[#45B8E8]">
                 Umuarama · Noroeste do Paraná · 15 Especialidades Arquitetônicas · Desde 2018
               </p>
 
@@ -293,17 +305,19 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
                 de Precisão.
               </h1>
 
-              <p className="max-w-2xl text-base sm:text-lg text-[#C7CDD1] leading-relaxed font-light">
+              <p className="max-w-2xl text-base sm:text-lg text-[#ADB8C2] leading-relaxed font-light">
                 Da fachada corporativa em alumínio composto ACM ao box sob medida e muro de vidro
                 temperado. Medição técnica conferida pessoalmente por Diego e Jonathan em 41
                 cidades, com oficina própria na Zona V em Umuarama.
               </p>
 
-              <div className="pt-2 flex flex-wrap items-center gap-4">
+              <TechnicalDirectiveNotice variant="dark" compact className="max-w-2xl" />
+
+              <div className="pt-1 flex flex-wrap items-center gap-4">
                 <button
                   type="button"
                   onClick={() => navigate('/servicos/revestimento-acm')}
-                  className="inline-flex items-center gap-3 px-6 py-4 bg-[#D81822] hover:bg-[#b5121b] text-white font-mono text-xs uppercase tracking-[0.1em] rounded-[3px] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-3 px-6 py-4 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] font-mono text-xs font-bold uppercase tracking-[0.1em] rounded-[3px] transition-colors cursor-pointer"
                 >
                   <span>Explorar Carro-Chefe: ACM</span>
                   <ArrowRight className="w-4 h-4" />
@@ -312,7 +326,7 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
                 <button
                   type="button"
                   onClick={() => scrollToAnchor('works-section')}
-                  className="inline-flex items-center gap-3 px-6 py-4 border border-[#00AEEF]/45 hover:border-[#00AEEF] hover:bg-[#00AEEF]/10 text-[#EAEAEA] font-mono text-xs uppercase tracking-[0.1em] rounded-[3px] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-3 px-6 py-4 border border-[#45B8E8]/45 hover:border-[#45B8E8] hover:bg-[#45B8E8]/10 text-[#EAEAEA] font-mono text-xs uppercase tracking-[0.1em] rounded-[3px] transition-colors cursor-pointer"
                 >
                   <span>Percorrer 15 Especialidades</span>
                 </button>
@@ -321,7 +335,7 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
 
             {/* Coluna Direita: Índice de Acesso Direto aos Destaques */}
             <div className="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-white/10 pt-8 lg:pt-0 lg:pl-8 space-y-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#00AEEF]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#45B8E8]">
                 Acessos Prioritários
               </p>
 
@@ -360,14 +374,14 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
                   >
                     <div className="min-w-0">
                       <div className="flex items-baseline gap-2.5">
-                        <span className="font-mono text-xs text-[#00AEEF]">{item.code}</span>
-                        <span className="font-display text-base font-medium text-[#EAEAEA] group-hover:text-[#7ED6F7] truncate">
+                        <span className="font-mono text-xs text-[#45B8E8]">{item.code}</span>
+                        <span className="font-display text-base font-medium text-[#EAEAEA] group-hover:text-[#45B8E8] truncate">
                           {item.label}
                         </span>
                       </div>
-                      <p className="text-xs text-[#C7CDD1]/70 mt-0.5 pl-6">{item.note}</p>
+                      <p className="text-xs text-[#ADB8C2]/75 mt-0.5 pl-6">{item.note}</p>
                     </div>
-                    <ArrowUpRight className="w-4 h-4 text-[#C7CDD1]/50 group-hover:text-[#00AEEF] shrink-0 transition-colors" />
+                    <ArrowUpRight className="w-4 h-4 text-[#ADB8C2]/55 group-hover:text-[#45B8E8] shrink-0 transition-colors" />
                   </button>
                 ))}
               </div>
@@ -376,14 +390,14 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
         </div>
 
         {/* Rodapé do Hero com Metadados Limpos */}
-        <div className="max-w-[1440px] w-full mx-auto pt-12 mt-12 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-6 font-mono text-[11px] uppercase tracking-[0.12em] text-[#C7CDD1]/65">
+        <div className="relative z-10 max-w-[1440px] w-full mx-auto pt-12 mt-12 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-6 font-mono text-[11px] uppercase tracking-[0.12em] text-[#ADB8C2]/75">
           <span>7–12 Dias Úteis · Prazo Médio</span>
           <span>41 Cidades · AMERIOS &amp; Rio Paraná</span>
           <span>Simulador &amp; Triagem Interna VL</span>
           <button
             type="button"
             onClick={() => navigate('/inicio')}
-            className="text-[#7ED6F7] hover:text-white underline underline-offset-4 cursor-pointer"
+            className="text-[#45B8E8] hover:text-white underline underline-offset-4 cursor-pointer"
           >
             Versão Institucional Clara
           </button>
@@ -393,17 +407,17 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
       {/* 3. DESTAQUE COMERCIAL: REVESTIMENTO EM ACM (CARRO-CHEFE) */}
       <section
         id="acm-destaque"
-        className="py-20 sm:py-28 px-5 sm:px-8 lg:px-12 border-b border-white/[0.08] bg-[#1B2F42]/35"
+        className="py-20 sm:py-28 px-5 sm:px-8 lg:px-12 border-b border-white/[0.08] bg-[#123B60]/35"
       >
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-6 space-y-6">
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#00AEEF]">
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#45B8E8]">
               Especialidade 14 · Carro-Chefe Comercial
             </p>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06] text-white">
               Revestimento em ACM para Fachadas Comerciais e Residenciais
             </h2>
-            <p className="text-sm sm:text-base text-[#C7CDD1] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#ADB8C2] leading-relaxed">
               {acmService.heroSubtitle} Painéis de alumínio composto 3mm e 4mm com usinagem CNC,
               dobras em bandeja, subestrutura metálica nivelada a laser e junta seca selada com PU
               estrutural — acabamento limpo sem parafusos aparentes.
@@ -411,20 +425,20 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
 
             <div className="grid grid-cols-2 gap-6 pt-3 border-t border-white/10">
               <div>
-                <p className="font-mono text-xs text-[#7ED6F7]/75 uppercase">Sistema</p>
+                <p className="font-mono text-xs text-[#45B8E8]/85 uppercase">Sistema</p>
                 <p className="font-display text-lg font-semibold text-white mt-1">
                   Bandeja Usinada CNC
                 </p>
-                <p className="text-xs text-[#C7CDD1]/80 mt-0.5">
+                <p className="text-xs text-[#ADB8C2]/85 mt-0.5">
                   Fixação oculta em subestrutura de alumínio
                 </p>
               </div>
               <div>
-                <p className="font-mono text-xs text-[#7ED6F7]/75 uppercase">Acabamento</p>
+                <p className="font-mono text-xs text-[#45B8E8]/85 uppercase">Acabamento</p>
                 <p className="font-display text-lg font-semibold text-white mt-1">
                   Pintura PVDF &amp; Amadeirado
                 </p>
-                <p className="text-xs text-[#C7CDD1]/80 mt-0.5">
+                <p className="text-xs text-[#ADB8C2]/85 mt-0.5">
                   Preto fosco, grafite, prata, branco e textura madeira
                 </p>
               </div>
@@ -434,26 +448,26 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
               <button
                 type="button"
                 onClick={() => navigate('/servicos/revestimento-acm')}
-                className="inline-flex items-center gap-3 px-6 py-3.5 bg-[#00AEEF] hover:bg-[#0090D6] text-[#FFFFFF] font-mono text-xs font-medium uppercase tracking-[0.1em] rounded-[3px] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-3 px-6 py-3.5 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] font-mono text-xs font-bold uppercase tracking-[0.1em] rounded-[3px] transition-colors cursor-pointer"
               >
                 <span>Abrir Página &amp; Simulador ACM</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
-              <span className="font-mono text-[11px] text-[#C7CDD1]/70">
+              <span className="font-mono text-[11px] text-[#ADB8C2]/75">
                 Planta · Corte de Junta · Bot Interno
               </span>
             </div>
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] border border-[#C7CDD1]/20 bg-[#1B2F42]">
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[4px] border border-[#ADB8C2]/20 bg-[#123B60]">
               <img
-                src={acmMedia.imageUrl}
+                src={acmMedia.heroImageUrl}
                 alt={acmMedia.alt}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-right"
               />
             </div>
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#C7CDD1]/65">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#ADB8C2]/70">
               <span>{acmMedia.provenanceLabel}</span>
               <span>{acmMedia.regionalCaption}</span>
             </div>
@@ -476,7 +490,7 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
           }`}
         >
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#00AEEF]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#45B8E8]">
               Catálogo Interativo · 15 Especialidades Sob Medida
             </p>
             <h2 className="font-display text-2xl sm:text-4xl font-light text-white tracking-[-0.025em] mt-1">
@@ -484,14 +498,14 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
             </h2>
           </div>
 
-          <div className="flex items-center gap-5 font-mono text-xs text-[#C7CDD1]">
+          <div className="flex items-center gap-5 font-mono text-xs text-[#ADB8C2]">
             <span>
               {String(activeCardIndex + 1).padStart(2, '0')} / {String(orderedSpecialties.length).padStart(2, '0')}
             </span>
             {!reducedMotion && (
               <div className="w-28 sm:w-36 h-[2px] bg-white/15 overflow-hidden">
                 <div
-                  className="h-full bg-[#00AEEF] transition-all duration-100"
+                  className="h-full bg-[#45B8E8] transition-all duration-100"
                   style={{ width: `${Math.max(7, scrollProgress * 100)}%` }}
                 />
               </div>
@@ -515,10 +529,10 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
               <article
                 key={service.slug}
                 onClick={() => navigate(`/servicos/${service.slug}`)}
-                className={`group cursor-pointer flex flex-col justify-between bg-[#1B2F42]/28 border transition-all duration-300 rounded-[4px] overflow-hidden ${
+                className={`group cursor-pointer flex flex-col justify-between bg-[#123B60]/28 border transition-all duration-300 rounded-[4px] overflow-hidden ${
                   isAcm
-                    ? 'border-[#00AEEF]/65 hover:border-[#00AEEF]'
-                    : 'border-[#C7CDD1]/15 hover:border-[#00AEEF]/60'
+                    ? 'border-[#45B8E8]/65 hover:border-[#45B8E8]'
+                    : 'border-[#ADB8C2]/20 hover:border-[#45B8E8]/60'
                 } ${
                   reducedMotion
                     ? 'w-full'
@@ -526,7 +540,7 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
                 }`}
               >
                 <div>
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#1B2F42]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#123B60]">
                     <img
                       src={media.imageUrl}
                       alt={media.alt}
@@ -537,7 +551,7 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
 
                   <div className="p-6 sm:p-7 space-y-3">
                     <div className="flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.12em]">
-                      <span className={isAcm ? 'text-[#00AEEF] font-semibold' : 'text-[#7ED6F7]/80'}>
+                      <span className={isAcm ? 'text-[#45B8E8] font-semibold' : 'text-[#45B8E8]/85'}>
                         {service.indexNumber}
                         {isAcm
                           ? ' · Carro-Chefe Comercial'
@@ -545,30 +559,30 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
                           ? ' · Fachada Residencial'
                           : ' · Sob Medida'}
                       </span>
-                      <span className="text-[#C7CDD1]/60 normal-case tracking-normal text-[10px]">
+                      <span className="text-[#ADB8C2]/65 normal-case tracking-normal text-[10px]">
                         {media.provenanceLabel}
                       </span>
                     </div>
 
-                    <h3 className="font-display text-2xl sm:text-[26px] font-bold text-white tracking-[-0.02em] group-hover:text-[#7ED6F7] transition-colors">
+                    <h3 className="font-display text-2xl sm:text-[26px] font-bold text-white tracking-[-0.02em] group-hover:text-[#45B8E8] transition-colors">
                       {service.shortName}
                     </h3>
 
-                    <p className="text-xs sm:text-sm text-[#C7CDD1] leading-relaxed line-clamp-2">
+                    <p className="text-xs sm:text-sm text-[#ADB8C2] leading-relaxed line-clamp-2">
                       {service.heroSubtitle}
                     </p>
 
-                    <p className="font-mono text-[11px] text-[#C7CDD1]/65 pt-1 truncate">
+                    <p className="font-mono text-[11px] text-[#ADB8C2]/70 pt-1 truncate">
                       {service.models.slice(0, 3).join(' · ')}
                     </p>
                   </div>
                 </div>
 
                 <div className="px-6 sm:px-7 py-4 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono uppercase tracking-[0.1em]">
-                  <span className="text-[#EAEAEA]/85 group-hover:text-[#7ED6F7] transition-colors">
+                  <span className="text-[#EAEAEA]/85 group-hover:text-[#45B8E8] transition-colors">
                     Abrir Simulador &amp; Triagem
                   </span>
-                  <ArrowUpRight className="w-4 h-4 text-[#00AEEF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  <ArrowUpRight className="w-4 h-4 text-[#45B8E8] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </div>
               </article>
             );
@@ -577,7 +591,7 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
 
         {/* Rodapé discreto da seção pinada */}
         {!reducedMotion && (
-          <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pb-6 flex items-center justify-between font-mono text-[11px] text-[#C7CDD1]/55">
+          <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pb-6 flex items-center justify-between font-mono text-[11px] text-[#ADB8C2]/60">
             <span>Role verticalmente para percorrer as 15 especialidades</span>
             <span className="hidden sm:inline">Clique em qualquer cartão para abrir a página técnica completa</span>
           </div>
@@ -591,7 +605,7 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
       >
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-5 space-y-5">
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#00AEEF]">
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#45B8E8]">
               O Estúdio &amp; Oficina · Zona V
             </p>
             <h2 className="font-display text-3xl sm:text-5xl font-light text-white tracking-[-0.03em] leading-[1.08]">
@@ -600,7 +614,7 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
           </div>
 
           <div className="lg:col-span-7 space-y-8">
-            <p className="text-base sm:text-lg text-[#C7CDD1] leading-relaxed font-light">
+            <p className="text-base sm:text-lg text-[#ADB8C2] leading-relaxed font-light">
               Desde 2018 na Av. Rio Grande do Norte, 5543 em Umuarama, Diego e Jonathan acompanham
               diretamente cada obra — do levantamento de prumo e nível até a usinagem de ACM,
               montagem de esquadrias em oficina própria e pedido de têmpera industrial a 650°C.
@@ -609,31 +623,31 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-white/10">
               <div className="space-y-2">
-                <Compass className="w-5 h-5 text-[#00AEEF]" />
+                <Compass className="w-5 h-5 text-[#45B8E8]" />
                 <h3 className="font-display text-base font-bold text-white">
                   Precisão Milimétrica
                 </h3>
-                <p className="text-xs text-[#C7CDD1]/80 leading-relaxed">
+                <p className="text-xs text-[#ADB8C2]/85 leading-relaxed">
                   Vidro temperado não pode ser cortado após sair do forno industrial. A medição
                   técnica local elimina folgas e desalinhamentos.
                 </p>
               </div>
               <div className="space-y-2">
-                <ShieldCheck className="w-5 h-5 text-[#00AEEF]" />
+                <ShieldCheck className="w-5 h-5 text-[#45B8E8]" />
                 <h3 className="font-display text-base font-bold text-white">
                   Escopo Transparente
                 </h3>
-                <p className="text-xs text-[#C7CDD1]/80 leading-relaxed">
+                <p className="text-xs text-[#ADB8C2]/85 leading-relaxed">
                   Executamos vidro, alumínio, ferragens mecânicas e ACM sob medida. Não trabalhamos
                   com automação motorizada ou sensores em portas.
                 </p>
               </div>
               <div className="space-y-2">
-                <MapPin className="w-5 h-5 text-[#00AEEF]" />
+                <MapPin className="w-5 h-5 text-[#45B8E8]" />
                 <h3 className="font-display text-base font-bold text-white">
                   Oficina em Umuarama
                 </h3>
-                <p className="text-xs text-[#C7CDD1]/80 leading-relaxed">
+                <p className="text-xs text-[#ADB8C2]/85 leading-relaxed">
                   Corte de barras de 6m, montagem de quadros, dobra de ACM e revisão de ferragens
                   direto na sede da Zona V.
                 </p>
@@ -646,19 +660,19 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
       {/* 6. SEÇÃO COBERTURA REGIONAL (41 Cidades AMERIOS + Rio Paraná) */}
       <section
         id="cobertura-section"
-        className="py-24 sm:py-28 px-5 sm:px-8 lg:px-12 border-b border-white/[0.08] bg-[#1B2F42]/35"
+        className="py-24 sm:py-28 px-5 sm:px-8 lg:px-12 border-b border-white/[0.08] bg-[#123B60]/35"
       >
         <div className="max-w-[1440px] mx-auto space-y-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl space-y-3">
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#00AEEF]">
+              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#45B8E8]">
                 Raio de Atendimento · Noroeste do Paraná
               </p>
               <h2 className="font-display text-3xl sm:text-5xl font-light text-white tracking-[-0.03em]">
                 41 cidades — de Umuarama aos portos do Rio Paraná
               </h2>
             </div>
-            <p className="text-sm text-[#C7CDD1]/80 max-w-md">
+            <p className="text-sm text-[#ADB8C2]/85 max-w-md">
               Atendimento programado com frota adaptada para transporte vertical de chapas de
               vidro temperado, perfis de alumínio e bandejas de ACM.
             </p>
@@ -668,7 +682,7 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
             {COVERAGE_TIERS.map((tier) => (
               <div
                 key={tier.code}
-                className="p-6 bg-[#1B2F42]/65 border border-[#C7CDD1]/15 rounded-[4px] flex flex-col justify-between gap-6"
+                className="p-6 bg-[#123B60]/65 border border-[#ADB8C2]/20 rounded-[4px] flex flex-col justify-between gap-6"
               >
                 <div className="space-y-3">
                   <span
@@ -678,12 +692,12 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
                     {tier.code}
                   </span>
                   <h3 className="font-display text-xl font-bold text-white">{tier.title}</h3>
-                  <p className="text-xs text-[#C7CDD1]/85 leading-relaxed">{tier.places}</p>
+                  <p className="text-xs text-[#ADB8C2]/90 leading-relaxed">{tier.places}</p>
                 </div>
 
                 <div className="pt-4 border-t border-white/10 space-y-1 font-mono text-[11px]">
                   <p className="text-white">{tier.leadTime}</p>
-                  <p className="text-[#C7CDD1]/65">{tier.rate}</p>
+                  <p className="text-[#ADB8C2]/70">{tier.rate}</p>
                 </div>
               </div>
             ))}
@@ -692,46 +706,47 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
       </section>
 
       {/* 7. RODAPÉ EDITORIAL SILENCIOSO */}
-      <footer className="py-16 sm:py-20 px-5 sm:px-8 lg:px-12 bg-[#151515] border-t-2 border-[#D81822]">
+      <footer className="py-16 sm:py-20 px-5 sm:px-8 lg:px-12 bg-[#151515] border-t-2 border-[#45B8E8]">
         <div className="max-w-[1440px] mx-auto space-y-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-white/10">
-            <div className="space-y-3 max-w-xl">
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#7ED6F7]">
+            <div className="space-y-4 max-w-xl">
+              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#45B8E8]">
                 Triagem Técnica Interna · Sem Redirecionamento Externo
               </p>
               <h2 className="font-display text-3xl sm:text-5xl font-light text-white tracking-[-0.03em]">
                 Pronto para especificar sua obra?
               </h2>
+              <TechnicalDirectiveNotice variant="dark" compact />
             </div>
 
             <div className="flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => navigate('/servicos/revestimento-acm')}
-                className="px-6 py-3.5 bg-[#D81822] hover:bg-[#b5121b] text-white font-mono text-xs uppercase tracking-[0.1em] rounded-[3px] transition-colors cursor-pointer"
+                className="px-6 py-3.5 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] font-mono text-xs font-bold uppercase tracking-[0.1em] rounded-[3px] transition-colors cursor-pointer"
               >
                 Simular Revestimento em ACM
               </button>
               <button
                 type="button"
                 onClick={() => navigate('/servicos/box-para-banheiro')}
-                className="px-6 py-3.5 border border-[#00AEEF]/45 hover:border-[#00AEEF] hover:bg-[#00AEEF]/10 text-[#EAEAEA] font-mono text-xs uppercase tracking-[0.1em] rounded-[3px] transition-colors cursor-pointer"
+                className="px-6 py-3.5 border border-[#45B8E8]/45 hover:border-[#45B8E8] hover:bg-[#45B8E8]/10 text-[#EAEAEA] font-mono text-xs uppercase tracking-[0.1em] rounded-[3px] transition-colors cursor-pointer"
               >
                 Simular Box para Banheiro
               </button>
               <button
                 type="button"
                 onClick={() => navigate('/servicos/muro-de-vidro')}
-                className="px-6 py-3.5 border border-[#00AEEF]/45 hover:border-[#00AEEF] hover:bg-[#00AEEF]/10 text-[#EAEAEA] font-mono text-xs uppercase tracking-[0.1em] rounded-[3px] transition-colors cursor-pointer"
+                className="px-6 py-3.5 border border-[#45B8E8]/45 hover:border-[#45B8E8] hover:bg-[#45B8E8]/10 text-[#EAEAEA] font-mono text-xs uppercase tracking-[0.1em] rounded-[3px] transition-colors cursor-pointer"
               >
                 Simular Muro de Vidro
               </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-xs text-[#C7CDD1]/75 items-start">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-xs text-[#ADB8C2]/80 items-start">
             <div className="flex items-start gap-4">
-              <div className="bg-white rounded-[4px] p-1.5 w-16 h-16 shrink-0 border border-[#C7CDD1]/30">
+              <div className="bg-white rounded-[4px] p-1.5 w-16 h-16 shrink-0 border border-[#ADB8C2]/30">
                 <img
                   src={COMPANY_INFO.logoHorizontal}
                   alt="Vidraçaria Liderança"
@@ -748,35 +763,35 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
             </div>
 
             <div className="space-y-1.5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#7ED6F7]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#45B8E8]">
                 Acesso Rápido
               </p>
               <div className="flex flex-wrap gap-x-4 gap-y-1.5">
                 <button
                   type="button"
                   onClick={() => navigate('/inicio')}
-                  className="hover:text-[#7ED6F7] transition-colors cursor-pointer"
+                  className="hover:text-[#45B8E8] transition-colors cursor-pointer"
                 >
                   Home Institucional Clara
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate('/servicos/revestimento-acm')}
-                  className="hover:text-[#7ED6F7] transition-colors cursor-pointer"
+                  className="hover:text-[#45B8E8] transition-colors cursor-pointer"
                 >
                   Revestimento em ACM
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate('/servicos/muro-de-vidro')}
-                  className="hover:text-[#7ED6F7] transition-colors cursor-pointer"
+                  className="hover:text-[#45B8E8] transition-colors cursor-pointer"
                 >
                   Muro de Vidro
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate('/servicos/box-para-banheiro')}
-                  className="hover:text-[#7ED6F7] transition-colors cursor-pointer"
+                  className="hover:text-[#45B8E8] transition-colors cursor-pointer"
                 >
                   Box para Banheiro
                 </button>
@@ -784,7 +799,7 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
             </div>
 
             <div className="space-y-1.5 md:text-right">
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#7ED6F7]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#45B8E8]">
                 Transparência Visual
               </p>
               <p>

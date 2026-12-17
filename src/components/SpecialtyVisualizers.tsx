@@ -17,6 +17,7 @@ import {
   SpecialtyHardwareSlide,
   SpecialtyPageConfig,
 } from '../domain/specialtyConfigs';
+import { TechnicalDirectiveNotice } from './TechnicalDirectiveNotice';
 
 const CITIES_41_REGION = [
   'Umuarama',
@@ -126,13 +127,13 @@ export const SpecialtyHardwareCarousel: React.FC<{
   const handleNext = () => setActiveIdx((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
 
   return (
-    <div className="bg-[#1B2F42] text-white rounded-2xl overflow-hidden shadow-[0_14px_36px_-6px_rgba(27,47,66,0.28)] border border-white/10">
-      <div className="px-6 pt-5 pb-3 flex items-center justify-between gap-3 border-b border-white/10">
+    <div className="bg-[#123B60] text-white rounded-2xl overflow-hidden shadow-[0_14px_36px_-6px_rgba(18,59,96,0.28)] border border-[#ADB8C2]/25">
+      <div className="px-6 pt-5 pb-3 flex items-center justify-between gap-3 border-b border-[#ADB8C2]/20">
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#7ED6F7]">
+          <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#45B8E8]">
             {title}
           </span>
-          <div className="text-xs text-[#D7DAE1] mt-0.5 tabular-nums">
+          <div className="text-xs text-[#ADB8C2] mt-0.5 tabular-nums">
             Sistema {activeIdx + 1} de {slides.length}
           </div>
         </div>
@@ -141,7 +142,7 @@ export const SpecialtyHardwareCarousel: React.FC<{
             type="button"
             onClick={handlePrev}
             aria-label="Sistema anterior"
-            className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#00AEEF] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#45B8E8] hover:text-[#123B60] flex items-center justify-center transition-colors cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -149,7 +150,7 @@ export const SpecialtyHardwareCarousel: React.FC<{
             type="button"
             onClick={handleNext}
             aria-label="Próximo sistema"
-            className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#00AEEF] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#45B8E8] hover:text-[#123B60] flex items-center justify-center transition-colors cursor-pointer"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -157,7 +158,7 @@ export const SpecialtyHardwareCarousel: React.FC<{
       </div>
 
       {/* Ilustração Técnica SVG do Componente */}
-      <div className="relative bg-gradient-to-br from-[#0D2840] to-[#081726] p-6 border-b border-white/10">
+      <div className="relative bg-gradient-to-br from-[#0D2B47] to-[#123B60] p-6 border-b border-[#ADB8C2]/20">
         <svg viewBox="0 0 360 155" className="w-full h-36" role="img" aria-label={current.title}>
           <defs>
             <pattern id="techGridSm" width="18" height="18" patternUnits="userSpaceOnUse">
@@ -168,17 +169,17 @@ export const SpecialtyHardwareCarousel: React.FC<{
 
           {current.visualKey === 'acm-tray' && (
             <g>
-              <rect x="45" y="28" width="110" height="98" rx="3" fill="#2E3238" stroke="#94A3B8" strokeWidth="1.5" />
-              <rect x="169" y="28" width="146" height="98" rx="3" fill="#C5B091" stroke="#F1F5F9" strokeWidth="1.5" />
-              <rect x="155" y="28" width="14" height="98" fill="#1B2F42" />
-              <line x1="162" y1="22" x2="162" y2="132" stroke="#7ED6F7" strokeDasharray="3 3" strokeWidth="1.5" />
-              <text x="162" y="146" textAnchor="middle" fill="#7ED6F7" fontSize="10" fontWeight="700">
+              <rect x="45" y="28" width="110" height="98" rx="3" fill="#343D46" stroke="#ADB8C2" strokeWidth="1.5" />
+              <rect x="169" y="28" width="146" height="98" rx="3" fill="#ADB8C2" stroke="#F5F8FA" strokeWidth="1.5" />
+              <rect x="155" y="28" width="14" height="98" fill="#123B60" />
+              <line x1="162" y1="22" x2="162" y2="132" stroke="#45B8E8" strokeDasharray="3 3" strokeWidth="1.5" />
+              <text x="162" y="146" textAnchor="middle" fill="#45B8E8" fontSize="10" fontWeight="700">
                 JUNTA ESTRUTURAL 12mm + TARUCEL
               </text>
-              <text x="100" y="82" textAnchor="middle" fill="#E2E8F0" fontSize="11" fontWeight="700">
+              <text x="100" y="82" textAnchor="middle" fill="#F5F8FA" fontSize="11" fontWeight="700">
                 BANDEJA ACM
               </text>
-              <text x="242" y="82" textAnchor="middle" fill="#1B2F42" fontSize="11" fontWeight="700">
+              <text x="242" y="82" textAnchor="middle" fill="#123B60" fontSize="11" fontWeight="700">
                 PVDF 4mm
               </text>
             </g>
@@ -186,12 +187,12 @@ export const SpecialtyHardwareCarousel: React.FC<{
 
           {current.visualKey === 'pillar' && (
             <g>
-              <rect x="28" y="114" width="304" height="24" fill="#334155" rx="2" />
-              <rect x="65" y="24" width="16" height="96" fill="#111827" stroke="#7ED6F7" strokeWidth="1.2" />
-              <rect x="279" y="24" width="16" height="96" fill="#111827" stroke="#7ED6F7" strokeWidth="1.2" />
-              <rect x="81" y="30" width="198" height="84" fill="#38BDF8" fillOpacity="0.22" stroke="#7DD3FC" strokeWidth="1.5" />
+              <rect x="28" y="114" width="304" height="24" fill="#343D46" rx="2" />
+              <rect x="65" y="24" width="16" height="96" fill="#0D2B47" stroke="#45B8E8" strokeWidth="1.2" />
+              <rect x="279" y="24" width="16" height="96" fill="#0D2B47" stroke="#45B8E8" strokeWidth="1.2" />
+              <rect x="81" y="30" width="198" height="84" fill="#45B8E8" fillOpacity="0.22" stroke="#45B8E8" strokeWidth="1.5" />
               <line x1="115" y1="44" x2="145" y2="96" stroke="#FFFFFF" strokeOpacity="0.35" strokeWidth="2" />
-              <text x="180" y="130" textAnchor="middle" fill="#E2E8F0" fontSize="10" fontWeight="700">
+              <text x="180" y="130" textAnchor="middle" fill="#F5F8FA" fontSize="10" fontWeight="700">
                 MURETA CONCRETO + CHUMBAMENTO ESTRUTURAL
               </text>
             </g>
@@ -199,13 +200,13 @@ export const SpecialtyHardwareCarousel: React.FC<{
 
           {current.visualKey === 'inox' && (
             <g>
-              <line x1="35" y1="48" x2="325" y2="48" stroke="#CBD5E1" strokeWidth="8" strokeLinecap="round" />
-              <circle cx="120" cy="48" r="18" fill="#1E293B" stroke="#7ED6F7" strokeWidth="3" />
-              <circle cx="120" cy="48" r="6" fill="#E2E8F0" />
-              <circle cx="240" cy="48" r="18" fill="#1E293B" stroke="#7ED6F7" strokeWidth="3" />
-              <circle cx="240" cy="48" r="6" fill="#E2E8F0" />
-              <rect x="85" y="66" width="190" height="68" fill="#38BDF8" fillOpacity="0.22" stroke="#7DD3FC" strokeWidth="1.5" />
-              <text x="180" y="148" textAnchor="middle" fill="#7ED6F7" fontSize="10" fontWeight="700">
+              <line x1="35" y1="48" x2="325" y2="48" stroke="#ADB8C2" strokeWidth="8" strokeLinecap="round" />
+              <circle cx="120" cy="48" r="18" fill="#343D46" stroke="#45B8E8" strokeWidth="3" />
+              <circle cx="120" cy="48" r="6" fill="#F5F8FA" />
+              <circle cx="240" cy="48" r="18" fill="#343D46" stroke="#45B8E8" strokeWidth="3" />
+              <circle cx="240" cy="48" r="6" fill="#F5F8FA" />
+              <rect x="85" y="66" width="190" height="68" fill="#45B8E8" fillOpacity="0.22" stroke="#45B8E8" strokeWidth="1.5" />
+              <text x="180" y="148" textAnchor="middle" fill="#45B8E8" fontSize="10" fontWeight="700">
                 FERRAGEM MACIÇA AÇO INOX 304 · ZERO OXIDAÇÃO
               </text>
             </g>
@@ -213,12 +214,12 @@ export const SpecialtyHardwareCarousel: React.FC<{
 
           {current.visualKey === 'track' && (
             <g>
-              <rect x="36" y="24" width="288" height="22" rx="3" fill="#1E293B" stroke="#94A3B8" strokeWidth="1.5" />
-              <rect x="52" y="46" width="120" height="78" fill="#38BDF8" fillOpacity="0.18" stroke="#7DD3FC" strokeWidth="1.5" />
-              <rect x="164" y="46" width="128" height="78" fill="#38BDF8" fillOpacity="0.30" stroke="#7ED6F7" strokeWidth="1.8" />
-              <path d="M 196 86 L 242 86 M 234 79 L 242 86 L 234 93" stroke="#7ED6F7" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-              <rect x="36" y="124" width="288" height="10" fill="#334155" />
-              <text x="180" y="148" textAnchor="middle" fill="#E2E8F0" fontSize="10" fontWeight="700">
+              <rect x="36" y="24" width="288" height="22" rx="3" fill="#343D46" stroke="#ADB8C2" strokeWidth="1.5" />
+              <rect x="52" y="46" width="120" height="78" fill="#45B8E8" fillOpacity="0.18" stroke="#45B8E8" strokeWidth="1.5" />
+              <rect x="164" y="46" width="128" height="78" fill="#45B8E8" fillOpacity="0.30" stroke="#F5F8FA" strokeWidth="1.8" />
+              <path d="M 196 86 L 242 86 M 234 79 L 242 86 L 234 93" stroke="#45B8E8" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+              <rect x="36" y="124" width="288" height="10" fill="#343D46" />
+              <text x="180" y="148" textAnchor="middle" fill="#F5F8FA" fontSize="10" fontWeight="700">
                 TRILHO MÚLTIPLO EM ALUMÍNIO + ROLDANA BLINDADA
               </text>
             </g>
@@ -226,10 +227,10 @@ export const SpecialtyHardwareCarousel: React.FC<{
 
           {current.visualKey === 'led' && (
             <g>
-              <ellipse cx="180" cy="76" rx="96" ry="52" fill="#FBBF24" fillOpacity="0.18" />
-              <rect x="96" y="34" width="168" height="84" rx="42" fill="#E2E8F0" fillOpacity="0.16" stroke="#FDE68A" strokeWidth="2.5" />
-              <line x1="138" y1="50" x2="165" y2="100" stroke="#FFFFFF" strokeOpacity="0.4" strokeWidth="2" />
-              <text x="180" y="146" textAnchor="middle" fill="#FDE68A" fontSize="10" fontWeight="700">
+              <ellipse cx="180" cy="76" rx="96" ry="52" fill="#45B8E8" fillOpacity="0.22" />
+              <rect x="96" y="34" width="168" height="84" rx="42" fill="#F5F8FA" fillOpacity="0.16" stroke="#F5F8FA" strokeWidth="2.5" />
+              <line x1="138" y1="50" x2="165" y2="100" stroke="#FFFFFF" strokeOpacity="0.45" strokeWidth="2" />
+              <text x="180" y="146" textAnchor="middle" fill="#45B8E8" fontSize="10" fontWeight="700">
                 ILUMINAÇÃO DIFUSA CONTÍNUA · 3000K / 4000K / 6000K
               </text>
             </g>
@@ -237,11 +238,11 @@ export const SpecialtyHardwareCarousel: React.FC<{
 
           {current.visualKey === 'spring' && (
             <g>
-              <rect x="64" y="20" width="150" height="92" fill="#38BDF8" fillOpacity="0.22" stroke="#7DD3FC" strokeWidth="1.6" />
-              <rect x="74" y="112" width="76" height="22" rx="3" fill="#475569" stroke="#7ED6F7" strokeWidth="1.8" />
-              <circle cx="94" cy="123" r="4" fill="#7ED6F7" />
-              <path d="M 218 68 Q 272 68 278 106" stroke="#7ED6F7" strokeDasharray="4 3" strokeWidth="2" fill="none" />
-              <text x="180" y="148" textAnchor="middle" fill="#7ED6F7" fontSize="10" fontWeight="700">
+              <rect x="64" y="20" width="150" height="92" fill="#45B8E8" fillOpacity="0.22" stroke="#45B8E8" strokeWidth="1.6" />
+              <rect x="74" y="112" width="76" height="22" rx="3" fill="#343D46" stroke="#45B8E8" strokeWidth="1.8" />
+              <circle cx="94" cy="123" r="4" fill="#45B8E8" />
+              <path d="M 218 68 Q 272 68 278 106" stroke="#45B8E8" strokeDasharray="4 3" strokeWidth="2" fill="none" />
+              <text x="180" y="148" textAnchor="middle" fill="#45B8E8" fontSize="10" fontWeight="700">
                 MOLA HIDRÁULICA DE PISO · FECHAMENTO AMORTECIDO
               </text>
             </g>
@@ -249,11 +250,11 @@ export const SpecialtyHardwareCarousel: React.FC<{
 
           {(current.visualKey === 'structural' || current.visualKey === 'seal') && (
             <g>
-              <rect x="44" y="28" width="272" height="94" rx="4" fill="#0F2940" stroke="#475569" strokeWidth="1.2" />
-              <rect x="64" y="42" width="232" height="18" fill="#334155" stroke="#94A3B8" strokeWidth="1.2" />
-              <rect x="64" y="64" width="232" height="12" fill="#00AEEF" fillOpacity="0.35" stroke="#7ED6F7" strokeWidth="1.2" />
-              <rect x="64" y="80" width="232" height="26" fill="#38BDF8" fillOpacity="0.18" stroke="#7DD3FC" strokeWidth="1.5" />
-              <text x="180" y="144" textAnchor="middle" fill="#E2E8F0" fontSize="10" fontWeight="700">
+              <rect x="44" y="28" width="272" height="94" rx="4" fill="#0D2B47" stroke="#ADB8C2" strokeWidth="1.2" />
+              <rect x="64" y="42" width="232" height="18" fill="#343D46" stroke="#ADB8C2" strokeWidth="1.2" />
+              <rect x="64" y="64" width="232" height="12" fill="#45B8E8" fillOpacity="0.35" stroke="#45B8E8" strokeWidth="1.2" />
+              <rect x="64" y="80" width="232" height="26" fill="#45B8E8" fillOpacity="0.18" stroke="#F5F8FA" strokeWidth="1.5" />
+              <text x="180" y="144" textAnchor="middle" fill="#F5F8FA" fontSize="10" fontWeight="700">
                 {current.visualKey === 'seal'
                   ? 'EPDM + SILICONE ESTRUTURAL NEUTRO UV'
                   : 'PERFIL ESTRUTURAL CALIBRADO · PADRÃO VL'}
@@ -265,19 +266,19 @@ export const SpecialtyHardwareCarousel: React.FC<{
 
       <div className="p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span className="font-mono text-[#7ED6F7] font-semibold">{current.code}</span>
-          <span className="text-[#D7DAE1] font-semibold">{current.badge}</span>
+          <span className="font-mono text-[#45B8E8] font-semibold">{current.code}</span>
+          <span className="text-[#ADB8C2] font-semibold">{current.badge}</span>
         </div>
 
         <div>
           <h3 className="text-lg font-bold text-white leading-snug">{current.title}</h3>
-          <p className="text-sm text-[#D7DAE1] mt-1.5 leading-relaxed">{current.subtitle}</p>
+          <p className="text-sm text-[#F5F8FA]/85 mt-1.5 leading-relaxed">{current.subtitle}</p>
         </div>
 
-        <ul className="space-y-2 pt-2 border-t border-white/10">
+        <ul className="space-y-2 pt-2 border-t border-[#ADB8C2]/20">
           {current.highlights.map((item, i) => (
-            <li key={i} className="flex items-start gap-2 text-xs text-[#E0E2E9]">
-              <CheckCircle2 className="w-4 h-4 text-[#00AEEF] shrink-0 mt-0.5" />
+            <li key={i} className="flex items-start gap-2 text-xs text-[#F5F8FA]/90">
+              <CheckCircle2 className="w-4 h-4 text-[#45B8E8] shrink-0 mt-0.5" />
               <span>{item}</span>
             </li>
           ))}
@@ -289,10 +290,10 @@ export const SpecialtyHardwareCarousel: React.FC<{
               key={s.id}
               type="button"
               onClick={() => setActiveIdx(idx)}
-              className={`flex-1 py-1.5 rounded-md text-[11px] font-semibold transition-colors cursor-pointer truncate px-2 ${
+              className={`flex-1 py-1.5 rounded-md text-[11px] font-bold transition-colors cursor-pointer truncate px-2 ${
                 idx === activeIdx
-                  ? 'bg-[#00AEEF] text-white'
-                  : 'bg-white/10 text-[#D7DAE1] hover:bg-white/15'
+                  ? 'bg-[#45B8E8] text-[#123B60]'
+                  : 'bg-white/10 text-[#F5F8FA] hover:bg-white/20'
               }`}
             >
               0{idx + 1}
@@ -319,7 +320,7 @@ export const SpecialtyFluidAnatomy: React.FC<{ tabs: SpecialtyAnatomyTab[] }> = 
 
   return (
     <div className="mt-2 space-y-4">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-[#F1F4FB] p-1.5 rounded-xl border border-[#C7CDD1]/50">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-[#FFFFFF] p-1.5 rounded-xl border border-[#ADB8C2]/60">
         {tabs.map((tab) => {
           const isActive = tab.id === active.id;
           return (
@@ -329,55 +330,57 @@ export const SpecialtyFluidAnatomy: React.FC<{ tabs: SpecialtyAnatomyTab[] }> = 
               onClick={() => setActiveId(tab.id)}
               className={`px-3 py-2.5 rounded-lg text-left transition-all cursor-pointer ${
                 isActive
-                  ? 'bg-[#FFFFFF] text-[#1B2F42] shadow-xs border border-[#00AEEF]/35'
-                  : 'text-[#2B343B] hover:bg-white/60'
+                  ? 'bg-[#123B60] text-[#FFFFFF] shadow-xs border border-[#123B60]'
+                  : 'text-[#343D46] hover:bg-[#F5F8FA]'
               }`}
             >
-              <div className="text-[10px] font-mono font-bold text-[#0090D6]">{tab.index}</div>
+              <div className={`text-[10px] font-mono font-bold ${isActive ? 'text-[#45B8E8]' : 'text-[#123B60]'}`}>
+                {tab.index}
+              </div>
               <div className="text-xs font-bold truncate mt-0.5">{tab.label}</div>
             </button>
           );
         })}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center bg-[#F8F9FF] p-5 rounded-xl border border-[#C7CDD1]/50">
-        <div className="sm:col-span-5 bg-[#1B2F42] rounded-lg p-4">
+      <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center bg-[#FFFFFF] p-5 rounded-xl border border-[#ADB8C2]/60">
+        <div className="sm:col-span-5 bg-[#123B60] rounded-lg p-4">
           <svg viewBox="0 0 220 110" className="w-full h-24" aria-label={active.headline}>
             {active.cutawayType === 'acm-core' ? (
               <g>
-                <rect x="20" y="18" width="180" height="10" fill="#7ED6F7" rx="2" />
-                <rect x="20" y="30" width="180" height="14" fill="#CBD5E1" rx="1" />
-                <rect x="20" y="46" width="180" height="24" fill="#1E293B" stroke="#64748B" strokeWidth="1" />
-                <rect x="20" y="72" width="180" height="14" fill="#CBD5E1" rx="1" />
-                <text x="110" y="102" textAnchor="middle" fill="#E2E8F0" fontSize="9" fontWeight="700">
+                <rect x="20" y="18" width="180" height="10" fill="#45B8E8" rx="2" />
+                <rect x="20" y="30" width="180" height="14" fill="#ADB8C2" rx="1" />
+                <rect x="20" y="46" width="180" height="24" fill="#343D46" stroke="#ADB8C2" strokeWidth="1" />
+                <rect x="20" y="72" width="180" height="14" fill="#ADB8C2" rx="1" />
+                <text x="110" y="102" textAnchor="middle" fill="#F5F8FA" fontSize="9" fontWeight="700">
                   PVDF + ALUMÍNIO + NÚCLEO + ALUMÍNIO
                 </text>
               </g>
             ) : active.cutawayType === 'laminated' || active.cutawayType === 'acoustic' ? (
               <g>
-                <rect x="24" y="22" width="172" height="22" fill="#38BDF8" fillOpacity="0.35" stroke="#7DD3FC" strokeWidth="1.2" />
-                <rect x="24" y="46" width="172" height="10" fill="#F59E0B" fillOpacity="0.85" />
-                <rect x="24" y="58" width="172" height="22" fill="#38BDF8" fillOpacity="0.35" stroke="#7DD3FC" strokeWidth="1.2" />
-                <text x="110" y="99" textAnchor="middle" fill="#FDE68A" fontSize="9" fontWeight="700">
+                <rect x="24" y="22" width="172" height="22" fill="#45B8E8" fillOpacity="0.35" stroke="#F5F8FA" strokeWidth="1.2" />
+                <rect x="24" y="46" width="172" height="10" fill="#45B8E8" fillOpacity="0.9" />
+                <rect x="24" y="58" width="172" height="22" fill="#45B8E8" fillOpacity="0.35" stroke="#F5F8FA" strokeWidth="1.2" />
+                <text x="110" y="99" textAnchor="middle" fill="#F5F8FA" fontSize="9" fontWeight="700">
                   VIDRO + PELÍCULA PVB ESTRUTURAL + VIDRO
                 </text>
               </g>
             ) : active.cutawayType === 'solar' ? (
               <g>
-                <rect x="92" y="16" width="22" height="72" fill="#38BDF8" fillOpacity="0.32" stroke="#7ED6F7" strokeWidth="1.5" />
-                <path d="M 26 36 L 86 36 M 78 30 L 86 36 L 78 42" stroke="#FBBF24" strokeWidth="2" fill="none" />
-                <path d="M 86 52 L 32 72" stroke="#F59E0B" strokeDasharray="3 2" strokeWidth="2" fill="none" />
-                <path d="M 118 50 L 184 50" stroke="#7DD3FC" strokeWidth="2" strokeOpacity="0.6" />
-                <text x="110" y="102" textAnchor="middle" fill="#FDE68A" fontSize="9" fontWeight="700">
+                <rect x="92" y="16" width="22" height="72" fill="#45B8E8" fillOpacity="0.32" stroke="#45B8E8" strokeWidth="1.5" />
+                <path d="M 26 36 L 86 36 M 78 30 L 86 36 L 78 42" stroke="#F5F8FA" strokeWidth="2" fill="none" />
+                <path d="M 86 52 L 32 72" stroke="#ADB8C2" strokeDasharray="3 2" strokeWidth="2" fill="none" />
+                <path d="M 118 50 L 184 50" stroke="#45B8E8" strokeWidth="2" strokeOpacity="0.6" />
+                <text x="110" y="102" textAnchor="middle" fill="#45B8E8" fontSize="9" fontWeight="700">
                   SOL REFLETIDO · LUZ NATURAL FILTRADA
                 </text>
               </g>
             ) : (
               <g>
-                <rect x="34" y="24" width="152" height="52" rx="4" fill="#38BDF8" fillOpacity="0.22" stroke="#7ED6F7" strokeWidth="1.6" />
-                <line x1="34" y1="50" x2="186" y2="50" stroke="#7ED6F7" strokeDasharray="4 4" strokeWidth="1.2" />
-                <circle cx="110" cy="50" r="14" fill="#1B2F42" stroke="#00AEEF" strokeWidth="2" />
-                <text x="110" y="98" textAnchor="middle" fill="#7ED6F7" fontSize="9" fontWeight="700">
+                <rect x="34" y="24" width="152" height="52" rx="4" fill="#45B8E8" fillOpacity="0.22" stroke="#45B8E8" strokeWidth="1.6" />
+                <line x1="34" y1="50" x2="186" y2="50" stroke="#45B8E8" strokeDasharray="4 4" strokeWidth="1.2" />
+                <circle cx="110" cy="50" r="14" fill="#123B60" stroke="#45B8E8" strokeWidth="2" />
+                <text x="110" y="98" textAnchor="middle" fill="#45B8E8" fontSize="9" fontWeight="700">
                   {active.metric.toUpperCase()}
                 </text>
               </g>
@@ -387,12 +390,12 @@ export const SpecialtyFluidAnatomy: React.FC<{ tabs: SpecialtyAnatomyTab[] }> = 
 
         <div className="sm:col-span-7 space-y-1.5">
           <div className="flex items-center justify-between gap-2">
-            <h4 className="text-base font-bold text-[#1B2F42]">{active.headline}</h4>
-            <span className="text-[11px] font-mono font-bold text-[#0090D6] whitespace-nowrap">
+            <h4 className="text-base font-bold text-[#123B60]">{active.headline}</h4>
+            <span className="text-[11px] font-mono font-bold text-[#123B60] bg-[#F5F8FA] px-2 py-0.5 rounded border border-[#ADB8C2]/50 whitespace-nowrap">
               {active.metric}
             </span>
           </div>
-          <p className="text-sm text-[#2B343B] leading-relaxed">{active.detail}</p>
+          <p className="text-sm text-[#343D46] leading-relaxed">{active.detail}</p>
         </div>
       </div>
     </div>
@@ -421,8 +424,8 @@ export const SpecialtyKinematicSimulator: React.FC<{
         ? '#1A1C20'
         : finishId === 'amadeirado'
           ? '#8C5835'
-          : '#32373F';
-  const acmAccent = finishId === 'champanhe' ? '#32373F' : '#C5B091';
+          : '#343D46';
+  const acmAccent = finishId === 'champanhe' ? '#343D46' : '#ADB8C2';
 
   const ledGlow =
     secondaryId === '3000k'
@@ -435,12 +438,12 @@ export const SpecialtyKinematicSimulator: React.FC<{
 
   return (
     <div
-      className={`w-full h-full bg-[#1B2F42] text-white flex flex-col justify-between ${
-        compact ? 'p-3' : 'p-4 sm:p-5 rounded-xl border border-white/10'
+      className={`w-full h-full bg-[#123B60] text-white flex flex-col justify-between ${
+        compact ? 'p-3' : 'p-4 sm:p-5 rounded-xl border border-[#ADB8C2]/25'
       }`}
     >
-      <div className="flex items-center justify-between gap-2 text-[10px] font-mono text-[#94A3B8] mb-2">
-        <span className="text-[#7ED6F7] font-bold uppercase truncate">
+      <div className="flex items-center justify-between gap-2 text-[10px] font-mono text-[#ADB8C2] mb-2">
+        <span className="text-[#45B8E8] font-bold uppercase truncate">
           Simulação Técnica · {variant.replace(/-/g, ' ')}
         </span>
         <span className="tabular-nums shrink-0">
@@ -510,7 +513,7 @@ export const SpecialtyKinematicSimulator: React.FC<{
               return panels;
             })()}
             {/* Corte Esquemático de Montagem */}
-            <text x="284" y="18" fill="#7ED6F7" fontSize="9" fontWeight="700">
+            <text x="284" y="18" fill="#45B8E8" fontSize="9" fontWeight="700">
               CORTE DE MONTAGEM
             </text>
             <rect x="284" y="28" width="118" height="145" fill="#0D2234" stroke="#334155" strokeWidth="1" rx="4" />
@@ -519,7 +522,7 @@ export const SpecialtyKinematicSimulator: React.FC<{
             <rect x="314" y="114" width="18" height="18" fill="#94A3B8" />
             <path d="M 338 44 L 352 44 L 352 94 L 338 94" fill="none" stroke={acmFill} strokeWidth="5" />
             <path d="M 338 104 L 352 104 L 352 154 L 338 154" fill="none" stroke={acmAccent} strokeWidth="5" />
-            <line x1="352" y1="99" x2="386" y2="99" stroke="#7ED6F7" strokeWidth="1.5" />
+            <line x1="352" y1="99" x2="386" y2="99" stroke="#45B8E8" strokeWidth="1.5" />
             <text x="342" y="196" textAnchor="middle" fill="#E2E8F0" fontSize="9">
               Subestrutura 40×40 + Bandeja
             </text>
@@ -578,18 +581,18 @@ export const SpecialtyKinematicSimulator: React.FC<{
                         width="6"
                         height={glassH + 8}
                         fill={frame}
-                        stroke="#7ED6F7"
+                        stroke="#45B8E8"
                         strokeWidth="0.6"
                       />
                     ))}
                   {isPerfilU && (
-                    <rect x="24" y="130" width="244" height="10" fill={frame} stroke="#7ED6F7" strokeWidth="1" />
+                    <rect x="24" y="130" width="244" height="10" fill={frame} stroke="#45B8E8" strokeWidth="1" />
                   )}
                 </g>
               );
             })()}
             {/* Planta Baixa de Implantação */}
-            <text x="292" y="18" fill="#7ED6F7" fontSize="9" fontWeight="700">
+            <text x="292" y="18" fill="#45B8E8" fontSize="9" fontWeight="700">
               PLANTA IMPLANTAÇÃO
             </text>
             <rect x="290" y="28" width="112" height="144" fill="#0D2234" stroke="#334155" rx="4" />
@@ -597,7 +600,7 @@ export const SpecialtyKinematicSimulator: React.FC<{
             <text x="346" y="80" textAnchor="middle" fill="#86EFAC" fontSize="9" fontWeight="700">
               JARDIM / CASA
             </text>
-            <line x1="304" y1="118" x2="388" y2="118" stroke="#7ED6F7" strokeWidth="4" />
+            <line x1="304" y1="118" x2="388" y2="118" stroke="#45B8E8" strokeWidth="4" />
             <text x="346" y="142" textAnchor="middle" fill="#94A3B8" fontSize="8">
               CALÇADA / RUA
             </text>
@@ -636,7 +639,7 @@ export const SpecialtyKinematicSimulator: React.FC<{
                 />
               );
             })}
-            <text x="278" y="18" fill="#7ED6F7" fontSize="9" fontWeight="700">
+            <text x="278" y="18" fill="#45B8E8" fontSize="9" fontWeight="700">
               PLANTA BAIXA
             </text>
             <rect x="278" y="28" width="124" height="140" fill="#0D2234" stroke="#334155" rx="4" />
@@ -650,7 +653,7 @@ export const SpecialtyKinematicSimulator: React.FC<{
                     y1={64 + i * 5}
                     x2={316 + i * 22 - p * i * 16}
                     y2={64 + i * 5}
-                    stroke="#7ED6F7"
+                    stroke="#45B8E8"
                     strokeWidth="2.5"
                   />
                 );
@@ -659,7 +662,7 @@ export const SpecialtyKinematicSimulator: React.FC<{
               const cx = 294 + i * 23 * (1 - p * 0.72);
               return (
                 <g key={i} transform={`translate(${cx}, 62) rotate(${angle})`}>
-                  <line x1="0" y1="0" x2="22" y2="0" stroke="#7ED6F7" strokeWidth="2.5" />
+                  <line x1="0" y1="0" x2="22" y2="0" stroke="#45B8E8" strokeWidth="2.5" />
                 </g>
               );
             })}
@@ -748,17 +751,17 @@ export const SpecialtyKinematicSimulator: React.FC<{
               stroke={glass.stroke}
               strokeWidth="1.6"
             />
-            {variant === 'embutido' && <rect x="24" y="138" width="228" height="14" fill="#0F172A" stroke="#7ED6F7" strokeWidth="1.2" />}
+            {variant === 'embutido' && <rect x="24" y="138" width="228" height="14" fill="#0F172A" stroke="#45B8E8" strokeWidth="1.2" />}
             {variant === 'botoes' &&
               [56, 114, 172, 222].map((cx) => (
                 <g key={cx}>
-                  <circle cx={cx} cy="128" r="6" fill="#E2E8F0" stroke="#00AEEF" strokeWidth="1.4" />
-                  <circle cx={cx} cy="154" r="6" fill="#E2E8F0" stroke="#00AEEF" strokeWidth="1.4" />
+                  <circle cx={cx} cy="128" r="6" fill="#E2E8F0" stroke="#45B8E8" strokeWidth="1.4" />
+                  <circle cx={cx} cy="154" r="6" fill="#E2E8F0" stroke="#45B8E8" strokeWidth="1.4" />
                 </g>
               ))}
             {variant === 'torres' &&
               [52, 128, 204].map((x) => (
-                <rect key={x} x={x} y="122" width="12" height="24" rx="2" fill="#CBD5E1" stroke="#00AEEF" strokeWidth="1.2" />
+                <rect key={x} x={x} y="122" width="12" height="24" rx="2" fill="#CBD5E1" stroke="#45B8E8" strokeWidth="1.2" />
               ))}
             {variant === 'colunas-corrimao' && (
               <>
@@ -768,7 +771,7 @@ export const SpecialtyKinematicSimulator: React.FC<{
                 ))}
               </>
             )}
-            <text x="278" y="18" fill="#7ED6F7" fontSize="9" fontWeight="700">
+            <text x="278" y="18" fill="#45B8E8" fontSize="9" fontWeight="700">
               CORTE LAMINADO
             </text>
             <rect x="278" y="28" width="124" height="144" fill="#0D2234" stroke="#334155" rx="4" />
@@ -798,11 +801,11 @@ export const SpecialtyKinematicSimulator: React.FC<{
                   points={`30,36 232,36 ${232 + p * 18},${160 - p * 34} ${30 - p * 8},${160 - p * 34}`}
                   fill={glass.fill}
                   fillOpacity={glass.opacity}
-                  stroke="#7ED6F7"
+                  stroke="#45B8E8"
                   strokeWidth="1.8"
                 />
                 {/* Corte Lateral Maxim-Ar */}
-                <text x="268" y="18" fill="#7ED6F7" fontSize="9" fontWeight="700">
+                <text x="268" y="18" fill="#45B8E8" fontSize="9" fontWeight="700">
                   PROJEÇÃO LATERAL
                 </text>
                 <rect x="268" y="30" width="132" height="136" fill="#0D2234" stroke="#334155" rx="4" />
@@ -812,7 +815,7 @@ export const SpecialtyKinematicSimulator: React.FC<{
                   y1={46 + p * 14}
                   x2={306 + p * 66}
                   y2={148 - p * 16}
-                  stroke="#7ED6F7"
+                  stroke="#45B8E8"
                   strokeWidth="4"
                 />
                 <text x="334" y="196" textAnchor="middle" fill="#E2E8F0" fontSize="9">
@@ -829,10 +832,10 @@ export const SpecialtyKinematicSimulator: React.FC<{
                   height="124"
                   fill={glass.fill}
                   fillOpacity={glass.opacity + 0.12}
-                  stroke="#7ED6F7"
+                  stroke="#45B8E8"
                   strokeWidth="1.8"
                 />
-                <text x="334" y="102" textAnchor="middle" fill="#7ED6F7" fontSize="10" fontWeight="700">
+                <text x="334" y="102" textAnchor="middle" fill="#45B8E8" fontSize="10" fontWeight="700">
                   CORRER 8mm
                 </text>
                 <text x="334" y="118" textAnchor="middle" fill="#94A3B8" fontSize="9">
@@ -861,7 +864,7 @@ export const SpecialtyKinematicSimulator: React.FC<{
               points="40,68 202,79 202,85 40,74"
               fill={glass.fill}
               fillOpacity={0.75}
-              stroke="#7ED6F7"
+              stroke="#45B8E8"
               strokeWidth="1.6"
             />
             <polygon
@@ -954,7 +957,7 @@ export const SpecialtyKinematicSimulator: React.FC<{
                   height="132"
                   fill={glass.fill}
                   fillOpacity={family === 'vitrine' && finishId === 'extra-clear' ? 0.16 : glass.opacity}
-                  stroke={family === 'vitrine' ? '#E0F2FE' : '#7ED6F7'}
+                  stroke={family === 'vitrine' ? '#E0F2FE' : '#45B8E8'}
                   strokeOpacity="0.65"
                   strokeWidth="1"
                 />
@@ -972,7 +975,7 @@ export const SpecialtyKinematicSimulator: React.FC<{
                 y={64 - p * 8}
                 width="85"
                 height="48"
-                fill="#7ED6F7"
+                fill="#45B8E8"
                 fillOpacity="0.35"
                 stroke="#FFFFFF"
                 strokeWidth="1.6"
@@ -1001,14 +1004,14 @@ export const SpecialtyKinematicSimulator: React.FC<{
               height="114"
               fill="#38BDF8"
               fillOpacity="0.32"
-              stroke="#7ED6F7"
+              stroke="#45B8E8"
               strokeWidth="1.6"
             />
-            {/* Pontos de diagnóstico */}
-            <circle cx="235" cy="44" r="9" fill={variant === 'revisao-box' || variant === 'revisao-sacada' ? '#D81822' : '#00AEEF'} />
-            <circle cx="235" cy="156" r="9" fill={variant === 'mola-piso' ? '#D81822' : '#00AEEF'} />
-            <line x1="64" y1="36" x2="352" y2="36" stroke={variant === 'vedacao-cobertura' ? '#D81822' : '#7ED6F7'} strokeWidth="3" />
-            <text x="210" y="196" textAnchor="middle" fill="#FDE68A" fontSize="9" fontWeight="700">
+            {/* Pontos de diagnóstico (Paleta Azul v1.0 - Zero Vermelho) */}
+            <circle cx="235" cy="44" r="9" fill={variant === 'revisao-box' || variant === 'revisao-sacada' ? '#45B8E8' : '#343D46'} stroke="#F5F8FA" strokeWidth="1.5" />
+            <circle cx="235" cy="156" r="9" fill={variant === 'mola-piso' ? '#45B8E8' : '#343D46'} stroke="#F5F8FA" strokeWidth="1.5" />
+            <line x1="64" y1="36" x2="352" y2="36" stroke={variant === 'vedacao-cobertura' ? '#45B8E8' : '#ADB8C2'} strokeWidth="3" />
+            <text x="210" y="196" textAnchor="middle" fill="#45B8E8" fontSize="9" fontWeight="700">
               PONTO DE INTERVENÇÃO: {variant.replace(/-/g, ' ').toUpperCase()}
             </text>
           </g>
@@ -1029,24 +1032,24 @@ export const SpecialtyKinematicSimulator: React.FC<{
                   points={`136,34 ${254 - p * 42},${34 + p * 12} ${254 - p * 42},${164 - p * 12} 136,164`}
                   fill={glass.fill}
                   fillOpacity={glass.opacity + 0.14}
-                  stroke="#7ED6F7"
+                  stroke="#45B8E8"
                   strokeWidth="1.8"
                 />
-                <text x="282" y="18" fill="#7ED6F7" fontSize="9" fontWeight="700">
+                <text x="282" y="18" fill="#45B8E8" fontSize="9" fontWeight="700">
                   PLANTA · GIRO
                 </text>
                 <rect x="280" y="28" width="120" height="142" fill="#0D2234" stroke="#334155" rx="4" />
                 <line x1="294" y1="88" x2="334" y2="88" stroke="#94A3B8" strokeWidth="3" />
                 <g transform={`translate(334, 88) rotate(${-p * 85})`}>
-                  <line x1="0" y1="0" x2="54" y2="0" stroke="#7ED6F7" strokeWidth="3" />
+                  <line x1="0" y1="0" x2="54" y2="0" stroke="#45B8E8" strokeWidth="3" />
                 </g>
-                <path d="M 388 88 A 54 54 0 0 0 334 34" fill="none" stroke="#7ED6F7" strokeDasharray="3 3" strokeOpacity="0.6" />
+                <path d="M 388 88 A 54 54 0 0 0 334 34" fill="none" stroke="#45B8E8" strokeDasharray="3 3" strokeOpacity="0.6" />
               </g>
             ) : variant === 'persiana-integrada' ? (
               <g>
                 <rect x="26" y="34" width="232" height="130" fill={glass.fill} fillOpacity={glass.opacity} stroke={glass.stroke} />
                 <rect x="26" y="34" width="232" height={16 + p * 112} fill="#1E293B" stroke="#94A3B8" strokeWidth="1.2" />
-                <text x="340" y="102" textAnchor="middle" fill="#7ED6F7" fontSize="10" fontWeight="700">
+                <text x="340" y="102" textAnchor="middle" fill="#45B8E8" fontSize="10" fontWeight="700">
                   BLACKOUT {Math.round(p * 100)}%
                 </text>
               </g>
@@ -1062,7 +1065,7 @@ export const SpecialtyKinematicSimulator: React.FC<{
                   height="130"
                   fill={glass.fill}
                   fillOpacity={glass.opacity + 0.14}
-                  stroke="#7ED6F7"
+                  stroke="#45B8E8"
                   strokeWidth="1.6"
                 />
                 <rect
@@ -1072,18 +1075,18 @@ export const SpecialtyKinematicSimulator: React.FC<{
                   height="130"
                   fill={glass.fill}
                   fillOpacity={glass.opacity + 0.14}
-                  stroke="#7ED6F7"
+                  stroke="#45B8E8"
                   strokeWidth="1.6"
                 />
                 {/* Planta Baixa */}
-                <text x="282" y="18" fill="#7ED6F7" fontSize="9" fontWeight="700">
+                <text x="282" y="18" fill="#45B8E8" fontSize="9" fontWeight="700">
                   PLANTA · CORRER
                 </text>
                 <rect x="280" y="28" width="120" height="142" fill="#0D2234" stroke="#334155" rx="4" />
                 <line x1="292" y1="92" x2="318" y2="92" stroke="#94A3B8" strokeWidth="3" />
                 <line x1="364" y1="92" x2="390" y2="92" stroke="#94A3B8" strokeWidth="3" />
-                <line x1={318 - p * 22} y1="100" x2={341 - p * 22} y2="100" stroke="#7ED6F7" strokeWidth="3" />
-                <line x1={341 + p * 22} y1="100" x2={364 + p * 22} y2="100" stroke="#7ED6F7" strokeWidth="3" />
+                <line x1={318 - p * 22} y1="100" x2={341 - p * 22} y2="100" stroke="#45B8E8" strokeWidth="3" />
+                <line x1={341 + p * 22} y1="100" x2={364 + p * 22} y2="100" stroke="#45B8E8" strokeWidth="3" />
                 <text x="340" y="142" textAnchor="middle" fill="#94A3B8" fontSize="8">
                   Vão central livre
                 </text>
@@ -1208,20 +1211,20 @@ export const SpecialtyTriageBot: React.FC<{
   return (
     <section
       id={`bot-triagem-${config.slug}`}
-      className="w-full bg-[#F1F4FB] py-16 lg:py-24 border-y border-[#C7CDD1]/60"
+      className="w-full bg-[#F5F8FA] py-16 lg:py-24 border-y border-[#ADB8C2]/60"
     >
       <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-8">
         <div className="max-w-3xl mb-10">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.08em] text-[#0090D6]">
-            <Bot className="w-4 h-4" />
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.08em] text-[#123B60]">
+            <Bot className="w-4 h-4 text-[#45B8E8]" />
             <span>Simulador &amp; Filtro de Orçamento Interno · Protocolo VL-</span>
           </div>
-          <h2 className="text-3xl sm:text-[38px] font-bold text-[#1B2F42] tracking-[-0.025em] mt-1.5">
+          <h2 className="text-3xl sm:text-[38px] font-bold text-[#123B60] tracking-[-0.025em] mt-1.5">
             {config.botTitle}
           </h2>
-          <p className="text-[15px] text-[#2B343B] mt-2 leading-relaxed">{config.botSubtitle}</p>
+          <p className="text-[15px] text-[#343D46] mt-2 leading-relaxed">{config.botSubtitle}</p>
           {config.technicalDisclaimer && (
-            <p className="mt-3 text-xs font-semibold text-[#D81822] bg-[#D81822]/8 border border-[#D81822]/20 rounded-lg px-4 py-2.5">
+            <p className="mt-3 text-xs font-semibold text-[#123B60] bg-[#FFFFFF] border border-[#ADB8C2] rounded-lg px-4 py-2.5">
               {config.technicalDisclaimer}
             </p>
           )}
@@ -1229,9 +1232,9 @@ export const SpecialtyTriageBot: React.FC<{
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Coluna Esquerda: Simulador Interativo ao Vivo */}
-          <div className="lg:col-span-6 bg-[#FFFFFF] rounded-2xl p-6 border border-[#C7CDD1]/60 shadow-xs space-y-5">
+          <div className="lg:col-span-6 bg-[#FFFFFF] rounded-2xl p-6 border border-[#ADB8C2]/60 shadow-xs space-y-5">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-[0.06em] text-[#2B343B] mb-2">
+              <label className="block text-xs font-bold uppercase tracking-[0.06em] text-[#343D46] mb-2">
                 1. Escolha o Modelo para Simular
               </label>
               <div className="flex flex-wrap gap-2">
@@ -1244,8 +1247,8 @@ export const SpecialtyTriageBot: React.FC<{
                       onClick={() => onChangeVariant(m.simVariant)}
                       className={`px-3 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                         isActive
-                          ? 'bg-[#1B2F42] text-white shadow-xs'
-                          : 'bg-[#F1F4FB] text-[#1B2F42] hover:bg-[#E5E8EF]'
+                          ? 'bg-[#123B60] text-white shadow-xs'
+                          : 'bg-[#F5F8FA] text-[#123B60] hover:bg-[#ADB8C2]/25'
                       }`}
                     >
                       {m.title}
@@ -1264,10 +1267,10 @@ export const SpecialtyTriageBot: React.FC<{
             />
 
             {/* Controle Deslizante */}
-            <div className="bg-[#F8F9FF] p-4 rounded-xl border border-[#C7CDD1]/50 space-y-2">
-              <div className="flex items-center justify-between text-xs font-semibold text-[#1B2F42]">
+            <div className="bg-[#F5F8FA] p-4 rounded-xl border border-[#ADB8C2]/50 space-y-2">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#123B60]">
                 <span className="inline-flex items-center gap-1.5">
-                  <Sliders className="w-3.5 h-3.5 text-[#0090D6]" />
+                  <Sliders className="w-3.5 h-3.5 text-[#123B60]" />
                   {config.simulatorFamily === 'espelho'
                     ? 'Intensidade do LED'
                     : config.simulatorFamily === 'acm'
@@ -1279,7 +1282,7 @@ export const SpecialtyTriageBot: React.FC<{
                           ? 'Interruptor de Privacidade (Transparente ↔ Fosco)'
                           : 'Testar Movimento / Abertura'}
                 </span>
-                <span className="font-mono text-[#0090D6] tabular-nums">{controlPercent}%</span>
+                <span className="font-mono text-[#123B60] tabular-nums">{controlPercent}%</span>
               </div>
               <input
                 type="range"
@@ -1287,14 +1290,14 @@ export const SpecialtyTriageBot: React.FC<{
                 max={100}
                 value={controlPercent}
                 onChange={(e) => setControlPercent(Number(e.target.value))}
-                className="w-full accent-[#00AEEF] cursor-pointer"
+                className="w-full accent-[#123B60] cursor-pointer"
               />
             </div>
 
             {/* Cor / Acabamento Principal + Opção Secundária */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <span className="block text-xs font-bold uppercase tracking-[0.06em] text-[#2B343B] mb-2">
+                <span className="block text-xs font-bold uppercase tracking-[0.06em] text-[#343D46] mb-2">
                   Cor / Material Principal
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -1305,8 +1308,8 @@ export const SpecialtyTriageBot: React.FC<{
                       onClick={() => setFinishId(opt.id)}
                       className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
                         finishId === opt.id
-                          ? 'border-[#0090D6] bg-[#00AEEF]/10 text-[#1B2F42]'
-                          : 'border-[#C7CDD1]/60 bg-white text-[#2B343B] hover:bg-[#F8F9FF]'
+                          ? 'border-[#45B8E8] bg-[#45B8E8]/12 text-[#123B60]'
+                          : 'border-[#ADB8C2]/60 bg-white text-[#343D46] hover:bg-[#F5F8FA]'
                       }`}
                     >
                       <span
@@ -1320,7 +1323,7 @@ export const SpecialtyTriageBot: React.FC<{
               </div>
 
               <div>
-                <span className="block text-xs font-bold uppercase tracking-[0.06em] text-[#2B343B] mb-2">
+                <span className="block text-xs font-bold uppercase tracking-[0.06em] text-[#343D46] mb-2">
                   {config.secondaryOptionLabel}
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -1331,8 +1334,8 @@ export const SpecialtyTriageBot: React.FC<{
                       onClick={() => setSecondaryId(opt.id)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
                         secondaryId === opt.id
-                          ? 'border-[#1B2F42] bg-[#1B2F42] text-white'
-                          : 'border-[#C7CDD1]/60 bg-white text-[#2B343B] hover:bg-[#F8F9FF]'
+                          ? 'border-[#123B60] bg-[#123B60] text-white'
+                          : 'border-[#ADB8C2]/60 bg-white text-[#343D46] hover:bg-[#F5F8FA]'
                       }`}
                     >
                       {opt.label}
@@ -1344,25 +1347,25 @@ export const SpecialtyTriageBot: React.FC<{
           </div>
 
           {/* Coluna Direita: Formulário do Bot de Triagem Interno */}
-          <div className="lg:col-span-6 bg-[#FFFFFF] rounded-2xl p-6 sm:p-8 border border-[#C7CDD1]/60 shadow-xs">
+          <div className="lg:col-span-6 bg-[#FFFFFF] rounded-2xl p-6 sm:p-8 border border-[#ADB8C2]/60 shadow-xs">
             {protocolResult ? (
               <div className="space-y-6">
-                <div className="flex items-start gap-4 bg-[#1B2F42] text-white p-6 rounded-xl">
-                  <div className="w-11 h-11 rounded-lg bg-[#00AEEF]/20 flex items-center justify-center shrink-0">
-                    <Sparkles className="w-5 h-5 text-[#7ED6F7]" />
+                <div className="flex items-start gap-4 bg-[#123B60] text-white p-6 rounded-xl border border-[#45B8E8]/40">
+                  <div className="w-11 h-11 rounded-lg bg-[#45B8E8]/20 flex items-center justify-center shrink-0">
+                    <Sparkles className="w-5 h-5 text-[#45B8E8]" />
                   </div>
                   <div>
-                    <span className="text-[11px] font-mono uppercase tracking-widest text-[#7ED6F7]">
+                    <span className="text-[11px] font-mono uppercase tracking-widest text-[#45B8E8]">
                       Triagem Concluída com Sucesso
                     </span>
                     <h3 className="text-2xl font-bold mt-1 tabular-nums">{protocolResult.code}</h3>
-                    <p className="text-xs text-[#D7DAE1] mt-1">
+                    <p className="text-xs text-[#ADB8C2] mt-1">
                       Protocolo salvo nesta tela para a etapa de atendimento com Diego e Jonathan (sem redirecionamento externo).
                     </p>
                   </div>
                 </div>
 
-                <pre className="bg-[#F8F9FF] border border-[#C7CDD1]/60 rounded-xl p-4 text-xs text-[#1B2F42] whitespace-pre-wrap font-mono leading-relaxed">
+                <pre className="bg-[#F5F8FA] border border-[#ADB8C2]/60 rounded-xl p-4 text-xs text-[#123B60] whitespace-pre-wrap font-mono leading-relaxed">
                   {protocolResult.summaryText}
                 </pre>
 
@@ -1370,15 +1373,15 @@ export const SpecialtyTriageBot: React.FC<{
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#0090D6] hover:bg-[#1B2F42] text-white text-sm font-semibold transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#123B60] hover:bg-[#343D46] text-white text-sm font-semibold transition-colors cursor-pointer"
                   >
-                    {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                    {copied ? <Check className="w-4 h-4 text-[#45B8E8]" /> : <Copy className="w-4 h-4 text-[#45B8E8]" />}
                     <span>{copied ? 'Resumo Copiado!' : 'Copiar Resumo do Protocolo'}</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setProtocolResult(null)}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#F1F4FB] hover:bg-[#E5E8EF] text-[#1B2F42] text-sm font-semibold transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#F5F8FA] hover:bg-[#ADB8C2]/25 text-[#123B60] border border-[#ADB8C2]/50 text-sm font-semibold transition-colors cursor-pointer"
                   >
                     <RotateCcw className="w-4 h-4" />
                     <span>Fazer Nova Simulação</span>
@@ -1387,21 +1390,21 @@ export const SpecialtyTriageBot: React.FC<{
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#EBEFF5]">
+                <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#ADB8C2]/40">
                   <div>
-                    <h3 className="text-lg font-bold text-[#1B2F42]">
+                    <h3 className="text-lg font-bold text-[#123B60]">
                       2. Dados da Obra para Protocolo VL-
                     </h3>
-                    <p className="text-xs text-[#2B343B]">
+                    <p className="text-xs text-[#343D46]">
                       Atendimento direto em Umuarama e 41 cidades · Medida conferida no local
                     </p>
                   </div>
                   {computedArea && config.dimensionMode !== 'diagnostic' && (
                     <div className="text-right shrink-0">
-                      <span className="block text-[10px] uppercase font-bold text-[#6D797E]">
+                      <span className="block text-[10px] uppercase font-bold text-[#343D46]">
                         Área Estimada
                       </span>
-                      <span className="text-base font-bold text-[#0090D6] tabular-nums">
+                      <span className="text-base font-bold text-[#123B60] tabular-nums">
                         {computedArea} m²
                       </span>
                     </div>
@@ -1409,40 +1412,40 @@ export const SpecialtyTriageBot: React.FC<{
                 </div>
 
                 {errorMsg && (
-                  <div className="flex items-start gap-2.5 p-3.5 rounded-lg bg-[#D81822]/10 border border-[#D81822]/30 text-xs font-semibold text-[#D81822]">
-                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-2.5 p-3.5 rounded-lg bg-[#123B60] border border-[#45B8E8] text-xs font-semibold text-[#F5F8FA]">
+                    <AlertCircle className="w-4 h-4 text-[#45B8E8] shrink-0 mt-0.5" />
                     <span>{errorMsg}</span>
                   </div>
                 )}
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-[#1B2F42] mb-1.5">
+                    <label className="block text-xs font-bold text-[#123B60] mb-1.5">
                       {config.dimensionLabels.primary}
                     </label>
                     <input
                       type="text"
                       value={dimPrimary}
                       onChange={(e) => setDimPrimary(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#C7CDD1] bg-[#F8F9FF] text-sm text-[#1B2F42] focus:outline-none focus:border-[#0090D6]"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#ADB8C2] bg-[#F5F8FA] text-sm text-[#123B60] focus:outline-none focus:border-[#45B8E8]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-[#1B2F42] mb-1.5">
+                    <label className="block text-xs font-bold text-[#123B60] mb-1.5">
                       {config.dimensionLabels.secondary}
                     </label>
                     <input
                       type="text"
                       value={dimSecondary}
                       onChange={(e) => setDimSecondary(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#C7CDD1] bg-[#F8F9FF] text-sm text-[#1B2F42] focus:outline-none focus:border-[#0090D6]"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#ADB8C2] bg-[#F5F8FA] text-sm text-[#123B60] focus:outline-none focus:border-[#45B8E8]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-[#1B2F42] mb-1.5">
+                    <label className="block text-xs font-bold text-[#123B60] mb-1.5">
                       Nome completo *
                     </label>
                     <input
@@ -1451,11 +1454,11 @@ export const SpecialtyTriageBot: React.FC<{
                       placeholder="Seu nome"
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#C7CDD1] bg-[#F8F9FF] text-sm text-[#1B2F42] focus:outline-none focus:border-[#0090D6]"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#ADB8C2] bg-[#F5F8FA] text-sm text-[#123B60] focus:outline-none focus:border-[#45B8E8]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-[#1B2F42] mb-1.5">
+                    <label className="block text-xs font-bold text-[#123B60] mb-1.5">
                       Telefone com DDD *
                     </label>
                     <input
@@ -1464,14 +1467,14 @@ export const SpecialtyTriageBot: React.FC<{
                       placeholder="(44) 99999-9999"
                       value={customerPhone}
                       onChange={(e) => setCustomerPhone(formatPhoneBR(e.target.value))}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#C7CDD1] bg-[#F8F9FF] text-sm text-[#1B2F42] focus:outline-none focus:border-[#0090D6]"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#ADB8C2] bg-[#F5F8FA] text-sm text-[#123B60] focus:outline-none focus:border-[#45B8E8]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-[#1B2F42] mb-1.5">
+                    <label className="block text-xs font-bold text-[#123B60] mb-1.5">
                       Cidade / Bairro (41 localidades) *
                     </label>
                     <input
@@ -1479,7 +1482,7 @@ export const SpecialtyTriageBot: React.FC<{
                       list={`cities-${config.slug}`}
                       value={customerCity}
                       onChange={(e) => setCustomerCity(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#C7CDD1] bg-[#F8F9FF] text-sm text-[#1B2F42] focus:outline-none focus:border-[#0090D6]"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#ADB8C2] bg-[#F5F8FA] text-sm text-[#123B60] focus:outline-none focus:border-[#45B8E8]"
                     />
                     <datalist id={`cities-${config.slug}`}>
                       {CITIES_41_REGION.map((city) => (
@@ -1489,7 +1492,7 @@ export const SpecialtyTriageBot: React.FC<{
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#1B2F42] mb-1.5">
+                    <label className="block text-xs font-bold text-[#123B60] mb-1.5">
                       Prazo / Urgência
                     </label>
                     <div className="grid grid-cols-2 gap-1.5">
@@ -1500,8 +1503,8 @@ export const SpecialtyTriageBot: React.FC<{
                           onClick={() => setUrgency(u)}
                           className={`px-2.5 py-2 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer ${
                             urgency === u
-                              ? 'bg-[#1B2F42] text-white border-[#1B2F42]'
-                              : 'bg-[#F8F9FF] text-[#2B343B] border-[#C7CDD1]/70 hover:bg-[#EBEFF5]'
+                              ? 'bg-[#123B60] text-white border-[#123B60]'
+                              : 'bg-[#F5F8FA] text-[#343D46] border-[#ADB8C2]/70 hover:bg-[#FFFFFF]'
                           }`}
                         >
                           {u}
@@ -1512,7 +1515,7 @@ export const SpecialtyTriageBot: React.FC<{
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#1B2F42] mb-1.5">
+                  <label className="block text-xs font-bold text-[#123B60] mb-1.5">
                     Observações do local (opcional)
                   </label>
                   <textarea
@@ -1520,25 +1523,28 @@ export const SpecialtyTriageBot: React.FC<{
                     placeholder="Ex.: obra em fase de acabamento, condomínio, segundo andar..."
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-lg border border-[#C7CDD1] bg-[#F8F9FF] text-sm text-[#1B2F42] focus:outline-none focus:border-[#0090D6]"
+                    className="w-full px-3.5 py-2 rounded-lg border border-[#ADB8C2] bg-[#F5F8FA] text-sm text-[#123B60] focus:outline-none focus:border-[#45B8E8]"
                   />
                 </div>
 
-                <label className="flex items-start gap-2.5 text-xs text-[#2B343B] cursor-pointer">
+                <label className="flex items-start gap-2.5 text-xs text-[#343D46] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={lgpdAccepted}
                     onChange={(e) => setLgpdAccepted(e.target.checked)}
-                    className="mt-0.5 accent-[#0090D6]"
+                    className="mt-0.5 accent-[#123B60]"
                   />
                   <span>
                     Concordo com o uso destes dados para triagem técnica e conferência de medidas pela equipe da Vidraçaria Liderança (LGPD).
                   </span>
                 </label>
 
+                {/* Diretriz Técnica Obrigatória imediatamente antes do botão de protocolo */}
+                <TechnicalDirectiveNotice compact />
+
                 <button
                   type="submit"
-                  className="w-full py-3.5 px-6 rounded-xl bg-[#00AEEF] hover:bg-[#0090D6] text-white font-bold text-sm transition-colors shadow-[0_6px_22px_rgba(0,174,239,0.32)] cursor-pointer"
+                  className="w-full py-3.5 px-6 rounded-xl bg-[#123B60] hover:bg-[#343D46] text-white font-bold text-sm transition-colors shadow-[0_6px_22px_rgba(18,59,96,0.22)] cursor-pointer"
                 >
                   Gerar Protocolo VL- de Triagem Técnica
                 </button>

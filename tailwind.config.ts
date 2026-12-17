@@ -12,6 +12,13 @@ export default {
       colors: {
         background: '#151515',
         text: '#EAEAEA',
+        vl: {
+          navy: '#123B60',
+          blue: '#45B8E8',
+          graphite: '#343D46',
+          silver: '#ADB8C2',
+          ice: '#F5F8FA',
+        },
       },
     },
   },

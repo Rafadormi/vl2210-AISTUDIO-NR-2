@@ -183,9 +183,9 @@ export const ArchitecturalIllustration: React.FC<ArchitecturalIllustrationProps>
                 }}
               >
                 {/* Roldanas Aparentes Superiores */}
-                <circle cx="545" cy="122" r="22" fill="#1B2F42" stroke="#00AEEF" strokeWidth="4" />
-                <circle cx="545" cy="122" r="7" fill="#C7CDD1" />
-                <circle cx="815" cy="122" r="22" fill="#1B2F42" stroke="#00AEEF" strokeWidth="4" />
+                <circle cx="545" cy="122" r="22" fill="#123B60" stroke="#45B8E8" strokeWidth="4" />
+                <circle cx="545" cy="122" r="7" fill="#ADB8C2" />
+                <circle cx="815" cy="122" r="22" fill="#123B60" stroke="#45B8E8" strokeWidth="4" />
                 <circle cx="815" cy="122" r="7" fill="#E4E4E7" />
                 {/* Folha de Vidro Temperado */}
                 <rect
@@ -474,7 +474,7 @@ export const ArchitecturalIllustration: React.FC<ArchitecturalIllustrationProps>
                 />
                 <line x1="428" y1="300" x2="772" y2="300" stroke="#111111" strokeWidth="8" />
                 <line x1="428" y1="500" x2="772" y2="500" stroke="#111111" strokeWidth="8" />
-                <rect x="735" y="355" width="10" height="90" rx="5" fill="#00AEEF" />
+                <rect x="735" y="355" width="10" height="90" rx="5" fill="#45B8E8" />
               </g>
             </g>
           )}
@@ -569,8 +569,8 @@ export const ArchitecturalIllustration: React.FC<ArchitecturalIllustrationProps>
             </g>
           )}
 
-          {/* Filete do Timbrado Vermelho Liderança */}
-          <rect x="0" y="794" width="1200" height="6" fill="#D81822" />
+          {/* Filete do Timbrado Azul Vidro v1.0 */}
+          <rect x="0" y="794" width="1200" height="6" fill="#45B8E8" />
         </svg>
       </div>
 
@@ -582,7 +582,7 @@ export const ArchitecturalIllustration: React.FC<ArchitecturalIllustrationProps>
             e.stopPropagation();
             setIsOpen((prev) => !prev);
           }}
-          className="absolute bottom-3 left-3 z-20 inline-flex items-center gap-1.5 bg-[#1B2F42]/90 hover:bg-[#00AEEF] text-white text-xs font-semibold px-3 py-1.5 rounded-sm backdrop-blur-xs border border-white/15 transition-colors cursor-pointer"
+          className="absolute bottom-3 left-3 z-20 inline-flex items-center gap-1.5 bg-[#123B60]/90 hover:bg-[#45B8E8] hover:text-[#123B60] text-white text-xs font-semibold px-3 py-1.5 rounded-sm backdrop-blur-xs border border-white/15 transition-colors cursor-pointer"
         >
           {isOpen ? <RotateCcw className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
           <span>{getOpeningLabel()}</span>

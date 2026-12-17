@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Play, Pause, Sparkles, ArrowRight } from 'lucide-react';
 import { ServiceSlug } from '../domain/types';
+import { TechnicalDirectiveNotice } from './TechnicalDirectiveNotice';
 
 interface OpeningModel {
   id: string;
@@ -104,18 +105,18 @@ export const OpeningEffectsShowcase: React.FC<OpeningEffectsShowcaseProps> = ({
   const ratio = openPercent / 100;
 
   return (
-    <section className="py-16 sm:py-22 bg-[#1B2F42] text-[#FFFFFF] border-y border-[#C7CDD1]/20">
+    <section className="py-16 sm:py-22 bg-[#123B60] text-[#FFFFFF] border-y border-[#ADB8C2]/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Cabeçalho */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
-            <span className="text-xs font-semibold text-[#7ED6F7] tracking-wider uppercase">
+            <span className="text-xs font-semibold text-[#45B8E8] tracking-wider uppercase">
               Experiência Interativa · Modelos e Movimentos
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-1">
               Explore os Modelos e Efeitos de Abertura
             </h2>
-            <p className="text-sm sm:text-base text-[#C7CDD1] mt-2 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#ADB8C2] mt-2 leading-relaxed">
               Veja na prática como cada sistema de vidro e esquadria se movimenta no seu ambiente. Escolha um modelo abaixo e controle a abertura.
             </p>
           </div>
@@ -124,7 +125,7 @@ export const OpeningEffectsShowcase: React.FC<OpeningEffectsShowcaseProps> = ({
             <button
               type="button"
               onClick={() => setIsAutoPlaying((p) => !p)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-[#2B343B] hover:bg-[#00AEEF] text-xs font-bold text-white transition-colors cursor-pointer border border-white/10"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-[#343D46] hover:bg-[#45B8E8] hover:text-[#123B60] text-xs font-bold text-white transition-colors cursor-pointer border border-white/10"
             >
               {isAutoPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
               <span>{isAutoPlaying ? 'Pausar Movimento' : 'Animar Abertura'}</span>
@@ -143,8 +144,8 @@ export const OpeningEffectsShowcase: React.FC<OpeningEffectsShowcaseProps> = ({
                 onClick={() => setSelectedModel(m)}
                 className={`p-3.5 rounded-sm text-left border transition-all cursor-pointer ${
                   active
-                    ? 'bg-[#00AEEF] border-[#00AEEF] text-white shadow-lg'
-                    : 'bg-[#142333] border-white/10 text-[#C7CDD1] hover:border-[#7ED6F7]/50 hover:text-white'
+                    ? 'bg-[#45B8E8] border-[#45B8E8] text-[#123B60] shadow-lg'
+                    : 'bg-[#0E2E4B] border-white/10 text-[#ADB8C2] hover:border-[#45B8E8]/50 hover:text-white'
                 }`}
               >
                 <p className="text-xs font-bold leading-snug">{m.name}</p>
@@ -154,23 +155,23 @@ export const OpeningEffectsShowcase: React.FC<OpeningEffectsShowcaseProps> = ({
         </div>
 
         {/* Palco Interativo de Abertura */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#142333] border border-white/10 rounded-md p-6 sm:p-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#0E2E4B] border border-white/10 rounded-md p-6 sm:p-8">
           {/* Visualizador Animado em Tempo Real */}
           <div className="lg:col-span-7 space-y-4">
-            <div className="relative rounded-sm overflow-hidden bg-[#0F1B27] border border-white/15 aspect-16/10">
+            <div className="relative rounded-sm overflow-hidden bg-[#0A2238] border border-white/15 aspect-16/10">
               <svg viewBox="0 0 800 500" className="w-full h-full block">
                 <defs>
                   <linearGradient id="stageGlass" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#7ED6F7" stopOpacity="0.58" />
-                    <stop offset="50%" stopColor="#00AEEF" stopOpacity="0.28" />
-                    <stop offset="100%" stopColor="#0090D6" stopOpacity="0.48" />
+                    <stop offset="0%" stopColor="#45B8E8" stopOpacity="0.58" />
+                    <stop offset="50%" stopColor="#F5F8FA" stopOpacity="0.24" />
+                    <stop offset="100%" stopColor="#123B60" stopOpacity="0.48" />
                   </linearGradient>
                 </defs>
 
                 {/* Fundo Arquitetônico Iluminado */}
-                <rect width="800" height="500" fill="#142333" />
-                <rect x="80" y="60" width="640" height="360" fill="#1B2F42" stroke="#2B343B" strokeWidth="8" />
-                <polygon points="0,420 800,420 800,500 0,500" fill="#2B343B" />
+                <rect width="800" height="500" fill="#0E2E4B" />
+                <rect x="80" y="60" width="640" height="360" fill="#123B60" stroke="#343D46" strokeWidth="8" />
+                <polygon points="0,420 800,420 800,500 0,500" fill="#343D46" />
 
                 {/* 1. Mecanismo de Correr */}
                 {selectedModel.mechanism === 'correr' && (
@@ -183,13 +184,13 @@ export const OpeningEffectsShowcase: React.FC<OpeningEffectsShowcaseProps> = ({
                       width="315"
                       height="340"
                       fill="url(#stageGlass)"
-                      stroke="#C7CDD1"
+                      stroke="#ADB8C2"
                       strokeWidth="4"
                     />
                     {/* Folha Móvel Direita Deslizando */}
                     <g transform={`translate(${-ratio * 265}, 0)`}>
-                      <circle cx="445" cy="70" r="12" fill="#00AEEF" />
-                      <circle cx="665" cy="70" r="12" fill="#00AEEF" />
+                      <circle cx="445" cy="70" r="12" fill="#45B8E8" />
+                      <circle cx="665" cy="70" r="12" fill="#45B8E8" />
                       <rect
                         x="400"
                         y="75"
@@ -199,7 +200,7 @@ export const OpeningEffectsShowcase: React.FC<OpeningEffectsShowcaseProps> = ({
                         stroke="#FFFFFF"
                         strokeWidth="5"
                       />
-                      <rect x="680" y="215" width="8" height="65" rx="4" fill="#7ED6F7" />
+                      <rect x="680" y="215" width="8" height="65" rx="4" fill="#45B8E8" />
                     </g>
                   </g>
                 )}
@@ -272,7 +273,7 @@ export const OpeningEffectsShowcase: React.FC<OpeningEffectsShowcaseProps> = ({
                       strokeWidth="6"
                     />
                     {/* Eixo Pivotante */}
-                    <line x1="315" y1="60" x2="315" y2="425" stroke="#7ED6F7" strokeWidth="3" strokeDasharray="6,4" />
+                    <line x1="315" y1="60" x2="315" y2="425" stroke="#45B8E8" strokeWidth="3" strokeDasharray="6,4" />
                   </g>
                 )}
 
@@ -290,8 +291,8 @@ export const OpeningEffectsShowcase: React.FC<OpeningEffectsShowcaseProps> = ({
                       stroke="#FFFFFF"
                       strokeWidth="6"
                     />
-                    <line x1="160" y1="200" x2={160 - ratio * 35} y2={280 - ratio * 45} stroke="#00AEEF" strokeWidth="4" />
-                    <line x1="640" y1="200" x2={640 + ratio * 35} y2={280 - ratio * 45} stroke="#00AEEF" strokeWidth="4" />
+                    <line x1="160" y1="200" x2={160 - ratio * 35} y2={280 - ratio * 45} stroke="#45B8E8" strokeWidth="4" />
+                    <line x1="640" y1="200" x2={640 + ratio * 35} y2={280 - ratio * 45} stroke="#45B8E8" strokeWidth="4" />
                   </g>
                 )}
 
@@ -303,24 +304,24 @@ export const OpeningEffectsShowcase: React.FC<OpeningEffectsShowcaseProps> = ({
                       <polygon
                         points="390,163 710,188 710,213 390,188"
                         fill="url(#stageGlass)"
-                        stroke="#7ED6F7"
+                        stroke="#45B8E8"
                         strokeWidth="5"
                       />
                     </g>
-                    <rect x="100" y="165" width="16" height="255" fill="#1B2F42" />
-                    <rect x="684" y="210" width="16" height="210" fill="#1B2F42" />
+                    <rect x="100" y="165" width="16" height="255" fill="#123B60" />
+                    <rect x="684" y="210" width="16" height="210" fill="#123B60" />
                   </g>
                 )}
               </svg>
 
-              <div className="absolute top-3 left-3 bg-[#1B2F42]/90 px-3 py-1 rounded-xs text-xs font-mono-tech text-white border border-white/15">
-                Abertura Atual: <span className="text-[#7ED6F7] font-bold">{openPercent}%</span>
+              <div className="absolute top-3 left-3 bg-[#123B60]/90 px-3 py-1 rounded-xs text-xs font-mono-tech text-white border border-white/15">
+                Abertura Atual: <span className="text-[#45B8E8] font-bold">{openPercent}%</span>
               </div>
             </div>
 
             {/* Controle Deslizante Manual */}
-            <div className="flex items-center gap-4 bg-[#1B2F42] p-3.5 rounded-sm border border-white/10">
-              <span className="text-xs font-semibold text-[#C7CDD1] whitespace-nowrap">
+            <div className="flex items-center gap-4 bg-[#123B60] p-3.5 rounded-sm border border-white/10">
+              <span className="text-xs font-semibold text-[#ADB8C2] whitespace-nowrap">
                 Fechado (0%)
               </span>
               <input
@@ -333,7 +334,7 @@ export const OpeningEffectsShowcase: React.FC<OpeningEffectsShowcaseProps> = ({
                   setOpenPercent(parseInt(e.target.value, 10));
                 }}
                 aria-label="Controlar porcentagem de abertura do vidro"
-                className="w-full accent-[#00AEEF] cursor-pointer"
+                className="w-full accent-[#45B8E8] cursor-pointer"
               />
               <span className="text-xs font-semibold text-white whitespace-nowrap">
                 Aberto (100%)
@@ -343,26 +344,28 @@ export const OpeningEffectsShowcase: React.FC<OpeningEffectsShowcaseProps> = ({
 
           {/* Detalhes do Modelo Selecionado */}
           <div className="lg:col-span-5 space-y-5">
-            <span className="inline-block text-xs font-bold text-[#7ED6F7] uppercase tracking-wider">
+            <span className="inline-block text-xs font-bold text-[#45B8E8] uppercase tracking-wider">
               {selectedModel.categoryLabel}
             </span>
             <h3 className="text-2xl font-bold text-white leading-snug">
               {selectedModel.name}
             </h3>
-            <p className="text-sm text-[#C7CDD1] leading-relaxed">
+            <p className="text-sm text-[#ADB8C2] leading-relaxed">
               {selectedModel.description}
             </p>
 
             <ul className="space-y-2.5 pt-1">
               {selectedModel.highlights.map((h, i) => (
-                <li key={i} className="flex items-center gap-2.5 text-sm text-[#EAEAEA]">
-                  <Sparkles className="w-4 h-4 text-[#00AEEF] shrink-0" />
+                <li key={i} className="flex items-center gap-2.5 text-sm text-[#F5F8FA]">
+                  <Sparkles className="w-4 h-4 text-[#45B8E8] shrink-0" />
                   <span>{h}</span>
                 </li>
               ))}
             </ul>
 
-            <div className="pt-4 flex flex-wrap gap-3">
+            <TechnicalDirectiveNotice variant="dark" compact />
+
+            <div className="pt-2 flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => {
@@ -370,7 +373,7 @@ export const OpeningEffectsShowcase: React.FC<OpeningEffectsShowcaseProps> = ({
                   const el = document.getElementById('orcador-tecnico');
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="px-5 py-3 bg-[#D81822] hover:bg-[#b5121b] text-white text-xs sm:text-sm font-bold rounded-sm transition-colors inline-flex items-center gap-2 cursor-pointer"
+                className="px-5 py-3 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] text-xs sm:text-sm font-bold rounded-sm transition-colors inline-flex items-center gap-2 cursor-pointer"
               >
                 <span>Simular este Modelo no Orçador</span>
                 <ArrowRight className="w-4 h-4" />
@@ -379,7 +382,7 @@ export const OpeningEffectsShowcase: React.FC<OpeningEffectsShowcaseProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate(`/servicos/${selectedModel.serviceSlug}`)}
-                className="px-4 py-3 border border-[#7ED6F7]/40 hover:border-[#00AEEF] text-white text-xs sm:text-sm font-semibold rounded-sm transition-colors cursor-pointer"
+                className="px-4 py-3 border border-[#45B8E8]/50 hover:border-[#45B8E8] text-white text-xs sm:text-sm font-semibold rounded-sm transition-colors cursor-pointer"
               >
                 Ver Página Completa
               </button>

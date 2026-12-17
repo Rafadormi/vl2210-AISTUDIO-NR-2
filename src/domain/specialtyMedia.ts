@@ -2,10 +2,19 @@ import { ServiceSlug } from './types';
 
 export type MediaProvenance = 'ai-provisional' | 'real-photo';
 
+export interface HomeHeroMediaRecord {
+  imageUrl: string;
+  provenance: MediaProvenance;
+  provenanceLabel: string;
+  alt: string;
+  regionalCaption: string;
+}
+
 export interface SpecialtyMediaRecord {
   slug: ServiceSlug;
   indexNumber: string;
   imageUrl: string;
+  heroImageUrl: string;
   provenance: MediaProvenance;
   provenanceLabel: string;
   alt: string;
@@ -13,28 +22,36 @@ export interface SpecialtyMediaRecord {
   isFlagship?: boolean;
 }
 
+export const HOME_HERO_MEDIA: HomeHeroMediaRecord = {
+  imageUrl: '/assets/images/heroes/hero_home_umuarama.jpg',
+  provenance: 'ai-provisional',
+  provenanceLabel: 'Imagem ilustrativa gerada por IA',
+  alt: 'Imagem ilustrativa de residência térrea contemporânea e varanda gourmet em Umuarama, Noroeste do Paraná, com grandes portas de correr em esquadrias de alumínio preto, vidro temperado transparente e jardim subtropical.',
+  regionalCaption: 'Referência residencial inspirada em Umuarama · Noroeste do Paraná',
+};
+
 /**
  * Registro centralizado de mídia das 15 especialidades da Vidraçaria Liderança.
  *
- * IMPORTANTE (Substituição futura por fotos reais):
- * Cada entrada vincula explicitamente a especialidade ao arquivo local e à sua procedência.
- * Quando as fotografias reais de obras executadas pela VL forem recebidas, basta substituir
- * `imageUrl`, alterar `provenance` para `'real-photo'`, atualizar `provenanceLabel` e `alt`.
+ * `heroImageUrl`: imagens panorâmicas 16:9 em public/assets/images/heroes/ para cabeçalhos.
+ * `imageUrl`: imagens de serviço em public/assets/images/services/ para cartões e catálogo.
  */
 export const SPECIALTY_MEDIA_REGISTRY: Record<ServiceSlug, SpecialtyMediaRecord> = {
   'box-para-banheiro': {
     slug: 'box-para-banheiro',
     indexNumber: '01',
-    imageUrl: '/src/assets/images/box_banheiro_umuarama_1795653031234.jpg',
+    imageUrl: '/assets/images/services/box_banheiro_umuarama_1795653031234.jpg',
+    heroImageUrl: '/assets/images/heroes/hero_box_banheiro.jpg',
     provenance: 'ai-provisional',
     provenanceLabel: 'Imagem ilustrativa gerada por IA',
-    alt: 'Imagem ilustrativa de banheiro residencial contemporâneo inspirado na arquitetura do Noroeste do Paraná com box de vidro temperado 8mm e roldanas pretas aparentes.',
+    alt: 'Imagem ilustrativa de banheiro residencial contemporâneo inspirado na arquitetura do Noroeste do Paraná com box de vidro temperado 8mm e roldanas aparentes em aço inox escovado.',
     regionalCaption: 'Referência residencial inspirada no Noroeste do Paraná',
   },
   'vidro-temperado': {
     slug: 'vidro-temperado',
     indexNumber: '02',
-    imageUrl: '/src/assets/images/vidro_temperado_umuarama_1795653032962.jpg',
+    imageUrl: '/assets/images/services/vidro_temperado_umuarama_1795653032962.jpg',
+    heroImageUrl: '/assets/images/heroes/hero_vidro_temperado.jpg',
     provenance: 'ai-provisional',
     provenanceLabel: 'Imagem ilustrativa gerada por IA',
     alt: 'Imagem ilustrativa de área gourmet residencial com fechamento em painéis de vidro temperado 10mm integrados a jardim com palmeiras e ipê-amarelo.',
@@ -43,7 +60,8 @@ export const SPECIALTY_MEDIA_REGISTRY: Record<ServiceSlug, SpecialtyMediaRecord>
   'espelhos-sob-medida': {
     slug: 'espelhos-sob-medida',
     indexNumber: '03',
-    imageUrl: '/src/assets/images/espelho_led_umuarama_1795653033556.jpg',
+    imageUrl: '/assets/images/services/espelho_led_umuarama_1795653033556.jpg',
+    heroImageUrl: '/assets/images/heroes/hero_espelhos.jpg',
     provenance: 'ai-provisional',
     provenanceLabel: 'Imagem ilustrativa gerada por IA',
     alt: 'Imagem ilustrativa de sala de jantar e lavabo contemporâneos com painel em espelho bronze bisotado e espelho redondo com retroiluminação LED quente.',
@@ -52,16 +70,18 @@ export const SPECIALTY_MEDIA_REGISTRY: Record<ServiceSlug, SpecialtyMediaRecord>
   'fechamento-de-sacada': {
     slug: 'fechamento-de-sacada',
     indexNumber: '04',
-    imageUrl: '/src/assets/images/fechamento_sacada_umuarama_1795653034821.jpg',
+    imageUrl: '/assets/images/services/fechamento_sacada_umuarama_1795653034821.jpg',
+    heroImageUrl: '/assets/images/heroes/hero_fechamento_sacada.jpg',
     provenance: 'ai-provisional',
     provenanceLabel: 'Imagem ilustrativa gerada por IA',
-    alt: 'Imagem ilustrativa de varanda gourmet de apartamento com cortina de vidro panorâmica retrátil e vista para área urbana arborizada inspirada em Umuarama.',
+    alt: 'Imagem ilustrativa de varanda gourmet de apartamento com cortina de vidro panorâmica retrátil sem perfis verticais e vista para área urbana arborizada inspirada em Umuarama.',
     regionalCaption: 'Varanda gourmet panorâmica · referência urbana Umuarama',
   },
   'guarda-corpo-de-vidro': {
     slug: 'guarda-corpo-de-vidro',
     indexNumber: '05',
-    imageUrl: '/src/assets/images/guarda_corpo_umuarama_1795653035585.jpg',
+    imageUrl: '/assets/images/services/guarda_corpo_umuarama_1795653035585.jpg',
+    heroImageUrl: '/assets/images/heroes/hero_guarda_corpo.jpg',
     provenance: 'ai-provisional',
     provenanceLabel: 'Imagem ilustrativa gerada por IA',
     alt: 'Imagem ilustrativa de sobrado contemporâneo com guarda-corpo em vidro laminado, torres em aço inox 304 e jardim tropical com piscina e palmeiras.',
@@ -70,7 +90,8 @@ export const SPECIALTY_MEDIA_REGISTRY: Record<ServiceSlug, SpecialtyMediaRecord>
   'portas-de-vidro': {
     slug: 'portas-de-vidro',
     indexNumber: '06',
-    imageUrl: '/src/assets/images/portas_vidro_umuarama_1795653037657.jpg',
+    imageUrl: '/assets/images/services/portas_vidro_umuarama_1795653037657.jpg',
+    heroImageUrl: '/assets/images/heroes/hero_portas_vidro.jpg',
     provenance: 'ai-provisional',
     provenanceLabel: 'Imagem ilustrativa gerada por IA',
     alt: 'Imagem ilustrativa de sala de estar integrada à varanda gourmet com portas amplas de correr em vidro temperado 10mm e perfis pretos manuais.',
@@ -79,7 +100,8 @@ export const SPECIALTY_MEDIA_REGISTRY: Record<ServiceSlug, SpecialtyMediaRecord>
   'janelas-e-troca-de-vidro': {
     slug: 'janelas-e-troca-de-vidro',
     indexNumber: '07',
-    imageUrl: '/src/assets/images/janelas_vidro_umuarama_1795653038212.jpg',
+    imageUrl: '/assets/images/services/janelas_vidro_umuarama_1795653038212.jpg',
+    heroImageUrl: '/assets/images/heroes/hero_janelas.jpg',
     provenance: 'ai-provisional',
     provenanceLabel: 'Imagem ilustrativa gerada por IA',
     alt: 'Imagem ilustrativa de residência moderna com janelas maxim-ar e janelas panorâmicas de correr em alumínio preto e vidro de controle solar.',
@@ -88,7 +110,8 @@ export const SPECIALTY_MEDIA_REGISTRY: Record<ServiceSlug, SpecialtyMediaRecord>
   'esquadrias-de-aluminio': {
     slug: 'esquadrias-de-aluminio',
     indexNumber: '08',
-    imageUrl: '/src/assets/images/esquadrias_aluminio_umuarama_1795653039739.jpg',
+    imageUrl: '/assets/images/services/esquadrias_aluminio_umuarama_1795653039739.jpg',
+    heroImageUrl: '/assets/images/heroes/hero_esquadrias.jpg',
     provenance: 'ai-provisional',
     provenanceLabel: 'Imagem ilustrativa gerada por IA',
     alt: 'Imagem ilustrativa de residência de alto padrão com esquadrias Linha Gold em alumínio preto, ripado amadeirado e paisagismo do Noroeste do Paraná.',
@@ -97,7 +120,8 @@ export const SPECIALTY_MEDIA_REGISTRY: Record<ServiceSlug, SpecialtyMediaRecord>
   'cobertura-de-vidro': {
     slug: 'cobertura-de-vidro',
     indexNumber: '09',
-    imageUrl: '/src/assets/images/cobertura_vidro_umuarama_1795653039448.jpg',
+    imageUrl: '/assets/images/services/cobertura_vidro_umuarama_1795653039448.jpg',
+    heroImageUrl: '/assets/images/heroes/hero_cobertura.jpg',
     provenance: 'ai-provisional',
     provenanceLabel: 'Imagem ilustrativa gerada por IA',
     alt: 'Imagem ilustrativa de pergolado em madeira e alumínio preto coberto com vidro laminado de controle solar sobre área gourmet cercada por vegetação subtropical.',
@@ -106,7 +130,8 @@ export const SPECIALTY_MEDIA_REGISTRY: Record<ServiceSlug, SpecialtyMediaRecord>
   'divisorias-de-vidro': {
     slug: 'divisorias-de-vidro',
     indexNumber: '10',
-    imageUrl: '/src/assets/images/divisorias_vidro_umuarama_1795653041281.jpg',
+    imageUrl: '/assets/images/services/divisorias_vidro_umuarama_1795653041281.jpg',
+    heroImageUrl: '/assets/images/heroes/hero_divisorias.jpg',
     provenance: 'ai-provisional',
     provenanceLabel: 'Imagem ilustrativa gerada por IA',
     alt: 'Imagem ilustrativa de clínica e escritório contemporâneo com divisória de vidro piso-teto estilo industrial com perfis pretos e isolamento acústico.',
@@ -115,7 +140,8 @@ export const SPECIALTY_MEDIA_REGISTRY: Record<ServiceSlug, SpecialtyMediaRecord>
   'fachadas-de-vidro': {
     slug: 'fachadas-de-vidro',
     indexNumber: '11',
-    imageUrl: '/src/assets/images/fachada_vidro_umuarama_1795653043701.jpg',
+    imageUrl: '/assets/images/services/fachada_vidro_umuarama_1795653043701.jpg',
+    heroImageUrl: '/assets/images/heroes/hero_fachadas.jpg',
     provenance: 'ai-provisional',
     provenanceLabel: 'Imagem ilustrativa gerada por IA',
     alt: 'Imagem ilustrativa de edifício comercial em avenida arborizada inspirada em Umuarama com fachada em Pele de Vidro refletiva, brises e controle solar.',
@@ -124,7 +150,8 @@ export const SPECIALTY_MEDIA_REGISTRY: Record<ServiceSlug, SpecialtyMediaRecord>
   'vitrines-comerciais': {
     slug: 'vitrines-comerciais',
     indexNumber: '12',
-    imageUrl: '/src/assets/images/vitrine_comercial_umuarama_1795653044558.jpg',
+    imageUrl: '/assets/images/services/vitrine_comercial_umuarama_1795653044558.jpg',
+    heroImageUrl: '/assets/images/heroes/hero_vitrines.jpg',
     provenance: 'ai-provisional',
     provenanceLabel: 'Imagem ilustrativa gerada por IA',
     alt: 'Imagem ilustrativa de vitrine comercial de rua em vidro Extra Clear piso-teto com junta seca e iluminação interior acolhedora em avenida arborizada.',
@@ -133,7 +160,8 @@ export const SPECIALTY_MEDIA_REGISTRY: Record<ServiceSlug, SpecialtyMediaRecord>
   'manutencao-de-vidros': {
     slug: 'manutencao-de-vidros',
     indexNumber: '13',
-    imageUrl: '/src/assets/images/manutencao_vidros_umuarama_1795653044582.jpg',
+    imageUrl: '/assets/images/services/manutencao_vidros_umuarama_1795653044582.jpg',
+    heroImageUrl: '/assets/images/heroes/hero_manutencao.jpg',
     provenance: 'ai-provisional',
     provenanceLabel: 'Imagem ilustrativa gerada por IA',
     alt: 'Imagem ilustrativa de técnico realizando alinhamento de trilho e regulagem de roldanas em porta de vidro temperado com nível de precisão.',
@@ -142,7 +170,8 @@ export const SPECIALTY_MEDIA_REGISTRY: Record<ServiceSlug, SpecialtyMediaRecord>
   'revestimento-acm': {
     slug: 'revestimento-acm',
     indexNumber: '14',
-    imageUrl: '/src/assets/images/revestimento_acm_umuarama_1795653079530.jpg',
+    imageUrl: '/assets/images/services/revestimento_acm_umuarama_1795653079530.jpg',
+    heroImageUrl: '/assets/images/heroes/hero_revestimento_acm.jpg',
     provenance: 'ai-provisional',
     provenanceLabel: 'Imagem ilustrativa gerada por IA',
     alt: 'Imagem ilustrativa de fachada comercial contemporânea com revestimento em ACM grafite e champanhe em primeiro plano, juntas moduladas, vidro complementar e calçada arborizada.',
@@ -152,7 +181,8 @@ export const SPECIALTY_MEDIA_REGISTRY: Record<ServiceSlug, SpecialtyMediaRecord>
   'muro-de-vidro': {
     slug: 'muro-de-vidro',
     indexNumber: '15',
-    imageUrl: '/src/assets/images/muro_vidro_umuarama_1795653080332.jpg',
+    imageUrl: '/assets/images/services/muro_vidro_umuarama_1795653080332.jpg',
+    heroImageUrl: '/assets/images/heroes/hero_muro_vidro.jpg',
     provenance: 'ai-provisional',
     provenanceLabel: 'Imagem ilustrativa gerada por IA',
     alt: 'Imagem ilustrativa de fachada frontal de residência contemporânea com muro de vidro laminado em colunas pretas revelando jardim com palmeiras-imperiais.',

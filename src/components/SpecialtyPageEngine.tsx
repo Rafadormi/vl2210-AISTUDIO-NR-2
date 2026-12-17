@@ -26,10 +26,38 @@ import {
   SpecialtyKinematicSimulator,
   SpecialtyTriageBot,
 } from './SpecialtyVisualizers';
+import { TechnicalDirectiveNotice } from './TechnicalDirectiveNotice';
+import { ModelTechnicalPreviewSvg, ModelTechnicalCode } from './ModelTechnicalPreviewSvg';
 
 interface SpecialtyPageEngineProps {
   slug: Exclude<ServiceSlug, 'box-para-banheiro'>;
   onNavigate: (route: string) => void;
+}
+
+function resolveModelTechnicalCode(
+  slug: Exclude<ServiceSlug, 'box-para-banheiro'>,
+  simVariant: string
+): ModelTechnicalCode | null {
+  if (slug === 'portas-de-vidro') {
+    if (simVariant === 'correr-4folhas') return '06.01';
+    if (simVariant === 'pivotante') return '06.05';
+    if (simVariant === 'roll-door-porta') return '06.10';
+    if (simVariant === 'giro-simples') return '06.07';
+    return '06.08';
+  }
+  if (slug === 'fachadas-de-vidro') {
+    if (simVariant === 'pele-vidro') return '11.01';
+    if (simVariant === 'pe-direito-duplo') return '11.02';
+    if (simVariant === 'spider-glass') return '11.03';
+    return '11.01';
+  }
+  if (slug === 'muro-de-vidro') {
+    if (simVariant === 'colunas-preto') return '14.01';
+    if (simVariant === 'perfil-u' || simVariant === 'fume-privacidade') return '14.02';
+    if (simVariant === 'torres-inox') return '14.04';
+    return '14.01';
+  }
+  return null;
 }
 
 export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
@@ -98,115 +126,119 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -10 }}
       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-      className="font-lumina bg-[#F8F9FF] text-[#1B2F42] antialiased selection:bg-[#00AEEF] selection:text-[#00414F]"
+      className="font-lumina bg-[#F5F8FA] text-[#123B60] antialiased selection:bg-[#45B8E8] selection:text-[#123B60]"
     >
       {/* Barra Sub-Navegação Contextual */}
-      <div className="bg-[#F1F4FB] border-b border-[#C7CDD1]/60 py-2.5 px-4 sm:px-6 lg:px-8">
+      <div className="bg-[#FFFFFF] border-b border-[#ADB8C2]/50 py-2.5 px-4 sm:px-6 lg:px-8">
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#2B343B]">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#343D46]">
             <button
               type="button"
               onClick={() => onNavigate('/inicio')}
-              className="hover:text-[#0090D6] font-medium transition-colors cursor-pointer"
+              className="hover:text-[#123B60] font-medium transition-colors cursor-pointer"
             >
               Início
             </button>
-            <ChevronRight className="w-3.5 h-3.5 text-[#6D797E]" />
-            <span className="text-[#6D797E]">Especialidade {config.indexNumber}</span>
-            <ChevronRight className="w-3.5 h-3.5 text-[#6D797E]" />
-            <span className="font-bold text-[#1B2F42]" aria-current="page">
+            <ChevronRight className="w-3.5 h-3.5 text-[#ADB8C2]" />
+            <span className="text-[#343D46]">Especialidade {config.indexNumber}</span>
+            <ChevronRight className="w-3.5 h-3.5 text-[#ADB8C2]" />
+            <span className="font-bold text-[#123B60]" aria-current="page">
               {config.shortName}
             </span>
           </nav>
 
-          <div className="hidden md:flex items-center gap-6 text-xs font-semibold text-[#2B343B]">
+          <div className="hidden md:flex items-center gap-6 text-xs font-semibold text-[#343D46]">
             <button
               type="button"
               onClick={() => scrollToSection('engenharia-vl')}
-              className="hover:text-[#0090D6] transition-colors cursor-pointer whitespace-nowrap"
+              className="hover:text-[#123B60] transition-colors cursor-pointer whitespace-nowrap"
             >
               Sistemas &amp; Engenharia
             </button>
             <button
               type="button"
               onClick={() => scrollToSection('modelos')}
-              className="hover:text-[#0090D6] transition-colors cursor-pointer whitespace-nowrap"
+              className="hover:text-[#123B60] transition-colors cursor-pointer whitespace-nowrap"
             >
               Modelos ({config.models.length})
             </button>
             <button
               type="button"
               onClick={() => scrollToSection('mais-procurados')}
-              className="hover:text-[#0090D6] transition-colors cursor-pointer whitespace-nowrap"
+              className="hover:text-[#123B60] transition-colors cursor-pointer whitespace-nowrap"
             >
               Mais Procurados em Umuarama
             </button>
             <button
               type="button"
               onClick={() => scrollToSection(`bot-triagem-${config.slug}`)}
-              className="text-[#0090D6] font-bold hover:underline transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1.5"
+              className="text-[#123B60] font-bold hover:text-[#45B8E8] transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1.5"
             >
-              <Bot className="w-3.5 h-3.5" />
+              <Bot className="w-3.5 h-3.5 text-[#45B8E8]" />
               <span>Simulador &amp; Triagem</span>
             </button>
           </div>
         </div>
       </div>
 
-      {/* 1. HERO SECTION (Dual-Column Editorial + Faixa Única de 4 Indicadores) */}
-      <section className="w-full bg-[#F8F9FF] py-10 lg:py-16 overflow-hidden relative">
+      {/* 1. HERO SECTION (Dual-Column Editorial + Imagem Hero 16:9 + Diretriz VL) */}
+      <section className="w-full bg-[#F5F8FA] py-10 lg:py-16 overflow-hidden relative">
         <div
           aria-hidden="true"
-          className="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-[#00AEEF]/10 blur-3xl pointer-events-none"
+          className="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-[#45B8E8]/12 blur-3xl pointer-events-none"
         />
         <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
             {/* Left Column */}
             <div className="lg:col-span-6 flex flex-col justify-center items-start gap-5 z-10">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-bold tracking-[0.04em] text-[#0090D6]">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-bold tracking-[0.04em] text-[#123B60]">
+                <span className="text-[#45B8E8]">●</span>
                 <span>{config.eyebrow}</span>
                 <span aria-hidden="true">·</span>
-                <span className="text-[#2B343B]">Umuarama e 41 Cidades</span>
+                <span className="text-[#343D46]">Umuarama e 41 Cidades</span>
               </div>
 
-              <h1 className="text-[34px] sm:text-[44px] lg:text-[52px] font-bold text-[#1B2F42] tracking-[-0.03em] leading-[1.1] text-balance">
+              <h1 className="text-[34px] sm:text-[44px] lg:text-[52px] font-bold text-[#123B60] tracking-[-0.03em] leading-[1.1] text-balance">
                 {config.heroTitle}
               </h1>
 
-              <p className="text-base sm:text-[18px] sm:leading-[28px] text-[#2B343B] max-w-xl">
+              <p className="text-base sm:text-[18px] sm:leading-[28px] text-[#343D46] max-w-xl">
                 {config.heroLead}
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2 w-full sm:w-auto">
+              {/* Nota Técnica Obrigatória imediatamente antes do CTA de Orçamento/Simulação */}
+              <TechnicalDirectiveNotice compact className="w-full max-w-xl" />
+
+              <div className="flex flex-wrap items-center gap-4 pt-1 w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={() => handleOpenBotWithVariant(config.defaultVariant)}
-                  className="inline-flex items-center justify-center gap-2 bg-[#00AEEF] hover:bg-[#0090D6] text-[#FFFFFF] font-semibold text-[15px] px-7 py-3.5 rounded-lg transition-all shadow-[0_4px_20px_rgba(0,180,216,0.32)] w-full sm:w-auto text-center cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 bg-[#123B60] hover:bg-[#343D46] text-[#FFFFFF] font-semibold text-[15px] px-7 py-3.5 rounded-lg transition-all shadow-[0_8px_24px_rgba(18,59,96,0.22)] w-full sm:w-auto text-center cursor-pointer whitespace-nowrap"
                 >
-                  <Bot className="w-5 h-5" />
+                  <Bot className="w-5 h-5 text-[#45B8E8]" />
                   <span>{config.heroCtaLabel}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => scrollToSection('modelos')}
-                  className="inline-flex items-center justify-center gap-2 bg-[#FFFFFF] hover:bg-[#EBEFF5] text-[#1B2F42] border border-[#1B2F42]/15 font-semibold text-[15px] px-6 py-3.5 rounded-lg shadow-xs transition-all w-full sm:w-auto text-center cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 bg-[#FFFFFF] hover:bg-[#F5F8FA] text-[#123B60] border border-[#ADB8C2] font-semibold text-[15px] px-6 py-3.5 rounded-lg shadow-xs transition-all w-full sm:w-auto text-center cursor-pointer whitespace-nowrap"
                 >
                   <span>Explorar os Modelos</span>
-                  <ArrowDown className="w-4 h-4 text-[#0090D6]" />
+                  <ArrowDown className="w-4 h-4 text-[#123B60]" />
                 </button>
               </div>
             </div>
 
-            {/* Right Visual Column (Imagem Regional Provisória IA com Indicação de Procedência) */}
-            <div className="lg:col-span-6 relative flex flex-col">
-              <div className="relative w-full h-full min-h-[320px] sm:min-h-[390px] aspect-[16/10] lg:aspect-auto rounded-2xl overflow-hidden shadow-[0_16px_40px_-6px_rgba(23,27,32,0.12)] bg-[#1B2F42]">
+            {/* Right Visual Column (Hero 16:9 Regional com Indicação de Procedência) */}
+            <div className="lg:col-span-6 relative flex flex-col justify-center">
+              <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden shadow-[0_16px_40px_-6px_rgba(18,59,96,0.16)] bg-[#123B60] border border-[#ADB8C2]/40">
                 {!heroImgFailed ? (
                   <img
-                    src={media.imageUrl}
+                    src={media.heroImageUrl}
                     alt={media.alt}
                     onError={() => setHeroImgFailed(true)}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-right"
                   />
                 ) : (
                   <SpecialtyKinematicSimulator
@@ -219,21 +251,21 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
                   />
                 )}
 
-                <div className="absolute bottom-4 left-4 right-4 sm:right-auto bg-[#F8F9FF]/94 backdrop-blur-md p-4 rounded-xl shadow-lg border border-white/75 flex items-center gap-3.5">
-                  <div className="w-10 h-10 rounded-lg bg-[#00AEEF]/15 flex items-center justify-center text-[#0090D6] shrink-0">
-                    <CheckCircle2 className="w-5 h-5" />
+                <div className="absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-md bg-[#FFFFFF]/95 backdrop-blur-md p-3.5 rounded-xl shadow-lg border border-[#ADB8C2]/60 flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-lg bg-[#45B8E8]/18 flex items-center justify-center text-[#123B60] shrink-0">
+                    <CheckCircle2 className="w-5 h-5 text-[#123B60]" />
                   </div>
                   <div className="flex flex-col min-w-0">
-                    <span className="text-[15px] font-bold text-[#1B2F42] truncate">
+                    <span className="text-sm font-bold text-[#123B60] truncate">
                       {config.heroTrustTitle}
                     </span>
-                    <span className="text-xs text-[#2B343B]">{config.heroTrustSubtitle}</span>
+                    <span className="text-[11px] text-[#343D46] truncate">{config.heroTrustSubtitle}</span>
                   </div>
                 </div>
               </div>
 
               {/* Indicação discreta de procedência da imagem ilustrativa provisória */}
-              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-[#6D797E]">
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-[#343D46]">
                 <span>{media.provenanceLabel}</span>
                 <span>{media.regionalCaption}</span>
               </div>
@@ -241,17 +273,17 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
           </div>
 
           {/* Faixa Única de 4 Indicadores */}
-          <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4 bg-[#F1F4FB] p-5 sm:p-6 rounded-2xl border border-[#C7CDD1]/50">
+          <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4 bg-[#FFFFFF] p-5 sm:p-6 rounded-2xl border border-[#ADB8C2]/60">
             {config.kpis.map((kpi, idx) => (
               <div key={idx} className="flex flex-col">
                 <span
                   className={`text-xl sm:text-2xl font-bold tabular-nums ${
-                    kpi.accent ? 'text-[#0090D6]' : 'text-[#1B2F42]'
+                    kpi.accent ? 'text-[#45B8E8]' : 'text-[#123B60]'
                   }`}
                 >
                   {kpi.value}
                 </span>
-                <span className="text-xs font-semibold text-[#2B343B] mt-0.5">{kpi.label}</span>
+                <span className="text-xs font-semibold text-[#343D46] mt-0.5">{kpi.label}</span>
               </div>
             ))}
           </div>
@@ -261,7 +293,7 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
       {/* 2. BLOCO DE CONFIANÇA, ENGENHARIA & FERRAGENS */}
       <section
         id="engenharia-vl"
-        className="w-full bg-[#F1F4FB] py-16 lg:py-20 border-y border-[#C7CDD1]/40"
+        className="w-full bg-[#FFFFFF] py-16 lg:py-20 border-y border-[#ADB8C2]/40"
       >
         <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
@@ -273,22 +305,22 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
             </div>
 
             <div className="lg:col-span-7 order-1 lg:order-2">
-              <div className="bg-[#FFFFFF] p-7 sm:p-10 rounded-2xl shadow-[0_4px_20px_-2px_rgba(23,27,32,0.05)] border border-[#1B2F42]/5 flex flex-col gap-4">
+              <div className="bg-[#F5F8FA] p-7 sm:p-10 rounded-2xl shadow-[0_4px_20px_-2px_rgba(18,59,96,0.06)] border border-[#ADB8C2]/60 flex flex-col gap-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-[#1B2F42] text-[#FFFFFF] text-[11px] uppercase tracking-[0.08em] font-bold">
-                    <Shield className="w-3.5 h-3.5 text-[#00AEEF]" />
+                  <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-[#123B60] text-[#FFFFFF] text-[11px] uppercase tracking-[0.08em] font-bold">
+                    <Shield className="w-3.5 h-3.5 text-[#45B8E8]" />
                     <span>{config.safetyBadge}</span>
                   </div>
-                  <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#0090D6]">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#123B60]">
                     {config.safetyRightLabel}
                   </span>
                 </div>
 
-                <h2 className="text-2xl sm:text-[28px] font-semibold text-[#1B2F42] tracking-[-0.02em] leading-snug">
+                <h2 className="text-2xl sm:text-[28px] font-semibold text-[#123B60] tracking-[-0.02em] leading-snug">
                   {config.safetyTitle}
                 </h2>
 
-                <p className="text-[15px] leading-relaxed text-[#2B343B]">{config.safetyIntro}</p>
+                <p className="text-[15px] leading-relaxed text-[#343D46]">{config.safetyIntro}</p>
 
                 <SpecialtyFluidAnatomy tabs={config.anatomyTabs} />
               </div>
@@ -297,24 +329,24 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
         </div>
       </section>
 
-      {/* 3. CATÁLOGO FILTRÁVEL DE MODELOS COM ALTERNÂNCIA FOTO / PLANTA & 3D */}
-      <section id="modelos" className="w-full bg-[#F8F9FF] py-16 lg:py-24">
+      {/* 3. CATÁLOGO FILTRÁVEL DE MODELOS COM DESENHO TÉCNICO / PLANTA & 3D / REFERÊNCIA IA */}
+      <section id="modelos" className="w-full bg-[#F5F8FA] py-16 lg:py-24">
         <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div className="max-w-xl">
-              <span className="text-xs font-bold uppercase tracking-[0.08em] text-[#0090D6]">
+              <span className="text-xs font-bold uppercase tracking-[0.08em] text-[#123B60]">
                 {config.catalogEyebrow}
               </span>
-              <h2 className="text-3xl sm:text-[40px] font-bold text-[#1B2F42] tracking-[-0.025em] leading-tight mt-1">
+              <h2 className="text-3xl sm:text-[40px] font-bold text-[#123B60] tracking-[-0.025em] leading-tight mt-1">
                 {config.catalogTitle}
               </h2>
-              <p className="text-[15px] text-[#2B343B] mt-2">{config.catalogSubtitle}</p>
+              <p className="text-[15px] text-[#343D46] mt-2">{config.catalogSubtitle}</p>
             </div>
 
             <div
               role="tablist"
               aria-label={`Filtrar modelos de ${config.shortName}`}
-              className="flex flex-wrap gap-2 bg-[#E5E8EF] p-1.5 rounded-xl self-start lg:self-auto"
+              className="flex flex-wrap gap-2 bg-[#FFFFFF] border border-[#ADB8C2]/60 p-1.5 rounded-xl self-start lg:self-auto"
             >
               {config.filters.map((tab) => {
                 const isActive = activeFilter === tab.id;
@@ -327,8 +359,8 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
                     onClick={() => setActiveFilter(tab.id)}
                     className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                       isActive
-                        ? 'bg-[#00AEEF] text-[#FFFFFF] shadow-xs'
-                        : 'text-[#1B2F42] hover:bg-[#FFFFFF]/70'
+                        ? 'bg-[#123B60] text-[#FFFFFF] shadow-xs'
+                        : 'text-[#343D46] hover:bg-[#F5F8FA]'
                     }`}
                   >
                     {tab.label}
@@ -341,12 +373,14 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {filteredModels.map((model, idx) => {
               const showPhotoMode = cardSimulatingId === model.id;
+              const techCode = resolveModelTechnicalCode(slug, model.simVariant);
+
               return (
                 <div
                   key={model.id}
-                  className="bg-[#FFFFFF] rounded-2xl overflow-hidden shadow-[0_4px_20px_-2px_rgba(23,27,32,0.04)] hover:shadow-[0_16px_40px_-6px_rgba(23,27,32,0.09)] border border-[#1B2F42]/5 transition-all flex flex-col group"
+                  className="bg-[#FFFFFF] rounded-2xl overflow-hidden shadow-[0_4px_20px_-2px_rgba(18,59,96,0.05)] hover:shadow-[0_16px_40px_-6px_rgba(18,59,96,0.12)] border border-[#ADB8C2]/60 transition-all flex flex-col group"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#1B2F42]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#123B60]">
                     {showPhotoMode && !heroImgFailed ? (
                       <>
                         <img
@@ -354,10 +388,12 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
                           alt={`${model.title} — ${media.provenanceLabel}`}
                           className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                         />
-                        <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/65 text-[10px] text-white/90">
+                        <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-[#123B60]/85 text-[10px] text-[#F5F8FA]">
                           {media.provenanceLabel}
                         </span>
                       </>
+                    ) : techCode ? (
+                      <ModelTechnicalPreviewSvg modelCode={techCode} title={model.title} />
                     ) : (
                       <SpecialtyKinematicSimulator
                         family={config.simulatorFamily}
@@ -377,30 +413,36 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
                     <button
                       type="button"
                       onClick={() => setCardSimulatingId(showPhotoMode ? null : model.id)}
-                      className="absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1B2F42]/88 hover:bg-[#00AEEF] text-white text-[11px] font-bold backdrop-blur-md border border-white/20 transition-colors cursor-pointer whitespace-nowrap"
+                      className="absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#123B60]/90 hover:bg-[#45B8E8] hover:text-[#123B60] text-[#FFFFFF] text-[11px] font-bold backdrop-blur-md border border-[#ADB8C2]/40 transition-colors cursor-pointer whitespace-nowrap"
                     >
-                      <Eye className="w-3.5 h-3.5 text-[#7ED6F7]" />
-                      <span>{showPhotoMode ? 'Ver Planta & 3D' : 'Ver Referência IA'}</span>
+                      <Eye className="w-3.5 h-3.5" />
+                      <span>
+                        {showPhotoMode
+                          ? techCode
+                            ? 'Ver Projeto Técnico'
+                            : 'Ver Planta & 3D'
+                          : 'Ver Referência IA'}
+                      </span>
                     </button>
                   </div>
 
                   <div className="p-6 flex flex-col flex-1 justify-between gap-4">
                     <div>
-                      <span className="text-[11px] font-bold tracking-[0.04em] text-[#0090D6]">
+                      <span className="text-[11px] font-bold tracking-[0.04em] text-[#45B8E8] bg-[#123B60] px-2 py-0.5 rounded inline-block">
                         {model.kicker}
                       </span>
-                      <h3 className="text-[18px] font-bold text-[#1B2F42] mt-1">{model.title}</h3>
-                      <p className="text-[13px] text-[#2B343B] mt-2 leading-relaxed">
+                      <h3 className="text-[18px] font-bold text-[#123B60] mt-2">{model.title}</h3>
+                      <p className="text-[13px] text-[#343D46] mt-2 leading-relaxed">
                         {model.description}
                       </p>
                     </div>
 
-                    <div className="pt-3 border-t border-[#EBEFF5] space-y-3">
-                      <div className="text-[11px] text-[#6D797E] font-medium">{model.specs}</div>
+                    <div className="pt-3 border-t border-[#ADB8C2]/40 space-y-3">
+                      <div className="text-[11px] text-[#343D46] font-medium">{model.specs}</div>
                       <button
                         type="button"
                         onClick={() => handleOpenBotWithVariant(model.simVariant)}
-                        className="w-full inline-flex items-center justify-between text-[#0090D6] hover:text-[#00AEEF] font-bold text-[13px] pt-1 transition-colors cursor-pointer"
+                        className="w-full inline-flex items-center justify-between text-[#123B60] hover:text-[#45B8E8] font-bold text-[13px] pt-1 transition-colors cursor-pointer"
                       >
                         <span>Orçar este modelo</span>
                         <ArrowRight className="w-4 h-4" />
@@ -414,24 +456,24 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
         </div>
       </section>
 
-      {/* 4. OS MAIS PROCURADOS EM UMUARAMA (Deep Petrol Navy #1B2F42) */}
+      {/* 4. OS MAIS PROCURADOS EM UMUARAMA (Navy Oficial #123B60) */}
       <section
         id="mais-procurados"
-        className="w-full bg-gradient-to-b from-[#1B2F42] via-[#0C2438] to-[#1B2F42] text-[#FFFFFF] py-16 lg:py-24 relative overflow-hidden"
+        className="w-full bg-[#123B60] text-[#FFFFFF] py-16 lg:py-24 relative overflow-hidden"
       >
         <div
           aria-hidden="true"
-          className="absolute top-0 right-1/4 w-96 h-96 rounded-full bg-[#00AEEF]/10 blur-[100px] pointer-events-none"
+          className="absolute top-0 right-1/4 w-96 h-96 rounded-full bg-[#45B8E8]/12 blur-[100px] pointer-events-none"
         />
         <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-8 relative z-10">
           <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-14">
-            <span className="text-xs font-bold uppercase tracking-[0.08em] text-[#7ED6F7] mb-2">
+            <span className="text-xs font-bold uppercase tracking-[0.08em] text-[#45B8E8] mb-2">
               Alta Demanda Regional · Noroeste do Paraná
             </span>
             <h2 className="text-3xl sm:text-[40px] font-bold text-[#FFFFFF] tracking-[-0.025em]">
               Os Mais Procurados em Umuarama
             </h2>
-            <p className="text-[15px] text-[#E0E2E9] mt-2 leading-relaxed">
+            <p className="text-[15px] text-[#F5F8FA]/90 mt-2 leading-relaxed">
               {config.mostWantedSubtitle}
             </p>
           </div>
@@ -440,10 +482,10 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
             {config.mostWanted.map((card, idx) => (
               <div
                 key={card.id}
-                className="bg-[#E0E2E9]/10 backdrop-blur-md p-6 rounded-2xl border border-white/10 flex flex-col justify-between hover:bg-[#E0E2E9]/15 transition-all"
+                className="bg-[#FFFFFF]/8 backdrop-blur-md p-6 rounded-2xl border border-[#ADB8C2]/25 flex flex-col justify-between hover:bg-[#FFFFFF]/12 transition-all"
               >
                 <div>
-                  <div className="w-full aspect-[4/3] rounded-xl overflow-hidden mb-5 bg-[#0A1F31] border border-white/10">
+                  <div className="w-full aspect-[4/3] rounded-xl overflow-hidden mb-5 bg-[#0D2B47] border border-[#ADB8C2]/25">
                     <SpecialtyKinematicSimulator
                       family={config.simulatorFamily}
                       variant={card.simVariant}
@@ -457,21 +499,21 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
                       compact
                     />
                   </div>
-                  <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#7ED6F7] mb-1.5">
+                  <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#45B8E8] mb-1.5">
                     {card.tag}
                   </div>
                   <h3 className="text-[18px] font-bold text-[#FFFFFF]">{card.title}</h3>
-                  <p className="text-[13px] text-[#E0E2E9] mt-2 leading-relaxed">
+                  <p className="text-[13px] text-[#F5F8FA]/85 mt-2 leading-relaxed">
                     {card.description}
                   </p>
                 </div>
 
-                <div className="pt-4 mt-5 border-t border-white/10 flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#D7DAE1]">{card.footerMeta}</span>
+                <div className="pt-4 mt-5 border-t border-[#ADB8C2]/20 flex items-center justify-between">
+                  <span className="text-xs font-semibold text-[#ADB8C2]">{card.footerMeta}</span>
                   <button
                     type="button"
                     onClick={() => handleOpenBotWithVariant(card.simVariant)}
-                    className="text-xs font-bold text-[#7ED6F7] hover:text-[#FFFFFF] inline-flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap"
+                    className="text-xs font-bold text-[#45B8E8] hover:text-[#FFFFFF] inline-flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <span>Simular este modelo</span>
                     <ChevronRight className="w-4 h-4" />
@@ -481,25 +523,26 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
             ))}
           </div>
 
-          {/* Action Banner Interno (sem redirecionar ao WhatsApp) */}
-          <div className="w-full bg-gradient-to-r from-[#E0E2E9]/12 via-[#E0E2E9]/18 to-[#E0E2E9]/12 backdrop-blur-xl p-8 lg:p-12 rounded-2xl border border-white/15 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-2xl">
+          {/* Action Banner Interno (com Diretriz VL obrigatória) */}
+          <div className="w-full bg-[#FFFFFF]/10 backdrop-blur-xl p-8 lg:p-12 rounded-2xl border border-[#45B8E8]/35 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-2xl">
             <div className="flex flex-col gap-2 text-center lg:text-left max-w-xl">
-              <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#7ED6F7]">
+              <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#45B8E8]">
                 {config.actionBannerEyebrow}
               </div>
               <h3 className="text-2xl sm:text-[28px] font-bold text-[#FFFFFF] tracking-tight">
                 {config.actionBannerTitle}
               </h3>
-              <p className="text-[15px] text-[#E0E2E9] leading-relaxed">
+              <p className="text-[15px] text-[#F5F8FA]/90 leading-relaxed">
                 {config.actionBannerDesc}
               </p>
             </div>
 
-            <div className="shrink-0 w-full lg:w-auto">
+            <div className="shrink-0 w-full lg:w-auto lg:max-w-md flex flex-col gap-3">
+              <TechnicalDirectiveNotice variant="dark" compact />
               <button
                 type="button"
                 onClick={() => scrollToSection(`bot-triagem-${config.slug}`)}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#00AEEF] hover:bg-[#0090D6] text-[#FFFFFF] font-semibold text-base px-8 py-4 rounded-xl shadow-[0_8px_30px_rgba(0,180,216,0.35)] transition-all text-center cursor-pointer whitespace-nowrap"
+                className="w-full inline-flex items-center justify-center gap-2.5 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] font-bold text-base px-8 py-4 rounded-xl shadow-[0_8px_30px_rgba(69,184,232,0.3)] transition-all text-center cursor-pointer whitespace-nowrap"
               >
                 <Bot className="w-5 h-5" />
                 <span>{config.actionBannerCta}</span>
@@ -507,17 +550,17 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-center pt-10 text-xs font-semibold text-[#D7DAE1]">
+          <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-center pt-10 text-xs font-semibold text-[#ADB8C2]">
             <span className="flex items-center gap-1.5">
-              <MapPin className="w-4 h-4 text-[#00AEEF]" />
+              <MapPin className="w-4 h-4 text-[#45B8E8]" />
               {COMPANY_INFO.address.street} · Umuarama - PR (41 Cidades)
             </span>
             <span className="flex items-center gap-1.5">
-              <Phone className="w-4 h-4 text-[#00AEEF]" />
+              <Phone className="w-4 h-4 text-[#45B8E8]" />
               Atendimento Direto: Diego e Jonathan
             </span>
             <span className="flex items-center gap-1.5">
-              <Clock className="w-4 h-4 text-[#00AEEF]" />
+              <Clock className="w-4 h-4 text-[#45B8E8]" />
               Seg a Sex 08h às 18h · Sáb 08h às 12h
             </span>
           </div>
@@ -537,15 +580,15 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
         className="py-16 lg:py-20 max-w-5xl mx-auto px-6 lg:px-8 space-y-8"
       >
         <div className="text-center max-w-2xl mx-auto">
-          <span className="text-xs font-bold uppercase tracking-[0.08em] text-[#0090D6]">
+          <span className="text-xs font-bold uppercase tracking-[0.08em] text-[#123B60]">
             Tire suas Dúvidas Técnicas
           </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#1B2F42] mt-1">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#123B60] mt-1">
             Perguntas Frequentes sobre {config.shortName}
           </h2>
         </div>
 
-        <div className="divide-y divide-[#C7CDD1]/50 border border-[#C7CDD1]/60 rounded-2xl bg-[#FFFFFF] overflow-hidden shadow-xs">
+        <div className="divide-y divide-[#ADB8C2]/40 border border-[#ADB8C2]/60 rounded-2xl bg-[#FFFFFF] overflow-hidden shadow-xs">
           {service.faqs.map((faq, idx) => {
             const isOpen = openFaqIndex === idx;
             return (
@@ -556,10 +599,10 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
                   aria-expanded={isOpen}
                   className="w-full flex items-center justify-between gap-4 text-left cursor-pointer"
                 >
-                  <h3 className="text-base font-bold text-[#1B2F42]">{faq.question}</h3>
+                  <h3 className="text-base font-bold text-[#123B60]">{faq.question}</h3>
                   <ChevronDown
-                    className={`w-5 h-5 text-[#2B343B] shrink-0 transition-transform duration-150 ${
-                      isOpen ? 'rotate-180 text-[#0090D6]' : ''
+                    className={`w-5 h-5 text-[#343D46] shrink-0 transition-transform duration-150 ${
+                      isOpen ? 'rotate-180 text-[#45B8E8]' : ''
                     }`}
                   />
                 </button>
@@ -572,7 +615,7 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
                       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="pt-3 text-sm text-[#2B343B] leading-relaxed">{faq.answer}</p>
+                      <p className="pt-3 text-sm text-[#343D46] leading-relaxed">{faq.answer}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -583,22 +626,22 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
       </section>
 
       {/* 7. OUTRAS ESPECIALIDADES (DESTAQUE COMERCIAL PARA REVESTIMENTO EM ACM) */}
-      <section className="py-14 bg-[#F1F4FB] border-t border-[#C7CDD1]/50">
+      <section className="py-14 bg-[#FFFFFF] border-t border-[#ADB8C2]/50">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-8 space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[#0090D6]">
-                <Layers className="w-3.5 h-3.5" />
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[#123B60]">
+                <Layers className="w-3.5 h-3.5 text-[#45B8E8]" />
                 <span>Explore as 15 Especialidades Sob Medida</span>
               </div>
-              <h2 className="text-2xl font-bold text-[#1B2F42] mt-1">
+              <h2 className="text-2xl font-bold text-[#123B60] mt-1">
                 Soluções Complementares da Vidraçaria Liderança
               </h2>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('/test-home')}
-              className="text-xs font-bold text-[#0090D6] hover:text-[#1B2F42] transition-colors cursor-pointer"
+              className="text-xs font-bold text-[#123B60] hover:text-[#45B8E8] transition-colors cursor-pointer"
             >
               Ver Vitrine Editorial Blackout (/test-home) →
             </button>
@@ -613,33 +656,33 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
                   key={item.slug}
                   type="button"
                   onClick={() => onNavigate(`/servicos/${item.slug}`)}
-                  className={`text-left rounded-2xl overflow-hidden bg-white border transition-all hover:shadow-md cursor-pointer flex flex-col ${
-                    isAcm ? 'border-[#00AEEF]/60 ring-1 ring-[#00AEEF]/25' : 'border-[#C7CDD1]/60'
+                  className={`text-left rounded-2xl overflow-hidden bg-[#F5F8FA] border transition-all hover:shadow-md cursor-pointer flex flex-col ${
+                    isAcm ? 'border-[#45B8E8] ring-1 ring-[#45B8E8]/35' : 'border-[#ADB8C2]/60'
                   }`}
                 >
-                  <div className="relative aspect-[16/10] w-full bg-[#1B2F42] overflow-hidden">
+                  <div className="relative aspect-[16/10] w-full bg-[#123B60] overflow-hidden">
                     <img
                       src={itemMedia.imageUrl}
                       alt={itemMedia.alt}
                       loading="lazy"
                       className="w-full h-full object-cover"
                     />
-                    <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/65 text-[10px] text-white/90">
+                    <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-[#123B60]/85 text-[10px] text-[#F5F8FA]">
                       {itemMedia.provenanceLabel}
                     </span>
                   </div>
                   <div className="p-4 flex-1 flex flex-col justify-between gap-2">
                     <div>
-                      <div className="text-[11px] font-mono text-[#6D797E]">
+                      <div className="text-[11px] font-mono text-[#343D46]">
                         {item.indexNumber}
                         {isAcm ? ' · Carro-Chefe Comercial' : ' · Especialidade VL'}
                       </div>
-                      <div className="text-base font-bold text-[#1B2F42] mt-0.5">
+                      <div className="text-base font-bold text-[#123B60] mt-0.5">
                         {item.shortName}
                       </div>
                     </div>
-                    <span className="text-xs font-bold text-[#0090D6] inline-flex items-center gap-1">
-                      Explorar simulador <ArrowRight className="w-3.5 h-3.5" />
+                    <span className="text-xs font-bold text-[#123B60] inline-flex items-center gap-1">
+                      Explorar simulador <ArrowRight className="w-3.5 h-3.5 text-[#45B8E8]" />
                     </span>
                   </div>
                 </button>

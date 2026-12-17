@@ -39,16 +39,16 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-[#FFFFFF]/96 backdrop-blur-md border-b border-[#C7CDD1]">
-      {/* Filete do timbrado oficial */}
-      <div aria-hidden="true" className="h-[3px] w-full bg-[#D81822]" />
+    <header className="sticky top-0 z-50 bg-[#FFFFFF]/96 backdrop-blur-md border-b border-[#ADB8C2]">
+      {/* Filete do timbrado oficial v1.0 */}
+      <div aria-hidden="true" className="h-[3px] w-full bg-[#45B8E8]" />
 
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-6 px-4 sm:px-6 lg:px-8 h-16 sm:h-20">
         {/* Zone 1: Brand Logo Oficial */}
         <button
           type="button"
           onClick={() => handleLinkClick('/')}
-          className="flex items-center gap-3 text-left whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#00AEEF] rounded-sm cursor-pointer"
+          className="flex items-center gap-3 text-left whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#45B8E8] rounded-sm cursor-pointer"
           aria-label="Vidraçaria Liderança - Ir para o Início"
         >
           <img
@@ -59,60 +59,36 @@ export const Header: React.FC<HeaderProps> = ({
             className="h-12 sm:h-15 w-auto object-contain shrink-0"
           />
           <div className="hidden xl:flex flex-col leading-none">
-            <span className="text-[10px] font-bold tracking-[0.26em] text-[#2B343B] uppercase">
+            <span className="text-[10px] font-bold tracking-[0.26em] text-[#343D46] uppercase">
               Vidraçaria
             </span>
-            <span className="text-base font-extrabold tracking-[0.04em] text-[#1B2F42] uppercase mt-0.5">
+            <span className="text-base font-extrabold tracking-[0.04em] text-[#123B60] uppercase mt-0.5">
               Liderança
             </span>
-            <span className="text-[9px] font-semibold tracking-[0.12em] text-[#0090D6] uppercase mt-0.5">
+            <span className="text-[9px] font-semibold tracking-[0.12em] text-[#123B60]/80 uppercase mt-0.5">
               Transparência que Transforma.
             </span>
           </div>
         </button>
 
-        {/* Zone 2: Desktop Navigation Links */}
+        {/* Zone 2: Desktop Navigation Links (Todas as 15 Especialidades Agregadas) */}
         <nav
           aria-label="Navegação Principal"
-          className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#2B343B]"
+          className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#343D46]"
         >
           <button
             type="button"
             onClick={() => handleLinkClick('/inicio')}
-            className={`py-2 transition-colors whitespace-nowrap shrink-0 hover:text-[#0090D6] cursor-pointer ${
+            className={`py-2 transition-colors whitespace-nowrap shrink-0 hover:text-[#123B60] cursor-pointer ${
               currentRoute === '/' || currentRoute === '/inicio'
-                ? 'text-[#0090D6] font-bold underline underline-offset-8 decoration-2 decoration-[#00AEEF]'
+                ? 'text-[#123B60] font-bold underline underline-offset-8 decoration-2 decoration-[#45B8E8]'
                 : ''
             }`}
           >
             Início
           </button>
 
-          <button
-            type="button"
-            onClick={() => handleLinkClick('/servicos/revestimento-acm')}
-            className={`py-2 transition-colors whitespace-nowrap shrink-0 hover:text-[#0090D6] cursor-pointer ${
-              currentRoute === '/servicos/revestimento-acm'
-                ? 'text-[#0090D6] font-bold underline underline-offset-8 decoration-2 decoration-[#00AEEF]'
-                : 'text-[#1B2F42] font-semibold'
-            }`}
-          >
-            Revestimento ACM
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleLinkClick('/servicos/box-para-banheiro')}
-            className={`py-2 transition-colors whitespace-nowrap shrink-0 hover:text-[#0090D6] cursor-pointer ${
-              currentRoute === '/servicos/box-para-banheiro'
-                ? 'text-[#0090D6] font-bold underline underline-offset-8 decoration-2 decoration-[#00AEEF]'
-                : ''
-            }`}
-          >
-            Box para Banheiro
-          </button>
-
-          {/* Submenu Desktop: 15 Especialidades */}
+          {/* Submenu Desktop: Todas as 15 Especialidades juntas */}
           <div className="relative" ref={dropdownRef}>
             <button
               type="button"
@@ -120,18 +96,16 @@ export const Header: React.FC<HeaderProps> = ({
               onMouseEnter={() => setServicesMenuOpen(true)}
               aria-expanded={servicesMenuOpen}
               aria-haspopup="true"
-              className={`flex items-center gap-1.5 py-2 transition-colors whitespace-nowrap shrink-0 hover:text-[#0090D6] cursor-pointer ${
-                currentRoute.startsWith('/servicos/') &&
-                currentRoute !== '/servicos/box-para-banheiro' &&
-                currentRoute !== '/servicos/revestimento-acm'
-                  ? 'text-[#0090D6] font-bold underline underline-offset-8 decoration-2 decoration-[#00AEEF]'
+              className={`flex items-center gap-1.5 py-2 transition-colors whitespace-nowrap shrink-0 hover:text-[#123B60] cursor-pointer ${
+                currentRoute.startsWith('/servicos/')
+                  ? 'text-[#123B60] font-bold underline underline-offset-8 decoration-2 decoration-[#45B8E8]'
                   : ''
               }`}
             >
-              <span>15 Especialidades</span>
+              <span>Especialidades</span>
               <ChevronDown
                 className={`w-4 h-4 transition-transform duration-150 ${
-                  servicesMenuOpen ? 'rotate-180 text-[#00AEEF]' : ''
+                  servicesMenuOpen ? 'rotate-180 text-[#45B8E8]' : ''
                 }`}
               />
             </button>
@@ -139,52 +113,39 @@ export const Header: React.FC<HeaderProps> = ({
             {servicesMenuOpen && (
               <div
                 onMouseLeave={() => setServicesMenuOpen(false)}
-                className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-[680px] bg-[#FFFFFF] border border-[#C7CDD1] rounded-lg shadow-xl p-5 grid grid-cols-2 gap-x-6 gap-y-1.5 z-50"
+                className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-[720px] bg-[#FFFFFF] border border-[#ADB8C2] rounded-sm shadow-xl p-5 grid grid-cols-3 gap-x-4 gap-y-1.5 z-50"
               >
-                <div className="col-span-2 pb-2.5 mb-2 border-b border-[#C7CDD1]/50 flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#1B2F42] tracking-wide">
+                <div className="col-span-3 pb-2.5 mb-2 border-b border-[#ADB8C2]/50 flex items-center justify-between">
+                  <span className="text-xs font-semibold text-[#123B60] tracking-wide">
                     15 Especialidades Sob Medida em Umuarama · Padrão VL
                   </span>
                   <button
                     type="button"
-                    onClick={() => {
-                      setServicesMenuOpen(false);
-                      onOpenQuoteSection();
-                    }}
-                    className="text-xs font-semibold text-[#0090D6] hover:underline whitespace-nowrap cursor-pointer"
+                    onClick={() => handleLinkClick('/inicio#catalogo-servicos')}
+                    className="text-xs font-semibold text-[#123B60] hover:text-[#45B8E8] hover:underline whitespace-nowrap cursor-pointer"
                   >
-                    Abrir Bot de Triagem →
+                    Ver Catálogo Completo →
                   </button>
                 </div>
 
                 {SERVICES_CATALOG.map((service) => {
                   const isActive = currentRoute === `/servicos/${service.slug}`;
-                  const isAcm = service.slug === 'revestimento-acm';
                   return (
                     <button
                       key={service.slug}
                       type="button"
                       onClick={() => handleLinkClick(`/servicos/${service.slug}`)}
-                      className={`group flex items-baseline justify-between text-left px-3 py-2 rounded-md transition-colors cursor-pointer ${
+                      className={`group flex items-center justify-between text-left px-3 py-2 rounded-xs transition-colors cursor-pointer ${
                         isActive
-                          ? 'bg-[#00AEEF]/10 text-[#0090D6]'
-                          : isAcm
-                          ? 'bg-[#00AEEF]/[0.06] hover:bg-[#00AEEF]/12 text-[#1B2F42]'
-                          : 'hover:bg-[#F2F6FA] text-[#1B2F42]'
+                          ? 'bg-[#45B8E8]/15 text-[#123B60] font-semibold'
+                          : 'hover:bg-[#F5F8FA] text-[#123B60]'
                       }`}
                     >
-                      <span className="text-sm font-medium group-hover:text-[#0090D6] transition-colors truncate">
-                        <span className="font-mono-tech text-xs text-[#2B343B]/60 mr-2">
+                      <span className="text-xs sm:text-sm font-medium group-hover:text-[#123B60] transition-colors truncate">
+                        <span className="font-mono-tech text-[11px] text-[#343D46]/70 tabular-nums mr-1.5">
                           {service.indexNumber}.
                         </span>
                         {service.shortName}
-                      </span>
-                      <span
-                        className={`text-[11px] ml-2 whitespace-nowrap shrink-0 ${
-                          isAcm ? 'text-[#0090D6] font-bold' : 'text-[#2B343B]/60'
-                        }`}
-                      >
-                        {isAcm ? 'Carro-chefe' : 'Simular'}
                       </span>
                     </button>
                   );
@@ -195,14 +156,25 @@ export const Header: React.FC<HeaderProps> = ({
 
           <button
             type="button"
-            onClick={() => handleLinkClick('/test-home')}
-            className="py-2 transition-colors whitespace-nowrap shrink-0 hover:text-[#0090D6] cursor-pointer"
+            onClick={() => {
+              setServicesMenuOpen(false);
+              onOpenQuoteSection();
+            }}
+            className="py-2 transition-colors whitespace-nowrap shrink-0 hover:text-[#123B60] cursor-pointer"
           >
-            Vitrine Dark
+            Orçamento
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleLinkClick('/inicio#sobre-nos')}
+            className="py-2 transition-colors whitespace-nowrap shrink-0 hover:text-[#123B60] cursor-pointer"
+          >
+            Sobre Nós
           </button>
         </nav>
 
-        {/* Zone 3: 1 Primary CTA Button (Vermelho Ação #D81822) + Mobile Hamburger */}
+        {/* Zone 3: 1 Primary CTA Button (Navy #123B60 + Acento #45B8E8) + Mobile Hamburger */}
         <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
@@ -210,7 +182,7 @@ export const Header: React.FC<HeaderProps> = ({
               setMobileMenuOpen(false);
               onOpenQuoteSection();
             }}
-            className="px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#FFFFFF] bg-[#D81822] rounded-sm hover:bg-[#b5121b] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-[0_4px_14px_rgba(216,24,34,0.24)]"
+            className="px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold text-[#FFFFFF] bg-[#123B60] hover:bg-[#343D46] border border-[#45B8E8]/50 rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
           >
             Orçamento Rápido{items.length > 0 ? ` (${items.length})` : ''}
           </button>
@@ -221,7 +193,7 @@ export const Header: React.FC<HeaderProps> = ({
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileMenuOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-md text-[#1B2F42] hover:bg-[#F2F6FA] transition-colors"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-md text-[#123B60] hover:bg-[#F5F8FA] transition-colors"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -233,31 +205,14 @@ export const Header: React.FC<HeaderProps> = ({
         <nav
           id="mobile-navigation-drawer"
           aria-label="Menu Mobile"
-          className="lg:hidden bg-[#FFFFFF] border-t border-[#C7CDD1] max-h-[80vh] overflow-y-auto px-4 pt-3 pb-6 space-y-2 shadow-lg"
+          className="lg:hidden bg-[#FFFFFF] border-t border-[#ADB8C2] max-h-[80vh] overflow-y-auto px-4 pt-3 pb-6 space-y-1.5 shadow-lg"
         >
           <button
             type="button"
             onClick={() => handleLinkClick('/inicio')}
-            className="w-full text-left px-3 py-2.5 rounded-md text-base font-semibold text-[#1B2F42] hover:bg-[#F2F6FA]"
+            className="w-full text-left px-3 py-2.5 rounded-md text-base font-semibold text-[#123B60] hover:bg-[#F5F8FA]"
           >
             Início
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleLinkClick('/servicos/revestimento-acm')}
-            className="w-full flex items-center justify-between text-left px-3 py-2.5 rounded-md text-base font-bold text-[#0090D6] bg-[#00AEEF]/[0.08] hover:bg-[#00AEEF]/15"
-          >
-            <span>Revestimento em ACM</span>
-            <span className="text-[11px] uppercase tracking-wider font-bold">Carro-Chefe</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleLinkClick('/servicos/box-para-banheiro')}
-            className="w-full text-left px-3 py-2.5 rounded-md text-base font-bold text-[#1B2F42] bg-[#F2F6FA] hover:bg-[#E6EEF5]"
-          >
-            Box para Banheiro
           </button>
 
           <div>
@@ -265,16 +220,16 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={() => setMobileServicesExpanded((prev) => !prev)}
               aria-expanded={mobileServicesExpanded}
-              className="w-full flex items-center justify-between px-3 py-2.5 rounded-md text-base font-semibold text-[#1B2F42] hover:bg-[#F2F6FA]"
+              className="w-full flex items-center justify-between px-3 py-2.5 rounded-md text-base font-semibold text-[#123B60] hover:bg-[#F5F8FA]"
             >
-              <span>15 Especialidades Sob Medida</span>
+              <span>Especialidades (15)</span>
               <ChevronDown
-                className={`w-5 h-5 transition-transform ${mobileServicesExpanded ? 'rotate-180 text-[#00AEEF]' : ''}`}
+                className={`w-5 h-5 transition-transform ${mobileServicesExpanded ? 'rotate-180 text-[#45B8E8]' : ''}`}
               />
             </button>
 
             {mobileServicesExpanded && (
-              <div className="mt-1 pl-3 border-l border-[#C7CDD1] space-y-1">
+              <div className="mt-1 pl-3 border-l border-[#ADB8C2] space-y-1">
                 {SERVICES_CATALOG.map((service) => (
                   <button
                     key={service.slug}
@@ -282,11 +237,11 @@ export const Header: React.FC<HeaderProps> = ({
                     onClick={() => handleLinkClick(`/servicos/${service.slug}`)}
                     className={`w-full text-left px-3 py-2 rounded-md text-sm font-medium ${
                       currentRoute === `/servicos/${service.slug}`
-                        ? 'text-[#0090D6] bg-[#00AEEF]/10 font-semibold'
-                        : 'text-[#2B343B] hover:bg-[#F2F6FA]'
+                        ? 'text-[#123B60] bg-[#45B8E8]/15 font-semibold'
+                        : 'text-[#343D46] hover:bg-[#F5F8FA]'
                     }`}
                   >
-                    <span className="font-mono-tech text-xs text-[#2B343B]/60 mr-2">
+                    <span className="font-mono-tech text-xs text-[#343D46]/70 tabular-nums mr-2">
                       {service.indexNumber}.
                     </span>
                     {service.shortName}
@@ -298,18 +253,21 @@ export const Header: React.FC<HeaderProps> = ({
 
           <button
             type="button"
-            onClick={() => handleLinkClick('/test-home')}
-            className="w-full text-left px-3 py-2.5 rounded-md text-base font-semibold text-[#1B2F42] hover:bg-[#F2F6FA]"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onOpenQuoteSection();
+            }}
+            className="w-full text-left px-3 py-2.5 rounded-md text-base font-semibold text-[#123B60] hover:bg-[#F5F8FA]"
           >
-            Vitrine Editorial Dark (/test-home)
+            Orçamento
           </button>
 
           <button
             type="button"
-            onClick={() => handleLinkClick('/#contato')}
-            className="w-full text-left px-3 py-2.5 rounded-md text-base font-semibold text-[#1B2F42] hover:bg-[#F2F6FA]"
+            onClick={() => handleLinkClick('/inicio#sobre-nos')}
+            className="w-full text-left px-3 py-2.5 rounded-md text-base font-semibold text-[#123B60] hover:bg-[#F5F8FA]"
           >
-            Contato
+            Sobre Nós
           </button>
         </nav>
       )}

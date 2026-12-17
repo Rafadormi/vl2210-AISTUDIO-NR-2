@@ -145,7 +145,7 @@ const AppRouter: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#111111]">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#123B60]">
       <Header
         currentRoute={currentRoute}
         onNavigate={handleNavigate}

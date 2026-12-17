@@ -47,3 +47,6 @@ export const COMPANY_INFO = {
   catalogCsvPath: '/assets/aistudio/Cat_logo_Completo_de_Servi_os_e_Produtos_de_Vidro_e_Alum_nio_-_Table_1_6e5e088f.csv',
   illustrativeDisclaimer: 'Projetos personalizados sob medida com avaliação técnica em Umuarama.',
 };
+
+export const TECHNICAL_DIRECTIVE_VL =
+  'Medidas, ferragens e materiais são definidos na avaliação técnica. Todo pedido só é efetivado após medição in loco. Instalações em conformidade com as normas ABNT NBR 7199 e NBR 14207. A Vidraçaria Liderança atua exclusivamente na venda e instalação sob medida, não se responsabilizando por projetos estruturais ou de engenharia, que devem contar com responsável técnico (ART/RRT) próprio. Imagens meramente ilustrativas.';
