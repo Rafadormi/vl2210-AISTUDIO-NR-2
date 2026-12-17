@@ -207,13 +207,13 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
           className="text-center mb-12 max-w-2xl mx-auto"
         >
-          <span className="text-xs font-bold uppercase tracking-widest text-[#D71920] block mb-2">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#0090D6] block mb-2">
             Simulador de Projeto Sob Medida
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#111111] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1B2F42] tracking-tight">
             Orçador Inteligente
           </h2>
-          <p className="mt-3 text-base text-neutral-600 leading-relaxed">
+          <p className="mt-3 text-base text-[#2B343B] leading-relaxed">
             Monte seu projeto adicionando as peças abaixo. Nossa equipe em Umuarama trabalha com rigoroso padrão de segurança e qualidade para cuidar de cada detalhe.
           </p>
         </motion.div>
@@ -226,11 +226,11 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.55, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full lg:w-1/2 bg-white p-6 sm:p-8 border border-neutral-200 shadow-xs rounded-sm flex flex-col justify-between"
+            className="w-full lg:w-1/2 bg-white p-6 sm:p-8 border border-[#C7CDD1]/70 shadow-xs rounded-sm flex flex-col justify-between"
           >
             <div>
-              <h3 className="text-xl font-bold text-[#111111] mb-6 flex items-center gap-2">
-                <Plus className="w-5 h-5 text-[#D71920]" />
+              <h3 className="text-xl font-bold text-[#1B2F42] mb-6 flex items-center gap-2">
+                <Plus className="w-5 h-5 text-[#00AEEF]" />
                 <span>Adicionar Peça ao Projeto</span>
               </h3>
 
@@ -239,7 +239,7 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                 <div>
                   <label
                     htmlFor="quote-service-slug"
-                    className="block text-sm font-semibold text-neutral-800 mb-1.5"
+                    className="block text-sm font-semibold text-[#1B2F42] mb-1.5"
                   >
                     Selecione a Estrutura
                   </label>
@@ -247,7 +247,7 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                     id="quote-service-slug"
                     value={formState.serviceSlug}
                     onChange={(e) => handleCategoryChange(e.target.value as ServiceSlug)}
-                    className="w-full border border-neutral-300 rounded-sm p-3 text-sm text-[#111111] font-medium focus:outline-none focus:border-[#D71920] bg-white"
+                    className="w-full border border-[#C7CDD1] rounded-sm p-3 text-sm text-[#1B2F42] font-medium focus:outline-none focus:border-[#0090D6] bg-white"
                   >
                     {SERVICES_CATALOG.map((svc) => (
                       <option key={svc.slug} value={svc.slug}>
@@ -272,7 +272,7 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                       onChange={(e) =>
                         setFormState((p) => ({ ...p, model: e.target.value }))
                       }
-                      className="w-full border border-neutral-300 rounded-sm p-3 text-sm text-[#111111] focus:outline-none focus:border-[#D71920] bg-white"
+                      className="w-full border border-[#C7CDD1] rounded-sm p-3 text-sm text-[#1B2F42] focus:outline-none focus:border-[#0090D6] bg-white"
                     >
                       {activeCatalogService.models.map((m) => (
                         <option key={m} value={m}>
@@ -285,7 +285,7 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                   <div>
                     <label
                       htmlFor="quote-color"
-                      className="block text-sm font-semibold text-neutral-800 mb-1.5"
+                      className="block text-sm font-semibold text-[#1B2F42] mb-1.5"
                     >
                       Tonalidade / Cor
                     </label>
@@ -295,7 +295,7 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                       onChange={(e) =>
                         setFormState((p) => ({ ...p, glassColor: e.target.value }))
                       }
-                      className="w-full border border-neutral-300 rounded-sm p-3 text-sm text-[#111111] focus:outline-none focus:border-[#D71920] bg-white"
+                      className="w-full border border-[#C7CDD1] rounded-sm p-3 text-sm text-[#1B2F42] focus:outline-none focus:border-[#0090D6] bg-white"
                     >
                       {activeCatalogService.glassColors.map((gc) => (
                         <option key={gc} value={gc}>
@@ -342,7 +342,7 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                         onChange={(e) =>
                           setFormState((p) => ({ ...p, widthMeters: e.target.value }))
                         }
-                        className="w-full border border-neutral-300 rounded-sm p-3 pl-10 text-sm font-mono-tech text-[#111111] focus:outline-none focus:border-[#D71920]"
+                        className="w-full border border-[#C7CDD1] rounded-sm p-3 pl-10 text-sm font-mono-tech text-[#1B2F42] focus:outline-none focus:border-[#0090D6]"
                       />
                       <Ruler className="absolute left-3 top-3.5 text-neutral-400" size={18} />
                     </div>
@@ -351,7 +351,7 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                   <div>
                     <label
                       htmlFor="quote-height"
-                      className="block text-sm font-semibold text-neutral-800 mb-1.5"
+                      className="block text-sm font-semibold text-[#1B2F42] mb-1.5"
                     >
                       Altura (metros)
                     </label>
@@ -366,7 +366,7 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                         onChange={(e) =>
                           setFormState((p) => ({ ...p, heightMeters: e.target.value }))
                         }
-                        className="w-full border border-neutral-300 rounded-sm p-3 pl-10 text-sm font-mono-tech text-[#111111] focus:outline-none focus:border-[#D71920]"
+                        className="w-full border border-[#C7CDD1] rounded-sm p-3 pl-10 text-sm font-mono-tech text-[#1B2F42] focus:outline-none focus:border-[#0090D6]"
                       />
                       <Ruler className="absolute left-3 top-3.5 text-neutral-400" size={18} />
                     </div>
@@ -378,7 +378,7 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                   <div>
                     <label
                       htmlFor="quote-qty"
-                      className="block text-sm font-semibold text-neutral-800 mb-1.5"
+                      className="block text-sm font-semibold text-[#1B2F42] mb-1.5"
                     >
                       Quantidade
                     </label>
@@ -394,14 +394,14 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                           quantity: Math.max(1, parseInt(e.target.value, 10) || 1),
                         }))
                       }
-                      className="w-full border border-neutral-300 rounded-sm p-3 text-sm font-mono-tech text-[#111111] focus:outline-none focus:border-[#D71920]"
+                      className="w-full border border-[#C7CDD1] rounded-sm p-3 text-sm font-mono-tech text-[#1B2F42] focus:outline-none focus:border-[#0090D6]"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="quote-finish"
-                      className="block text-sm font-semibold text-neutral-800 mb-1.5"
+                      className="block text-sm font-semibold text-[#1B2F42] mb-1.5"
                     >
                       Cor do Perfil / Ferragem
                     </label>
@@ -411,7 +411,7 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                       onChange={(e) =>
                         setFormState((p) => ({ ...p, finishLine: e.target.value }))
                       }
-                      className="w-full border border-neutral-300 rounded-sm p-3 text-sm text-[#111111] focus:outline-none focus:border-[#D71920] bg-white"
+                      className="w-full border border-[#C7CDD1] rounded-sm p-3 text-sm text-[#1B2F42] focus:outline-none focus:border-[#0090D6] bg-white"
                     >
                       {activeCatalogService.finishLines.map((fl) => (
                         <option key={fl} value={fl}>
@@ -423,7 +423,7 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                 </div>
 
                 {errorMsg && (
-                  <p className="text-[#D71920] text-sm font-semibold">{errorMsg}</p>
+                  <p className="text-[#D81822] text-sm font-semibold">{errorMsg}</p>
                 )}
 
                 <AnimatePresence>
@@ -443,7 +443,7 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                   whileHover={{ scale: 1.01 }}
                   whileTap={{ scale: 0.99 }}
                   type="submit"
-                  className="w-full bg-[#111111] hover:bg-neutral-800 text-white font-bold py-4 rounded-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full bg-[#1B2F42] hover:bg-[#2B343B] text-white font-bold py-4 rounded-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Plus size={20} />
                   <span>Incluir no Orçamento</span>
@@ -460,12 +460,12 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
             transition={{ duration: 0.55, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             className="w-full lg:w-1/2 flex flex-col"
           >
-            <div className="bg-[#111111] text-white p-6 rounded-t-sm border-b border-neutral-800 flex justify-between items-center">
+            <div className="bg-[#1B2F42] text-white p-6 rounded-t-sm border-b border-white/10 flex justify-between items-center">
               <h3 className="text-xl font-bold flex items-center gap-2">
-                <CheckCircle2 className="text-[#D71920]" size={22} />
+                <CheckCircle2 className="text-[#00AEEF]" size={22} />
                 <span>Resumo do Projeto</span>
               </h3>
-              <span className="font-mono-tech text-xs font-bold text-neutral-300">
+              <span className="font-mono-tech text-xs font-bold text-[#C7CDD1]">
                 {items.length} {items.length === 1 ? 'Item' : 'Itens'}
               </span>
             </div>
@@ -486,10 +486,10 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                       <div className="flex items-start gap-3">
                         <CheckCircle2 className="w-6 h-6 text-emerald-700 shrink-0 mt-0.5" />
                         <div className="space-y-1">
-                          <h4 className="text-base font-bold text-[#111111]">
+                          <h4 className="text-base font-bold text-[#1B2F42]">
                             Sua solicitação já foi encaminhada e será analisada!
                           </h4>
-                          <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
+                          <p className="text-xs sm:text-sm text-[#2B343B] leading-relaxed">
                             Muito obrigado pelo seu contato e pela confiança na <strong>Vidraçaria Liderança</strong>. Nossa equipe em Umuarama já registrou seu pedido para análise e atendimento.
                           </p>
                         </div>
@@ -500,7 +500,7 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                           <span className="block text-[11px] text-neutral-500">
                             Número de Protocolo Gerado:
                           </span>
-                          <span className="font-mono-tech text-lg font-extrabold text-[#111111]">
+                          <span className="font-mono-tech text-lg font-extrabold text-[#1B2F42]">
                             #{lastProtocol.protocolNumber}
                           </span>
                           <span className="block text-[11px] text-neutral-500 mt-0.5">
@@ -511,7 +511,7 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                         <button
                           type="button"
                           onClick={handleCopyProtocolDetails}
-                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm bg-[#F2F4F5] hover:bg-neutral-200 text-xs font-semibold text-[#111111] transition-colors shrink-0 cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm bg-[#F2F4F5] hover:bg-[#C7CDD1]/40 text-xs font-semibold text-[#1B2F42] transition-colors shrink-0 cursor-pointer"
                         >
                           {copiedProtocol ? (
                             <>
@@ -532,7 +532,7 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                           href={lastProtocol.whatsappUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-sm bg-[#D71920] hover:bg-[#b51319] text-white font-bold text-sm transition-colors text-center shadow-md"
+                          className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-sm bg-[#D81822] hover:bg-[#b5121b] text-white font-bold text-sm transition-colors text-center shadow-md"
                         >
                           <Send className="w-4 h-4" />
                           <span>Enviar no WhatsApp com Protocolo #{lastProtocol.protocolNumber}</span>
@@ -540,7 +540,7 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                         <button
                           type="button"
                           onClick={dismissProtocolConfirmation}
-                          className="w-full py-1.5 text-xs text-neutral-500 hover:text-[#111111] transition-colors cursor-pointer"
+                          className="w-full py-1.5 text-xs text-neutral-500 hover:text-[#1B2F42] transition-colors cursor-pointer"
                         >
                           Montar novo orçamento
                         </button>
@@ -552,7 +552,7 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                 {items.length === 0 && !lastProtocol ? (
                   <div className="h-full flex flex-col items-center justify-center text-neutral-400 py-14 text-center">
                     <Layout size={48} className="mb-4 opacity-50" strokeWidth={1.2} />
-                    <p className="font-semibold text-neutral-600">
+                    <p className="font-semibold text-[#2B343B]">
                       Seu projeto ainda está vazio.
                     </p>
                     <p className="text-sm mt-1 max-w-xs">
@@ -571,16 +571,16 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, x: -20 }}
                           transition={{ duration: 0.28 }}
-                          className="border border-neutral-200 bg-[#F9F9F9] p-4 rounded-sm flex justify-between items-center hover:border-neutral-300 transition-colors"
+                          className="border border-[#C7CDD1]/70 bg-[#F9F9F9] p-4 rounded-sm flex justify-between items-center hover:border-[#00AEEF]/60 transition-colors"
                         >
                           <div>
-                            <div className="font-bold text-[#111111] text-sm sm:text-base">
-                              <span className="text-[#D71920] mr-2 font-mono-tech">
+                            <div className="font-bold text-[#1B2F42] text-sm sm:text-base">
+                              <span className="text-[#0090D6] mr-2 font-mono-tech">
                                 #{idx + 1}
                               </span>
                               {item.serviceName}
                             </div>
-                            <div className="text-xs sm:text-sm text-neutral-600 mt-0.5">
+                            <div className="text-xs sm:text-sm text-[#2B343B] mt-0.5">
                               {item.model} · {item.glassColor} · {item.finishLine}
                             </div>
                             <div className="text-xs font-mono-tech text-neutral-500 mt-1">
@@ -592,7 +592,7 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                           <button
                             type="button"
                             onClick={() => removeItem(item.id)}
-                            className="text-neutral-400 hover:text-[#D71920] p-2 transition-colors cursor-pointer"
+                            className="text-neutral-400 hover:text-[#D81822] p-2 transition-colors cursor-pointer"
                             title="Remover Item"
                             aria-label={`Remover ${item.serviceName}`}
                           >
@@ -606,7 +606,7 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
               </div>
 
               {/* Rodapé do Carrinho com Nome Opcional e Botão Único WhatsApp */}
-              <div className="p-6 bg-neutral-50 border-t border-neutral-200 rounded-b-sm space-y-4">
+              <div className="p-6 bg-neutral-50 border-t border-[#C7CDD1]/70 rounded-b-sm space-y-4">
                 {items.length > 0 && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <input
@@ -614,14 +614,14 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                       placeholder="Seu nome (opcional)"
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
-                      className="w-full h-10 px-3 rounded-sm bg-white border border-neutral-300 text-xs sm:text-sm text-[#111111] focus:outline-none focus:border-[#D71920]"
+                      className="w-full h-10 px-3 rounded-sm bg-white border border-[#C7CDD1] text-xs sm:text-sm text-[#1B2F42] focus:outline-none focus:border-[#0090D6]"
                     />
                     <input
                       type="text"
                       placeholder="Bairro / Condomínio em Umuarama"
                       value={customerNeighborhood}
                       onChange={(e) => setCustomerNeighborhood(e.target.value)}
-                      className="w-full h-10 px-3 rounded-sm bg-white border border-neutral-300 text-xs sm:text-sm text-[#111111] focus:outline-none focus:border-[#D71920]"
+                      className="w-full h-10 px-3 rounded-sm bg-white border border-[#C7CDD1] text-xs sm:text-sm text-[#1B2F42] focus:outline-none focus:border-[#0090D6]"
                     />
                   </div>
                 )}
@@ -634,8 +634,8 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                   disabled={items.length === 0 || isSubmitting}
                   className={`w-full py-4 rounded-sm font-bold text-base sm:text-lg flex items-center justify-center gap-2 transition-all ${
                     items.length > 0
-                      ? 'bg-[#D71920] hover:bg-red-700 text-white shadow-md cursor-pointer'
-                      : 'bg-neutral-300 text-neutral-500 cursor-not-allowed'
+                      ? 'bg-[#D81822] hover:bg-[#b5121b] text-white shadow-md cursor-pointer'
+                      : 'bg-[#C7CDD1] text-neutral-500 cursor-not-allowed'
                   }`}
                 >
                   <Send size={20} />
@@ -648,7 +648,7 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                     <button
                       type="button"
                       onClick={clearCart}
-                      className="text-neutral-500 hover:text-[#D71920] underline cursor-pointer"
+                      className="text-neutral-500 hover:text-[#D81822] underline cursor-pointer"
                     >
                       Limpar tudo
                     </button>

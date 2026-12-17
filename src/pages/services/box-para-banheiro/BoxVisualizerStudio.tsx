@@ -36,7 +36,7 @@ export const GLASS_COLORS: {
     name: 'Incolor 8mm Temperado',
     desc: 'Máxima amplitude e luminosidade natural (mais vendido)',
     fill: 'rgba(216, 243, 250, 0.28)',
-    stroke: '#0096B4',
+    stroke: '#0090D6',
     swatch: 'linear-gradient(135deg, #FFFFFF 0%, #D8F3FA 100%)',
   },
   {
@@ -80,7 +80,7 @@ export const HARDWARE_COLORS: {
   {
     id: 'preto',
     name: 'Preto Fosco (Epóxi)',
-    hex: '#181C21',
+    hex: '#1B2F42',
     borderHex: '#0F172A',
   },
   {
@@ -145,9 +145,9 @@ export const HardwareSystemsCarousel: React.FC = () => {
         <svg viewBox="0 0 220 90" className="w-28 h-12 shrink-0">
           <rect x="10" y="38" width="200" height="10" rx="5" fill="#CBD5E1" />
           <circle cx="75" cy="36" r="20" fill="#E2E8F0" stroke="#475569" strokeWidth="3" />
-          <circle cx="75" cy="36" r="6" fill="#00B4D8" />
+          <circle cx="75" cy="36" r="6" fill="#00AEEF" />
           <circle cx="145" cy="36" r="20" fill="#E2E8F0" stroke="#475569" strokeWidth="3" />
-          <circle cx="145" cy="36" r="6" fill="#00B4D8" />
+          <circle cx="145" cy="36" r="6" fill="#00AEEF" />
         </svg>
       );
     }
@@ -155,24 +155,24 @@ export const HardwareSystemsCarousel: React.FC = () => {
       return (
         <svg viewBox="0 0 220 90" className="w-28 h-12 shrink-0">
           <rect x="10" y="20" width="200" height="36" rx="4" fill="#334155" stroke="#94A3B8" strokeWidth="2" />
-          <circle cx="70" cy="38" r="11" fill="#00B4D8" stroke="#FFFFFF" strokeWidth="2" />
-          <circle cx="96" cy="38" r="11" fill="#00B4D8" stroke="#FFFFFF" strokeWidth="2" />
-          <line x1="15" y1="56" x2="205" y2="56" stroke="#4CD6FB" strokeWidth="2" strokeDasharray="4 3" />
+          <circle cx="70" cy="38" r="11" fill="#00AEEF" stroke="#FFFFFF" strokeWidth="2" />
+          <circle cx="96" cy="38" r="11" fill="#00AEEF" stroke="#FFFFFF" strokeWidth="2" />
+          <line x1="15" y1="56" x2="205" y2="56" stroke="#7ED6F7" strokeWidth="2" strokeDasharray="4 3" />
         </svg>
       );
     }
     return (
       <svg viewBox="0 0 220 90" className="w-28 h-12 shrink-0">
-        <rect x="10" y="28" width="200" height="8" fill="#181C21" />
-        <circle cx="110" cy="24" r="18" fill="#181C21" stroke="#4CD6FB" strokeWidth="2.5" />
-        <rect x="104" y="18" width="12" height="58" rx="4" fill="#181C21" stroke="#94A3B8" strokeWidth="1.5" />
+        <rect x="10" y="28" width="200" height="8" fill="#1B2F42" />
+        <circle cx="110" cy="24" r="18" fill="#1B2F42" stroke="#7ED6F7" strokeWidth="2.5" />
+        <rect x="104" y="18" width="12" height="58" rx="4" fill="#1B2F42" stroke="#94A3B8" strokeWidth="1.5" />
       </svg>
     );
   };
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="relative rounded-2xl overflow-hidden shadow-lg bg-[#091D2E] aspect-[4/3] group">
+      <div className="relative rounded-2xl overflow-hidden shadow-lg bg-[#1B2F42] aspect-[4/3] group">
         <img
           src={current.imageUrl}
           alt={current.title}
@@ -181,9 +181,9 @@ export const HardwareSystemsCarousel: React.FC = () => {
         />
 
         {/* Scrim Gradiente Medido para Leitura Perfeita */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#091D2E]/95 via-[#091D2E]/40 to-transparent flex flex-col justify-between p-5">
+        <div className="absolute inset-0 bg-gradient-to-t from-[#1B2F42]/95 via-[#1B2F42]/40 to-transparent flex flex-col justify-between p-5">
           <div className="flex items-center justify-between gap-2">
-            <span className="px-3 py-1 rounded-md bg-[#091D2E]/85 backdrop-blur-md text-[#4CD6FB] text-[11px] font-bold uppercase tracking-wider border border-white/15">
+            <span className="px-3 py-1 rounded-md bg-[#1B2F42]/85 backdrop-blur-md text-[#7ED6F7] text-[11px] font-bold uppercase tracking-wider border border-white/15">
               {current.badge}
             </span>
 
@@ -194,7 +194,7 @@ export const HardwareSystemsCarousel: React.FC = () => {
                   setActiveSlide((prev) => (prev - 1 + slides.length) % slides.length)
                 }
                 aria-label="Sistema anterior"
-                className="w-8 h-8 rounded-lg bg-[#091D2E]/80 hover:bg-[#00B4D8] text-white flex items-center justify-center border border-white/20 transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-lg bg-[#1B2F42]/80 hover:bg-[#00AEEF] text-white flex items-center justify-center border border-white/20 transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -202,7 +202,7 @@ export const HardwareSystemsCarousel: React.FC = () => {
                 type="button"
                 onClick={() => setActiveSlide((prev) => (prev + 1) % slides.length)}
                 aria-label="Próximo sistema"
-                className="w-8 h-8 rounded-lg bg-[#091D2E]/80 hover:bg-[#00B4D8] text-white flex items-center justify-center border border-white/20 transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-lg bg-[#1B2F42]/80 hover:bg-[#00AEEF] text-white flex items-center justify-center border border-white/20 transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -217,7 +217,7 @@ export const HardwareSystemsCarousel: React.FC = () => {
                 </h3>
                 <p className="text-xs text-[#D1E4FC] mt-0.5">{current.subtitle}</p>
               </div>
-              <div className="hidden sm:block bg-[#091D2E]/80 p-1.5 rounded-lg border border-white/15">
+              <div className="hidden sm:block bg-[#1B2F42]/80 p-1.5 rounded-lg border border-white/15">
                 {renderHardwareDiagramOverlay(current.id)}
               </div>
             </div>
@@ -239,14 +239,14 @@ export const HardwareSystemsCarousel: React.FC = () => {
               onClick={() => setActiveSlide(idx)}
               className={`p-2.5 rounded-xl text-left border transition-all cursor-pointer ${
                 isActive
-                  ? 'bg-[#FFFFFF] border-[#00B4D8] shadow-xs'
-                  : 'bg-[#FFFFFF]/60 border-[#BCC9CE]/50 hover:bg-[#FFFFFF]'
+                  ? 'bg-[#FFFFFF] border-[#00AEEF] shadow-xs'
+                  : 'bg-[#FFFFFF]/60 border-[#C7CDD1]/50 hover:bg-[#FFFFFF]'
               }`}
             >
-              <div className="text-[10px] font-bold uppercase tracking-wider text-[#00677D]">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-[#0090D6]">
                 0{idx + 1}. Sistema
               </div>
-              <div className="text-xs font-bold text-[#181C21] truncate mt-0.5">
+              <div className="text-xs font-bold text-[#1B2F42] truncate mt-0.5">
                 {idx === 0
                   ? 'Roldana Inox'
                   : idx === 1
@@ -273,7 +273,7 @@ export const FluidSafetyAnatomy: React.FC = () => {
   return (
     <div className="mt-2 pt-5 border-t border-[#EBEFF5] space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-bold uppercase tracking-wider text-[#3D494D]">
+        <span className="text-xs font-bold uppercase tracking-wider text-[#2B343B]">
           Raio-X de Engenharia do Box (Clique para inspecionar):
         </span>
         <div className="flex flex-wrap gap-1.5 bg-[#F1F4FB] p-1 rounded-xl">
@@ -292,8 +292,8 @@ export const FluidSafetyAnatomy: React.FC = () => {
                 }
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                   active
-                    ? 'bg-[#091D2E] text-white shadow-2xs'
-                    : 'text-[#3D494D] hover:text-[#181C21]'
+                    ? 'bg-[#1B2F42] text-white shadow-2xs'
+                    : 'text-[#2B343B] hover:text-[#1B2F42]'
                 }`}
               >
                 {tab.label}
@@ -304,8 +304,8 @@ export const FluidSafetyAnatomy: React.FC = () => {
       </div>
 
       {/* Painel Visual Fluido com Diagrama Técnico SVG */}
-      <div className="bg-[#F8F9FF] rounded-xl p-4 sm:p-5 border border-[#BCC9CE]/60 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-        <div className="sm:col-span-5 bg-[#091D2E] rounded-lg p-3 flex items-center justify-center h-32">
+      <div className="bg-[#F8F9FF] rounded-xl p-4 sm:p-5 border border-[#C7CDD1]/60 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+        <div className="sm:col-span-5 bg-[#1B2F42] rounded-lg p-3 flex items-center justify-center h-32">
           {activeLayer === 'tempera' && (
             <svg viewBox="0 0 260 110" className="w-full h-full">
               {/* Comparativo Vidro Comum vs Temperado NBR 14207 */}
@@ -351,7 +351,7 @@ export const FluidSafetyAnatomy: React.FC = () => {
                   height="84"
                   rx="6"
                   fill="#0F293A"
-                  stroke="#00B4D8"
+                  stroke="#00AEEF"
                   strokeWidth="2"
                 />
                 {[22, 42, 62, 82].map((cx) =>
@@ -361,9 +361,9 @@ export const FluidSafetyAnatomy: React.FC = () => {
                       cx={cx}
                       cy={cy}
                       r="5.5"
-                      fill="#4CD6FB"
+                      fill="#7ED6F7"
                       fillOpacity="0.35"
-                      stroke="#4CD6FB"
+                      stroke="#7ED6F7"
                       strokeWidth="1.2"
                     />
                   ))
@@ -372,7 +372,7 @@ export const FluidSafetyAnatomy: React.FC = () => {
                   x="57"
                   y="78"
                   textAnchor="middle"
-                  fill="#4CD6FB"
+                  fill="#7ED6F7"
                   fontSize="9"
                   fontWeight="bold"
                 >
@@ -393,7 +393,7 @@ export const FluidSafetyAnatomy: React.FC = () => {
                 rx="3"
                 fill="#38BDF8"
                 fillOpacity="0.35"
-                stroke="#4CD6FB"
+                stroke="#7ED6F7"
                 strokeWidth="2"
               />
               <text x="115" y="35" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontWeight="bold">
@@ -405,9 +405,9 @@ export const FluidSafetyAnatomy: React.FC = () => {
                 width="140"
                 height="12"
                 rx="2"
-                fill="#00B4D8"
+                fill="#00AEEF"
               />
-              <text x="115" y="57" textAnchor="middle" fill="#091D2E" fontSize="8" fontWeight="bold">
+              <text x="115" y="57" textAnchor="middle" fill="#1B2F42" fontSize="8" fontWeight="bold">
                 PELÍCULA DE RETENÇÃO CLASSE A
               </text>
               <text x="130" y="84" textAnchor="middle" fill="#B3EBFF" fontSize="10">
@@ -420,7 +420,7 @@ export const FluidSafetyAnatomy: React.FC = () => {
             <svg viewBox="0 0 260 110" className="w-full h-full">
               {/* Corte Parede/Piso + Perfil U + Cordão de Silicone Cura Neutra */}
               <rect x="20" y="72" width="220" height="22" fill="#334155" />
-              <rect x="95" y="12" width="16" height="60" fill="#4CD6FB" fillOpacity="0.45" stroke="#4CD6FB" strokeWidth="1.5" />
+              <rect x="95" y="12" width="16" height="60" fill="#7ED6F7" fillOpacity="0.45" stroke="#7ED6F7" strokeWidth="1.5" />
               <rect x="87" y="54" width="32" height="18" fill="none" stroke="#CBD5E1" strokeWidth="3" />
               <circle cx="84" cy="69" r="6" fill="#10B981" />
               <circle cx="122" cy="69" r="6" fill="#10B981" />
@@ -437,13 +437,13 @@ export const FluidSafetyAnatomy: React.FC = () => {
         <div className="sm:col-span-7 space-y-1.5">
           {activeLayer === 'tempera' && (
             <>
-              <div className="text-xs font-bold text-[#00677D] uppercase tracking-wider">
+              <div className="text-xs font-bold text-[#0090D6] uppercase tracking-wider">
                 Espessuras Reais 8mm e 10mm · Forno 650°C
               </div>
-              <h4 className="text-base font-bold text-[#181C21]">
+              <h4 className="text-base font-bold text-[#1B2F42]">
                 Fragmentação Arredondada Anti-Corte (NBR 14207)
               </h4>
-              <p className="text-xs sm:text-[13px] text-[#3D494D] leading-relaxed">
+              <p className="text-xs sm:text-[13px] text-[#2B343B] leading-relaxed">
                 Enquanto o vidro comum quebra em pontas afiadas, o vidro temperado da
                 Liderança suporta choques térmicos do banho quente e, em caso extremo,
                 fragmenta-se em pequenos grãos sem arestas cortantes.
@@ -453,13 +453,13 @@ export const FluidSafetyAnatomy: React.FC = () => {
 
           {activeLayer === 'pelicula' && (
             <>
-              <div className="text-xs font-bold text-[#00677D] uppercase tracking-wider">
+              <div className="text-xs font-bold text-[#0090D6] uppercase tracking-wider">
                 Proteção Extra para Crianças e Idosos
               </div>
-              <h4 className="text-base font-bold text-[#181C21]">
+              <h4 className="text-base font-bold text-[#1B2F42]">
                 Película de Segurança Retentora de Fragmentos
               </h4>
-              <p className="text-xs sm:text-[13px] text-[#3D494D] leading-relaxed">
+              <p className="text-xs sm:text-[13px] text-[#2B343B] leading-relaxed">
                 Aplicada de forma invisível sobre o vidro temperado, funciona como o
                 para-brisa de um automóvel: se houver quebra acidental, os grãos ficam
                 presos na película sem cair no piso do box.
@@ -469,13 +469,13 @@ export const FluidSafetyAnatomy: React.FC = () => {
 
           {activeLayer === 'vedacao' && (
             <>
-              <div className="text-xs font-bold text-[#00677D] uppercase tracking-wider">
+              <div className="text-xs font-bold text-[#0090D6] uppercase tracking-wider">
                 Acabamento Limpo que Não Amarela
               </div>
-              <h4 className="text-base font-bold text-[#181C21]">
+              <h4 className="text-base font-bold text-[#1B2F42]">
                 Silicone Estrutural de Cura Neutra com Fungicida
               </h4>
-              <p className="text-xs sm:text-[13px] text-[#3D494D] leading-relaxed">
+              <p className="text-xs sm:text-[13px] text-[#2B343B] leading-relaxed">
                 Não utilizamos silicone acético barato (que tem cheiro de vinagre, solta do
                 alumínio e cria mofo preto). Aplicamos exclusivamente selante de cura
                 neutra de alta aderência no porcelanato e no mármore.
@@ -1010,9 +1010,9 @@ export const BoxKinematicSimulator: React.FC<BoxKinematicSimulatorProps> = ({
           width="165"
           height="135"
           rx="10"
-          fill="#091D2E"
+          fill="#1B2F42"
           fillOpacity="0.92"
-          stroke="#4CD6FB"
+          stroke="#7ED6F7"
           strokeOpacity="0.4"
           strokeWidth="1.5"
         />
@@ -1020,7 +1020,7 @@ export const BoxKinematicSimulator: React.FC<BoxKinematicSimulatorProps> = ({
           x="82"
           y="18"
           textAnchor="middle"
-          fill="#4CD6FB"
+          fill="#7ED6F7"
           fontSize="9"
           fontWeight="bold"
         >
@@ -1045,7 +1045,7 @@ export const BoxKinematicSimulator: React.FC<BoxKinematicSimulatorProps> = ({
               y1="80"
               x2={100 - t * 35}
               y2="80"
-              stroke="#4CD6FB"
+              stroke="#7ED6F7"
               strokeWidth="4"
             />
             <line
@@ -1053,7 +1053,7 @@ export const BoxKinematicSimulator: React.FC<BoxKinematicSimulatorProps> = ({
               y1={45 - t * 35}
               x2="95"
               y2={85 - t * 35}
-              stroke="#4CD6FB"
+              stroke="#7ED6F7"
               strokeWidth="4"
             />
             <text x="50" y="52" textAnchor="middle" fill="#FFFFFF" fontSize="9">
@@ -1074,7 +1074,7 @@ export const BoxKinematicSimulator: React.FC<BoxKinematicSimulatorProps> = ({
             <polyline
               points={`4,72 ${30 - t * 18},${72 - t * 28} ${60 - t * 36},72`}
               fill="none"
-              stroke="#4CD6FB"
+              stroke="#7ED6F7"
               strokeWidth="4"
             />
             <text x="60" y="40" textAnchor="middle" fill="#FFFFFF" fontSize="9">
@@ -1094,7 +1094,7 @@ export const BoxKinematicSimulator: React.FC<BoxKinematicSimulatorProps> = ({
             <path
               d="M 0 85 Q 95 85 100 0"
               fill="none"
-              stroke="#4CD6FB"
+              stroke="#7ED6F7"
               strokeWidth="3.5"
               strokeDasharray="6 3"
             />
@@ -1112,7 +1112,7 @@ export const BoxKinematicSimulator: React.FC<BoxKinematicSimulatorProps> = ({
               stroke="#94A3B8"
               strokeWidth="5"
             />
-            <line x1="0" y1="72" x2="68" y2="72" stroke="#4CD6FB" strokeWidth="4" />
+            <line x1="0" y1="72" x2="68" y2="72" stroke="#7ED6F7" strokeWidth="4" />
             <text x="92" y="74" textAnchor="middle" fill="#6EE7B7" fontSize="8">
               Livre →
             </text>
@@ -1135,7 +1135,7 @@ export const BoxKinematicSimulator: React.FC<BoxKinematicSimulatorProps> = ({
               y1="66"
               x2={118 - t * 48}
               y2="66"
-              stroke="#4CD6FB"
+              stroke="#7ED6F7"
               strokeWidth="4"
             />
             <text x="60" y="40" textAnchor="middle" fill="#FFFFFF" fontSize="9">
@@ -1330,35 +1330,35 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
   return (
     <section
       id="bot-triagem-box"
-      className="w-full bg-[#FFFFFF] py-16 lg:py-24 border-t border-[#BCC9CE]/50"
+      className="w-full bg-[#FFFFFF] py-16 lg:py-24 border-t border-[#C7CDD1]/50"
     >
       <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-8">
         {/* Cabeçalho do Bot de Triagem */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-[0.08em] text-[#00677D]">
+            <span className="text-xs font-bold uppercase tracking-[0.08em] text-[#0090D6]">
               Triagem Inteligente · Sem Sair da Página
             </span>
-            <h2 className="text-3xl sm:text-[40px] font-bold text-[#181C21] tracking-[-0.025em] leading-tight mt-1">
+            <h2 className="text-3xl sm:text-[40px] font-bold text-[#1B2F42] tracking-[-0.025em] leading-tight mt-1">
               Simulador de Box &amp; Filtro de Orçamento
             </h2>
-            <p className="text-[15px] text-[#3D494D] mt-2 leading-relaxed">
+            <p className="text-[15px] text-[#2B343B] mt-2 leading-relaxed">
               Veja abaixo o funcionamento real de cada modelo (inclusive o{' '}
-              <strong className="text-[#181C21]">Box de Canto em L 90°</strong> e o{' '}
-              <strong className="text-[#181C21]">Articulado Camarão</strong>), informe as
+              <strong className="text-[#1B2F42]">Box de Canto em L 90°</strong> e o{' '}
+              <strong className="text-[#1B2F42]">Articulado Camarão</strong>), informe as
               medidas aproximadas e gere sua ficha técnica com protocolo na hora.
             </p>
           </div>
 
-          <div className="text-xs font-semibold text-[#3D494D] bg-[#F1F4FB] px-4 py-2.5 rounded-xl border border-[#BCC9CE]/50">
+          <div className="text-xs font-semibold text-[#2B343B] bg-[#F1F4FB] px-4 py-2.5 rounded-xl border border-[#C7CDD1]/50">
             Modelo em exibição:{' '}
-            <strong className="text-[#00677D]">{currentModel.title}</strong>
+            <strong className="text-[#0090D6]">{currentModel.title}</strong>
           </div>
         </div>
 
         {/* Seletor Rápido dos 7 Modelos (Troca Imediatamente o Desenho 3D e Planta Baixa) */}
         <div className="mb-8">
-          <div className="text-xs font-bold uppercase tracking-wider text-[#3D494D] mb-2.5">
+          <div className="text-xs font-bold uppercase tracking-wider text-[#2B343B] mb-2.5">
             Passo 1 · Clique no modelo para ver a simulação exata da abertura:
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2">
@@ -1371,13 +1371,13 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
                   onClick={() => handleModelSwitch(m)}
                   className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                     active
-                      ? 'bg-[#091D2E] border-[#00B4D8] text-white shadow-sm'
-                      : 'bg-[#F1F4FB] border-transparent text-[#181C21] hover:bg-[#E5E8EF]'
+                      ? 'bg-[#1B2F42] border-[#00AEEF] text-white shadow-sm'
+                      : 'bg-[#F1F4FB] border-transparent text-[#1B2F42] hover:bg-[#E5E8EF]'
                   }`}
                 >
                   <div
                     className={`text-[10px] font-bold uppercase ${
-                      active ? 'text-[#4CD6FB]' : 'text-[#00677D]'
+                      active ? 'text-[#7ED6F7]' : 'text-[#0090D6]'
                     }`}
                   >
                     {m.variant === 'canto'
@@ -1406,21 +1406,21 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
         {/* Grid Principal: Esquerda Simulador 3D + Planta | Direita Perguntas do Bot */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Coluna Esquerda (7 Colunas): Simulador 3D Específico do Modelo */}
-          <div className="lg:col-span-7 bg-[#F1F4FB] rounded-2xl p-4 sm:p-6 border border-[#BCC9CE]/60 flex flex-col justify-between">
+          <div className="lg:col-span-7 bg-[#F1F4FB] rounded-2xl p-4 sm:p-6 border border-[#C7CDD1]/60 flex flex-col justify-between">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div>
-                  <h3 className="text-lg font-bold text-[#181C21]">
+                  <h3 className="text-lg font-bold text-[#1B2F42]">
                     {currentModel.title}
                   </h3>
-                  <p className="text-xs text-[#3D494D]">{currentModel.shortDesc}</p>
+                  <p className="text-xs text-[#2B343B]">{currentModel.shortDesc}</p>
                 </div>
-                <span className="px-3 py-1 rounded-md bg-[#091D2E] text-[#4CD6FB] text-xs font-bold">
+                <span className="px-3 py-1 rounded-md bg-[#1B2F42] text-[#7ED6F7] text-xs font-bold">
                   Área estimada: {areaM2} m²
                 </span>
               </div>
 
-              <div className="w-full aspect-[16/10] rounded-xl overflow-hidden shadow-md border border-[#BCC9CE]/60">
+              <div className="w-full aspect-[16/10] rounded-xl overflow-hidden shadow-md border border-[#C7CDD1]/60">
                 <BoxKinematicSimulator
                   variant={selectedModelVariant}
                   glassColor={glassColor}
@@ -1434,14 +1434,14 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
             </div>
 
             {/* Controle Deslizante de Abertura da Porta */}
-            <div className="mt-5 pt-4 border-t border-[#BCC9CE]/50 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="mt-5 pt-4 border-t border-[#C7CDD1]/50 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="w-full sm:w-2/3">
-                <div className="flex items-center justify-between text-xs font-bold text-[#181C21] mb-1.5">
+                <div className="flex items-center justify-between text-xs font-bold text-[#1B2F42] mb-1.5">
                   <span className="flex items-center gap-1.5">
-                    <Sliders className="w-3.5 h-3.5 text-[#00677D]" />
+                    <Sliders className="w-3.5 h-3.5 text-[#0090D6]" />
                      Movimentar Porta ({currentModel.title})
                   </span>
-                  <span className="font-mono-tech text-[#00677D]">
+                  <span className="font-mono-tech text-[#0090D6]">
                     {selectedModelVariant === 'walkin'
                       ? 'Passagem Livre Fixa'
                       : `${openPercent}% Aberto`}
@@ -1455,7 +1455,7 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
                   disabled={selectedModelVariant === 'walkin'}
                   onChange={(e) => setOpenPercent(Number(e.target.value))}
                   aria-label="Testar abertura da porta do box"
-                  className="w-full accent-[#00B4D8] cursor-pointer disabled:opacity-40"
+                  className="w-full accent-[#00AEEF] cursor-pointer disabled:opacity-40"
                 />
               </div>
 
@@ -1464,7 +1464,7 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
                   type="button"
                   onClick={() => setOpenPercent(openPercent > 50 ? 0 : 85)}
                   disabled={selectedModelVariant === 'walkin'}
-                  className="px-3.5 py-2 rounded-lg bg-[#091D2E] hover:bg-[#00677D] text-white text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40 whitespace-nowrap"
+                  className="px-3.5 py-2 rounded-lg bg-[#1B2F42] hover:bg-[#0090D6] text-white text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40 whitespace-nowrap"
                 >
                   {openPercent > 50 ? 'Fechar Box' : 'Abrir Totalmente'}
                 </button>
@@ -1473,28 +1473,28 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
           </div>
 
           {/* Coluna Direita (5 Colunas): Formulário de Filtro do Bot (Sem Redirecionar ao WhatsApp) */}
-          <div className="lg:col-span-5 bg-[#F8F9FF] rounded-2xl p-6 border border-[#BCC9CE]/60 flex flex-col justify-between">
+          <div className="lg:col-span-5 bg-[#F8F9FF] rounded-2xl p-6 border border-[#C7CDD1]/60 flex flex-col justify-between">
             {!generatedProtocol ? (
               <form onSubmit={handleGenerateProtocol} className="space-y-5">
-                <div className="pb-3 border-b border-[#BCC9CE]/50">
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#00677D]">
+                <div className="pb-3 border-b border-[#C7CDD1]/50">
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#0090D6]">
                     Assistente de Triagem Técnica VL
                   </div>
-                  <h3 className="text-lg font-bold text-[#181C21] mt-0.5">
+                  <h3 className="text-lg font-bold text-[#1B2F42] mt-0.5">
                     Responda para calcular seu projeto
                   </h3>
                 </div>
 
                 {/* Passo 2: Medidas dinâmicas (Lado A x Lado B para Box de Canto!) */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#181C21] mb-2">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#1B2F42] mb-2">
                     2. Medidas Aproximadas em Centímetros
                   </label>
 
                   {isCornerModel ? (
                     <div className="grid grid-cols-3 gap-2.5">
                       <div>
-                        <span className="block text-[11px] font-semibold text-[#3D494D] mb-1">
+                        <span className="block text-[11px] font-semibold text-[#2B343B] mb-1">
                           Lado A (cm)
                         </span>
                         <input
@@ -1503,11 +1503,11 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
                           max={250}
                           value={dimA}
                           onChange={(e) => setDimA(Number(e.target.value) || 90)}
-                          className="w-full h-11 px-3 rounded-lg bg-white border border-[#BCC9CE] text-sm font-bold text-[#181C21] tabular-nums"
+                          className="w-full h-11 px-3 rounded-lg bg-white border border-[#C7CDD1] text-sm font-bold text-[#1B2F42] tabular-nums"
                         />
                       </div>
                       <div>
-                        <span className="block text-[11px] font-semibold text-[#3D494D] mb-1">
+                        <span className="block text-[11px] font-semibold text-[#2B343B] mb-1">
                           Lado B (cm)
                         </span>
                         <input
@@ -1516,11 +1516,11 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
                           max={250}
                           value={dimB}
                           onChange={(e) => setDimB(Number(e.target.value) || 90)}
-                          className="w-full h-11 px-3 rounded-lg bg-white border border-[#BCC9CE] text-sm font-bold text-[#181C21] tabular-nums"
+                          className="w-full h-11 px-3 rounded-lg bg-white border border-[#C7CDD1] text-sm font-bold text-[#1B2F42] tabular-nums"
                         />
                       </div>
                       <div>
-                        <span className="block text-[11px] font-semibold text-[#3D494D] mb-1">
+                        <span className="block text-[11px] font-semibold text-[#2B343B] mb-1">
                           Altura (cm)
                         </span>
                         <input
@@ -1529,14 +1529,14 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
                           max={300}
                           value={effectiveHeightCm}
                           onChange={(e) => setHeightCm(Number(e.target.value) || 190)}
-                          className="w-full h-11 px-3 rounded-lg bg-white border border-[#BCC9CE] text-sm font-bold text-[#181C21] tabular-nums"
+                          className="w-full h-11 px-3 rounded-lg bg-white border border-[#C7CDD1] text-sm font-bold text-[#1B2F42] tabular-nums"
                         />
                       </div>
                     </div>
                   ) : (
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <span className="block text-[11px] font-semibold text-[#3D494D] mb-1">
+                        <span className="block text-[11px] font-semibold text-[#2B343B] mb-1">
                           Largura do Vão (cm)
                         </span>
                         <input
@@ -1545,11 +1545,11 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
                           max={350}
                           value={dimA}
                           onChange={(e) => setDimA(Number(e.target.value) || 120)}
-                          className="w-full h-11 px-3 rounded-lg bg-white border border-[#BCC9CE] text-sm font-bold text-[#181C21] tabular-nums"
+                          className="w-full h-11 px-3 rounded-lg bg-white border border-[#C7CDD1] text-sm font-bold text-[#1B2F42] tabular-nums"
                         />
                       </div>
                       <div>
-                        <span className="block text-[11px] font-semibold text-[#3D494D] mb-1">
+                        <span className="block text-[11px] font-semibold text-[#2B343B] mb-1">
                           Altura (cm)
                         </span>
                         <input
@@ -1558,13 +1558,13 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
                           max={320}
                           value={effectiveHeightCm}
                           onChange={(e) => setHeightCm(Number(e.target.value) || 190)}
-                          className="w-full h-11 px-3 rounded-lg bg-white border border-[#BCC9CE] text-sm font-bold text-[#181C21] tabular-nums"
+                          className="w-full h-11 px-3 rounded-lg bg-white border border-[#C7CDD1] text-sm font-bold text-[#1B2F42] tabular-nums"
                         />
                       </div>
                     </div>
                   )}
 
-                  <div className="mt-2 text-xs text-[#00677D] font-semibold flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-[#BCC9CE]/50">
+                  <div className="mt-2 text-xs text-[#0090D6] font-semibold flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-[#C7CDD1]/50">
                     <span>Especificação ABNT: {recommendedThickness}</span>
                     <span className="font-mono-tech font-bold">{areaM2} m²</span>
                   </div>
@@ -1573,7 +1573,7 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
                 {/* Passo 3: Cor do Vidro e Cor do Kit/Alumínio */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#181C21] mb-1.5">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#1B2F42] mb-1.5">
                       3. Tipo de Vidro
                     </label>
                     <div className="space-y-1.5">
@@ -1584,8 +1584,8 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
                           onClick={() => setGlassColor(g.id)}
                           className={`w-full px-3 py-2 rounded-lg border text-left text-xs flex items-center gap-2 cursor-pointer transition-all ${
                             glassColor === g.id
-                              ? 'bg-white border-[#00B4D8] font-bold text-[#181C21] shadow-2xs'
-                              : 'bg-[#F1F4FB] border-transparent text-[#3D494D]'
+                              ? 'bg-white border-[#00AEEF] font-bold text-[#1B2F42] shadow-2xs'
+                              : 'bg-[#F1F4FB] border-transparent text-[#2B343B]'
                           }`}
                         >
                           <span
@@ -1599,7 +1599,7 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#181C21] mb-1.5">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#1B2F42] mb-1.5">
                       4. Cor da Ferragem/Perfil
                     </label>
                     <div className="space-y-1.5">
@@ -1610,8 +1610,8 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
                           onClick={() => setHardwareColor(h.id)}
                           className={`w-full px-3 py-2 rounded-lg border text-left text-xs flex items-center gap-2 cursor-pointer transition-all ${
                             hardwareColor === h.id
-                              ? 'bg-white border-[#00B4D8] font-bold text-[#181C21] shadow-2xs'
-                              : 'bg-[#F1F4FB] border-transparent text-[#3D494D]'
+                              ? 'bg-white border-[#00AEEF] font-bold text-[#1B2F42] shadow-2xs'
+                              : 'bg-[#F1F4FB] border-transparent text-[#2B343B]'
                           }`}
                         >
                           <span
@@ -1626,10 +1626,10 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
                 </div>
 
                 {/* Passo 5: Identificação para o Bot gerar o Protocolo (Sem sair da página) */}
-                <div className="space-y-3 pt-2 border-t border-[#BCC9CE]/50">
+                <div className="space-y-3 pt-2 border-t border-[#C7CDD1]/50">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
-                      <label className="block text-[11px] font-bold text-[#181C21] mb-1">
+                      <label className="block text-[11px] font-bold text-[#1B2F42] mb-1">
                         Seu Nome *
                       </label>
                       <input
@@ -1637,11 +1637,11 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
                         placeholder="Ex: Carlos Silva"
                         value={clientName}
                         onChange={(e) => setClientName(e.target.value)}
-                        className="w-full h-10 px-3 rounded-lg bg-white border border-[#BCC9CE] text-xs text-[#181C21]"
+                        className="w-full h-10 px-3 rounded-lg bg-white border border-[#C7CDD1] text-xs text-[#1B2F42]"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-bold text-[#181C21] mb-1">
+                      <label className="block text-[11px] font-bold text-[#1B2F42] mb-1">
                         Telefone / DDD *
                       </label>
                       <input
@@ -1649,31 +1649,31 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
                         placeholder="(44) 99999-9999"
                         value={clientPhone}
                         onChange={(e) => setClientPhone(e.target.value)}
-                        className="w-full h-10 px-3 rounded-lg bg-white border border-[#BCC9CE] text-xs text-[#181C21]"
+                        className="w-full h-10 px-3 rounded-lg bg-white border border-[#C7CDD1] text-xs text-[#1B2F42]"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
-                      <label className="block text-[11px] font-bold text-[#181C21] mb-1">
+                      <label className="block text-[11px] font-bold text-[#1B2F42] mb-1">
                         Cidade / Bairro
                       </label>
                       <input
                         type="text"
                         value={clientCity}
                         onChange={(e) => setClientCity(e.target.value)}
-                        className="w-full h-10 px-3 rounded-lg bg-white border border-[#BCC9CE] text-xs text-[#181C21]"
+                        className="w-full h-10 px-3 rounded-lg bg-white border border-[#C7CDD1] text-xs text-[#1B2F42]"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-bold text-[#181C21] mb-1">
+                      <label className="block text-[11px] font-bold text-[#1B2F42] mb-1">
                         Previsão de Instalação
                       </label>
                       <select
                         value={urgency}
                         onChange={(e) => setUrgency(e.target.value)}
-                        className="w-full h-10 px-2.5 rounded-lg bg-white border border-[#BCC9CE] text-xs text-[#181C21]"
+                        className="w-full h-10 px-2.5 rounded-lg bg-white border border-[#C7CDD1] text-xs text-[#1B2F42]"
                       >
                         <option value="Esta semana">Urgente (Esta semana)</option>
                         <option value="Este mês">Para este mês</option>
@@ -1685,14 +1685,14 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
                 </div>
 
                 {formError && (
-                  <div className="p-3 rounded-lg bg-[#FFDAD6] text-[#93000A] text-xs font-semibold">
+                  <div className="p-3 rounded-lg bg-[#D81822]/10 border border-[#D81822]/30 text-[#D81822] text-xs font-semibold">
                     {formError}
                   </div>
                 )}
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 px-5 rounded-xl bg-[#00B4D8] hover:bg-[#00677D] text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(0,180,216,0.3)] transition-all cursor-pointer"
+                  className="w-full py-3.5 px-5 rounded-xl bg-[#00AEEF] hover:bg-[#0090D6] text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(0,174,239,0.3)] transition-all cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>Concluir Triagem e Gerar Protocolo na Tela</span>
@@ -1701,9 +1701,9 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
             ) : (
               /* Tela de Confirmação Interna do Bot (Não redireciona para o WhatsApp) */
               <div className="space-y-5 py-2">
-                <div className="p-4 rounded-xl bg-[#091D2E] text-white space-y-2">
+                <div className="p-4 rounded-xl bg-[#1B2F42] text-white space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#4CD6FB] flex items-center gap-1.5">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#7ED6F7] flex items-center gap-1.5">
                       <FileCheck2 className="w-4 h-4" />
                       Triagem Técnica Registrada
                     </span>
@@ -1720,14 +1720,14 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
                   </p>
                 </div>
 
-                <div className="bg-white rounded-xl p-4 border border-[#BCC9CE]/60 space-y-2.5 text-xs">
+                <div className="bg-white rounded-xl p-4 border border-[#C7CDD1]/60 space-y-2.5 text-xs">
                   <div className="flex justify-between py-1 border-b border-[#F1F4FB]">
-                    <span className="text-[#3D494D]">Modelo Selecionado:</span>
-                    <strong className="text-[#181C21]">{currentModel.title}</strong>
+                    <span className="text-[#2B343B]">Modelo Selecionado:</span>
+                    <strong className="text-[#1B2F42]">{currentModel.title}</strong>
                   </div>
                   <div className="flex justify-between py-1 border-b border-[#F1F4FB]">
-                    <span className="text-[#3D494D]">Medidas do Vão:</span>
-                    <strong className="text-[#181C21] tabular-nums">
+                    <span className="text-[#2B343B]">Medidas do Vão:</span>
+                    <strong className="text-[#1B2F42] tabular-nums">
                       {isCornerModel
                         ? `${dimA}cm (Lado A) × ${dimB}cm (Lado B)`
                         : `${dimA}cm (Largura)`}{' '}
@@ -1735,16 +1735,16 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
                     </strong>
                   </div>
                   <div className="flex justify-between py-1 border-b border-[#F1F4FB]">
-                    <span className="text-[#3D494D]">Vidro &amp; Norma:</span>
-                    <strong className="text-[#00677D]">{glassObj.name}</strong>
+                    <span className="text-[#2B343B]">Vidro &amp; Norma:</span>
+                    <strong className="text-[#0090D6]">{glassObj.name}</strong>
                   </div>
                   <div className="flex justify-between py-1 border-b border-[#F1F4FB]">
-                    <span className="text-[#3D494D]">Acabamento Ferragem:</span>
-                    <strong className="text-[#181C21]">{hwObj.name}</strong>
+                    <span className="text-[#2B343B]">Acabamento Ferragem:</span>
+                    <strong className="text-[#1B2F42]">{hwObj.name}</strong>
                   </div>
                   <div className="flex justify-between py-1">
-                    <span className="text-[#3D494D]">Solicitante:</span>
-                    <strong className="text-[#181C21]">
+                    <span className="text-[#2B343B]">Solicitante:</span>
+                    <strong className="text-[#1B2F42]">
                       {clientName} · {clientCity} ({urgency})
                     </strong>
                   </div>
@@ -1754,11 +1754,11 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
                   <button
                     type="button"
                     onClick={handleCopySummary}
-                    className="flex-1 py-3 px-4 rounded-xl bg-[#091D2E] hover:bg-[#00677D] text-white font-semibold text-xs inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    className="flex-1 py-3 px-4 rounded-xl bg-[#1B2F42] hover:bg-[#0090D6] text-white font-semibold text-xs inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   >
                     {copiedProtocol ? (
                       <>
-                        <Check className="w-4 h-4 text-[#4CD6FB]" />
+                        <Check className="w-4 h-4 text-[#7ED6F7]" />
                         <span>Resumo Copiado!</span>
                       </>
                     ) : (
@@ -1772,7 +1772,7 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
                   <button
                     type="button"
                     onClick={() => setGeneratedProtocol(null)}
-                    className="py-3 px-4 rounded-xl bg-white hover:bg-[#F1F4FB] text-[#181C21] border border-[#BCC9CE] font-semibold text-xs inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                    className="py-3 px-4 rounded-xl bg-white hover:bg-[#F1F4FB] text-[#1B2F42] border border-[#C7CDD1] font-semibold text-xs inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>Simular Outro Modelo</span>

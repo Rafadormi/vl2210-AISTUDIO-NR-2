@@ -662,25 +662,24 @@ export const SERVICES_CATALOG: ServiceDefinition[] = [
     indexNumber: '06',
     shortName: 'Portas de Vidro',
     h1Title: 'Portas de Vidro Sob Medida em Umuarama | Vidraçaria Liderança',
-    seoTitle: 'Portas de Vidro em Umuarama | Correr, Pivotante e Automáticas',
+    seoTitle: 'Portas de Vidro em Umuarama | Correr, Pivotante e Grandes Vãos',
     seoDescription:
-      'Portas de vidro sob medida em Umuarama - PR: correr, abrir, pivotante, grandes dimensões, Roll Door e portas automáticas com sensor.',
+      'Portas de vidro temperado 8mm e 10mm sob medida em Umuarama - PR: correr, pivotante com mola de piso, giro e sistema Roll Door. Ferragens em inox e alumínio.',
     heroSubtitle:
-      'Integre ambientes com portas deslizantes de correr, pivotantes, grandes dimensões ou automáticas com sensor de presença.',
+      'Integre salas, áreas gourmet e acessos comerciais com portas de correr, pivotantes com mola hidráulica e grandes vãos em vidro temperado 8/10mm.',
     fullDescription: [
-      'As Portas de Vidro da Vidraçaria Liderança trazem luminosidade, amplitude e praticidade para salas, cozinhas gourmet, entradas sociais e estabelecimentos comerciais em Umuarama.',
-      'Fabricamos desde portas de correr de 2 a 6 folhas com trilhos suaves e portas pivotantes com mola de piso até portas de grandes dimensões e portas automáticas com sensores e controle de acesso.',
+      'As Portas de Vidro da Vidraçaria Liderança trazem luminosidade, amplitude e praticidade para salas, cozinhas gourmet, entradas sociais e estabelecimentos comerciais em Umuarama e 41 cidades da região.',
+      'Fabricamos sob medida portas de correr de 2 a 6 folhas com trilhos suaves, portas pivotantes com mola hidráulica de piso e portas de giro com ferragens em aço inox. Observação técnica: executamos a porta de vidro, o trilho e toda a ferragem mecânica — não trabalhamos com automação de portas (motores ou sensores).',
     ],
     abntNormCode: 'Padrão VL · Aberturas e Acessos',
     abntNormSummary:
-      'Deslizamento leve em múltiplos trilhos, molas hidráulicas calibradas e opções com sensor automático.',
+      'Deslizamento leve em múltiplos trilhos, molas hidráulicas calibradas e ferragens reforçadas em aço inox e alumínio.',
     models: [
       'Porta de Correr (2, 3, 4 ou 6 Folhas)',
       'Porta Pivotante com Mola de Piso',
       'Porta de Grande Dimensão (Integração Sala / Gourmet)',
-      'Porta Deslizante Automática com Sensor',
-      'Porta com Controle de Acesso (Senha / Biometria)',
-      'Porta Sistema Roll Door',
+      'Porta de Giro / Abrir (Trava e Fechadura Inox)',
+      'Porta Sistema Roll Door (Trilho Embutido)',
     ],
     glassTypes: [
       'Vidro Temperado 10mm',
@@ -695,50 +694,50 @@ export const SERVICES_CATALOG: ServiceDefinition[] = [
       'Preto Fosco com Puxador Inox/Preto',
       'Esquadria Linha Gold / Suprema',
       'Perfil Minimalista Slim',
-      'Sistema Automático com Sensor de Presença',
+      'Ferragens em Aço Inox 304 Polido ou Escovado',
     ],
     applications: [
       'Integração entre sala de estar, cozinha e varanda gourmet',
       'Entradas de lojas, clínicas, consultórios e escritórios em Umuarama',
-      'Portarias de condomínios com fechadura inteligente ou biometria',
-      'Grandes vãos residenciais de frente para a piscina',
+      'Acessos residenciais e corporativos com mola hidráulica de piso',
+      'Grandes vãos residenciais de frente para o jardim ou piscina',
     ],
     benefits: [
       {
-        title: 'Efeito de Abertura Leve e Silencioso',
-        description: 'Trilhos e roldanas de alta capacidade que permitem abrir grandes folhas de vidro sem esforço.',
+        title: 'Deslizamento Leve e Silencioso',
+        description: 'Trilhos e roldanas blindadas de alta capacidade que permitem abrir grandes folhas de vidro sem esforço.',
       },
       {
-        title: 'Automação Comercial e Residencial',
-        description: 'Portas com sensor de aproximação e controle de acesso por senha, cartão ou digital.',
+        title: 'Molas Hidráulicas e Ferragens Inox',
+        description: 'Fechamento suave calibrado em portas pivotantes e travamento seguro com fechaduras de alta precisão.',
       },
       {
         title: 'Acabamento Personalizado',
-        description: 'Puxadores tubulares em inox ou preto fosco, perfis embutidos e vedação com escovas especiais.',
+        description: 'Puxadores tubulares em inox ou preto fosco, perfis sob medida e escovas de vedação de alta densidade.',
       },
     ],
     catalogItems: [
       {
         name: 'Portas de Correr e Sistema Roll Door',
-        description: 'Ideais para integrar sala e área gourmet, com folhas que correm suavemente e aproveitam todo o espaço.',
+        description: 'Ideais para integrar sala e área gourmet, com folhas que correm suavemente e liberam amplo vão de passagem.',
         applications: 'Salas, varandas gourmet e divisões internas',
         tag: 'Mais Procurada',
       },
       {
         name: 'Portas de Grande Dimensão',
-        description: 'Estruturas reforçadas para vãos largos e pé-direito alto, valorizando a arquitetura do imóvel.',
+        description: 'Estruturas reforçadas para vãos largos e pé-direito alto, valorizando a arquitetura e a ventilação natural.',
         applications: 'Residências de alto padrão e entradas amplas',
       },
       {
-        name: 'Portas Deslizantes Automáticas com Sensor',
-        description: 'Abertura automática ao detectar a aproximação de clientes, mantendo o ar-condicionado eficiente.',
-        applications: 'Clínicas, lojas, farmácias e empresas',
-        tag: 'Automática',
+        name: 'Portas Pivotantes com Mola de Piso',
+        description: 'Giro suave e amortecido com mola hidráulica embutida no piso e puxador tubular sob medida.',
+        applications: 'Entradas comerciais, consultórios e residências',
+        tag: 'Comercial & Social',
       },
       {
-        name: 'Portas Pivotantes e Controle de Acesso',
-        description: 'Giro suave com mola de piso hidráulica e opção de fechadura eletroímã, biometria ou interfone.',
-        applications: 'Entradas comerciais, consultórios e condomínios',
+        name: 'Portas de Giro com Ferragem Inox',
+        description: 'Abertura convencional com dobradiças reforçadas, bate-fecha e excelente vedação para acessos internos e externos.',
+        applications: 'Escritórios, clínicas e áreas de serviço',
       },
     ],
     gallery: [
@@ -751,29 +750,29 @@ export const SERVICES_CATALOG: ServiceDefinition[] = [
       },
       {
         id: 'por-2',
-        title: 'Porta Automática com Sensor de Presença',
-        subtitle: 'Clínica e Comércio — Umuarama',
-        specs: 'Abertura Deslizante · Conforto e Acessibilidade',
-        sceneType: 'portas',
-      },
-      {
-        id: 'por-3',
         title: 'Porta Pivotante com Puxador Alongado',
         subtitle: 'Entrada Social e Corporativa',
         specs: 'Mola de Piso Suave · Acabamento Sofisticado',
         sceneType: 'portas',
       },
+      {
+        id: 'por-3',
+        title: 'Porta Sistema Roll Door em Grandes Vãos',
+        subtitle: 'Conexão Sala e Jardim',
+        specs: 'Trilho Embutido · Deslizamento Leve',
+        sceneType: 'portas',
+      },
     ],
     faqs: [
       {
-        question: 'Qual o melhor tipo de porta para integrar a sala com a área gourmet?',
+        question: 'Vocês fazem porta automática com motor ou sensor de presença?',
         answer:
-          'As portas de correr de 3, 4 ou 6 folhas (ou com sistema Roll Door/trilho múltiplo) são perfeitas porque permitem recolher grande parte das folhas para um único lado, unindo os dois ambientes.',
+          'Não trabalhamos com automação de portas (motores, sensores ou controle de acesso eletrônico). Fazemos a porta de vidro temperado, o trilho e toda a ferragem mecânica sob medida — caso deseje automação, o motor pode ser instalado posteriormente por empresa especializada.',
       },
       {
-        question: 'Vocês instalam portas automáticas com sensor para lojas e clínicas?',
+        question: 'Qual o melhor tipo de porta para integrar a sala com a área gourmet?',
         answer:
-          'Sim! Fornecemos a porta completa já com o automatizador, sensores de presença e, se desejar, controle de acesso por senha ou biometria.',
+          'As portas de correr de 3, 4 ou 6 folhas (ou sistema Roll Door em trilhos múltiplos) são perfeitas porque permitem recolher grande parte das folhas para a lateral, integrando totalmente os dois ambientes.',
       },
       {
         question: 'A porta de vidro veda bem contra vento e poeira?',
@@ -1677,6 +1676,228 @@ export const SERVICES_CATALOG: ServiceDefinition[] = [
     ],
     baseRatePerSqm: 240,
     sceneType: 'manutencao',
+  },
+  {
+    slug: 'revestimento-acm',
+    indexNumber: '14',
+    shortName: 'Revestimento em ACM',
+    h1Title: 'Revestimento em ACM em Umuarama | Vidraçaria Liderança',
+    seoTitle: 'Fachadas e Revestimento em ACM em Umuarama | Carro-Chefe Comercial',
+    seoDescription:
+      'Revestimento em ACM sob medida em Umuarama e 41 cidades: fachadas comerciais, marquises, pilares, pórticos, portas pivotantes em ACM e retrofit integrado com vidro.',
+    heroSubtitle:
+      'Carro-chefe comercial da Vidraçaria Liderança: revestimento arquitetônico em Alumínio Composto (ACM) com modulação precisa, pintura PVDF resistente ao sol do Paraná e integração total com vidros.',
+    fullDescription: [
+      'O Revestimento em ACM (Alumínio Composto) é um dos carros-chefes da Vidraçaria Liderança em Umuarama e em toda a região AMERIOS. Entregamos fachadas comerciais imponentes, marquises, revestimento de pilares, pórticos e portas pivotantes com planicidade impecável e acabamento contemporâneo.',
+      'Cada painel é usinado sob medida em formato de bandeja sobre subestrutura de alumínio dimensionada para resistir ao sol intenso e aos ventos do Noroeste do Paraná, com juntas alinhadas e vedação estrutural em silicone neutro.',
+    ],
+    abntNormCode: 'Padrão VL · Fachadas em ACM',
+    abntNormSummary:
+      'Painéis em alumínio composto 3mm/4mm com pintura PVDF/Poliéster, subestrutura anticorrosiva e modulação precisa.',
+    models: [
+      'Fachada Comercial Completa em ACM + Vidro',
+      'Retrofit / Modernização de Fachada Antiga em ACM',
+      'Marquise, Pórtico e Revestimento de Pilares',
+      'Porta Pivotante em ACM (Preto, Corten ou Amadeirado)',
+      'Painéis em ACM com Frisos e Volumetria 3D',
+    ],
+    glassTypes: [
+      'ACM 3mm (Poliéster — Comércio e Interiores)',
+      'ACM 4mm PVDF (Alta Resistência Externa ao Sol/UV)',
+      'ACM Amadeirado / Aço Corten / Escovado',
+      'Composição ACM + Vidro Laminado de Controle Solar',
+    ],
+    thicknessOptions: ['ACM 3mm (Padrão Comercial)', 'ACM 4mm PVDF (Grandes Fachadas)'],
+    glassColors: ['Preto Fosco', 'Grafite / Chumbo', 'Champanhe Escovado', 'Prata Metálico', 'Amadeirado / Corten', 'Branco'],
+    finishLines: [
+      'Sistema Bandeja Usinada com Junta Seca + Silicone Neutro',
+      'Subestrutura em Alumínio Estrutural 40x40mm',
+      'Integração com Brises de Alumínio e Pele de Vidro',
+      'Acabamento em Cantoneiras e Rufos Dobrados',
+    ],
+    applications: [
+      'Lojas de rua, clínicas médicas, farmácias, concessionárias e escritórios em Umuarama',
+      'Retrofit rápido de fachadas antigas sem quebra-quebra pesado de alvenaria',
+      'Marquises, platibandas, colunas estruturais e entradas corporativas',
+      'Portas pivotantes residenciais e comerciais de alta durabilidade ao sol e chuva',
+    ],
+    benefits: [
+      {
+        title: 'Transformação Visual Rápida e Limpa',
+        description: 'Reveste alvenaria antiga ou estrutura metálica com montagem seca, elevando imediatamente o valor percebido do imóvel ou empresa.',
+      },
+      {
+        title: 'Resistência ao Sol Forte do Noroeste do PR',
+        description: 'Chapas com pintura PVDF mantêm a estabilidade de cor, não enferrujam e exigem apenas limpeza periódica simples.',
+      },
+      {
+        title: 'Integração Completa ACM + Vidro em Uma Única Equipe',
+        description: 'Diego e Jonathan coordenam a medição conjunta do ACM, das vitrines e das esquadrias, eliminando desalinhamentos entre fornecedores.',
+      },
+    ],
+    catalogItems: [
+      {
+        name: 'Fachada Comercial em ACM com Modulação de Bandejas',
+        description: 'Painéis usinados com vincos e juntas precisas de 10mm a 15mm, garantindo planicidade sem ondulações sob o sol.',
+        applications: 'Lojas, clínicas, sedes empresariais e galerias',
+        tag: 'Carro-Chefe',
+      },
+      {
+        name: 'Retrofit de Fachadas Comerciais + Vidros',
+        description: 'Modernização completa cobrindo fachadas desgastadas com subestrutura em alumínio e integração de vitrines e portas.',
+        applications: 'Reformas comerciais em avenidas de Umuarama e região',
+        tag: 'Alto Retorno',
+      },
+      {
+        name: 'Marquises, Pórticos e Pilares em ACM',
+        description: 'Revestimento geométrico de volumes em balanço, pórticos de entrada e colunas com cantos dobrados sem emendas aparentes.',
+        applications: 'Comércios, condomínios e recepções',
+      },
+      {
+        name: 'Portas Pivotantes e Detalhes em ACM Amadeirado / Preto',
+        description: 'Portas monumentais leves e estáveis que não empenam no sol e na chuva, com puxador em aço inox.',
+        applications: 'Entradas residenciais e corporativas',
+      },
+    ],
+    gallery: [
+      {
+        id: 'acm-1',
+        title: 'Fachada Comercial em ACM Grafite e Champanhe',
+        subtitle: 'Referência Arquitetônica — Umuarama',
+        specs: 'ACM 4mm PVDF · Junta Estrutural · Integração com Vidro',
+        sceneType: 'revestimento-acm',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Qual a diferença entre ACM 3mm e ACM 4mm para fachadas em Umuarama?',
+        answer:
+          'O ACM 4mm com pintura PVDF possui chapa de alumínio mais espessa e revestimento de alta proteção contra raios UV, sendo o mais indicado para fachadas externas amplas expostas ao sol intenso do Noroeste do Paraná. O 3mm atende muito bem marquises protegidas, detalhes e ambientes internos.',
+      },
+      {
+        question: 'Vocês fazem o revestimento em ACM junto com os vidros e portas da fachada?',
+        answer:
+          'Sim! Esse é um dos maiores diferenciais da Vidraçaria Liderança: medimos e executamos tanto o revestimento em ACM quanto as vitrines, Pele de Vidro e portas em um projeto unificado, garantindo encaixe perfeito.',
+      },
+      {
+        question: 'Preciso rebocar ou pintar a parede antiga antes de revestir com ACM?',
+        answer:
+          'Não precisa acabamento fino de pintura. Como o ACM é montado sobre uma subestrutura nivelada em alumínio, ele corrige pequenas irregularidades da alvenaria antiga de forma rápida e limpa.',
+      },
+    ],
+    baseRatePerSqm: 580,
+    sceneType: 'revestimento-acm',
+  },
+  {
+    slug: 'muro-de-vidro',
+    indexNumber: '15',
+    shortName: 'Muro de Vidro',
+    h1Title: 'Muro de Vidro Sob Medida em Umuarama | Vidraçaria Liderança',
+    seoTitle: 'Muro de Vidro em Umuarama | Frente de Residência e Segurança',
+    seoDescription:
+      'Muro de vidro temperado e laminado sob medida em Umuarama - PR: valorize o jardim e a fachada da sua casa com colunas de alumínio, inox ou fixação embutida.',
+    heroSubtitle:
+      'Valorize a fachada e o paisagismo da sua residência em Umuarama com Muros de Vidro de alta resistência que unem proteção perimetral, amplitude e design contemporâneo.',
+    fullDescription: [
+      'O Muro de Vidro transforma a frente da residência ao substituir paredes fechadas por painéis estruturais de alta resistência que deixam a arquitetura e o jardim em evidência, mantendo a segurança e a delimitação clara do terreno.',
+      'Na Vidraçaria Liderança, dimensionamos cada vão considerando a altura da mureta, incidência de vento e tipo de fixação (colunas estruturais em alumínio reforçado, perfil U embutido ou torres de aço inox 304), sempre com vidros de segurança temperados ou laminados.',
+    ],
+    abntNormCode: 'Padrão VL · Fechamento Perimetral',
+    abntNormSummary:
+      'Vidros temperados 10mm ou laminados de segurança com colunas estruturais e chumbamento reforçado para área externa.',
+    models: [
+      'Muro de Vidro com Colunas de Alumínio Preto Fosco',
+      'Muro de Vidro com Perfil U Embutido na Mureta',
+      'Muro de Vidro em Torres / Pinças de Aço Inox 304',
+      'Muro de Vidro Fumê ou Verde (Mais Privacidade)',
+      'Muro de Vidro Integrado com Portão Social',
+    ],
+    glassTypes: [
+      'Vidro Temperado 10mm de Alta Resistência',
+      'Vidro Laminado 10mm / 12mm (Segurança Máxima)',
+      'Vidro Laminado Temperado',
+      'Vidro Refletivo / Fumê (Privacidade Diurna)',
+    ],
+    thicknessOptions: ['10mm Temperado', '10mm Laminado', '12mm Laminado Estrutural'],
+    glassColors: ['Incolor', 'Fumê', 'Verde', 'Bronze', 'Refletivo Prata / Fumê'],
+    finishLines: [
+      'Colunas Estruturais em Alumínio Preto Fosco',
+      'Colunas em Alumínio Branco / Bronze / Amadeirado',
+      'Perfil U Embutido na Mureta de Concreto',
+      'Torres Maciças em Aço Inox 304',
+    ],
+    applications: [
+      'Frentes de residências contemporâneas em bairros e condomínios de Umuarama',
+      'Lotes de esquina que desejam valorizar o jardim frontal e a iluminação natural',
+      'Divisas internas entre área social, piscina e jardim',
+      'Fachadas comerciais e clínicas com recuo ajardinado',
+    ],
+    benefits: [
+      {
+        title: 'Valorização Imediata da Fachada e do Jardim',
+        description: 'Elimina o aspecto pesado de muros fechados, destacando o paisagismo e a arquitetura da casa.',
+      },
+      {
+        title: 'Segurança Estrutural e Opções de Privacidade',
+        description: 'Disponível em vidro incolor cristalino ou fumê/refletivo que restringe a visão de quem passa na calçada durante o dia.',
+      },
+      {
+        title: 'Zero Manutenção de Pintura ou Ferrugem',
+        description: 'Colunas em alumínio com pintura eletrostática ou aço inox 304 que resistem à chuva, sol e irrigação do jardim.',
+      },
+    ],
+    catalogItems: [
+      {
+        name: 'Muro de Vidro com Colunas Estruturais de Alumínio',
+        description: 'Montantes verticais em alumínio preto fosco ou branco chumbados na mureta, oferecendo máxima firmeza contra ventos fortes.',
+        applications: 'Frentes residenciais amplas e lotes de esquina',
+        tag: 'Mais Pedido',
+      },
+      {
+        name: 'Muro de Vidro com Fixação Embutida (Perfil U)',
+        description: 'Visual minimalista com os painéis encaixados diretamente no perfil estrutural sobre a mureta de concreto.',
+        applications: 'Projetos contemporâneos limpos',
+        tag: 'Minimalista',
+      },
+      {
+        name: 'Muro de Vidro Fumê ou Refletivo (Privacidade)',
+        description: 'Reduz a visibilidade de fora para dentro durante o dia mantendo a leveza estética do vidro na fachada.',
+        applications: 'Casas em ruas de maior movimento',
+      },
+      {
+        name: 'Muro de Vidro com Torres de Aço Inox 304',
+        description: 'Pinças maciças em aço inox que deixam vão inferior para escoamento de água e fácil limpeza da mureta.',
+        applications: 'Jardins elevados e áreas externas',
+      },
+    ],
+    gallery: [
+      {
+        id: 'mur-1',
+        title: 'Muro de Vidro Frontal com Colunas Pretas',
+        subtitle: 'Referência Residencial — Umuarama',
+        specs: 'Vidro 10mm · Colunas Alumínio Preto · Vista para o Jardim',
+        sceneType: 'muro-de-vidro',
+      },
+    ],
+    faqs: [
+      {
+        question: 'O muro de vidro é seguro para a frente da casa?',
+        answer:
+          'Sim! Utilizamos vidro temperado 10mm ou laminado de segurança (que mantém os fragmentos presos à película interna mesmo sob impacto), fixados em colunas estruturais chumbadas na mureta.',
+      },
+      {
+        question: 'Qual cor de vidro dá mais privacidade para quem passa na rua?',
+        answer:
+          'Os vidros Fumê e Refletivo (espelhado) oferecem ótima privacidade durante o dia sem perder a sofisticação, enquanto o Incolor valoriza ao máximo o jardim e a fachada.',
+      },
+      {
+        question: 'A mureta de alvenaria precisa ter alguma altura mínima?',
+        answer:
+          'Geralmente trabalhamos com muretas entre 40cm e 80cm de altura em concreto/alvenaria firme para ancoragem segura das colunas ou perfil U, e Diego ou Jonathan avaliam o nível exato na medição técnica no local.',
+      },
+    ],
+    baseRatePerSqm: 640,
+    sceneType: 'muro-de-vidro',
   },
 ];
 

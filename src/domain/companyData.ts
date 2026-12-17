@@ -1,6 +1,6 @@
 export const COMPANY_INFO = {
   name: 'Vidraçaria Liderança',
-  tagline: 'Vidros e Esquadrias de Alumínio Sob Medida',
+  tagline: 'Transparência que Transforma.',
   foundedYear: 2018,
   regionServed: 'Atendimento em Umuarama e região',
   historyMetric: 'Atuando desde 2018',
@@ -43,7 +43,7 @@ export const COMPANY_INFO = {
     instagramHandle: '@vidracarialideranca',
     instagramUrl: 'https://www.instagram.com/vidracarialideranca',
   },
-  logoHorizontal: '/assets/aistudio/site_vidracaria_imagens_global_logo-horizontal_6679cba6.jpg',
+  logoHorizontal: '/assets/aistudio/logo-lideranca_f409e4ad.png',
   catalogCsvPath: '/assets/aistudio/Cat_logo_Completo_de_Servi_os_e_Produtos_de_Vidro_e_Alum_nio_-_Table_1_6e5e088f.csv',
   illustrativeDisclaimer: 'Projetos personalizados sob medida com avaliação técnica em Umuarama.',
 };

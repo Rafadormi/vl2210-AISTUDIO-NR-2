@@ -65,10 +65,12 @@ export const HomePage: React.FC<HomePageProps> = ({
         'fechamento-de-sacada',
         'janelas-e-troca-de-vidro',
         'esquadrias-de-aluminio',
+        'muro-de-vidro',
       ].includes(service.slug);
     }
     if (selectedCategoryFilter === 'comercial') {
       return [
+        'revestimento-acm',
         'fachadas-de-vidro',
         'vitrines-comerciais',
         'divisorias-de-vidro',
@@ -77,6 +79,8 @@ export const HomePage: React.FC<HomePageProps> = ({
       ].includes(service.slug);
     }
     return [
+      'revestimento-acm',
+      'muro-de-vidro',
       'guarda-corpo-de-vidro',
       'cobertura-de-vidro',
       'fachadas-de-vidro',
@@ -166,8 +170,8 @@ export const HomePage: React.FC<HomePageProps> = ({
             transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-3xl space-y-6"
           >
-            <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm font-semibold text-neutral-300">
-              <span className="text-[#D71920] uppercase tracking-wider">
+            <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm font-semibold text-[#C7CDD1]">
+              <span className="text-[#7ED6F7] uppercase tracking-wider">
                 Alto Padrão em Umuarama-PR
               </span>
               <span aria-hidden="true">·</span>
@@ -176,20 +180,20 @@ export const HomePage: React.FC<HomePageProps> = ({
               <button
                 type="button"
                 onClick={replayHeroOpeningEffect}
-                className="inline-flex items-center gap-1 text-neutral-300 hover:text-white underline underline-offset-4 cursor-pointer"
+                className="inline-flex items-center gap-1 text-[#C7CDD1] hover:text-white underline underline-offset-4 cursor-pointer"
               >
-                <Play className="w-3 h-3 text-[#D71920]" />
+                <Play className="w-3 h-3 text-[#00AEEF]" />
                 <span>Ver Efeito de Abertura</span>
               </button>
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-[#FFFFFF]">
               Vidros e esquadrias{' '}
-              <span className="text-[#D71920]">sob medida em Umuarama</span>
+              <span className="text-[#00AEEF]">sob medida em Umuarama</span>
             </h1>
 
-            <p className="text-base sm:text-lg lg:text-xl text-neutral-200 leading-relaxed max-w-2xl">
-              Box, espelhos, fachadas, portas, janelas e esquadrias com acabamento profissional para residências e empresas.
+            <p className="text-base sm:text-lg lg:text-xl text-[#C7CDD1] leading-relaxed max-w-2xl">
+              Revestimento em ACM, box, espelhos, fachadas, muros de vidro e esquadrias com acabamento profissional para residências e empresas.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-4">
@@ -198,7 +202,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 whileTap={{ scale: 0.98 }}
                 type="button"
                 onClick={scrollToOrcador}
-                className="px-7 py-4 bg-[#D71920] hover:bg-[#b51319] text-[#FFFFFF] font-bold text-sm sm:text-base rounded-sm transition-colors inline-flex items-center gap-2 whitespace-nowrap cursor-pointer shadow-lg"
+                className="px-7 py-4 bg-[#D81822] hover:bg-[#b5121b] text-[#FFFFFF] font-bold text-sm sm:text-base rounded-sm transition-colors inline-flex items-center gap-2 whitespace-nowrap cursor-pointer shadow-lg"
               >
                 <span>Solicitar orçamento</span>
                 <ArrowRight className="w-4 h-4" />
@@ -209,59 +213,59 @@ export const HomePage: React.FC<HomePageProps> = ({
                 whileTap={{ scale: 0.98 }}
                 type="button"
                 onClick={scrollToServices}
-                className="px-7 py-4 border border-white/40 hover:border-white hover:bg-white/10 text-[#FFFFFF] font-semibold text-sm sm:text-base rounded-sm transition-colors whitespace-nowrap cursor-pointer"
+                className="px-7 py-4 border border-[#7ED6F7]/50 hover:border-[#00AEEF] hover:bg-[#00AEEF]/15 text-[#FFFFFF] font-semibold text-sm sm:text-base rounded-sm transition-colors whitespace-nowrap cursor-pointer"
               >
                 Conhecer serviços
               </motion.button>
             </div>
 
-            <p className="text-xs text-neutral-400 pt-2">
+            <p className="text-xs text-[#C7CDD1]/80 pt-2">
               {COMPANY_INFO.address.full} · WhatsApp {COMPANY_INFO.whatsapp.displayPhone}
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* FAIXA DE DIFERENCIAIS AMIGÁVEL */}
-      <section className="bg-[#2B2F33] text-[#FFFFFF] border-b border-neutral-800">
+      {/* FAIXA DE DIFERENCIAIS AMIGÁVEL (Navy Liderança #1B2F42) */}
+      <section className="bg-[#1B2F42] text-[#FFFFFF] border-b border-[#C7CDD1]/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-neutral-700">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-white/15">
             <div className="pt-3 sm:pt-0 sm:px-4 first:pl-0 first:pt-0">
-              <p className="text-xs text-neutral-400">Experiência Local</p>
+              <p className="text-xs text-[#7ED6F7]">Experiência Local</p>
               <p className="text-base font-bold text-white mt-0.5">
                 {COMPANY_INFO.historyMetric}
               </p>
-              <p className="text-xs text-neutral-300 mt-0.5">
+              <p className="text-xs text-[#C7CDD1] mt-0.5">
                 Sede própria na Zona V em Umuarama - PR
               </p>
             </div>
 
             <div className="pt-3 sm:pt-0 sm:px-4">
-              <p className="text-xs text-neutral-400">Medição no Local</p>
+              <p className="text-xs text-[#7ED6F7]">Medição no Local</p>
               <p className="text-base font-bold text-white mt-0.5">
                 {COMPANY_INFO.regionServed}
               </p>
-              <p className="text-xs text-neutral-300 mt-0.5">
+              <p className="text-xs text-[#C7CDD1] mt-0.5">
                 Projetos residenciais, comerciais e corporativos
               </p>
             </div>
 
             <div className="pt-3 sm:pt-0 sm:px-4">
-              <p className="text-xs text-neutral-400">Qualidade e Rigor</p>
+              <p className="text-xs text-[#7ED6F7]">Qualidade e Rigor</p>
               <p className="text-base font-bold text-white mt-0.5">
                 Padrão VL de Segurança
               </p>
-              <p className="text-xs text-neutral-300 mt-0.5">
+              <p className="text-xs text-[#C7CDD1] mt-0.5">
                 Materiais certificados e instalação cuidadosa
               </p>
             </div>
 
             <div className="pt-3 sm:pt-0 sm:px-4">
-              <p className="text-xs text-neutral-400">Atendimento Direto</p>
+              <p className="text-xs text-[#7ED6F7]">Atendimento Direto</p>
               <p className="text-base font-bold text-white mt-0.5">
                 WhatsApp {COMPANY_INFO.whatsapp.displayPhone}
               </p>
-              <p className="text-xs text-neutral-300 mt-0.5">
+              <p className="text-xs text-[#C7CDD1] mt-0.5">
                 Orçamento rápido com número de protocolo
               </p>
             </div>
@@ -282,23 +286,23 @@ export const HomePage: React.FC<HomePageProps> = ({
           className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10"
         >
           <div className="max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#D71920]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0090D6]">
               Especialidades Sob Medida
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#111111] tracking-tight mt-1">
-              Soluções em Vidros e Esquadrias
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1B2F42] tracking-tight mt-1">
+              Soluções em Vidros, ACM e Esquadrias
             </h2>
-            <p className="text-sm sm:text-base text-[#2B2F33] mt-2 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#2B343B] mt-2 leading-relaxed">
               Passe o mouse ou clique em <strong>"Testar Abertura"</strong> em cada ambiente abaixo para ver o efeito de movimento das folhas, ou acesse os detalhes completos.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1 p-1 bg-[#F2F4F5] rounded-sm border border-neutral-200 shrink-0">
+          <div className="flex flex-wrap items-center gap-1 p-1 bg-[#F2F6FA] rounded-sm border border-[#C7CDD1] shrink-0">
             {[
-              { id: 'todas', label: 'Todas (13)' },
+              { id: 'todas', label: 'Todas (15)' },
               { id: 'residencial', label: 'Para Casa' },
-              { id: 'comercial', label: 'Para Empresas' },
-              { id: 'estrutural', label: 'Segurança & Manutenção' },
+              { id: 'comercial', label: 'Para Empresas & ACM' },
+              { id: 'estrutural', label: 'Segurança & Fachadas' },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -310,8 +314,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                 }
                 className={`px-3 py-1.5 text-xs font-semibold rounded-xs transition-colors whitespace-nowrap cursor-pointer ${
                   selectedCategoryFilter === tab.id
-                    ? 'bg-[#111111] text-white'
-                    : 'text-[#2B2F33] hover:text-[#111111]'
+                    ? 'bg-[#1B2F42] text-white'
+                    : 'text-[#2B343B] hover:text-[#1B2F42]'
                 }`}
               >
                 {tab.label}
@@ -329,7 +333,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               viewport={{ once: true, amount: 0.12 }}
               transition={{ duration: 0.48, delay: (idx % 3) * 0.08 }}
               whileHover={{ y: -5 }}
-              className="group bg-[#FFFFFF] border border-neutral-200 rounded-sm overflow-hidden flex flex-col justify-between hover:shadow-xl hover:border-neutral-300 transition-all duration-300"
+              className="group bg-[#FFFFFF] border border-[#C7CDD1]/80 rounded-sm overflow-hidden flex flex-col justify-between hover:shadow-xl hover:border-[#00AEEF] transition-all duration-300"
             >
               <div>
                 <ArchitecturalIllustration
@@ -343,42 +347,42 @@ export const HomePage: React.FC<HomePageProps> = ({
                 />
 
                 <div className="p-6 space-y-3">
-                  <div className="flex items-center justify-between text-xs text-neutral-500">
-                    <span className="font-mono-tech font-bold text-[#D71920]">
+                  <div className="flex items-center justify-between text-xs text-[#2B343B]/70">
+                    <span className="font-mono-tech font-bold text-[#0090D6]">
                       {service.indexNumber}. Especialidade
                     </span>
-                    <span className="inline-flex items-center gap-1 font-semibold text-[#111111]">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#D71920]" />
+                    <span className="inline-flex items-center gap-1 font-semibold text-[#1B2F42]">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#00AEEF]" />
                       Padrão VL
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-bold text-[#111111]">
+                  <h3 className="text-xl font-bold text-[#1B2F42]">
                     <button
                       type="button"
                       onClick={() => onNavigate(`/servicos/${service.slug}`)}
-                      className="text-left hover:text-[#D71920] transition-colors cursor-pointer"
+                      className="text-left hover:text-[#0090D6] transition-colors cursor-pointer"
                     >
                       {service.shortName}
                     </button>
                   </h3>
 
-                  <p className="text-sm text-[#2B2F33] leading-relaxed line-clamp-3">
+                  <p className="text-sm text-[#2B343B] leading-relaxed line-clamp-3">
                     {service.heroSubtitle}
                   </p>
 
-                  <div className="pt-2 text-xs text-neutral-500">
-                    <span className="font-semibold text-[#111111]">Modelos: </span>
+                  <div className="pt-2 text-xs text-[#2B343B]/75">
+                    <span className="font-semibold text-[#1B2F42]">Modelos: </span>
                     {service.models.slice(0, 3).join(' · ')}
                   </div>
                 </div>
               </div>
 
-              <div className="px-6 py-4 bg-[#F9F9F9] border-t border-neutral-200 flex items-center justify-between gap-3">
+              <div className="px-6 py-4 bg-[#F7FAFC] border-t border-[#C7CDD1]/60 flex items-center justify-between gap-3">
                 <button
                   type="button"
                   onClick={() => onNavigate(`/servicos/${service.slug}`)}
-                  className="text-xs font-bold text-[#111111] hover:text-[#D71920] transition-colors whitespace-nowrap cursor-pointer"
+                  className="text-xs font-bold text-[#1B2F42] hover:text-[#0090D6] transition-colors whitespace-nowrap cursor-pointer"
                 >
                   Ver Modelos e Detalhes →
                 </button>
@@ -389,7 +393,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     onSelectServiceForQuote(service.slug);
                     scrollToOrcador();
                   }}
-                  className="px-3.5 py-1.5 rounded-sm bg-[#D71920] hover:bg-[#b51319] text-white text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-sm bg-[#00AEEF] hover:bg-[#0090D6] text-white text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer"
                 >
                   + Simular
                 </button>
@@ -423,17 +427,17 @@ export const HomePage: React.FC<HomePageProps> = ({
           className="flex flex-col md:flex-row md:items-end justify-between gap-4"
         >
           <div className="max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#D71920]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0090D6]">
               Inspirações para Residências e Empresas
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#111111] tracking-tight mt-1">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1B2F42] tracking-tight mt-1">
               Ambientes e Projetos em Umuarama
             </h2>
-            <p className="text-sm sm:text-base text-[#2B2F33] mt-2">
+            <p className="text-sm sm:text-base text-[#2B343B] mt-2">
               Acabamento elegante, materiais de alta durabilidade e instalação cuidadosa.
             </p>
           </div>
-          <p className="text-xs text-neutral-500">
+          <p className="text-xs text-[#2B343B]/70">
             {COMPANY_INFO.illustrativeDisclaimer}
           </p>
         </motion.div>
@@ -446,7 +450,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.5, delay: (idx % 2) * 0.1 }}
-              className="border border-neutral-200 rounded-sm overflow-hidden bg-[#FFFFFF] flex flex-col justify-between hover:shadow-lg transition-shadow"
+              className="border border-[#C7CDD1]/80 rounded-sm overflow-hidden bg-[#FFFFFF] flex flex-col justify-between hover:shadow-lg transition-shadow"
             >
               <ArchitecturalIllustration
                 sceneType={item.sceneType}
@@ -459,16 +463,16 @@ export const HomePage: React.FC<HomePageProps> = ({
                 className="aspect-16/10"
               />
               <div className="p-6 space-y-3">
-                <div className="text-xs text-neutral-500">{item.location}</div>
-                <h3 className="text-xl font-bold text-[#111111]">{item.title}</h3>
-                <p className="text-xs sm:text-sm text-[#2B2F33] font-medium">
+                <div className="text-xs text-[#2B343B]/70">{item.location}</div>
+                <h3 className="text-xl font-bold text-[#1B2F42]">{item.title}</h3>
+                <p className="text-xs sm:text-sm text-[#2B343B] font-medium">
                   {item.specs}
                 </p>
                 <div className="pt-2">
                   <button
                     type="button"
                     onClick={() => onNavigate(`/servicos/${item.slug}`)}
-                    className="text-xs font-bold text-[#D71920] hover:underline cursor-pointer"
+                    className="text-xs font-bold text-[#0090D6] hover:underline cursor-pointer"
                   >
                     Ver todos os modelos desta linha →
                   </button>
@@ -479,8 +483,8 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* SEÇÃO CONTATO E LOCALIZAÇÃO EM UMUARAMA (WHATSAPP ÚNICO) */}
-      <section className="py-16 bg-[#F2F4F5] border-t border-neutral-200">
+      {/* SEÇÃO CONTATO E LOCALIZAÇÃO EM UMUARAMA (WHATSAPP ÚNICO EM VERMELHO AÇÃO #D81822) */}
+      <section className="py-16 bg-[#F2F6FA] border-t border-[#C7CDD1]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -490,13 +494,13 @@ export const HomePage: React.FC<HomePageProps> = ({
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
           >
             <div className="lg:col-span-7 space-y-4">
-              <span className="text-xs font-semibold text-[#D71920]">
+              <span className="text-xs font-semibold text-[#0090D6]">
                 {COMPANY_INFO.historyMetric} · {COMPANY_INFO.regionServed}
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111111]">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1B2F42]">
                 Conte com a Vidraçaria Liderança em Umuarama
               </h2>
-              <p className="text-sm sm:text-base text-[#2B2F33] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#2B343B] leading-relaxed">
                 Estamos na {COMPANY_INFO.address.full}. Entre em contato pelo nosso WhatsApp para tirar dúvidas, enviar medidas ou agendar uma visita técnica sem compromisso.
               </p>
 
@@ -505,7 +509,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   href={`https://wa.me/${COMPANY_INFO.whatsapp.number}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 px-6 py-4 rounded-sm bg-[#D71920] hover:bg-[#b51319] text-white font-bold text-sm transition-colors shadow-md"
+                  className="inline-flex items-center gap-3 px-6 py-4 rounded-sm bg-[#D81822] hover:bg-[#b5121b] text-white font-bold text-sm transition-colors shadow-md"
                 >
                   <Phone className="w-4 h-4" />
                   <span>Chamar no WhatsApp {COMPANY_INFO.whatsapp.displayPhone}</span>
@@ -515,26 +519,26 @@ export const HomePage: React.FC<HomePageProps> = ({
                   href={COMPANY_INFO.social.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-4 rounded-sm bg-white border border-neutral-300 hover:border-[#111111] text-[#111111] font-semibold text-sm transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-4 rounded-sm bg-white border border-[#C7CDD1] hover:border-[#00AEEF] text-[#1B2F42] font-semibold text-sm transition-colors"
                 >
-                  <Instagram className="w-4 h-4 text-[#D71920]" />
+                  <Instagram className="w-4 h-4 text-[#0090D6]" />
                   <span>{COMPANY_INFO.social.instagramHandle}</span>
                 </a>
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-[#111111] text-white rounded-sm p-6 sm:p-8 space-y-4">
-              <div className="flex items-center gap-2 text-xs text-neutral-400">
-                <MapPin className="w-4 h-4 text-[#D71920]" />
+            <div className="lg:col-span-5 bg-[#1B2F42] text-white rounded-sm p-6 sm:p-8 space-y-4 border-t-2 border-[#D81822]">
+              <div className="flex items-center gap-2 text-xs text-[#7ED6F7]">
+                <MapPin className="w-4 h-4 text-[#00AEEF]" />
                 <span>Endereço e Horário de Atendimento</span>
               </div>
               <h3 className="text-lg font-bold text-white">
                 {COMPANY_INFO.address.street} - {COMPANY_INFO.address.neighborhood}
               </h3>
-              <p className="text-sm text-neutral-300">
+              <p className="text-sm text-[#C7CDD1]">
                 {COMPANY_INFO.address.city} - {COMPANY_INFO.address.state}, CEP {COMPANY_INFO.address.zipCode}
               </p>
-              <p className="text-xs text-neutral-400">
+              <p className="text-xs text-[#C7CDD1]/80">
                 Segunda a Sexta: 08:00 às 18:00 · Sábado: 08:00 às 12:00
               </p>
 
@@ -543,7 +547,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   href={`https://www.google.com/maps/search/?api=1&query=${COMPANY_INFO.address.googleMapsQuery}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block px-5 py-2.5 bg-white hover:bg-[#D71920] text-[#111111] hover:text-white text-xs font-bold rounded-sm transition-colors"
+                  className="inline-block px-5 py-2.5 bg-white hover:bg-[#00AEEF] text-[#1B2F42] hover:text-white text-xs font-bold rounded-sm transition-colors"
                 >
                   Abrir Localização no Google Maps
                 </a>

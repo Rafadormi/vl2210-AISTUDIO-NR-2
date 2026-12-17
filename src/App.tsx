@@ -12,7 +12,7 @@ import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { HomePage } from './pages/HomePage';
 import { ServiceSlug } from './domain/types';
 
-// Importação das 13 páginas individuais em src/pages/services/ (Clean Architecture)
+// Importação das 15 páginas individuais em src/pages/services/ (Clean Architecture)
 import { BoxParaBanheiroPage } from './pages/services/box-para-banheiro';
 import { VidroTemperadoPage } from './pages/services/vidro-temperado';
 import { EspelhosSobMedidaPage } from './pages/services/espelhos-sob-medida';
@@ -26,6 +26,9 @@ import { DivisoriasDeVidroPage } from './pages/services/divisorias-de-vidro';
 import { FachadasDeVidroPage } from './pages/services/fachadas-de-vidro';
 import { VitrinesComerciaisPage } from './pages/services/vitrines-comerciais';
 import { ManutencaoDeVidrosPage } from './pages/services/manutencao-de-vidros';
+import { RevestimentoAcmPage } from './pages/services/revestimento-acm';
+import { MuroDeVidroPage } from './pages/services/muro-de-vidro';
+import { HomeStudioTest } from './pages/HomeStudioTest';
 
 const AppRouter: React.FC = () => {
   const [currentRoute, setCurrentRoute] = useState<string>(() => {
@@ -75,9 +78,9 @@ const AppRouter: React.FC = () => {
     if (preselectSlug) {
       setActiveServiceSlug(preselectSlug);
     }
-    const botEl = document.getElementById('bot-triagem-box');
-    if (botEl) {
-      botEl.scrollIntoView({ behavior: 'smooth' });
+    const activeBotEl = document.querySelector('[id^="bot-triagem-"]');
+    if (activeBotEl) {
+      activeBotEl.scrollIntoView({ behavior: 'smooth' });
       return;
     }
     const targetId = currentRoute.startsWith('/servicos/')
@@ -87,9 +90,16 @@ const AppRouter: React.FC = () => {
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     } else {
-      handleNavigate('/servicos/box-para-banheiro');
+      handleNavigate(
+        preselectSlug ? `/servicos/${preselectSlug}` : '/servicos/revestimento-acm'
+      );
     }
   };
+
+  // Isolamento total do layout blackout editorial em /test-home (sem cabeçalho/rodapé institucional)
+  if (currentRoute === '/test-home') {
+    return <HomeStudioTest key="test-home" onNavigate={handleNavigate} />;
+  }
 
   const renderPage = () => {
     switch (currentRoute) {
@@ -119,6 +129,10 @@ const AppRouter: React.FC = () => {
         return <VitrinesComerciaisPage key="vitrines-comerciais" onNavigate={handleNavigate} />;
       case '/servicos/manutencao-de-vidros':
         return <ManutencaoDeVidrosPage key="manutencao-de-vidros" onNavigate={handleNavigate} />;
+      case '/servicos/revestimento-acm':
+        return <RevestimentoAcmPage key="revestimento-acm" onNavigate={handleNavigate} />;
+      case '/servicos/muro-de-vidro':
+        return <MuroDeVidroPage key="muro-de-vidro" onNavigate={handleNavigate} />;
       default:
         return (
           <HomePage

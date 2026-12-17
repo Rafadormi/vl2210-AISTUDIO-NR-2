@@ -11,28 +11,28 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuoteSection }) => {
   return (
-    <footer id="contato" className="bg-[#111111] text-[#F2F4F5] border-t border-neutral-800">
+    <footer id="contato" className="bg-[#1B2F42] text-[#FFFFFF] border-t-2 border-[#D81822]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-neutral-800">
-          {/* Coluna 1: Identidade */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/12">
+          {/* Coluna 1: Identidade Oficial */}
           <div className="lg:col-span-4 space-y-5">
-            <div className="bg-[#FFFFFF] inline-block p-2.5 rounded-sm">
+            <div className="bg-[#FFFFFF] inline-block p-3 rounded-lg shadow-sm border border-[#C7CDD1]/40">
               <img
                 src={COMPANY_INFO.logoHorizontal}
-                alt="Vidraçaria Liderança - Vidros e Esquadrias de Alumínio"
-                width={200}
-                height={54}
+                alt="Vidraçaria Liderança - Transparência que Transforma"
+                width={112}
+                height={112}
                 loading="lazy"
-                referrerPolicy="no-referrer"
-                className="h-11 w-auto object-contain"
+                className="h-24 w-auto object-contain"
               />
             </div>
 
-            <p className="text-sm text-neutral-300 leading-relaxed max-w-sm">
-              Especialistas em projetos arquitetônicos em vidro e esquadrias de alumínio de alto padrão sob medida em Umuarama-PR.
+            <p className="text-sm text-[#C7CDD1] leading-relaxed max-w-sm">
+              Especialistas em projetos arquitetônicos em vidro, ACM e esquadrias de alumínio de
+              alto padrão sob medida em Umuarama-PR.
             </p>
 
-            <div className="text-xs text-neutral-400 space-y-1">
+            <div className="text-xs text-[#C7CDD1]/85 space-y-1">
               <p className="font-semibold text-white">
                 {COMPANY_INFO.historyMetric} · {COMPANY_INFO.regionServed}
               </p>
@@ -40,68 +40,75 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuoteSection }
             </div>
           </div>
 
-          {/* Coluna 2: As 13 Páginas de Serviços */}
+          {/* Coluna 2: As 15 Páginas de Serviços */}
           <div className="lg:col-span-5 space-y-4">
             <h2 className="text-base font-bold text-[#FFFFFF] tracking-tight">
-              Especialidades Sob Medida
+              15 Especialidades Sob Medida
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
-              {SERVICES_CATALOG.map((service) => (
-                <button
-                  key={service.slug}
-                  type="button"
-                  onClick={() => onNavigate(`/servicos/${service.slug}`)}
-                  className="text-left text-xs sm:text-sm text-neutral-300 hover:text-[#D71920] transition-colors truncate py-0.5 cursor-pointer"
-                >
-                  <span className="font-mono-tech text-[11px] text-neutral-500 mr-1.5">
-                    {service.indexNumber}.
-                  </span>
-                  {service.shortName}
-                </button>
-              ))}
+              {SERVICES_CATALOG.map((service) => {
+                const isAcm = service.slug === 'revestimento-acm';
+                return (
+                  <button
+                    key={service.slug}
+                    type="button"
+                    onClick={() => onNavigate(`/servicos/${service.slug}`)}
+                    className={`text-left text-xs sm:text-sm transition-colors truncate py-0.5 cursor-pointer ${
+                      isAcm
+                        ? 'text-[#7ED6F7] font-semibold hover:text-[#FFFFFF]'
+                        : 'text-[#C7CDD1] hover:text-[#00AEEF]'
+                    }`}
+                  >
+                    <span className="font-mono-tech text-[11px] text-[#7ED6F7]/70 mr-1.5">
+                      {service.indexNumber}.
+                    </span>
+                    {service.shortName}
+                    {isAcm ? ' · Destaque' : ''}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Coluna 3: Endereço, Horário e WhatsApp Único */}
+          {/* Coluna 3: Endereço, Horário e Triagem */}
           <div className="lg:col-span-3 space-y-4">
             <h2 className="text-base font-bold text-[#FFFFFF] tracking-tight">
               Atendimento e Localização
             </h2>
 
-            <div className="text-sm text-neutral-300 space-y-1">
+            <div className="text-sm text-[#C7CDD1] space-y-1">
               <p className="font-semibold text-white">Endereço em Umuarama - PR:</p>
               <p>{COMPANY_INFO.address.street} - {COMPANY_INFO.address.neighborhood}</p>
               <p>{COMPANY_INFO.address.city} - {COMPANY_INFO.address.state}, CEP {COMPANY_INFO.address.zipCode}</p>
             </div>
 
-            <div className="text-sm text-neutral-300 space-y-1.5 pt-1">
+            <div className="text-sm text-[#C7CDD1] space-y-1.5 pt-1">
               <p className="font-semibold text-white">Central de Triagem e Orçamentos:</p>
               <button
                 type="button"
-                onClick={() => onOpenQuoteSection('box-para-banheiro')}
-                className="inline-flex items-center gap-2 text-white hover:text-[#D71920] font-bold transition-colors cursor-pointer"
+                onClick={() => onOpenQuoteSection('revestimento-acm')}
+                className="inline-flex items-center gap-2 text-white hover:text-[#7ED6F7] font-bold transition-colors cursor-pointer"
               >
-                <Phone className="w-4 h-4 text-[#D71920]" />
+                <Phone className="w-4 h-4 text-[#D81822]" />
                 <span>{COMPANY_INFO.whatsapp.displayPhone} (Abrir Bot de Triagem)</span>
               </button>
-              <p className="text-xs text-neutral-400 pt-1">
+              <p className="text-xs text-[#C7CDD1]/80 pt-1">
                 Segunda a Sexta: 08:00 às 18:00 · Sábado: 08:00 às 12:00
               </p>
             </div>
 
             <div className="pt-2 flex flex-col gap-2">
-              <a
-                href={COMPANY_INFO.social.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-medium text-neutral-300 hover:text-[#FFFFFF] transition-colors"
+              <button
+                type="button"
+                onClick={() => onNavigate('/test-home')}
+                className="text-left text-xs font-medium text-[#7ED6F7] hover:text-[#FFFFFF] transition-colors cursor-pointer"
               >
-                Instagram: <span className="text-white font-semibold">{COMPANY_INFO.social.instagramHandle}</span>
-              </a>
+                Vitrine Editorial Dark →
+              </button>
               <button
                 type="button"
                 onClick={() => onOpenQuoteSection()}
-                className="mt-1 w-full py-2.5 px-4 bg-[#D71920] hover:bg-[#b51319] text-white text-xs font-semibold rounded-sm transition-colors text-center cursor-pointer"
+                className="mt-1 w-full py-2.5 px-4 bg-[#D81822] hover:bg-[#b5121b] text-white text-xs font-semibold rounded-sm transition-colors text-center cursor-pointer shadow-sm"
               >
                 Simular Meu Projeto
               </button>
@@ -109,11 +116,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuoteSection }
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-neutral-400">
+        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#C7CDD1]/80">
           <p>
-            © {new Date().getFullYear()} {COMPANY_INFO.name}. Todos os direitos reservados.
+            © {new Date().getFullYear()} {COMPANY_INFO.name} — Transparência que Transforma. Todos os direitos reservados.
           </p>
-          <p>Umuarama - PR</p>
+          <p>Umuarama - PR · 41 Cidades</p>
         </div>
       </div>
     </footer>

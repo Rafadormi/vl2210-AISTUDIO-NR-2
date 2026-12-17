@@ -11,7 +11,9 @@ export type ServiceSlug =
   | 'divisorias-de-vidro'
   | 'fachadas-de-vidro'
   | 'vitrines-comerciais'
-  | 'manutencao-de-vidros';
+  | 'manutencao-de-vidros'
+  | 'revestimento-acm'
+  | 'muro-de-vidro';
 
 export interface CatalogSubProduct {
   name: string;
@@ -44,7 +46,9 @@ export interface GalleryItem {
     | 'divisorias'
     | 'fachadas'
     | 'vitrines'
-    | 'manutencao';
+    | 'manutencao'
+    | 'revestimento-acm'
+    | 'muro-de-vidro';
 }
 
 export interface ServiceDefinition {
