@@ -108,8 +108,8 @@ const AppRouter: React.FC = () => {
     }
   };
 
-  // Isolamento total do layout blackout editorial em /test-home (sem cabeçalho/rodapé institucional)
-  if (currentRoute === '/test-home') {
+  // Isolamento do layout de laboratório /test-home apenas para desenvolvimento
+  if (import.meta.env.DEV && currentRoute === '/test-home') {
     return <HomeStudioTest key="test-home" onNavigate={handleNavigate} />;
   }
 

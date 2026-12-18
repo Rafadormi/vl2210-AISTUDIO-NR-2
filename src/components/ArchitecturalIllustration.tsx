@@ -396,7 +396,7 @@ export const ArchitecturalIllustration: React.FC<ArchitecturalIllustrationProps>
             </g>
           )}
 
-          {/* 5. COBERTURA DE VIDRO & PERGOLADO (Retrátil Automática) */}
+          {/* 5. COBERTURA DE VIDRO & PERGOLADO */}
           {sceneType === 'cobertura' && (
             <g>
               <rect width="1200" height="800" fill={`url(#${uid}-sky)`} />
@@ -417,7 +417,7 @@ export const ArchitecturalIllustration: React.FC<ArchitecturalIllustrationProps>
                 stroke="#93C5FD"
                 strokeWidth="3"
               />
-              {/* Módulo Retrátil Motorizado que Desliza para Abrir o Céu */}
+              {/* Módulo Deslizante de Cobertura em Vidro Laminado */}
               <g
                 style={{
                   transform: isOpen ? 'translate(-360px, -22px)' : 'translate(0px, 0px)',

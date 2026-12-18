@@ -1633,7 +1633,6 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Praticidade para integrar ambientes sem tomar espaço de abertura interna: escolha ideal para divisões e acessos cotidianos.',
         specs: '1F + 1M ou 2M paralelas · Até ~50% de vão útil · ABNT NBR 7199 & NBR 14698',
-        imageUrl: '/assets/images/modelos/portas/porta_06_01.jpg',
         imageAlt:
           'Porta de correr convencional 2 folhas (1F + 1M ou 2M paralelas) em vidro temperado e esquadrias de alumínio sob medida.',
         abntRef: 'ABNT NBR 7199 (vidro de segurança na porta e até 600 mm ao lado) & NBR 14698',
@@ -1654,7 +1653,6 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Entrada centralizada para fachadas e passagens onde as laterais ficam próximas a móveis ou pilares.',
         specs: '2F + 1M central · Trilho superior/inferior · Entrada centralizada',
-        imageUrl: '/assets/images/modelos/portas/porta_06_02.jpg',
         imageAlt:
           'Porta de correr convencional 3 folhas (2F + 1M central) em vidro temperado com abertura centralizada.',
         abntRef: 'ABNT NBR 7199 & NBR 14698',
@@ -1675,7 +1673,6 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Clássica para salas e varandas: abertura central simétrica, boa vedação e passagem confortável para o dia a dia.',
         specs: '2F + 2M abertura central simétrica · Até ~50% de passagem central',
-        imageUrl: '/assets/images/modelos/portas/porta_06_03.jpg',
         imageAlt:
           'Porta de correr convencional 4 folhas abertura central (2F + 2M) integrando sala e varanda.',
         abntRef: 'ABNT NBR 7199 & NBR 14698',
@@ -1696,7 +1693,6 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Integração em grande escala entre sala, jardim e área gourmet, mantendo o deslizamento leve e equilibrado.',
         specs: '4F+2M ou 3F+3M · 2 ou 3 trilhos · Carga de vento NBR 6123',
-        imageUrl: '/assets/images/modelos/portas/porta_06_04.jpg',
         imageAlt:
           'Porta de correr 6 folhas para grandes vãos em esquadrias de alumínio sob medida integrando sala e jardim.',
         abntRef: 'ABNT NBR 7199, NBR 14698, NBR 10821 & NBR 6123 (Carga de Vento)',
@@ -1717,7 +1713,6 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Amplie a passagem sem abrir espaço para dentro: as folhas correm em trilhos paralelos e estacionam empilhadas atrás do vidro fixo.',
         specs: '3F a 10–12+ painéis · Pistas paralelas · Até ~70%+ de vão útil',
-        imageUrl: '/assets/images/modelos/portas/porta_06_05.jpg',
         imageAlt:
           'Porta de correr telescópica multi-trilhos com folhas paralelas estacionando atrás do painel fixo.',
         abntRef: 'ABNT NBR 7199, NBR 14698 & NBR 6123',
@@ -1738,7 +1733,6 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Aproveita a largura total da passagem correndo diretamente sobre a parede ao lado, com visual limpo e funcional.',
         specs: '0F + 1M ou 0F + 2M · Desliza sobre alvenaria · Sem fixo no vão',
-        imageUrl: '/assets/images/modelos/portas/porta_06_06.jpg',
         imageAlt:
           'Porta de correr sobre parede sem fixo de vidro em trilho superior com passagem ampla.',
         abntRef: 'ABNT NBR 7199 & NBR 14698',
@@ -1759,7 +1753,6 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Ferragem em destaque e piso contínuo sem trilho no chão: transforma a porta em elemento decorativo entre sala, cozinha ou suíte.',
         specs: 'Tubo/barra inox · 50 a 100 kg/folha · Piso contínuo sem trilho',
-        imageUrl: '/assets/images/modelos/portas/porta_06_07.jpg',
         imageAlt:
           'Porta de correr com roldana aparente (Roll Door) em aço inox sem trilho atravessando o piso.',
         abntRef: 'ABNT NBR 7199 & NBR 14698',
@@ -1780,7 +1773,6 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Una dois ambientes sem deixar trilho no chão: os painéis correm pelo teto, viram 90 graus e ficam estacionados juntos no canto, escalando de 3 até 15 ou mais folhas conforme o vão.',
         specs: '3 a 15+ painéis suspensos · Giro 90° · Sem trilho no piso',
-        imageUrl: '/assets/images/modelos/portas/porta_06_08.jpg',
         imageAlt:
           'Parede móvel suspensa deslizante-giratória 90° (HSW) com painéis recolhendo no canto sem trilho no piso.',
         abntRef: 'ABNT NBR 7199 & NBR 14698 · Verificação estrutural da viga superior (ART/RRT)',
@@ -1801,7 +1793,6 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Vedação eficiente e aproveitamento completo da largura de passagem para entradas, escritórios e áreas internas.',
         specs: '0F+1M ou 0F+2M · Dobradiças laterais · Boa vedação',
-        imageUrl: '/assets/images/modelos/portas/porta_06_09.jpg',
         imageAlt:
           'Porta de abrir com giro 90° em vidro temperado com dobradiças laterais de alta precisão.',
         abntRef: 'ABNT NBR 7199 & NBR 14698',
@@ -1822,7 +1813,6 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Combina boa vedação da porta de giro com iluminação extra e alinhamento para vãos intermediários de casas e escritórios.',
         specs: '1F + 1M · Dobradiças laterais · Visor fixo integrado',
-        imageUrl: '/assets/images/modelos/portas/porta_06_09.jpg',
         imageAlt:
           'Porta de abrir giro 90° com visor fixo lateral (1F + 1M) em vidro temperado sob medida.',
         abntRef: 'ABNT NBR 7199 & NBR 14698',
@@ -1843,7 +1833,6 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Presença arquitetônica para entradas principais e grandes dimensões, com giro suave e puxador vertical em aço inox.',
         specs: 'Eixo vertical deslocado ou central · 1 ou 2 folhas · Puxador inox',
-        imageUrl: '/assets/images/modelos/portas/porta_06_10.jpg',
         imageAlt:
           'Porta pivotante em vidro temperado com eixo vertical deslocado e puxador vertical em aço inox.',
         abntRef: 'ABNT NBR 7199 & NBR 14698',
@@ -1864,7 +1853,6 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Agilidade para passagens de fluxo constante em clínicas, comércios e cozinhas onde se circula com as mãos ocupadas.',
         specs: 'Giro 180° bidirecional · Mola hidráulica de piso · Retorno suave',
-        imageUrl: '/assets/images/modelos/portas/porta_06_11.jpg',
         imageAlt:
           'Porta vai-e-vem com giro bidirecional 180° e mola hidráulica de piso para circulação comercial.',
         abntRef: 'ABNT NBR 7199 & NBR 14698',
@@ -1885,7 +1873,6 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Acabamento limpo e resistente à umidade sob bancadas de cozinha, banheiros e churrasqueiras em alvenaria ou pedra.',
         specs: '0F+1M ou 0F+2M · Dobradiças compactas · Resistente à umidade',
-        imageUrl: '/assets/images/modelos/portas/porta_06_10.jpg',
         imageAlt:
           'Portinhas de giro sob bancada e balcão em vidro temperado sob medida com dobradiças compactas.',
         abntRef: 'ABNT NBR 7199 & NBR 14698',
@@ -1906,7 +1893,6 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Abertura dobrável em sanfona que libera quase toda a largura da área gourmet ou passagem, ajustando a quantidade de folhas ao tamanho do vão.',
         specs: '2 a 6 ou 8+ folhas · Unilateral ou bilateral · Dobra em zigue-zague',
-        imageUrl: '/assets/images/modelos/portas/porta_06_12.jpg',
         imageAlt:
           'Porta articulada camarão sanfonada em vidro e alumínio dobrando em zigue-zague para área gourmet.',
         abntRef: 'ABNT NBR 7199, NBR 14698 & NBR 10821',
@@ -1927,7 +1913,6 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Une alta vedação térmica e acústica de porta de giro com a praticidade de correr paralela sem invadir totalmente a sala.',
         specs: '1F + 1M · Ventilação tombante + correr paralelo · Vedação multiponto',
-        imageUrl: '/assets/images/modelos/portas/porta_06_13.jpg',
         imageAlt:
           'Porta osciloparalela (1F + 1M) com inclinação superior para ventilação e deslizamento paralelo vedado.',
         abntRef: 'ABNT NBR 10821 & NBR 7199',
@@ -1948,7 +1933,6 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Privacidade e visual contemporâneo na entrada social: escolha entre porta imponente em ACM com visor ou controle de luminosidade com persiana integrada.',
         specs: 'ACM com visor de vidro · Esquadria com persiana integrada',
-        imageUrl: '/assets/images/modelos/portas/porta_06_14.jpg',
         imageAlt:
           'Porta em ACM com visor de vidro e porta em esquadria de alumínio com persiana integrada.',
         abntRef: 'ABNT NBR 10821 & NBR 7199',

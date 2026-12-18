@@ -44,7 +44,6 @@ export const COMPANY_INFO = {
     instagramUrl: 'https://www.instagram.com/vidracarialideranca',
   },
   logoHorizontal: '/assets/aistudio/logo-lideranca_f409e4ad.png',
-  catalogCsvPath: '/assets/aistudio/Cat_logo_Completo_de_Servi_os_e_Produtos_de_Vidro_e_Alum_nio_-_Table_1_6e5e088f.csv',
   illustrativeDisclaimer: 'Projetos personalizados sob medida com avaliação técnica em Umuarama.',
 };
 

@@ -17,6 +17,13 @@ import heroEspelhosImg from '../assets/images/hero_espelhos_1797555243534.jpg';
 import heroDivisoriasImg from '../assets/images/hero_divisorias_1797555239311.jpg';
 import heroVitrinesImg from '../assets/images/hero_vitrines_1797555240886.jpg';
 import heroManutencaoImg from '../assets/images/hero_manutencao_1797555242608.jpg';
+import heroPortasVidroImg from '../assets/images/hero_portas_vidro.jpg';
+// Imagens de card/serviço ativas unificadas em src/assets/images/
+import vidroTemperadoImg from '../assets/images/vidro_temperado_umuarama_1795653032962.jpg';
+import guardaCorpoImg from '../assets/images/guarda_corpo_umuarama_1795653035585.jpg';
+import janelasVidroImg from '../assets/images/janelas_vidro_umuarama_1795653038212.jpg';
+import esquadriasAluminioImg from '../assets/images/esquadrias_aluminio_umuarama_1795653039739.jpg';
+import coberturaVidroImg from '../assets/images/cobertura_vidro_umuarama_1795653039448.jpg';
 
 export type MediaProvenance = 'ai-provisional' | 'real-photo';
 
@@ -82,7 +89,7 @@ export const SPECIALTY_MEDIA_REGISTRY: Record<ServiceSlug, SpecialtyMediaRecord>
   'vidro-temperado': {
     slug: 'vidro-temperado',
     indexNumber: '02',
-    imageUrl: '/assets/images/services/vidro_temperado_umuarama_1795653032962.jpg',
+    imageUrl: vidroTemperadoImg,
     heroImageUrl: heroVidroTemperadoImg,
     provenance: 'ai-provisional',
     provenanceLabel: 'Imagem ilustrativa',
@@ -121,7 +128,7 @@ export const SPECIALTY_MEDIA_REGISTRY: Record<ServiceSlug, SpecialtyMediaRecord>
   'guarda-corpo-de-vidro': {
     slug: 'guarda-corpo-de-vidro',
     indexNumber: '05',
-    imageUrl: '/assets/images/services/guarda_corpo_umuarama_1795653035585.jpg',
+    imageUrl: guardaCorpoImg,
     heroImageUrl: heroGuardaCorpoImg,
     provenance: 'ai-provisional',
     provenanceLabel: 'Imagem ilustrativa',
@@ -134,8 +141,8 @@ export const SPECIALTY_MEDIA_REGISTRY: Record<ServiceSlug, SpecialtyMediaRecord>
   'portas-de-vidro': {
     slug: 'portas-de-vidro',
     indexNumber: '06',
-    imageUrl: '/assets/images/heroes/hero_portas_vidro.jpg',
-    heroImageUrl: '/assets/images/heroes/hero_portas_vidro.jpg',
+    imageUrl: heroPortasVidroImg,
+    heroImageUrl: heroPortasVidroImg,
     provenance: 'ai-provisional',
     provenanceLabel: 'Referência arquitetônica',
     illustrativeCaption:
@@ -147,7 +154,7 @@ export const SPECIALTY_MEDIA_REGISTRY: Record<ServiceSlug, SpecialtyMediaRecord>
   'janelas-e-troca-de-vidro': {
     slug: 'janelas-e-troca-de-vidro',
     indexNumber: '07',
-    imageUrl: '/assets/images/services/janelas_vidro_umuarama_1795653038212.jpg',
+    imageUrl: janelasVidroImg,
     heroImageUrl: heroJanelasImg,
     provenance: 'ai-provisional',
     provenanceLabel: 'Imagem ilustrativa',
@@ -160,7 +167,7 @@ export const SPECIALTY_MEDIA_REGISTRY: Record<ServiceSlug, SpecialtyMediaRecord>
   'esquadrias-de-aluminio': {
     slug: 'esquadrias-de-aluminio',
     indexNumber: '08',
-    imageUrl: '/assets/images/services/esquadrias_aluminio_umuarama_1795653039739.jpg',
+    imageUrl: esquadriasAluminioImg,
     heroImageUrl: heroEsquadriasImg,
     provenance: 'ai-provisional',
     provenanceLabel: 'Imagem ilustrativa',
@@ -173,7 +180,7 @@ export const SPECIALTY_MEDIA_REGISTRY: Record<ServiceSlug, SpecialtyMediaRecord>
   'cobertura-de-vidro': {
     slug: 'cobertura-de-vidro',
     indexNumber: '09',
-    imageUrl: '/assets/images/services/cobertura_vidro_umuarama_1795653039448.jpg',
+    imageUrl: coberturaVidroImg,
     heroImageUrl: heroCoberturaImg,
     provenance: 'ai-provisional',
     provenanceLabel: 'Imagem ilustrativa',
@@ -266,94 +273,7 @@ export function getSpecialtyMedia(slug: ServiceSlug): SpecialtyMediaRecord {
   return SPECIALTY_MEDIA_REGISTRY[slug];
 }
 
-export interface PortaModelMediaEntry {
-  code: string;
-  imageUrl: string;
-  alt: string;
-}
-
-export const PORTAS_MODELS_MEDIA: Record<string, PortaModelMediaEntry> = {
-  '06.01': {
-    code: '06.01',
-    imageUrl: '/assets/images/modelos/portas/porta_06_01.jpg',
-    alt: 'Porta de correr convencional 2 folhas (1F + 1M ou 2M paralelas) em vidro temperado e esquadrias de alumínio sob medida.',
-  },
-  '06.02': {
-    code: '06.02',
-    imageUrl: '/assets/images/modelos/portas/porta_06_02.jpg',
-    alt: 'Porta de correr convencional 3 folhas (2F + 1M central) em vidro temperado com abertura centralizada.',
-  },
-  '06.03': {
-    code: '06.03',
-    imageUrl: '/assets/images/modelos/portas/porta_06_03.jpg',
-    alt: 'Porta de correr convencional 4 folhas abertura central (2F + 2M) integrando sala e varanda.',
-  },
-  '06.04': {
-    code: '06.04',
-    imageUrl: '/assets/images/modelos/portas/porta_06_04.jpg',
-    alt: 'Porta de correr 6 folhas para grandes vãos em esquadrias de alumínio sob medida integrando sala e jardim.',
-  },
-  '06.05': {
-    code: '06.05',
-    imageUrl: '/assets/images/modelos/portas/porta_06_05.jpg',
-    alt: 'Porta de correr telescópica multi-trilhos com folhas paralelas estacionando atrás do painel fixo.',
-  },
-  '06.06': {
-    code: '06.06',
-    imageUrl: '/assets/images/modelos/portas/porta_06_06.jpg',
-    alt: 'Porta de correr sobre parede sem fixo de vidro em trilho superior com passagem ampla.',
-  },
-  '06.07': {
-    code: '06.07',
-    imageUrl: '/assets/images/modelos/portas/porta_06_07.jpg',
-    alt: 'Porta de correr com roldana aparente (Roll Door) em aço inox sem trilho atravessando o piso.',
-  },
-  '06.08': {
-    code: '06.08',
-    imageUrl: '/assets/images/modelos/portas/porta_06_08.jpg',
-    alt: 'Parede móvel suspensa deslizante-giratória 90° (HSW) com painéis recolhendo no canto sem trilho no piso.',
-  },
-  '06.09': {
-    code: '06.09',
-    imageUrl: '/assets/images/modelos/portas/porta_06_09.jpg',
-    alt: 'Porta de abrir com giro 90° em vidro temperado com dobradiças laterais de alta precisão.',
-  },
-  '06.10': {
-    code: '06.10',
-    imageUrl: '/assets/images/modelos/portas/porta_06_09.jpg',
-    alt: 'Porta de abrir giro 90° com visor fixo lateral (1F + 1M) em vidro temperado.',
-  },
-  '06.11': {
-    code: '06.11',
-    imageUrl: '/assets/images/modelos/portas/porta_06_10.jpg',
-    alt: 'Porta pivotante em vidro temperado com eixo vertical deslocado e puxador vertical em aço inox.',
-  },
-  '06.12': {
-    code: '06.12',
-    imageUrl: '/assets/images/modelos/portas/porta_06_11.jpg',
-    alt: 'Porta vai-e-vem com giro bidirecional 180° e mola hidráulica de piso para circulação comercial.',
-  },
-  '06.13': {
-    code: '06.13',
-    imageUrl: '/assets/images/modelos/portas/porta_06_09.jpg',
-    alt: 'Portinhas de giro sob bancada e balcão em vidro temperado sob medida (0F+1M ou 0F+2M).',
-  },
-  '06.14': {
-    code: '06.14',
-    imageUrl: '/assets/images/modelos/portas/porta_06_12.jpg',
-    alt: 'Porta articulada camarão sanfonada em vidro e alumínio dobrando em zigue-zague para área gourmet.',
-  },
-  '06.15': {
-    code: '06.15',
-    imageUrl: '/assets/images/modelos/portas/porta_06_13.jpg',
-    alt: 'Porta osciloparalela (1F + 1M) com inclinação superior para ventilação e deslizamento paralelo vedado.',
-  },
-  '06.16': {
-    code: '06.16',
-    imageUrl: '/assets/images/modelos/portas/porta_06_14.jpg',
-    alt: 'Porta em ACM com visor de vidro e porta em esquadria de alumínio com persiana integrada.',
-  },
-};
+// Mídia dos modelos de 06 · Portas de Vidro centralizada via imports estáticos em PORTA_MEDIA_BUNDLES (PortasDeVidroPage)
 
 /**
  * Ordem editorial recomendada para vitrines e home (01 a 15):

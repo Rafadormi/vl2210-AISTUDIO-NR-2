@@ -81,6 +81,7 @@ interface PortaMediaBundle {
   secondaryCaption?: string;
 }
 
+// Arquivo auxiliar em disco (ainda não importado no catálogo): porta_06_ferragens_1797557347295.jpg
 const PORTA_MEDIA_BUNDLES: Record<string, PortaMediaBundle> = {
   '06.01': {
     coverImageUrl: portaCorrerBaseImg,
@@ -147,20 +148,10 @@ const PORTA_MEDIA_BUNDLES: Record<string, PortaMediaBundle> = {
     secondaryCaption:
       'Presença arquitetônica com eixo vertical recuado, mola de piso calibrada e puxador tubular em aço inox.',
   },
-  '06.12': {
-    coverImageUrl: porta09GiroBandeiraImg,
-    coverImageAlt:
-      'Porta vai-e-vem de giro bidirecional 180 graus com mola hidráulica embutida no piso para fluxo contínuo.',
-  },
   '06.14': {
     coverImageUrl: porta12CamaraoGourmetImg,
     coverImageAlt:
       'Porta articulada camarão sanfonada de 6 folhas dobrada lateralmente integrando cozinha gourmet e jardim.',
-  },
-  '06.16': {
-    coverImageUrl: portaEsquadriaBaseImg,
-    coverImageAlt:
-      'Porta em ACM com visor de vidro e porta em esquadria de alumínio com persiana integrada.',
   },
 };
 
@@ -379,7 +370,7 @@ export const PortasDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
         <div className="absolute inset-0 z-0">
           {!heroImgFailed ? (
             <img
-              src="/assets/images/heroes/hero_portas_vidro.jpg"
+              src={media.heroImageUrl}
               alt={media.alt}
               referrerPolicy="no-referrer"
               onError={() => setHeroImgFailed(true)}
@@ -765,7 +756,7 @@ export const PortasDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
           <div className="absolute inset-0 z-0">
             {!bannerImgFailed && (
               <img
-                src="/assets/images/heroes/hero_portas_vidro.jpg"
+                src={media.heroImageUrl}
                 alt=""
                 aria-hidden="true"
                 referrerPolicy="no-referrer"

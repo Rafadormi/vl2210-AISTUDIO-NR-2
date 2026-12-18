@@ -101,13 +101,6 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="pt-2 flex flex-col gap-2">
               <button
                 type="button"
-                onClick={() => onNavigate('/test-home')}
-                className="text-left text-xs font-medium text-[#45B8E8] hover:text-[#FFFFFF] transition-colors cursor-pointer"
-              >
-                Vitrine Editorial Dark →
-              </button>
-              <button
-                type="button"
                 onClick={() => onOpenQuoteSection()}
                 className="mt-1 w-full py-2.5 px-4 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] text-xs font-bold rounded-sm transition-colors text-center cursor-pointer shadow-sm"
               >
