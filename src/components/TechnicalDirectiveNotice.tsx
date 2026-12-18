@@ -2,6 +2,7 @@ import React from 'react';
 import {
   TECHNICAL_DIRECTIVE_VL,
   ILLUSTRATIVE_IMAGES_NOTE,
+  SPECIALTY_ABNT_NORMS,
   SPECIALTY_EXTRA_FOOTNOTES,
 } from '../domain/companyData';
 
@@ -26,6 +27,8 @@ export const TechnicalDirectiveNotice: React.FC<TechnicalDirectiveNoticeProps> =
   className = '',
 }) => {
   const isDark = variant === 'dark';
+  const specialtyNorm =
+    (specialtySlug && SPECIALTY_ABNT_NORMS[specialtySlug]) || 'ABNT NBR 7199:2025 · NBR 14207';
   const specialtyNote = specialtySlug ? SPECIALTY_EXTRA_FOOTNOTES[specialtySlug] : undefined;
 
   const additionalNotes = [
@@ -42,7 +45,7 @@ export const TechnicalDirectiveNotice: React.FC<TechnicalDirectiveNoticeProps> =
       className={`space-y-1 text-[10px] leading-snug ${baseTextClass} ${className}`}
     >
       <p>
-        * Nota Técnica · Diretriz VL (ABNT NBR 7199 &amp; NBR 14207): {TECHNICAL_DIRECTIVE_VL}
+        * Nota Técnica · Diretriz VL ({specialtyNorm}): {TECHNICAL_DIRECTIVE_VL}
       </p>
       {includeImageNote && <p>** {ILLUSTRATIVE_IMAGES_NOTE}</p>}
       {additionalNotes.map((note, idx) => {
@@ -56,3 +59,4 @@ export const TechnicalDirectiveNotice: React.FC<TechnicalDirectiveNoticeProps> =
     </div>
   );
 };
+

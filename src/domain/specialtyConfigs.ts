@@ -326,10 +326,10 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         footerMeta: 'Linha Arquitetura',
       },
     ],
-    actionBannerEyebrow: 'Triagem Técnica de Fachadas em ACM',
+    actionBannerEyebrow: 'Simulador de Fachadas em ACM',
     actionBannerTitle: 'Vai revestir ou modernizar sua fachada em ACM?',
     actionBannerDesc:
-      'Teste cores e modulação de painéis no configurador abaixo e gere seu protocolo de triagem técnica para agendar a medição a laser com Diego ou Jonathan.',
+      'Teste cores e modulação de painéis no configurador abaixo e leve sua seleção direto para o orçamento sob medida.',
     actionBannerCta: 'Abrir Configurador de ACM',
     simulatorFamily: 'acm',
     defaultVariant: 'fachada-modulada',
@@ -352,9 +352,9 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
       { id: 'acm-vidro', label: 'ACM + Vidros da Fachada' },
     ],
     secondaryOptionLabel: 'Especificação do Material',
-    botTitle: 'Configurador Visual de ACM & Triagem Técnica',
+    botTitle: 'Configurador Visual de ACM Sob Medida',
     botSubtitle:
-      'Explore acabamentos, simule a modulação dos painéis e gere seu protocolo VL- na tela sem redirecionar para o WhatsApp.',
+      'Explore acabamentos, simule a modulação dos painéis e envie sua configuração direto para o orçamento.',
   },
 
   'muro-de-vidro': {
@@ -372,7 +372,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
       { value: '10mm / Laminado', label: 'Vidros de Alta Resistência Perimetral', accent: true },
       { value: 'Zero Ferrugem', label: 'Colunas Alumínio Eletrostático ou Inox 304' },
       { value: 'Privacidade', label: 'Opções Incolor, Fumê, Verde ou Refletivo', accent: true },
-      { value: '7–12 Dias Úteis', label: 'Prazo Médio Após Medição da Mureta' },
+      { value: 'Sob Medida', label: 'Medição e Instalação Conferida In Loco' },
     ],
     safetyBadge: 'Segurança Perimetral & Ancoragem · Padrão VL',
     safetyRightLabel: 'Resistência ao Vento & Sol',
@@ -553,10 +553,10 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         footerMeta: 'Linha Alto Padrão',
       },
     ],
-    actionBannerEyebrow: 'Triagem Técnica Perimetral · Vidraçaria Liderança',
+    actionBannerEyebrow: 'Simulador Perimetral · Vidraçaria Liderança',
     actionBannerTitle: 'Quer projetar o Muro de Vidro da sua casa?',
     actionBannerDesc:
-      'Simule o sistema de fixação e a cor do vidro logo abaixo, informe a metragem linear da frente do lote e gere seu protocolo VL- na hora.',
+      'Simule o sistema de fixação e a cor do vidro logo abaixo e informe a metragem aproximada para incluir no orçamento.',
     actionBannerCta: 'Iniciar Simulação de Muro',
     simulatorFamily: 'muro-vidro',
     defaultVariant: 'colunas-preto',
@@ -579,9 +579,9 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
       { id: 'torres-inox', label: 'Torres Aço Inox 304' },
     ],
     secondaryOptionLabel: 'Sistema de Fixação',
-    botTitle: 'Simulador de Muro de Vidro & Triagem Técnica',
+    botTitle: 'Simulador de Muro de Vidro Sob Medida',
     botSubtitle:
-      'Compare a transparência do vidro e o sistema de colunas na planta e elevação antes de gerar seu protocolo VL-.',
+      'Compare a transparência do vidro e o sistema de colunas na planta e elevação antes de enviar para o orçamento.',
   },
 
   'vidro-temperado': {
@@ -593,13 +593,13 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     heroLead:
       'Fechamentos de áreas gourmet, divisões de lavanderia, painéis de controle solar, tampos e lousas de vidro corporativas com têmpera industrial a 650°C e medida conferida no local.',
     heroCtaLabel: 'Simular Projeto em Vidro',
-    heroTrustTitle: 'Têmpera Industrial Blindex Parceira',
+    heroTrustTitle: 'Têmpera Industrial Certificada ABNT',
     heroTrustSubtitle: '5x mais resistente que vidro comum · Recortes milimétricos',
     kpis: [
       { value: '5x Mais Forte', label: 'Têmpera Térmica Controlada a 650°C', accent: true },
       { value: '8mm & 10mm', label: 'Espessuras Estruturais Sob Medida' },
       { value: 'Controle Solar', label: 'Opções que Reduzem o Calor da Tarde', accent: true },
-      { value: '7–12 Dias Úteis', label: 'Prazo Médio com Conferência no Local' },
+      { value: 'Sob Medida', label: 'Medição e Instalação Conferida In Loco' },
     ],
     safetyBadge: 'Vidro Temperado de Segurança · Padrão VL',
     safetyRightLabel: 'Precisão Milimétrica',
@@ -779,10 +779,10 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         footerMeta: 'Sob Medida Corporativa',
       },
     ],
-    actionBannerEyebrow: 'Triagem Técnica em 45 Segundos',
+    actionBannerEyebrow: 'Simulador & Orçamento Direto',
     actionBannerTitle: 'Precisa de vidro temperado sob medida?',
     actionBannerDesc:
-      'Simule o fechamento abaixo, informe a largura e altura aproximadas do vão e gere seu protocolo VL- para atendimento direto de Diego ou Jonathan.',
+      'Simule o fechamento abaixo, informe a largura e altura aproximadas do vão e envie direto para o orçamento com nossa equipe.',
     actionBannerCta: 'Abrir Simulador de Vidro',
     simulatorFamily: 'vidro-temperado',
     defaultVariant: 'gourmet-4folhas',
@@ -805,9 +805,9 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
       { id: 'inox', label: 'Ferragem Inox' },
     ],
     secondaryOptionLabel: 'Acabamento dos Perfis',
-    botTitle: 'Simulador de Vidro Temperado & Triagem Técnica',
+    botTitle: 'Simulador de Vidro Temperado Sob Medida',
     botSubtitle:
-      'Teste a abertura das folhas, escolha a cor do vidro e gere o protocolo VL- diretamente nesta página.',
+      'Teste a abertura das folhas, escolha a cor do vidro e leve a configuração para o orçamento.',
   },
 
   'espelhos-sob-medida': {
@@ -1005,10 +1005,10 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         footerMeta: 'Sob Medida Milimétrica',
       },
     ],
-    actionBannerEyebrow: 'Triagem Técnica de Espelhos',
+    actionBannerEyebrow: 'Simulador de Espelhos',
     actionBannerTitle: 'Quer simular o espelho ideal para sua bancada ou parede?',
     actionBannerDesc:
-      'Teste a cor do LED e o tom do espelho abaixo, informe largura e altura aproximadas e gere seu protocolo VL- sem sair da página.',
+      'Teste a cor do LED e o tom do espelho abaixo, informe largura e altura aproximadas e envie direto para o orçamento.',
     actionBannerCta: 'Simular Espelho Agora',
     simulatorFamily: 'espelho',
     defaultVariant: 'led-redondo',
@@ -1031,9 +1031,9 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
       { id: 'sem-led', label: 'Sem LED (Lapidado/Bisotê)' },
     ],
     secondaryOptionLabel: 'Iluminação LED',
-    botTitle: 'Simulador de Espelhos & LED + Triagem Técnica',
+    botTitle: 'Simulador de Espelhos & LED Sob Medida',
     botSubtitle:
-      'Visualize o efeito da luz LED e da cor do espelho em tempo real e gere seu protocolo VL- na tela.',
+      'Visualize o efeito da luz LED e da cor do espelho em tempo real antes de incluir no orçamento.',
   },
 
   'fechamento-de-sacada': {
@@ -1242,10 +1242,10 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         footerMeta: 'Conforto no Sol',
       },
     ],
-    actionBannerEyebrow: 'Triagem Técnica de Sacadas',
+    actionBannerEyebrow: 'Simulador de Sacadas',
     actionBannerTitle: 'Quer fechar sua sacada seguindo o padrão do condomínio?',
     actionBannerDesc:
-      'Teste o recolhimento das folhas no simulador abaixo e informe as dimensões aproximadas para gerar seu protocolo VL- interno.',
+      'Teste o recolhimento das folhas no simulador abaixo e informe as dimensões aproximadas para montar seu orçamento.',
     actionBannerCta: 'Simular Minha Sacada',
     simulatorFamily: 'sacada',
     defaultVariant: 'cortina-90',
@@ -1268,9 +1268,9 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
       { id: 'bronze', label: 'Bronze / Corten' },
     ],
     secondaryOptionLabel: 'Cor do Perfil do Condomínio',
-    botTitle: 'Simulador de Sacada Panorâmica & Triagem Técnica',
+    botTitle: 'Simulador de Sacada Panorâmica Sob Medida',
     botSubtitle:
-      'Arraste o controle de abertura para ver as folhas estacionando em 90° ou deslizando no Roll Door e gere seu protocolo VL-.',
+      'Arraste o controle de abertura para ver as folhas estacionando em 90° ou deslizando no Roll Door e envie para o orçamento.',
   },
 
   'guarda-corpo-de-vidro': {
@@ -1479,10 +1479,10 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         footerMeta: 'Linha Arquitetura',
       },
     ],
-    actionBannerEyebrow: 'Triagem Técnica de Guarda-Corpo',
+    actionBannerEyebrow: 'Simulador de Guarda-Corpo',
     actionBannerTitle: 'Proteja sua escada, sacada ou piscina com segurança real',
     actionBannerDesc:
-      'Compare os sistemas de fixação no simulador abaixo, informe o comprimento linear e gere seu protocolo VL- interno.',
+      'Compare os sistemas de fixação no simulador abaixo, informe o comprimento linear e leve para o orçamento.',
     actionBannerCta: 'Simular Guarda-Corpo',
     simulatorFamily: 'guarda-corpo',
     defaultVariant: 'botoes',
@@ -1505,7 +1505,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
       { id: 'embutido', label: 'Perfil Oculto na Base' },
     ],
     secondaryOptionLabel: 'Acabamento das Ferragens',
-    botTitle: 'Simulador de Guarda-Corpo & Triagem Técnica',
+    botTitle: 'Simulador de Guarda-Corpo ABNT NBR 14718',
     botSubtitle:
       'Alterne entre fixação embutida, botões de inox e torres de base para definir a melhor solução para sua obra.',
   },
@@ -1972,7 +1972,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         footerMeta: 'Alto Padrão',
       },
     ],
-    actionBannerEyebrow: 'Triagem Técnica de Portas',
+    actionBannerEyebrow: 'Simulador de Portas Sob Medida',
     actionBannerTitle: 'Vamos transformar seu espaço com portas de vidro?',
     actionBannerDesc:
       'Projetos sob medida com a qualidade e confiança da Vidraçaria Liderança em Umuarama e região.',
@@ -1998,9 +1998,9 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
       { id: 'branco', label: 'Alumínio Branco' },
     ],
     secondaryOptionLabel: 'Acabamento das Ferragens e Perfis',
-    botTitle: 'Simulador de Portas de Vidro & Triagem Técnica',
+    botTitle: 'Simulador de Portas de Vidro Sob Medida',
     botSubtitle:
-      'Selecione um dos 16 sistemas de abertura, simule o vão e envie sua triagem para medição técnica in loco.',
+      'Selecione um dos 16 sistemas de abertura, simule o vão e envie sua seleção para avaliação e medição in loco.',
   },
 
   'janelas-e-troca-de-vidro': {
@@ -2015,7 +2015,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     heroTrustTitle: 'Vedação Contra Chuva e Vento do Noroeste PR',
     heroTrustSubtitle: 'Atendimento para obras novas e reposição na estrutura existente',
     kpis: [
-      { value: '2 e 4 Folhas', label: 'Janelas Blindex 8mm & Esquadrias', accent: true },
+      { value: '2 e 4 Folhas', label: 'Janelas Temperadas 8mm & Esquadrias', accent: true },
       { value: 'Maxim-Ar 90°', label: 'Ventilação Mesmo em Dias de Chuva' },
       { value: 'Troca Rápida', label: 'Reposição de Vidro Quebrado Sob Medida', accent: true },
       { value: 'Controle Solar', label: 'Menos Calor em Quartos e Salas' },
@@ -2317,7 +2317,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         id: 'mw-jan-1',
         simVariant: 'correr-4f',
         tag: 'Mais Pedida',
-        title: 'Janela Blindex 4 Folhas 8mm Preto',
+        title: 'Janela Temperada 4 Folhas 8mm Preto',
         description:
           'Visual moderno em alumínio preto fosco com vidro incolor, verde ou fumê para salas e quartos.',
         footerMeta: 'Melhor Custo-Benefício',
@@ -2341,10 +2341,10 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         footerMeta: 'Atendimento Umuarama',
       },
     ],
-    actionBannerEyebrow: 'Triagem Técnica de Janelas',
+    actionBannerEyebrow: 'Simulador de Janelas Sob Medida',
     actionBannerTitle: 'Precisa de janelas novas ou trocar um vidro quebrado?',
     actionBannerDesc:
-      'Simule o tipo de abertura abaixo, informe a medida aproximada do vão e gere seu protocolo VL- na hora.',
+      'Simule o tipo de abertura abaixo, informe a medida aproximada do vão e leve sua seleção para o orçamento.',
     actionBannerCta: 'Abrir Simulador de Janelas',
     simulatorFamily: 'janela',
     defaultVariant: 'maxim-ar',
@@ -2367,9 +2367,9 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
       { id: 'bronze', label: 'Bronze / Natural' },
     ],
     secondaryOptionLabel: 'Cor da Esquadria',
-    botTitle: 'Simulador de Janelas & Triagem Técnica',
+    botTitle: 'Simulador de Janelas & Troca de Vidro',
     botSubtitle:
-      'Teste a abertura maxim-ar, de correr ou basculante no diagrama abaixo e gere seu protocolo VL- interno.',
+      'Teste a abertura maxim-ar, de correr ou basculante no diagrama abaixo e envie as medidas para orçamento.',
   },
 
   'esquadrias-de-aluminio': {
@@ -2570,7 +2570,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     actionBannerEyebrow: 'Orçamento de Obra & Esquadrias',
     actionBannerTitle: 'Está construindo ou reformando em Umuarama e região?',
     actionBannerDesc:
-      'Simule a linha de esquadria abaixo e envie os dados iniciais pelo nosso Bot de Triagem para receber o protocolo VL- e agendar conferência da planta.',
+      'Simule a linha de esquadria abaixo e envie as medidas iniciais para nosso orçador para agendar conferência da planta.',
     actionBannerCta: 'Simular Esquadrias',
     simulatorFamily: 'esquadria',
     defaultVariant: 'linha-gold',
@@ -2593,9 +2593,9 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
       { id: 'combo', label: 'Combo Obra Completa' },
     ],
     secondaryOptionLabel: 'Linha Estrutural',
-    botTitle: 'Simulador de Esquadrias & Triagem de Obra',
+    botTitle: 'Simulador de Esquadrias Sob Medida',
     botSubtitle:
-      'Visualize o perfil, cor do alumínio e acionamento de persiana integrada antes de gerar seu protocolo VL-.',
+      'Visualize o perfil, cor do alumínio e persiana integrada antes de enviar sua seleção para o orçamento.',
   },
 
   'cobertura-de-vidro': {
@@ -2793,10 +2793,10 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         footerMeta: 'Obra Limpa',
       },
     ],
-    actionBannerEyebrow: 'Triagem Técnica de Coberturas',
+    actionBannerEyebrow: 'Simulador de Coberturas Sob Medida',
     actionBannerTitle: 'Quer cobrir seu pergolado ou área externa sem passar calor?',
     actionBannerDesc:
-      'Teste a abertura retrátil e o filtro solar no simulador abaixo e gere seu protocolo VL- com a metragem aproximada.',
+      'Teste a abertura retrátil manual e o filtro solar no simulador abaixo e envie a metragem aproximada para o orçamento.',
     actionBannerCta: 'Simular Cobertura Agora',
     simulatorFamily: 'cobertura',
     defaultVariant: 'pergolado-fixo',
@@ -2819,9 +2819,9 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
       { id: 'retratil', label: 'Sistema Retrátil Móvel' },
     ],
     secondaryOptionLabel: 'Tipo de Estrutura',
-    botTitle: 'Simulador de Cobertura de Vidro & Triagem Técnica',
+    botTitle: 'Simulador de Cobertura de Vidro Sob Medida',
     botSubtitle:
-      'Observe o caimento pluvial, o filtro solar e o deslizamento retrátil antes de gerar seu protocolo VL-.',
+      'Observe o caimento pluvial, o filtro solar e o deslizamento retrátil antes de incluir no orçamento.',
   },
 
   'divisorias-de-vidro': {
@@ -3041,10 +3041,10 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         footerMeta: 'Privacidade no Toque',
       },
     ],
-    actionBannerEyebrow: 'Triagem Técnica de Divisórias',
+    actionBannerEyebrow: 'Simulador de Divisórias Sob Medida',
     actionBannerTitle: 'Quer dividir seu espaço com leveza e acabamento limpo?',
     actionBannerDesc:
-      'Experimente o estilo industrial ou o modo polarizado no simulador abaixo e gere seu protocolo VL- em segundos.',
+      'Experimente o estilo industrial ou o modo polarizado no simulador abaixo e leve para o orçamento em segundos.',
     actionBannerCta: 'Simular Divisória Agora',
     simulatorFamily: 'divisoria',
     defaultVariant: 'industrial',
@@ -3067,9 +3067,9 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
       { id: 'branco', label: 'Alumínio Branco' },
     ],
     secondaryOptionLabel: 'Acabamento dos Perfis',
-    botTitle: 'Simulador de Divisórias & Triagem Técnica',
+    botTitle: 'Simulador de Divisórias Sob Medida',
     botSubtitle:
-      'Teste o estilo industrial, a persiana embutida ou o botão do vidro polarizado e gere seu protocolo VL- na tela.',
+      'Teste o estilo industrial, a persiana embutida ou o botão do vidro polarizado e envie para o orçamento.',
   },
 
   'fachadas-de-vidro': {
@@ -3267,10 +3267,10 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         footerMeta: 'Integração VL',
       },
     ],
-    actionBannerEyebrow: 'Triagem Técnica de Fachadas',
+    actionBannerEyebrow: 'Simulador de Fachadas Sob Medida',
     actionBannerTitle: 'Quer projetar a fachada de vidro do seu imóvel ou empresa?',
     actionBannerDesc:
-      'Simule o sistema e a tonalidade do vidro abaixo e gere seu protocolo VL- para agendar visita técnica no local.',
+      'Simule o sistema e a tonalidade do vidro abaixo e envie sua seleção para agendar medição técnica no local.',
     actionBannerCta: 'Simular Fachada Agora',
     simulatorFamily: 'fachada',
     defaultVariant: 'pele-vidro',
@@ -3293,9 +3293,9 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
       { id: 'com-brise', label: 'Integrada com Brises de Alumínio' },
     ],
     secondaryOptionLabel: 'Composição Arquitetônica',
-    botTitle: 'Simulador de Fachada de Vidro & Triagem Técnica',
+    botTitle: 'Simulador de Fachada de Vidro Sob Medida',
     botSubtitle:
-      'Teste a modulação Pele de Vidro, Spider Glass ou Pé-Direito Duplo e gere seu protocolo VL- diretamente aqui.',
+      'Teste a modulação Pele de Vidro, Spider Glass ou Pé-Direito Duplo e envie sua configuração para o orçamento.',
   },
 
   'vitrines-comerciais': {
@@ -3504,10 +3504,10 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         footerMeta: 'Combo Loja Nova',
       },
     ],
-    actionBannerEyebrow: 'Triagem Comercial Rápida',
+    actionBannerEyebrow: 'Simulador Comercial Sob Medida',
     actionBannerTitle: 'Montando ou reformando sua loja em Umuarama?',
     actionBannerDesc:
-      'Simule o layout da sua vitrine abaixo, informe a frente da loja e gere seu protocolo VL- para agilizar a medição.',
+      'Simule o layout da sua vitrine abaixo, informe a frente da loja e envie os dados para agilizar a medição.',
     actionBannerCta: 'Simular Vitrine Comercial',
     simulatorFamily: 'vitrine',
     defaultVariant: 'junta-seca',
@@ -3529,9 +3529,9 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
       { id: 'branco', label: 'Alumínio Branco' },
     ],
     secondaryOptionLabel: 'Moldura Perimetral',
-    botTitle: 'Simulador de Vitrine Comercial & Triagem Técnica',
+    botTitle: 'Simulador de Vitrine Comercial Sob Medida',
     botSubtitle:
-      'Compare Extra Clear, junta seca e vitrine de esquina no diagrama interativo e gere seu protocolo VL-.',
+      'Compare Extra Clear, junta seca e vitrine de esquina no diagrama interativo antes de enviar para o orçamento.',
   },
 
   'manutencao-de-vidros': {
@@ -3718,10 +3718,10 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         footerMeta: 'Conforto Renovado',
       },
     ],
-    actionBannerEyebrow: 'Triagem de Manutenção Rápida',
+    actionBannerEyebrow: 'Diagnóstico de Manutenção Rápida',
     actionBannerTitle: 'Box enroscando, porta batendo ou cobertura vazando?',
     actionBannerDesc:
-      'Selecione o sintoma no diagnóstico abaixo para gerar seu protocolo VL- e agendar nossa equipe técnica.',
+      'Selecione o sintoma no diagnóstico abaixo e envie o pedido pelo orçador para agendar nossa equipe técnica.',
     actionBannerCta: 'Abrir Diagnóstico Técnico',
     simulatorFamily: 'manutencao',
     defaultVariant: 'revisao-box',
@@ -3745,8 +3745,8 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
       { id: 'fechadura', label: 'Fechadura / Puxador solto' },
     ],
     secondaryOptionLabel: 'Principal Sintoma Observado',
-    botTitle: 'Diagnóstico Interativo & Triagem de Manutenção',
+    botTitle: 'Diagnóstico Interativo de Manutenção',
     botSubtitle:
-      'Indique o componente com desgaste para visualizar o ponto de ajuste e gerar seu protocolo VL- interno.',
+      'Indique o componente com desgaste para visualizar o ponto de ajuste e enviar para atendimento técnico.',
   },
 };

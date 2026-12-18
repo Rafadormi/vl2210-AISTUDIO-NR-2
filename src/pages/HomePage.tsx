@@ -298,7 +298,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 {COMPANY_INFO.address.full} · WhatsApp {COMPANY_INFO.whatsapp.displayPhone}
               </span>
               <span className="text-[11px] text-[#ADB8C2]/75">
-                {HOME_HERO_MEDIA.illustrativeCaption}
+                {HOME_HERO_MEDIA.regionalCaption}
               </span>
             </div>
           </motion.div>
@@ -345,7 +345,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 WhatsApp {COMPANY_INFO.whatsapp.displayPhone}
               </p>
               <p className="text-xs text-[#ADB8C2] mt-0.5">
-                Orçamento rápido com número de protocolo
+                Envio direto pelo WhatsApp para avaliação técnica
               </p>
             </div>
           </div>
@@ -559,10 +559,6 @@ export const HomePage: React.FC<HomePageProps> = ({
                                 <ArrowRight className="w-3.5 h-3.5 text-[#45B8E8]" />
                               </span>
                             </div>
-
-                            <div className="absolute bottom-2.5 left-3 right-32 text-[11px] text-[#F5F8FA]/90 truncate pointer-events-none">
-                              {media.illustrativeCaption}
-                            </div>
                           </>
                         )}
 
@@ -651,7 +647,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         />
       </div>
 
-      {/* ORÇADOR INTELIGENTE MULTI-ITENS COM GERAÇÃO DE PROTOCOLO */}
+      {/* ORÇADOR INTELIGENTE MULTI-ITENS */}
       <TechnicalQuoteCart sectionId="orcador-tecnico" />
 
       {/* PORTFÓLIO DE AMBIENTES */}

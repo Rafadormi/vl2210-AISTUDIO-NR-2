@@ -44,10 +44,9 @@ export function buildWhatsappN8nPayload(
 
   const message = [
     `Olá equipe Vidraçaria Liderança! Sou de Umuarama/Região e gostaria de solicitar o orçamento para o seguinte projeto sob medida:`,
-    `Protocolo de Atendimento: #${protocolNumber}`,
     clientHeader,
     ...itemLines,
-    `Aguardo o retorno de um consultor para validação e agendamento!`,
+    `Aguardo o retorno de um consultor para avaliação técnica e medição in loco!`,
   ]
     .filter(Boolean)
     .join('\n');

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
@@ -81,6 +81,7 @@ export const ModelVariationCarouselModal: React.FC<ModelVariationCarouselModalPr
   onRequestQuote,
   autoAdvanceMs = DEFAULT_AUTO_ADVANCE_MS,
 }) => {
+  const shouldReduceMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const [isAutoPlay, setIsAutoPlay] = useState(true);
   const [isHoverPaused, setIsHoverPaused] = useState(false);
@@ -90,6 +91,8 @@ export const ModelVariationCarouselModal: React.FC<ModelVariationCarouselModalPr
 
   const elapsedRef = useRef(0);
   const lastFrameRef = useRef<number | null>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const swipeHandledRef = useRef(false);
 
   const slides = model?.slides ?? [];
   const totalSlides = slides.length;
@@ -218,26 +221,26 @@ export const ModelVariationCarouselModal: React.FC<ModelVariationCarouselModalPr
           role="dialog"
           aria-modal="true"
           aria-labelledby="vl-carousel-modal-title"
-          className="fixed inset-0 z-50 bg-[#123B60]/85 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-5 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-[#123B60]/85 backdrop-blur-sm flex items-stretch justify-end p-0 sm:p-4"
         >
           <motion.div
             key="vl-carousel-panel"
-            initial={{ opacity: 0, scale: 0.97, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: 12 }}
-            transition={{ duration: 0.22, ease: 'easeOut' }}
+            initial={shouldReduceMotion ? { opacity: 0 } : { x: '100%', opacity: 0.92 }}
+            animate={shouldReduceMotion ? { opacity: 1 } : { x: 0, opacity: 1 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { x: '100%', opacity: 0.92 }}
+            transition={{ duration: shouldReduceMotion ? 0.15 : 0.42, ease: [0.2, 0.9, 0.25, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-4xl bg-[#FFFFFF] rounded-lg shadow-2xl border border-[#ADB8C2]/40 overflow-hidden my-auto max-h-[94vh] flex flex-col"
+            className="w-full max-w-4xl bg-[#FFFFFF] sm:rounded-lg shadow-2xl border-l sm:border border-[#ADB8C2]/40 overflow-hidden h-full sm:h-auto sm:max-h-[94vh] sm:my-auto flex flex-col"
           >
             {/* Header Bar: ← Voltar | Título do Modelo | ⏸ Pausar / ▶ Auto */}
-            <header className="px-4 sm:px-6 py-3.5 bg-[#123B60] text-[#FFFFFF] flex flex-wrap items-center justify-between gap-3 border-b border-white/10 shrink-0">
+            <header className="px-4 sm:px-6 py-3 bg-[#123B60] text-[#FFFFFF] flex flex-wrap items-center justify-between gap-3 border-b border-white/10 shrink-0">
               <div className="flex items-center gap-3 min-w-0">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm bg-white/10 hover:bg-[#45B8E8] text-[#FFFFFF] hover:text-[#123B60] text-xs font-bold transition-colors cursor-pointer shrink-0"
+                  className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-sm bg-white/10 hover:bg-[#45B8E8] text-[#FFFFFF] hover:text-[#123B60] text-xs font-bold transition-colors cursor-pointer shrink-0"
                 >
-                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <ArrowLeft className="w-4 h-4" />
                   <span>Voltar</span>
                 </button>
 
@@ -263,7 +266,7 @@ export const ModelVariationCarouselModal: React.FC<ModelVariationCarouselModalPr
                   type="button"
                   onClick={() => setIsAutoPlay((prev) => !prev)}
                   aria-pressed={!isAutoPlay}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-sm text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                     isAutoPlay
                       ? 'bg-white/12 hover:bg-white/20 text-[#FFFFFF] border border-[#45B8E8]/60'
                       : 'bg-[#45B8E8] hover:bg-[#FFFFFF] text-[#123B60] border border-[#45B8E8]'
@@ -286,11 +289,44 @@ export const ModelVariationCarouselModal: React.FC<ModelVariationCarouselModalPr
 
             {/* Scrollable Body (supports small mobile viewports without clipping) */}
             <div className="overflow-y-auto flex-1">
-              {/* Main Media Stage — Pauses automatically on hover */}
+              {/* Main Media Stage — Pauses on hover (desktop), tap (mobile/image), and supports horizontal swipe */}
               <div
                 onMouseEnter={() => setIsHoverPaused(true)}
                 onMouseLeave={() => setIsHoverPaused(false)}
-                className="relative bg-[#0E2D4A] aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden select-none group"
+                onTouchStart={(e) => {
+                  const touch = e.touches[0];
+                  if (!touch) return;
+                  swipeHandledRef.current = false;
+                  touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+                }}
+                onTouchEnd={(e) => {
+                  const start = touchStartRef.current;
+                  touchStartRef.current = null;
+                  const touch = e.changedTouches[0];
+                  if (!start || !touch) return;
+                  const dx = touch.clientX - start.x;
+                  const dy = touch.clientY - start.y;
+                  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+                    swipeHandledRef.current = true;
+                    if (dx < 0) {
+                      handleNext();
+                    } else {
+                      handlePrev();
+                    }
+                  }
+                }}
+                onClick={(e) => {
+                  if (swipeHandledRef.current) {
+                    swipeHandledRef.current = false;
+                    return;
+                  }
+                  const target = e.target as HTMLElement;
+                  if (target.closest('button, input, label')) return;
+                  if (activeSlide.kind === 'image' || activeSlide.kind === 'svg') {
+                    setIsAutoPlay((prev) => !prev);
+                  }
+                }}
+                className="relative bg-[#0E2D4A] aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden select-none touch-pan-y group"
               >
                 <AnimatePresence mode="wait">
                   <motion.div

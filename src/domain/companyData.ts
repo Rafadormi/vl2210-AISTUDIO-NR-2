@@ -48,28 +48,57 @@ export const COMPANY_INFO = {
 };
 
 export const TECHNICAL_DIRECTIVE_VL =
-  'Medidas, ferragens e materiais são definidos na avaliação técnica. Todo pedido só é efetivado após medição in loco. Instalações em conformidade com as normas ABNT NBR 7199 e NBR 14207. A Vidraçaria Liderança atua exclusivamente na venda e instalação sob medida, não se responsabilizando por projetos estruturais ou de engenharia, que devem contar com responsável técnico (ART/RRT) próprio.';
+  'Consulte a disponibilidade e as configurações compatíveis com seu ambiente. Medidas, ferragens, materiais e desempenho são definidos na avaliação técnica, e todo pedido só é efetivado após medição in loco. A Vidraçaria Liderança atua exclusivamente na venda e instalação sob medida, não se responsabilizando por projetos arquitetônicos, estruturais ou de engenharia, que devem contar com responsável técnico próprio (ART/RRT).';
 
 export const ILLUSTRATIVE_IMAGES_NOTE =
-  'Imagens meramente ilustrativas. Tonalidades, perfis e ferragens variam conforme disponibilidade e especificação final do projeto.';
+  'As imagens representam modelos de referência para instalações sob medida. Tonalidades, perfis e ferragens variam conforme disponibilidade e especificação final do projeto.';
+
+export const SPECIALTY_ABNT_NORMS: Partial<Record<string, string>> = {
+  'box-para-banheiro': 'ABNT NBR 14207 · NBR 7199:2025',
+  'vidro-temperado': 'ABNT NBR 7199:2025',
+  'espelhos-sob-medida': 'ABNT NBR 15198',
+  'fechamento-de-sacada': 'ABNT NBR 16259 · NBR 6123 · NBR 7199:2025',
+  'guarda-corpo-de-vidro': 'ABNT NBR 14718 · NBR 7199:2025',
+  'portas-de-vidro': 'ABNT NBR 7199:2025 · NBR 10821',
+  'janelas-e-troca-de-vidro': 'ABNT NBR 10821 · NBR 7199:2025 · NBR 6123',
+  'esquadrias-de-aluminio': 'ABNT NBR 10821 · NBR 6123',
+  'cobertura-de-vidro': 'ABNT NBR 7199:2025 · NBR 6123',
+  'divisorias-de-vidro': 'ABNT NBR 7199:2025',
+  'fachadas-de-vidro': 'ABNT NBR 7199:2025 · NBR 6123',
+  'vitrines-comerciais': 'ABNT NBR 7199:2025',
+  'manutencao-de-vidros': 'ABNT PR 1010 · NBR 7199:2025',
+  'muro-de-vidro': 'ABNT NBR 7199:2025 · NBR 6123',
+  'revestimento-acm': 'Normas ABNT e regulatórias aplicáveis',
+};
 
 export const SPECIALTY_EXTRA_FOOTNOTES: Partial<Record<string, string>> = {
-  'fechamento-de-sacada':
-    'Fechamentos de sacadas em edifícios exigem autorização prévia do condomínio e laudo/ART ou RRT estrutural emitido por engenheiro ou arquiteto responsável pelo imóvel.',
-  'janelas-e-troca-de-vidro':
-    'Janelas projetantes (maxim-ar e basculantes) em pavimentos elevados devem respeitar limitador de abertura de até 250 mm conforme critérios de segurança da ABNT NBR 10821.',
-  'box-para-banheiro':
-    'Recomenda-se manutenção preventiva anual de roldanas, guias e vedações em conformidade com a ABNT NBR 14207 para preservar a segurança do conjunto.',
-  'guarda-corpo-de-vidro':
-    'Guarda-corpos em vidro laminado seguem requisitos da ABNT NBR 14718; a resistência estrutural da laje ou mureta de fixação deve contar com validação técnica (ART/RRT) própria da obra.',
-  'cobertura-de-vidro':
-    'Coberturas utilizam exclusivamente vidro laminado de segurança; a estrutura portante (pergolado, alvenaria ou metálica) requer dimensionamento e responsabilidade técnica (ART/RRT) próprios.',
+  'vidro-temperado':
+    'Vidro aramado não é classificado como vidro de segurança na ABNT NBR 7199:2025.',
   'espelhos-sob-medida':
     'A instalação de espelhos segue a ABNT NBR 15198, utilizando exclusivamente adesivos e silicones de cura neutra adequados para preservar a camada refletiva contra manchas e oxidação.',
+  'fechamento-de-sacada':
+    'Dimensionamento sujeito à carga de vento local e regras do condomínio, exigindo autorização prévia e laudo/ART ou RRT estrutural emitida por profissional responsável pelo imóvel.',
+  'guarda-corpo-de-vidro':
+    'Altura mínima de 1,10 m e vidro laminado de segurança obrigatório em desníveis conforme ABNT NBR 14718; a resistência estrutural da laje ou mureta de fixação deve contar com validação técnica (ART/RRT) própria da obra.',
+  'portas-de-vidro':
+    'Vidro de segurança obrigatório em portas e faixas laterais até 600 mm do piso acabado conforme ABNT NBR 7199:2025.',
+  'janelas-e-troca-de-vidro':
+    'Janelas projetantes (maxim-ar e basculantes) em pavimentos elevados devem respeitar limitador de abertura de até 250 mm conforme critérios de segurança da ABNT NBR 10821.',
+  'esquadrias-de-aluminio':
+    'Esquadrias de alumínio sob medida conforme projeto, com dimensionamento de perfis, drenagem e vedação compatíveis com a região.',
+  'cobertura-de-vidro':
+    'Vidro laminado de segurança obrigatório na face inferior de coberturas; a estrutura portante (pergolado, alvenaria ou metálica) requer dimensionamento e responsabilidade técnica (ART/RRT) próprios.',
   'divisorias-de-vidro':
-    'Divisórias de vidro promovem atenuação sonora conforme a espessura do vidro, juntas e vedações de piso/forro, não garantindo isolamento acústico total (100%) devido a frestas funcionais de portas e características construtivas do ambiente.',
+    'Divisórias envidraçadas oferecem redução sonora variável conforme a espessura do vidro e vedações, não garantindo isolamento acústico total (100%).',
+  'fachadas-de-vidro':
+    'Cálculo estrutural, dimensionamento à ação do vento (ABNT NBR 6123) e projeto executivo de fachada exigem responsável técnico próprio (ART/RRT).',
   'vitrines-comerciais':
-    'Em vitrines comerciais e áreas de circulação de público, painéis de vidro posicionados abaixo de 600 mm do piso acabado exigem vidro de segurança (temperado ou laminado) conforme ABNT NBR 7199.',
+    'Vidro de segurança obrigatório em portas e painéis posicionados abaixo de 600 mm do piso acabado conforme ABNT NBR 7199:2025.',
   'manutencao-de-vidros':
-    'Serviços de regulagem, troca de roldanas, molas e manutenção preventiva seguem orientações técnicas da ABNT PR 1010 e dependem de diagnóstico presencial das ferragens e da estrutura existente.',
+    'Recomenda-se manutenção preventiva periódica de roldanas, guias e molas (ABNT PR 1010); diagnósticos dependem de vistoria presencial das ferragens e da estrutura existente.',
+  'muro-de-vidro':
+    'Baldrame, mureta e pilares devem estar devidamente estruturados pelo cliente ou responsável técnico da obra.',
+  'revestimento-acm':
+    'Projeto estrutural e sistema de fixação de fachada exigem responsável técnico próprio (ART/RRT), observando núcleos FR quando exigido.',
 };
+

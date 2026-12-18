@@ -507,7 +507,7 @@ export const ArchitecturalIllustration: React.FC<ArchitecturalIllustrationProps>
               <circle cx="600" cy="230" r="36" fill="#FDE047" opacity="0.85" />
               <rect x="420" y="540" width="360" height="95" rx="8" fill="#44403C" />
 
-              {/* Folhas Fixas Laterais (Linha Gold / Pele de Vidro) */}
+              {/* Folhas Fixas Laterais (Esquadrias sob medida / Pele de Vidro) */}
               <rect
                 x="95"
                 y="155"

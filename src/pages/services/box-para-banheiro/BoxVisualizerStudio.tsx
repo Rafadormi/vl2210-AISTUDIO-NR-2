@@ -4,14 +4,12 @@ import {
   ChevronRight,
   CheckCircle2,
   Sliders,
-  Sparkles,
-  RotateCcw,
-  FileCheck2,
-  Copy,
+  ArrowRight,
   Check,
-  AlertCircle,
 } from 'lucide-react';
 import { TechnicalDirectiveNotice } from '../../../components/TechnicalDirectiveNotice';
+import { useQuoteCart } from '../../../context/QuoteCartContext';
+import { getServiceBySlug } from '../../../domain/catalogData';
 
 export type BoxModelVariant =
   | 'padrao'
@@ -1264,13 +1262,17 @@ interface BoxTriageBotProps {
   selectedModelVariant: BoxModelVariant;
   onChangeModelVariant: (variant: BoxModelVariant) => void;
   activeModelCodeLabel?: string;
+  quoteSectionId?: string;
 }
 
 export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
   selectedModelVariant,
   onChangeModelVariant,
   activeModelCodeLabel,
+  quoteSectionId = 'orcador-box',
 }) => {
+  const { preselectServiceModel, addItem } = useQuoteCart();
+  const boxService = getServiceBySlug('box-para-banheiro');
   const currentModel =
     BOX_BOT_MODELS.find((m) => m.variant === selectedModelVariant) || BOX_BOT_MODELS[0];
   const displayModelTitle = activeModelCodeLabel || currentModel.title;
@@ -1281,20 +1283,8 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
   const [glassColor, setGlassColor] = useState<GlassColorId>('incolor');
   const [hardwareColor, setHardwareColor] = useState<HardwareColorId>('inox');
   const [openPercent, setOpenPercent] = useState<number>(50);
-
-  // Dados da Triagem do Bot
-  const [clientName, setClientName] = useState<string>('');
-  const [clientPhone, setClientPhone] = useState<string>('');
-  const [clientCity, setClientCity] = useState<string>('Umuarama - PR');
-  const [urgency, setUrgency] = useState<string>('Esta semana');
-  const [formError, setFormError] = useState<string>('');
-  const [generatedProtocol, setGeneratedProtocol] = useState<{
-    code: string;
-    timestamp: string;
-    areaM2: string;
-    recommendedThickness: string;
-  } | null>(null);
-  const [copiedProtocol, setCopiedProtocol] = useState<boolean>(false);
+  const [optionalNotes, setOptionalNotes] = useState<string>('');
+  const [addedFeedback, setAddedFeedback] = useState<boolean>(false);
 
   const isCornerModel =
     selectedModelVariant === 'canto' || selectedModelVariant === 'curvo';
@@ -1314,78 +1304,74 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
     setDimA(m.defaultDimA);
     if (m.defaultDimB) setDimB(m.defaultDimB);
     setHeightCm(m.defaultHeight);
-    setGeneratedProtocol(null);
-  };
-
-  const handleGenerateProtocol = (e: React.FormEvent) => {
-    e.preventDefault();
-    setFormError('');
-
-    if (!clientName.trim()) {
-      setFormError('Por favor, informe seu nome para gerar a ficha de triagem.');
-      return;
-    }
-    if (!clientPhone.trim() || clientPhone.replace(/\D/g, '').length < 10) {
-      setFormError('Informe um telefone válido com DDD (ex: 44 98415-2049).');
-      return;
-    }
-
-    const now = new Date();
-    const yyyy = now.getFullYear();
-    const mm = String(now.getMonth() + 1).padStart(2, '0');
-    const dd = String(now.getDate()).padStart(2, '0');
-    const rand = Math.floor(1000 + Math.random() * 9000);
-
-    setGeneratedProtocol({
-      code: `VL-${yyyy}${mm}${dd}-${rand}`,
-      timestamp: now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
-      areaM2,
-      recommendedThickness,
-    });
+    setAddedFeedback(false);
   };
 
   const glassObj = GLASS_COLORS.find((g) => g.id === glassColor) || GLASS_COLORS[0];
   const hwObj =
     HARDWARE_COLORS.find((h) => h.id === hardwareColor) || HARDWARE_COLORS[0];
 
-  const handleCopySummary = () => {
-    if (!generatedProtocol) return;
-    const text = `Protocolo ${generatedProtocol.code} - Vidraçaria Liderança\nModelo: ${
-      displayModelTitle
-    }\nMedidas: ${
-      isCornerModel
-        ? `Lado A ${dimA}cm x Lado B ${dimB}cm`
-        : `Largura ${dimA}cm`
-    } x Altura ${effectiveHeightCm}cm (${generatedProtocol.areaM2} m²)\nVidro: ${
-      glassObj.name
-    } (${generatedProtocol.recommendedThickness})\nFerragem: ${
-      hwObj.name
-    }\nCliente: ${clientName} (${clientPhone}) - ${clientCity}`;
-    navigator.clipboard.writeText(text);
-    setCopiedProtocol(true);
-    setTimeout(() => setCopiedProtocol(false), 2500);
+  const handleSendToQuote = (e: React.FormEvent) => {
+    e.preventDefault();
+    const resolvedModelLabel = activeModelCodeLabel || currentModel.title;
+    preselectServiceModel('box-para-banheiro', resolvedModelLabel);
+
+    const widthMeters = Number((totalWidthCm / 100).toFixed(2));
+    const heightMeters = Number((effectiveHeightCm / 100).toFixed(2));
+    const sideSummary = isCornerModel ? `Lado A ${dimA}cm + Lado B ${dimB}cm` : `Vão ${dimA}cm`;
+
+    addItem({
+      serviceSlug: 'box-para-banheiro',
+      serviceName: boxService?.shortName || 'Box para Banheiro',
+      model: resolvedModelLabel,
+      widthMeters,
+      heightMeters,
+      glassType: boxService?.glassTypes[0] || 'Vidro Temperado',
+      thickness: recommendedThickness,
+      glassColor: glassObj.name,
+      finishLine: hwObj.name,
+      quantity: 1,
+      notes: optionalNotes.trim()
+        ? `${sideSummary} · ${optionalNotes.trim()}`
+        : sideSummary,
+      abntNorm: 'ABNT NBR 14207',
+      abntTechnicalNotes: [],
+      estimatedMinBrl: 0,
+      estimatedMaxBrl: 0,
+    });
+
+    setAddedFeedback(true);
+    setTimeout(() => setAddedFeedback(false), 3000);
+
+    const targetEl =
+      document.getElementById(quoteSectionId) ||
+      document.getElementById('orcador-box') ||
+      document.querySelector('[id^="orcador-"]');
+    if (targetEl) {
+      targetEl.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   return (
     <section
-      id="bot-triagem-box"
+      id="simulador-box"
       className="w-full bg-[#FFFFFF] py-16 lg:py-24 border-t border-[#ADB8C2]/50"
     >
       <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-8">
-        {/* Cabeçalho do Bot de Triagem */}
+        {/* Cabeçalho do Simulador de Box */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
             <span className="text-xs font-bold uppercase tracking-[0.08em] text-[#123B60]">
-              Triagem Inteligente · Sem Sair da Página
+              Simulador Interativo Sob Medida · Box para Banheiro
             </span>
             <h2 className="text-3xl sm:text-[40px] font-bold text-[#123B60] tracking-[-0.025em] leading-tight mt-1">
-              Simulador de Box &amp; Filtro de Orçamento
+              Simulador de Box ABNT NBR 14207
             </h2>
             <p className="text-[15px] text-[#343D46] mt-2 leading-relaxed">
               Veja abaixo o funcionamento real de cada modelo (inclusive o{' '}
               <strong className="text-[#123B60]">Box de Canto em L 90°</strong> e o{' '}
               <strong className="text-[#123B60]">Articulado Camarão</strong>), informe as
-              medidas aproximadas e gere sua ficha técnica com protocolo na hora.
+              medidas aproximadas e envie sua configuração direto para o orçamento.
             </p>
           </div>
 
@@ -1442,9 +1428,9 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
           </div>
         </div>
 
-        {/* Grid Principal: Esquerda Simulador 3D + Planta | Direita Perguntas do Bot */}
+        {/* Grid Principal: Esquerda Simulador + Planta | Direita Medidas & Envio ao Orçador */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Coluna Esquerda (7 Colunas): Simulador 3D Específico do Modelo */}
+          {/* Coluna Esquerda (7 Colunas) */}
           <div className="lg:col-span-7 bg-[#F5F8FA] rounded-2xl p-4 sm:p-6 border border-[#ADB8C2]/60 flex flex-col justify-between">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -1454,7 +1440,7 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
                   </h3>
                   <p className="text-xs text-[#343D46]">{currentModel.shortDesc}</p>
                 </div>
-                <span className="px-3 py-1 rounded-md bg-[#123B60] text-[#45B8E8] text-xs font-bold">
+                <span className="px-3 py-1 rounded-md bg-[#123B60] text-[#45B8E8] text-xs font-bold tabular-nums">
                   Área estimada: {areaM2} m²
                 </span>
               </div>
@@ -1478,9 +1464,9 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
                 <div className="flex items-center justify-between text-xs font-bold text-[#123B60] mb-1.5">
                   <span className="flex items-center gap-1.5">
                     <Sliders className="w-3.5 h-3.5 text-[#123B60]" />
-                     Movimentar Porta ({currentModel.title})
+                    Movimentar Porta ({currentModel.title})
                   </span>
-                  <span className="font-mono-tech text-[#123B60]">
+                  <span className="font-mono-tech text-[#123B60] tabular-nums">
                     {selectedModelVariant === 'walkin'
                       ? 'Passagem Livre Fixa'
                       : `${openPercent}% Aberto`}
@@ -1511,321 +1497,194 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
             </div>
           </div>
 
-          {/* Coluna Direita (5 Colunas): Formulário de Filtro do Bot (Sem Redirecionar ao WhatsApp) */}
+          {/* Coluna Direita (5 Colunas): Medidas + Envio para o Orçador */}
           <div className="lg:col-span-5 bg-[#F5F8FA] rounded-2xl p-6 border border-[#ADB8C2]/60 flex flex-col justify-between">
-            {!generatedProtocol ? (
-              <form onSubmit={handleGenerateProtocol} className="space-y-5">
-                <div className="pb-3 border-b border-[#ADB8C2]/50">
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#123B60]">
-                    Assistente de Triagem Técnica VL
-                  </div>
-                  <h3 className="text-lg font-bold text-[#123B60] mt-0.5">
-                    Responda para calcular seu projeto
-                  </h3>
+            <form onSubmit={handleSendToQuote} className="space-y-5">
+              <div className="pb-3 border-b border-[#ADB8C2]/50">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#123B60]">
+                  2. Medidas e Acabamento
                 </div>
+                <h3 className="text-lg font-bold text-[#123B60] mt-0.5">
+                  Configure seu Box para o Orçamento
+                </h3>
+              </div>
 
-                {/* Passo 2: Medidas dinâmicas */}
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#123B60] mb-2">
-                    2. Medidas Aproximadas em Centímetros
-                  </label>
+              {/* Medidas dinâmicas */}
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#123B60] mb-2">
+                  Medidas Aproximadas em Centímetros
+                </label>
 
-                  {isCornerModel ? (
-                    <div className="grid grid-cols-3 gap-2.5">
-                      <div>
-                        <span className="block text-[11px] font-semibold text-[#343D46] mb-1">
-                          Lado A (cm)
-                        </span>
-                        <input
-                          type="number"
-                          min={50}
-                          max={250}
-                          value={dimA}
-                          onChange={(e) => setDimA(Number(e.target.value) || 90)}
-                          className="w-full h-11 px-3 rounded-lg bg-white border border-[#ADB8C2] text-sm font-bold text-[#123B60] tabular-nums"
-                        />
-                      </div>
-                      <div>
-                        <span className="block text-[11px] font-semibold text-[#343D46] mb-1">
-                          Lado B (cm)
-                        </span>
-                        <input
-                          type="number"
-                          min={50}
-                          max={250}
-                          value={dimB}
-                          onChange={(e) => setDimB(Number(e.target.value) || 90)}
-                          className="w-full h-11 px-3 rounded-lg bg-white border border-[#ADB8C2] text-sm font-bold text-[#123B60] tabular-nums"
-                        />
-                      </div>
-                      <div>
-                        <span className="block text-[11px] font-semibold text-[#343D46] mb-1">
-                          Altura (cm)
-                        </span>
-                        <input
-                          type="number"
-                          min={150}
-                          max={300}
-                          value={effectiveHeightCm}
-                          onChange={(e) => setHeightCm(Number(e.target.value) || 190)}
-                          className="w-full h-11 px-3 rounded-lg bg-white border border-[#ADB8C2] text-sm font-bold text-[#123B60] tabular-nums"
-                        />
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="grid grid-cols-2 gap-3">
-                      <div>
-                        <span className="block text-[11px] font-semibold text-[#343D46] mb-1">
-                          Largura do Vão (cm)
-                        </span>
-                        <input
-                          type="number"
-                          min={50}
-                          max={350}
-                          value={dimA}
-                          onChange={(e) => setDimA(Number(e.target.value) || 120)}
-                          className="w-full h-11 px-3 rounded-lg bg-white border border-[#ADB8C2] text-sm font-bold text-[#123B60] tabular-nums"
-                        />
-                      </div>
-                      <div>
-                        <span className="block text-[11px] font-semibold text-[#343D46] mb-1">
-                          Altura (cm)
-                        </span>
-                        <input
-                          type="number"
-                          min={150}
-                          max={320}
-                          value={effectiveHeightCm}
-                          onChange={(e) => setHeightCm(Number(e.target.value) || 190)}
-                          className="w-full h-11 px-3 rounded-lg bg-white border border-[#ADB8C2] text-sm font-bold text-[#123B60] tabular-nums"
-                        />
-                      </div>
-                    </div>
-                  )}
-
-                  <div className="mt-2 text-xs text-[#123B60] font-semibold flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-[#ADB8C2]/60">
-                    <span>Especificação ABNT: {recommendedThickness}</span>
-                    <span className="font-mono-tech font-bold text-[#123B60]">{areaM2} m²</span>
-                  </div>
-                </div>
-
-                {/* Passo 3: Cor do Vidro e Cor do Kit/Alumínio */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#123B60] mb-1.5">
-                      3. Tipo de Vidro
-                    </label>
-                    <div className="space-y-1.5">
-                      {GLASS_COLORS.map((g) => (
-                        <button
-                          key={g.id}
-                          type="button"
-                          onClick={() => setGlassColor(g.id)}
-                          className={`w-full px-3 py-2 rounded-lg border text-left text-xs flex items-center gap-2 cursor-pointer transition-all ${
-                            glassColor === g.id
-                              ? 'bg-white border-[#45B8E8] font-bold text-[#123B60] shadow-2xs'
-                              : 'bg-[#FFFFFF]/70 border-[#ADB8C2]/40 text-[#343D46]'
-                          }`}
-                        >
-                          <span
-                            className="w-3.5 h-3.5 rounded-full border border-[#ADB8C2] shrink-0"
-                            style={{ background: g.swatch }}
-                          />
-                          <span className="truncate">{g.name}</span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#123B60] mb-1.5">
-                      4. Cor da Ferragem/Perfil
-                    </label>
-                    <div className="space-y-1.5">
-                      {HARDWARE_COLORS.map((h) => (
-                        <button
-                          key={h.id}
-                          type="button"
-                          onClick={() => setHardwareColor(h.id)}
-                          className={`w-full px-3 py-2 rounded-lg border text-left text-xs flex items-center gap-2 cursor-pointer transition-all ${
-                            hardwareColor === h.id
-                              ? 'bg-white border-[#45B8E8] font-bold text-[#123B60] shadow-2xs'
-                              : 'bg-[#FFFFFF]/70 border-[#ADB8C2]/40 text-[#343D46]'
-                          }`}
-                        >
-                          <span
-                            className="w-3.5 h-3.5 rounded-full border border-[#ADB8C2] shrink-0"
-                            style={{ backgroundColor: h.hex }}
-                          />
-                          <span className="truncate">{h.name}</span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Passo 5: Identificação para o Bot gerar o Protocolo (Sem sair da página) */}
-                <div className="space-y-3 pt-2 border-t border-[#ADB8C2]/50">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {isCornerModel ? (
+                  <div className="grid grid-cols-3 gap-2.5">
                     <div>
-                      <label className="block text-[11px] font-bold text-[#123B60] mb-1">
-                        Seu Nome *
-                      </label>
+                      <span className="block text-[11px] font-semibold text-[#343D46] mb-1">
+                        Lado A (cm)
+                      </span>
                       <input
-                        type="text"
-                        placeholder="Ex: Carlos Silva"
-                        value={clientName}
-                        onChange={(e) => setClientName(e.target.value)}
-                        className="w-full h-10 px-3 rounded-lg bg-white border border-[#ADB8C2] text-xs text-[#123B60]"
+                        type="number"
+                        min={50}
+                        max={250}
+                        value={dimA}
+                        onChange={(e) => setDimA(Number(e.target.value) || 90)}
+                        className="w-full h-11 px-3 rounded-lg bg-white border border-[#ADB8C2] text-sm font-bold text-[#123B60] tabular-nums"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-bold text-[#123B60] mb-1">
-                        Telefone / DDD *
-                      </label>
+                      <span className="block text-[11px] font-semibold text-[#343D46] mb-1">
+                        Lado B (cm)
+                      </span>
                       <input
-                        type="tel"
-                        placeholder="(44) 99999-9999"
-                        value={clientPhone}
-                        onChange={(e) => setClientPhone(e.target.value)}
-                        className="w-full h-10 px-3 rounded-lg bg-white border border-[#ADB8C2] text-xs text-[#123B60]"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <div>
-                      <label className="block text-[11px] font-bold text-[#123B60] mb-1">
-                        Cidade / Bairro
-                      </label>
-                      <input
-                        type="text"
-                        value={clientCity}
-                        onChange={(e) => setClientCity(e.target.value)}
-                        className="w-full h-10 px-3 rounded-lg bg-white border border-[#ADB8C2] text-xs text-[#123B60]"
+                        type="number"
+                        min={50}
+                        max={250}
+                        value={dimB}
+                        onChange={(e) => setDimB(Number(e.target.value) || 90)}
+                        className="w-full h-11 px-3 rounded-lg bg-white border border-[#ADB8C2] text-sm font-bold text-[#123B60] tabular-nums"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-bold text-[#123B60] mb-1">
-                        Previsão de Instalação
-                      </label>
-                      <select
-                        value={urgency}
-                        onChange={(e) => setUrgency(e.target.value)}
-                        className="w-full h-10 px-2.5 rounded-lg bg-white border border-[#ADB8C2] text-xs text-[#123B60]"
-                      >
-                        <option value="Esta semana">Urgente (Esta semana)</option>
-                        <option value="Este mês">Para este mês</option>
-                        <option value="Em obra">Estou em fase de acabamento</option>
-                        <option value="Só simulando">Apenas pesquisando</option>
-                      </select>
+                      <span className="block text-[11px] font-semibold text-[#343D46] mb-1">
+                        Altura (cm)
+                      </span>
+                      <input
+                        type="number"
+                        min={150}
+                        max={300}
+                        value={effectiveHeightCm}
+                        onChange={(e) => setHeightCm(Number(e.target.value) || 190)}
+                        className="w-full h-11 px-3 rounded-lg bg-white border border-[#ADB8C2] text-sm font-bold text-[#123B60] tabular-nums"
+                      />
                     </div>
                   </div>
-                </div>
-
-                {formError && (
-                  <div className="flex items-start gap-2.5 p-3 rounded-lg bg-[#123B60] border border-[#45B8E8] text-[#F5F8FA] text-xs font-semibold">
-                    <AlertCircle className="w-4 h-4 text-[#45B8E8] shrink-0 mt-0.5" />
-                    <span>{formError}</span>
+                ) : (
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <span className="block text-[11px] font-semibold text-[#343D46] mb-1">
+                        Largura do Vão (cm)
+                      </span>
+                      <input
+                        type="number"
+                        min={50}
+                        max={350}
+                        value={dimA}
+                        onChange={(e) => setDimA(Number(e.target.value) || 120)}
+                        className="w-full h-11 px-3 rounded-lg bg-white border border-[#ADB8C2] text-sm font-bold text-[#123B60] tabular-nums"
+                      />
+                    </div>
+                    <div>
+                      <span className="block text-[11px] font-semibold text-[#343D46] mb-1">
+                        Altura (cm)
+                      </span>
+                      <input
+                        type="number"
+                        min={150}
+                        max={320}
+                        value={effectiveHeightCm}
+                        onChange={(e) => setHeightCm(Number(e.target.value) || 190)}
+                        className="w-full h-11 px-3 rounded-lg bg-white border border-[#ADB8C2] text-sm font-bold text-[#123B60] tabular-nums"
+                      />
+                    </div>
                   </div>
                 )}
 
-                <button
-                  type="submit"
-                  className="w-full py-3.5 px-5 rounded-xl bg-[#123B60] hover:bg-[#343D46] text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-[0_6px_20px_rgba(18,59,96,0.22)] transition-all cursor-pointer"
-                >
-                  <Sparkles className="w-4 h-4 text-[#45B8E8]" />
-                  <span>Concluir Triagem e Gerar Protocolo na Tela*</span>
-                </button>
-
-                <TechnicalDirectiveNotice
-                  includeImageNote={false}
-                  specialtySlug="box-para-banheiro"
-                  className="pt-1"
-                />
-              </form>
-            ) : (
-              /* Tela de Confirmação Interna do Bot (Não redireciona para o WhatsApp) */
-              <div className="space-y-5 py-2">
-                <div className="p-4 rounded-xl bg-[#123B60] text-white space-y-2 border border-[#45B8E8]/40">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#45B8E8] flex items-center gap-1.5">
-                      <FileCheck2 className="w-4 h-4" />
-                      Triagem Técnica Registrada
-                    </span>
-                    <span className="text-xs text-[#ADB8C2]">
-                      às {generatedProtocol.timestamp}
-                    </span>
-                  </div>
-                  <div className="font-mono-tech text-xl font-bold text-white tracking-tight">
-                    {generatedProtocol.code}
-                  </div>
-                  <p className="text-xs text-[#F5F8FA]/85">
-                    Filtro concluído no site. Nenhum redirecionamento externo foi
-                    disparado.
-                  </p>
-                </div>
-
-                <div className="bg-white rounded-xl p-4 border border-[#ADB8C2]/60 space-y-2.5 text-xs">
-                  <div className="flex justify-between py-1 border-b border-[#F5F8FA]">
-                    <span className="text-[#343D46]">Modelo Selecionado:</span>
-                    <strong className="text-[#123B60] text-right">{displayModelTitle}</strong>
-                  </div>
-                  <div className="flex justify-between py-1 border-b border-[#F5F8FA]">
-                    <span className="text-[#343D46]">Medidas do Vão:</span>
-                    <strong className="text-[#123B60] tabular-nums">
-                      {isCornerModel
-                        ? `${dimA}cm (Lado A) × ${dimB}cm (Lado B)`
-                        : `${dimA}cm (Largura)`}{' '}
-                      × {effectiveHeightCm}cm ({generatedProtocol.areaM2} m²)
-                    </strong>
-                  </div>
-                  <div className="flex justify-between py-1 border-b border-[#F5F8FA]">
-                    <span className="text-[#343D46]">Vidro &amp; Norma:</span>
-                    <strong className="text-[#123B60]">{glassObj.name}</strong>
-                  </div>
-                  <div className="flex justify-between py-1 border-b border-[#F5F8FA]">
-                    <span className="text-[#343D46]">Acabamento Ferragem:</span>
-                    <strong className="text-[#123B60]">{hwObj.name}</strong>
-                  </div>
-                  <div className="flex justify-between py-1">
-                    <span className="text-[#343D46]">Solicitante:</span>
-                    <strong className="text-[#123B60]">
-                      {clientName} · {clientCity} ({urgency})
-                    </strong>
-                  </div>
-                </div>
-
-                <div className="flex flex-col sm:flex-row gap-2.5">
-                  <button
-                    type="button"
-                    onClick={handleCopySummary}
-                    className="flex-1 py-3 px-4 rounded-xl bg-[#123B60] hover:bg-[#343D46] text-white font-semibold text-xs inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
-                  >
-                    {copiedProtocol ? (
-                      <>
-                        <Check className="w-4 h-4 text-[#45B8E8]" />
-                        <span>Resumo Copiado!</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-4 h-4 text-[#45B8E8]" />
-                        <span>Copiar Resumo do Protocolo</span>
-                      </>
-                    )}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setGeneratedProtocol(null)}
-                    className="py-3 px-4 rounded-xl bg-white hover:bg-[#F5F8FA] text-[#123B60] border border-[#ADB8C2] font-semibold text-xs inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                  >
-                    <RotateCcw className="w-3.5 h-3.5" />
-                    <span>Simular Outro Modelo</span>
-                  </button>
+                <div className="mt-2 text-xs text-[#123B60] font-semibold flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-[#ADB8C2]/60">
+                  <span>Especificação ABNT: {recommendedThickness}</span>
+                  <span className="font-mono-tech font-bold text-[#123B60] tabular-nums">{areaM2} m²</span>
                 </div>
               </div>
-            )}
+
+              {/* Cor do Vidro e Cor do Kit/Alumínio */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#123B60] mb-1.5">
+                    Tipo de Vidro
+                  </label>
+                  <div className="space-y-1.5">
+                    {GLASS_COLORS.map((g) => (
+                      <button
+                        key={g.id}
+                        type="button"
+                        onClick={() => setGlassColor(g.id)}
+                        className={`w-full px-3 py-2 rounded-lg border text-left text-xs flex items-center gap-2 cursor-pointer transition-all ${
+                          glassColor === g.id
+                            ? 'bg-white border-[#45B8E8] font-bold text-[#123B60] shadow-2xs'
+                            : 'bg-[#FFFFFF]/70 border-[#ADB8C2]/40 text-[#343D46]'
+                        }`}
+                      >
+                        <span
+                          className="w-3.5 h-3.5 rounded-full border border-[#ADB8C2] shrink-0"
+                          style={{ background: g.swatch }}
+                        />
+                        <span className="truncate">{g.name}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#123B60] mb-1.5">
+                    Cor da Ferragem/Perfil
+                  </label>
+                  <div className="space-y-1.5">
+                    {HARDWARE_COLORS.map((h) => (
+                      <button
+                        key={h.id}
+                        type="button"
+                        onClick={() => setHardwareColor(h.id)}
+                        className={`w-full px-3 py-2 rounded-lg border text-left text-xs flex items-center gap-2 cursor-pointer transition-all ${
+                          hardwareColor === h.id
+                            ? 'bg-white border-[#45B8E8] font-bold text-[#123B60] shadow-2xs'
+                            : 'bg-[#FFFFFF]/70 border-[#ADB8C2]/40 text-[#343D46]'
+                        }`}
+                      >
+                        <span
+                          className="w-3.5 h-3.5 rounded-full border border-[#ADB8C2] shrink-0"
+                          style={{ backgroundColor: h.hex }}
+                        />
+                        <span className="truncate">{h.name}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-[#123B60] mb-1">
+                  Observação opcional (bairro, nicho ou detalhe do banheiro)
+                </label>
+                <input
+                  type="text"
+                  placeholder="Ex: Banheiro suíte com mureta, preto fosco..."
+                  value={optionalNotes}
+                  onChange={(e) => setOptionalNotes(e.target.value)}
+                  className="w-full h-10 px-3 rounded-lg bg-white border border-[#ADB8C2] text-xs text-[#123B60]"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full py-3.5 px-5 rounded-xl bg-[#45B8E8] hover:bg-[#123B60] text-[#123B60] hover:text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-[0_6px_20px_rgba(69,184,232,0.25)] transition-all cursor-pointer"
+              >
+                {addedFeedback ? (
+                  <>
+                    <Check className="w-4 h-4" />
+                    <span>Configuração adicionada ao Orçamento!</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Levar configuração para o orçamento*</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </>
+                )}
+              </button>
+
+              <TechnicalDirectiveNotice
+                includeImageNote={false}
+                specialtySlug="box-para-banheiro"
+                className="pt-1"
+              />
+            </form>
           </div>
         </div>
       </div>

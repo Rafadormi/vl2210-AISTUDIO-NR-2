@@ -12,7 +12,7 @@ import {
   Phone,
   Clock,
   CheckCircle2,
-  Bot,
+  SlidersHorizontal,
   Layers,
 } from 'lucide-react';
 import { getServiceBySlug, SERVICES_CATALOG } from '../domain/catalogData';
@@ -137,7 +137,7 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
         preselectServiceModel(slug, catalogLabel);
       }
     }
-    scrollToSection(`bot-triagem-${config.slug}`);
+    scrollToSection(`simulador-${config.slug}`);
   };
 
   const openCarouselForSpecialtyModel = (model: SpecialtyModelCard, idx: number) => {
@@ -283,11 +283,11 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => scrollToSection(`bot-triagem-${config.slug}`)}
+              onClick={() => scrollToSection(`simulador-${config.slug}`)}
               className="text-[#123B60] font-bold hover:text-[#45B8E8] transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1.5"
             >
-              <Bot className="w-3.5 h-3.5 text-[#45B8E8]" />
-              <span>Simulador &amp; Triagem</span>
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#45B8E8]" />
+              <span>Simulador &amp; Orçamento</span>
             </button>
           </div>
         </div>
@@ -351,7 +351,7 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
                 onClick={() => handleOpenBotWithVariant(config.defaultVariant)}
                 className="inline-flex items-center justify-center gap-2 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] font-bold text-[15px] px-7 py-3.5 rounded-lg transition-all shadow-[0_8px_24px_rgba(69,184,232,0.28)] w-full sm:w-auto text-center cursor-pointer whitespace-nowrap"
               >
-                <Bot className="w-5 h-5 text-[#123B60]" />
+                <SlidersHorizontal className="w-5 h-5 text-[#123B60]" />
                 <span>{config.heroCtaLabel}*</span>
               </button>
 
@@ -374,7 +374,7 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
                 </span>
               </span>
               <span className="text-[11px] text-[#ADB8C2]/80">
-                {media.illustrativeCaption}
+                {media.regionalCaption}
               </span>
             </div>
           </div>
@@ -512,7 +512,7 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
                     {/* Direita (md:w-[62%]): Conteúdo técnico e comercial de alta densidade */}
                     <div className="md:w-[62%] p-5 sm:p-6 flex flex-col justify-between gap-4">
                       <div className="space-y-2.5">
-                        <span className="inline-block text-[11px] font-bold tracking-[0.04em] text-[#123B60] bg-[#F5F8FA] border border-[#ADB8C2]/45 px-2.5 py-0.5 rounded-sm">
+                        <span className="inline-block text-xs font-semibold tracking-[0.04em] text-[#123B60] font-mono-tech tabular-nums">
                           {model.kicker}
                         </span>
 
@@ -642,6 +642,18 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
               );
             })}
           </div>
+
+          {config.models.length > 8 && (
+            <div className="mt-8 flex justify-center">
+              <button
+                type="button"
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                className="text-xs font-semibold text-[#123B60] hover:text-[#45B8E8] border border-[#ADB8C2]/60 bg-[#FFFFFF] px-4 py-2 rounded-lg transition-colors cursor-pointer"
+              >
+                Voltar ao topo ↑
+              </button>
+            </div>
+          )}
         </div>
       </section>
 
@@ -731,10 +743,10 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
             <div className="shrink-0 w-full lg:w-auto lg:max-w-md flex flex-col gap-3">
               <button
                 type="button"
-                onClick={() => scrollToSection(`bot-triagem-${config.slug}`)}
+                onClick={() => scrollToSection(`simulador-${config.slug}`)}
                 className="w-full inline-flex items-center justify-center gap-2.5 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] font-bold text-base px-8 py-4 rounded-xl shadow-[0_8px_30px_rgba(69,184,232,0.3)] transition-all text-center cursor-pointer whitespace-nowrap"
               >
-                <Bot className="w-5 h-5" />
+                <SlidersHorizontal className="w-5 h-5" />
                 <span>{config.actionBannerCta}*</span>
               </button>
             </div>
@@ -763,13 +775,14 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
         </div>
       </section>
 
-      {/* 5. SIMULADOR INTERATIVO + BOT DE TRIAGEM INTERNO (ZERO WHATSAPP EXTERNO) */}
+      {/* 5. SIMULADOR INTERATIVO + ENVIO PARA ORÇADOR MULTI-ITENS */}
       <SpecialtyTriageBot
         config={config}
         activeVariant={botVariant}
         onChangeVariant={setBotVariant}
         activeModelId={botModelId}
         onSelectModel={(m) => setBotModelId(m.id)}
+        quoteSectionId={`orcador-${slug}`}
       />
 
       {/* ORÇADOR MULTI-ITENS INTEGRADO */}
@@ -842,10 +855,10 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
             </div>
             <button
               type="button"
-              onClick={() => onNavigate('/test-home')}
+              onClick={() => onNavigate('/simulador')}
               className="text-xs font-bold text-[#123B60] hover:text-[#45B8E8] transition-colors cursor-pointer"
             >
-              Ver Vitrine Editorial Blackout (/test-home) →
+              Abrir Simulador Completo (/simulador) →
             </button>
           </div>
 
@@ -879,9 +892,6 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
                         className="w-full h-full object-cover"
                       />
                     )}
-                    <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-[#123B60]/85 text-[10px] text-[#F5F8FA]">
-                      {itemMedia.provenanceLabel}**
-                    </span>
                   </div>
                   <div className="p-4 flex-1 flex flex-col justify-between gap-2">
                     <div>

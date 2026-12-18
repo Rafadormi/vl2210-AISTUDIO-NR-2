@@ -159,6 +159,18 @@ export const Header: React.FC<HeaderProps> = ({
 
           <button
             type="button"
+            onClick={() => handleLinkClick('/simulador')}
+            className={`py-2 transition-colors whitespace-nowrap shrink-0 hover:text-[#123B60] cursor-pointer ${
+              currentRoute === '/simulador'
+                ? 'text-[#123B60] font-bold underline underline-offset-8 decoration-2 decoration-[#45B8E8]'
+                : ''
+            }`}
+          >
+            Simulador
+          </button>
+
+          <button
+            type="button"
             onClick={() => {
               setServicesMenuOpen(false);
               onOpenQuoteSection();
@@ -253,6 +265,18 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
             )}
           </div>
+
+          <button
+            type="button"
+            onClick={() => handleLinkClick('/simulador')}
+            className={`w-full text-left px-3 py-2.5 rounded-md text-base font-semibold ${
+              currentRoute === '/simulador'
+                ? 'text-[#123B60] bg-[#45B8E8]/15'
+                : 'text-[#123B60] hover:bg-[#F5F8FA]'
+            }`}
+          >
+            Simulador
+          </button>
 
           <button
             type="button"

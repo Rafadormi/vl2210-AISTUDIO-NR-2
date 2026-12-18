@@ -4,6 +4,7 @@ import {
   Shield,
   ArrowRight,
   ArrowDown,
+  ArrowUp,
   ChevronRight,
   ChevronDown,
   ChevronUp,
@@ -12,7 +13,7 @@ import {
   Phone,
   Clock,
   CheckCircle2,
-  Bot,
+  SlidersHorizontal,
 } from 'lucide-react';
 import { getServiceBySlug, SERVICES_CATALOG } from '../../../domain/catalogData';
 import { SPECIALTY_MEDIA_REGISTRY } from '../../../domain/specialtyMedia';
@@ -35,6 +36,283 @@ import {
 import { TechnicalQuoteCart } from '../../../components/TechnicalQuoteCart';
 import { useQuoteCart } from '../../../context/QuoteCartContext';
 import { useServiceScrollTrigger } from '../../../hooks/useMobileScrollTrigger';
+
+// Fotografias arquitetônicas regionais 4:3 (18/18 capas + 3 fotos nos 6 carros-chefe)
+import box0101Capa from '../../../assets/images/box_01_01_1_1797620139235.jpg';
+import box0101Var2 from '../../../assets/images/box_0101_var2_1797621441193.jpg';
+import box0101Var3 from '../../../assets/images/box_0101_var3_1797621442143.jpg';
+import box0102Capa from '../../../assets/images/box_0102_capa_1797621387053.jpg';
+import box0103Capa from '../../../assets/images/box_0103_capa_1797621387411.jpg';
+import box0104Capa from '../../../assets/images/box_0104_capa_1797621387719.jpg';
+import box0105Capa from '../../../assets/images/box_01_06_1_1797620139697.jpg';
+import box0105Var2 from '../../../assets/images/box_0105_var2_1797621443787.jpg';
+import box0105Var3 from '../../../assets/images/box_0105_var3_1797621443160.jpg';
+import box0106Capa from '../../../assets/images/box_01_02_1_1797620141658.jpg';
+import box0106Var2 from '../../../assets/images/box_0106_var2_1797621444586.jpg';
+import box0106Var3 from '../../../assets/images/box_0106_var3_1797621445046.jpg';
+import box0107Capa from '../../../assets/images/box_0107_capa_1797621389869.jpg';
+import box0108Capa from '../../../assets/images/box_0108_capa_1797621390914.jpg';
+import box0109Capa from '../../../assets/images/box_0109_capa_1797621389074.jpg';
+import box0110Capa from '../../../assets/images/box_0110_capa_1797621409937.jpg';
+import box0111Capa from '../../../assets/images/box_0111_capa_1797621411061.jpg';
+import box0112Capa from '../../../assets/images/box_01_03_1_1797620140127.jpg';
+import box0112Var2 from '../../../assets/images/box_0112_var2_1797621487680.jpg';
+import box0112Var3 from '../../../assets/images/box_0112_var3_1797621485364.jpg';
+import box0113Capa from '../../../assets/images/box_0113_capa_1797621411259.jpg';
+import box0114Capa from '../../../assets/images/box_0114_capa_1797621412550.jpg';
+import box0115Capa from '../../../assets/images/box_01_14_1_1797620142713.jpg';
+import box0115Var2 from '../../../assets/images/box_0115_var2_1797621485859.jpg';
+import box0115Var3 from '../../../assets/images/box_0115_var3_1797621487023.jpg';
+import box0116Capa from '../../../assets/images/box_0116_capa_1797621412150.jpg';
+import box0117Capa from '../../../assets/images/box_01_08_1_1797620141395.jpg';
+import box0117Var2 from '../../../assets/images/box_0117_var2_1797621462701.jpg';
+import box0117Var3 from '../../../assets/images/box_0117_var3_1797621486322.jpg';
+import box0118Capa from '../../../assets/images/box_0118_capa_1797621413363.jpg';
+
+interface BoxExtraSlide {
+  shortLabel: string;
+  title: string;
+  caption: string;
+  imageUrl: string;
+  imageAlt: string;
+}
+
+interface BoxMediaBundle {
+  imageUrl: string;
+  imageAlt: string;
+  extraSlides?: BoxExtraSlide[];
+}
+
+const BOX_MEDIA_BUNDLES: Partial<Record<ModelTechnicalCode, BoxMediaBundle>> = {
+  '01.01': {
+    imageUrl: box0101Capa,
+    imageAlt:
+      'Box de correr convencional 1F+1M em vidro temperado incolor 8mm com perfis pretos em banheiro de Umuarama.',
+    extraSlides: [
+      {
+        shortLabel: 'Acabamento Branco',
+        title: 'Correr Convencional F1 — Perfis Brancos e Vidro Incolor',
+        caption:
+          'Trilho superior embutido em alumínio branco fosco e puxador clean para banheiros residenciais claros.',
+        imageUrl: box0101Var2,
+        imageAlt:
+          'Box de correr convencional 1F+1M com perfis brancos em alumínio e vidro temperado incolor 8mm.',
+      },
+      {
+        shortLabel: 'Vidro Fumê',
+        title: 'Correr Convencional F1 — Vidro Fumê com Perfil Preto',
+        caption:
+          'Privacidade visual equilibrada em vidro temperado fumê 8mm com vedação inferior anti-respingo.',
+        imageUrl: box0101Var3,
+        imageAlt:
+          'Box de correr convencional 1F+1M em vidro temperado fumê 8mm com perfis preto fosco.',
+      },
+    ],
+  },
+  '01.02': {
+    imageUrl: box0102Capa,
+    imageAlt:
+      'Box de correr convencional F2 com 3 folhas (2 fixas laterais e 1 porta central) em vidro temperado 8mm.',
+  },
+  '01.03': {
+    imageUrl: box0103Capa,
+    imageAlt:
+      'Box de correr convencional F3 com 4 folhas (2 fixas e 2 móveis centrais) em suíte ampla com abertura simétrica.',
+  },
+  '01.04': {
+    imageUrl: box0104Capa,
+    imageAlt:
+      'Box de correr telescópico multi-trilhos 1F+2M em vidro temperado 8mm ampliando o vão útil de passagem.',
+  },
+  '01.05': {
+    imageUrl: box0105Capa,
+    imageAlt:
+      'Box Elegance com roldanas aparentes em aço inox 304 escovado e vidro temperado 8mm incolor.',
+    extraSlides: [
+      {
+        shortLabel: 'Preto Fosco',
+        title: 'Box Roldana Aparente — Kit Preto Fosco e Vidro Incolor',
+        caption:
+          'Varão superior aparente e roldanas blindadas em preto fosco combinando com metais contemporâneos.',
+        imageUrl: box0105Var2,
+        imageAlt:
+          'Box Elegance com roldanas aparentes em acabamento preto fosco e vidro temperado incolor 8mm.',
+      },
+      {
+        shortLabel: 'Detalhe Roldana',
+        title: 'Roldana Maciça em Aço Inox 304 e Batente Silencioso',
+        caption:
+          'Rolamento blindado com deslize leve, trava anti-descarrilamento e acabamento de alto padrão.',
+        imageUrl: box0105Var3,
+        imageAlt:
+          'Detalhe técnico das roldanas aparentes maciças em aço inox 304 escovado sobre tubo superior.',
+      },
+    ],
+  },
+  '01.06': {
+    imageUrl: box0106Capa,
+    imageAlt:
+      'Box de canto em L 90 graus em vidro temperado 8mm para chuveiro de quina em banheiro compacto.',
+    extraSlides: [
+      {
+        shortLabel: 'Perfil Branco',
+        title: 'Box de Canto em L 90° — Perfis Brancos e Vedação de Quina',
+        caption:
+          'Encontro central em 90 graus com perfis magnéticos que impedem vazamento no encontro das portas.',
+        imageUrl: box0106Var2,
+        imageAlt:
+          'Box de canto em L 90 graus com alumínio branco e vidro temperado incolor 8mm em banheiro compacto.',
+      },
+      {
+        shortLabel: 'Vidro Fumê',
+        title: 'Box de Canto em L 90° — Vidro Fumê e Alumínio Preto',
+        caption:
+          'Configuração em L aproveitando a quina do chuveiro com contraste moderno em preto fosco.',
+        imageUrl: box0106Var3,
+        imageAlt:
+          'Box de canto em L 90 graus com vidro temperado fumê 8mm e perfis preto fosco.',
+      },
+    ],
+  },
+  '01.07': {
+    imageUrl: box0107Capa,
+    imageAlt:
+      'Box de canto em L 90 graus com roldana aparente em aço inox escovado e vidro temperado 8mm.',
+  },
+  '01.08': {
+    imageUrl: box0108Capa,
+    imageAlt:
+      'Box em U de 3 faces envidraçadas em vidro temperado 8mm para área de banho encostada em parede única.',
+  },
+  '01.09': {
+    imageUrl: box0109Capa,
+    imageAlt:
+      'Box de abrir giro 90 graus parede-vidro sem fixo em vidro temperado 8mm com dobradiças em inox.',
+  },
+  '01.10': {
+    imageUrl: box0110Capa,
+    imageAlt:
+      'Box de abrir giro 90 graus com visor fixo lateral 1F+1M em vidro temperado 8mm e ferragens pretas.',
+  },
+  '01.11': {
+    imageUrl: box0111Capa,
+    imageAlt:
+      'Box vai-e-vem pivotante 180 graus em vidro temperado 8mm facilitando acessibilidade e circulação.',
+  },
+  '01.12': {
+    imageUrl: box0112Capa,
+    imageAlt:
+      'Box articulado camarão sanfonado com dobradiças em inox liberando quase todo o vão de passagem.',
+    extraSlides: [
+      {
+        shortLabel: 'Folhas Recolhidas',
+        title: 'Box Articulado Camarão — Recolhimento Total Contra a Parede',
+        caption:
+          'As folhas dobram em V com suavidade, liberando até 90% da passagem livre em banheiros estreitos.',
+        imageUrl: box0112Var2,
+        imageAlt:
+          'Box articulado camarão com folhas dobradas contra a parede liberando quase toda a passagem.',
+      },
+      {
+        shortLabel: 'Acabamento Preto',
+        title: 'Box Articulado Camarão — Dobradiças Preto Fosco e Vidro Incolor',
+        caption:
+          'Ferragens reforçadas em latão/inox preto fosco com vedação inferior e encontro preciso.',
+        imageUrl: box0112Var3,
+        imageAlt:
+          'Box articulado camarão em vidro temperado 8mm com dobradiças e perfis preto fosco.',
+      },
+    ],
+  },
+  '01.13': {
+    imageUrl: box0113Capa,
+    imageAlt:
+      'Box pentagonal chanfrado em 135 graus com dois fixos laterais e porta diagonal em vidro temperado 8mm.',
+  },
+  '01.14': {
+    imageUrl: box0114Capa,
+    imageAlt:
+      'Box meia-lua curvo com vidro temperado termoformado e trilho radial sob medida.',
+  },
+  '01.15': {
+    imageUrl: box0115Capa,
+    imageAlt:
+      'Box Walk-In em painel fixo único de vidro temperado 10mm com perfil U discreto e entrada livre.',
+    extraSlides: [
+      {
+        shortLabel: 'Com Defletor',
+        title: 'Box Walk-In com Aba Defletora Móvel Articulada',
+        caption:
+          'Painel fixo combinado com aba articulada em 90° para conter respingos mantendo passagem livre.',
+        imageUrl: box0115Var2,
+        imageAlt:
+          'Box Walk-In em vidro temperado com painel fixo e aba defletora articulada contendo respingos.',
+      },
+      {
+        shortLabel: 'Vidro Canelado',
+        title: 'Box Walk-In em Vidro Temperado Canelado com Perfil Preto',
+        caption:
+          'Textura arquitetônica canelada que filtra a visão mantendo luminosidade natural no banho.',
+        imageUrl: box0115Var3,
+        imageAlt:
+          'Box Walk-In em vidro temperado canelado com perfil U preto fosco em suíte contemporânea.',
+      },
+    ],
+  },
+  '01.16': {
+    imageUrl: box0116Capa,
+    imageAlt:
+      'Box sobre borda de banheira em vidro temperado 8mm com vedação inferior protegendo o piso externo.',
+  },
+  '01.17': {
+    imageUrl: box0117Capa,
+    imageAlt:
+      'Box Piso-Teto até o forro de gesso em vidro temperado 10mm com perfis preto fosco.',
+    extraSlides: [
+      {
+        shortLabel: 'Integral Incolor',
+        title: 'Box Piso-Teto Integral com Bandeira Superior Vedada',
+        caption:
+          'Fechamento contínuo até o forro de gesso mantendo o vapor dentro do banho sem embaçar o espelho.',
+        imageUrl: box0117Var2,
+        imageAlt:
+          'Box Piso-Teto integral em vidro temperado incolor até o forro de gesso em suíte residencial.',
+      },
+      {
+        shortLabel: 'Bipartido Fumê',
+        title: 'Box Piso-Teto Bipartido — Vidro Fumê e Perfil Preto',
+        caption:
+          'Composição piso-teto com porta de giro e bandeira fixa superior para banheiros de pé-direito alto.',
+        imageUrl: box0117Var3,
+        imageAlt:
+          'Box Piso-Teto bipartido em vidro fumê com perfis pretos até o teto.',
+      },
+    ],
+  },
+  '01.18': {
+    imageUrl: box0118Capa,
+    imageAlt:
+      'Cabines sanitárias elevadas em vidro temperado acidato com pés e ferragens em aço inox para ambientes coletivos.',
+  },
+};
+
+const BOX_CONVERSATION_STEPS = [
+  {
+    number: '01',
+    title: 'Conte sua ideia',
+    description: 'Fale sobre o seu banheiro, foto do vão e o modelo desejado.',
+  },
+  {
+    number: '02',
+    title: 'Defina os detalhes',
+    description: 'Avaliamos as dimensões, a abertura ideal e o acabamento.',
+  },
+  {
+    number: '03',
+    title: 'Solicite seu orçamento',
+    description: 'Receba uma proposta detalhada após avaliação e medição técnica.',
+  },
+];
 
 interface PageProps {
   onNavigate: (route: string) => void;
@@ -279,7 +557,7 @@ const MOST_WANTED_UMUARAMA: {
     title: 'Box Elegance Roldanas Inox',
     description:
       'Ferragens em aço inox 304 maciço escovado ou preto fosco. Vidro temperado 8mm incolor, fumê ou verde.',
-    footerMeta: 'Sob medida rápida',
+    footerMeta: 'Linha Arquitetura',
   },
   {
     id: 'mw-piso-teto',
@@ -289,7 +567,7 @@ const MOST_WANTED_UMUARAMA: {
     title: 'Box Piso ao Teto Float',
     description:
       'Fechamento até o forro com opções em vidro Incolor, Fumê, Acidato ou Canelado. Isolamento térmico que retém o vapor do banho.',
-    footerMeta: 'Linha Arquitetura',
+    footerMeta: 'Vedação Integral',
   },
 ];
 
@@ -307,10 +585,12 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
   const [expandedSpecId, setExpandedSpecId] = useState<string | null>(null);
   const [activeCarouselModel, setActiveCarouselModel] = useState<CarouselModelItem | null>(null);
 
-  // Estado que controla o modelo ativo no Bot de Triagem Interno (sem ir para o WhatsApp)
+  // Estado que controla o modelo ativo no Simulador Interativo
   const [botModelVariant, setBotModelVariant] = useState<BoxModelVariant>('padrao');
   const [botModelCodeLabel, setBotModelCodeLabel] = useState<string>(service.models[0] || '');
   const [heroImgFailed, setHeroImgFailed] = useState(false);
+  const [bannerImgFailed, setBannerImgFailed] = useState(false);
+  const [failedCardImages, setFailedCardImages] = useState<Record<string, boolean>>({});
   const [failedCrossNavImages, setFailedCrossNavImages] = useState<Record<string, boolean>>({});
   const pageRef = useRef<HTMLDivElement>(null);
 
@@ -350,14 +630,11 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
     return service.models[0] || '';
   };
 
-  /**
-   * Aciona o Bot de Triagem na própria página (NUNCA redireciona para o WhatsApp externo),
-   * carrega a simulação específica do modelo clicado e pré-seleciona o modelo no carrinho multi-itens.
-   */
-  const handleOpenBotWithModel = (
+  const handleSelectModelForQuote = (
     variant: BoxModelVariant,
     modelCode?: string,
-    title?: string
+    title?: string,
+    targetId = 'orcador-box'
   ) => {
     const resolvedLabel = resolveCatalogModelLabel(modelCode, title);
     setBotModelVariant(variant);
@@ -365,10 +642,13 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
     if (resolvedLabel) {
       preselectServiceModel('box-para-banheiro', resolvedLabel);
     }
-    scrollToSection('bot-triagem-box');
+    scrollToSection(targetId);
   };
 
   const openCarouselForBox = (model: BoxCatalogModel) => {
+    const media = BOX_MEDIA_BUNDLES[model.modelCode];
+    const hasFullPhotoTriplet = Boolean(media?.extraSlides && media.extraSlides.length >= 2);
+
     setActiveCarouselModel({
       id: model.id,
       codeTag: `${model.modelCode} · ${model.kicker}`,
@@ -376,67 +656,107 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
       subtitle: model.specs,
       simVariant: model.variant,
       fallbackSvgCode: model.modelCode,
-      slides: [
-        {
-          id: `${model.id}-v1`,
-          shortLabel: 'Planta & 3D',
-          title: `${model.title} — Esquema Técnico & Planta Baixa`,
-          caption: model.description,
-          kind: 'svg',
-          svgCode: model.modelCode,
-        },
-        {
-          id: `${model.id}-v2`,
-          shortLabel: 'Simular Abertura',
-          title: `Simulador Interativo — ${model.title}`,
-          caption:
-            'Movimente o controle abaixo para observar o percurso das folhas e o vão livre de entrada.',
-          kind: 'kinematic',
-          kinematic: {
-            initialPercent: 60,
-            renderCustom: (percent) => (
-              <BoxKinematicSimulator
-                variant={model.variant}
-                glassColor="incolor"
-                hardwareColor={model.variant === 'elegance' ? 'inox' : 'preto'}
-                openPercent={percent}
-              />
-            ),
-          },
-        },
-        {
-          id: `${model.id}-v3`,
-          shortLabel: 'Ficha NBR 14207',
-          title: 'Especificações de Engenharia e Segurança ABNT',
-          caption:
-            'Configuração definida após medição técnica presencial de prumo, nível e esquadro no local.*',
-          kind: 'technical',
-          technical: {
-            eyebrow: `${model.modelCode} · ${model.kicker}`,
-            headline: model.title,
-            highlights: [
-              {
-                label: 'Norma Técnica Aplicada',
-                value: 'ABNT NBR 14207 (Boxes de Banheiro) & NBR 7199 / NBR 14698',
+      slides: hasFullPhotoTriplet && media?.extraSlides
+        ? [
+            {
+              id: `${model.id}-v1`,
+              shortLabel: 'Vista Principal',
+              title: `${model.title} — Aplicação Sob Medida`,
+              caption: model.description,
+              kind: 'image',
+              imageUrl: media.imageUrl,
+              imageAlt: media.imageAlt,
+            },
+            {
+              id: `${model.id}-v2`,
+              shortLabel: media.extraSlides[0].shortLabel,
+              title: media.extraSlides[0].title,
+              caption: media.extraSlides[0].caption,
+              kind: 'image',
+              imageUrl: media.extraSlides[0].imageUrl,
+              imageAlt: media.extraSlides[0].imageAlt,
+            },
+            {
+              id: `${model.id}-v3`,
+              shortLabel: media.extraSlides[1].shortLabel,
+              title: media.extraSlides[1].title,
+              caption: media.extraSlides[1].caption,
+              kind: 'image',
+              imageUrl: media.extraSlides[1].imageUrl,
+              imageAlt: media.extraSlides[1].imageAlt,
+            },
+          ]
+        : [
+            media
+              ? {
+                  id: `${model.id}-v1`,
+                  shortLabel: 'Referência Visual',
+                  title: `${model.title} — Aplicação Sob Medida`,
+                  caption: model.description,
+                  kind: 'image',
+                  imageUrl: media.imageUrl,
+                  imageAlt: media.imageAlt,
+                }
+              : {
+                  id: `${model.id}-v1`,
+                  shortLabel: 'Planta & 3D',
+                  title: `${model.title} — Esquema Técnico & Planta Baixa`,
+                  caption: model.description,
+                  kind: 'svg',
+                  svgCode: model.modelCode,
+                },
+            {
+              id: `${model.id}-v2`,
+              shortLabel: 'Simular Abertura',
+              title: `Simulador Interativo — ${model.title}`,
+              caption:
+                'Movimente o controle abaixo para observar o percurso das folhas e o vão livre de entrada.',
+              kind: 'kinematic',
+              kinematic: {
+                initialPercent: 60,
+                renderCustom: (percent) => (
+                  <BoxKinematicSimulator
+                    variant={model.variant}
+                    glassColor="incolor"
+                    hardwareColor={model.variant === 'elegance' ? 'inox' : 'preto'}
+                    openPercent={percent}
+                  />
+                ),
               },
-              {
-                label: 'Especificação do Sistema',
-                value: model.specs,
+            },
+            {
+              id: `${model.id}-v3`,
+              shortLabel: 'Ficha NBR 14207',
+              title: 'Especificações de Engenharia e Segurança ABNT',
+              caption:
+                'Configuração definida após medição técnica presencial de prumo, nível e esquadro no local.*',
+              kind: 'technical',
+              technical: {
+                eyebrow: `${model.modelCode} · ${model.kicker}`,
+                headline: model.title,
+                highlights: [
+                  {
+                    label: 'Norma Técnica Aplicada',
+                    value: 'ABNT NBR 14207 (Boxes de Banheiro) & NBR 7199 / NBR 14698',
+                  },
+                  {
+                    label: 'Especificação do Sistema',
+                    value: model.specs,
+                  },
+                  {
+                    label: 'Acabamentos Disponíveis',
+                    value:
+                      'Vidro Incolor, Fumê, Verde, Acidato ou Canelado · Ferragens em Preto Fosco, Inox Escovado, Branco ou Brilhante',
+                  },
+                  {
+                    label: 'Medição & Instalação',
+                    value:
+                      'Conferência técnica in loco de prumo, nível e esquadro antes da têmpera industrial.*',
+                  },
+                ],
               },
-              {
-                label: 'Acabamentos Disponíveis',
-                value:
-                  'Vidro Incolor, Fumê, Verde, Acidato ou Canelado · Ferragens em Preto Fosco, Inox Escovado, Branco ou Brilhante',
-              },
-              {
-                label: 'Vedação & Garantia',
-                value:
-                  'Perfis anti-vazamento em PVC/silicone com 2 anos de garantia de ferragens e vedação após conferência in loco.*',
-              },
-            ],
-          },
-        },
-      ],
+            },
+          ],
     });
   };
 
@@ -451,17 +771,23 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
     >
       {/* Barra Sub-Navegação Contextual da Página de Box */}
       <div className="bg-[#FFFFFF] border-b border-[#ADB8C2]/50 py-2.5 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4">
+        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#343D46]">
             <button
               type="button"
-              onClick={() => onNavigate('/inicio')}
-              className="hover:text-[#123B60] font-medium transition-colors cursor-pointer"
+              onClick={() => onNavigate('/')}
+              className="font-semibold text-[#123B60] hover:text-[#45B8E8] transition-colors cursor-pointer"
             >
-              Início
+              ← Catálogo Geral (Página Mãe)
             </button>
             <ChevronRight className="w-3.5 h-3.5 text-[#ADB8C2]" />
-            <span className="text-[#343D46]">Especialidades</span>
+            <button
+              type="button"
+              onClick={() => onNavigate('/#catalogo-servicos')}
+              className="hover:text-[#123B60] transition-colors cursor-pointer"
+            >
+              Especialidades
+            </button>
             <ChevronRight className="w-3.5 h-3.5 text-[#ADB8C2]" />
             <span className="font-bold text-[#123B60]" aria-current="page">
               Box para Banheiro
@@ -474,7 +800,7 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
               onClick={() => scrollToSection('seguranca-abnt')}
               className="hover:text-[#123B60] transition-colors cursor-pointer whitespace-nowrap"
             >
-              Sistemas de Roldanas &amp; Segurança
+              Roldanas &amp; Segurança
             </button>
             <button
               type="button"
@@ -485,18 +811,11 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
             </button>
             <button
               type="button"
-              onClick={() => scrollToSection('mais-procurados')}
-              className="hover:text-[#123B60] transition-colors cursor-pointer whitespace-nowrap"
-            >
-              Mais Procurados em Umuarama
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection('bot-triagem-box')}
+              onClick={() => scrollToSection('simulador-box')}
               className="text-[#123B60] font-bold hover:text-[#45B8E8] transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1.5"
             >
-              <Bot className="w-3.5 h-3.5 text-[#45B8E8]" />
-              <span>Simulador &amp; Bot de Orçamento</span>
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#45B8E8]" />
+              <span>Simulador &amp; Orçamento</span>
             </button>
           </div>
         </div>
@@ -555,15 +874,15 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
               no local por Diego e Jonathan.
             </p>
 
-            {/* CTAs (100% internos na página — abrem o Bot de Triagem ou exploram modelos) */}
+            {/* CTAs diretos na página */}
             <div className="flex flex-wrap items-center gap-4 pt-1 w-full sm:w-auto">
               <button
                 type="button"
-                onClick={() => handleOpenBotWithModel('padrao')}
+                onClick={() => handleSelectModelForQuote('padrao', '01.01', service.models[0], 'orcador-box')}
                 className="inline-flex items-center justify-center gap-2 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] font-bold text-[15px] px-7 py-3.5 rounded-lg transition-all shadow-[0_8px_24px_rgba(69,184,232,0.28)] w-full sm:w-auto text-center cursor-pointer whitespace-nowrap"
               >
-                <Bot className="w-5 h-5 text-[#123B60]" />
-                <span>Simular Meu Box Agora*</span>
+                <span>Solicitar orçamento*</span>
+                <ArrowRight className="w-4 h-4 text-[#123B60]" />
               </button>
 
               <button
@@ -580,11 +899,11 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
               <span className="inline-flex items-center gap-1.5 text-[#F5F8FA]/90 font-medium">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#45B8E8] shrink-0" />
                 <span>
-                  Medição Técnica Gratuita no Local · Instalação própria em Umuarama***
+                  Medição e instalação sob medida · Equipe própria em Umuarama*
                 </span>
               </span>
               <span className="text-[11px] text-[#ADB8C2]/80">
-                {boxMedia.illustrativeCaption}
+                {boxMedia.regionalCaption}
               </span>
             </div>
           </div>
@@ -597,10 +916,10 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 bg-[#FFFFFF] p-5 sm:p-6 rounded-2xl border border-[#ADB8C2]/60">
             <div className="flex flex-col">
               <span className="text-xl sm:text-2xl font-bold text-[#45B8E8] tabular-nums">
-                +3.500
+                18 Modelos
               </span>
               <span className="text-xs font-semibold text-[#343D46] mt-0.5">
-                Boxes Instalados na Região
+                Soluções para Vãos Padrão e Especiais
               </span>
             </div>
             <div className="flex flex-col">
@@ -613,18 +932,18 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
             </div>
             <div className="flex flex-col">
               <span className="text-xl sm:text-2xl font-bold text-[#45B8E8] tabular-nums">
-                2 Anos
+                8mm &amp; 10mm
               </span>
               <span className="text-xs font-semibold text-[#343D46] mt-0.5">
-                Garantia Real de Ferragens e Vedação
+                Vidro Temperado Certificado 650°C
               </span>
             </div>
             <div className="flex flex-col">
               <span className="text-xl sm:text-2xl font-bold text-[#123B60] tabular-nums">
-                7–12 Dias Úteis
+                Sob Medida
               </span>
               <span className="text-xs font-semibold text-[#343D46] mt-0.5">
-                Prazo Médio com Medida no Local
+                Medição e Instalação Conferida In Loco
               </span>
             </div>
           </div>
@@ -696,8 +1015,8 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
               Encontre o Box Ideal para o seu Espaço
             </h2>
             <p className="text-[15px] text-[#343D46]">
-              Clique em qualquer modelo para ampliar as 3 variações em carrossel automático (Planta
-              &amp; 3D, simulador interativo de abertura e ficha técnica NBR 14207).**
+              Clique em qualquer modelo para ampliar as 3 variações em carrossel automático de 4
+              segundos com ângulos, acabamentos e ficha NBR 14207.**
             </p>
           </div>
 
@@ -705,12 +1024,14 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
           <div data-st-group className="flex flex-col gap-5">
             {BOX_MODELS_DATA.map((model) => {
               const isExpanded = expandedSpecId === model.id;
+              const photo = BOX_MEDIA_BUNDLES[model.modelCode];
+              const showPhoto = Boolean(photo && !failedCardImages[model.id]);
 
               return (
                 <article
                   key={model.id}
                   data-st-card
-                  className="group bg-[#FFFFFF] border border-[#ADB8C2]/45 rounded-xl overflow-hidden hover:shadow-md hover:border-[#45B8E8] transition-all"
+                  className="group bg-[#FFFFFF] border border-[#ADB8C2]/45 rounded-lg overflow-hidden hover:shadow-md hover:border-[#45B8E8] transition-all"
                 >
                   <div
                     role="button"
@@ -725,21 +1046,34 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
                     aria-label={`Ampliar 3 variações de ${model.modelCode} — ${model.title}`}
                     className="flex flex-col md:flex-row cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#45B8E8] focus-visible:ring-inset"
                   >
-                    {/* Esquerda (md:w-[38%]): Esquema técnico limpo sem selos sobrepostos */}
-                    <div className="md:w-[38%] shrink-0 aspect-[4/3] w-full bg-[#F5F8FA] overflow-hidden border-b md:border-b-0 md:border-r border-[#ADB8C2]/30">
-                      <ModelTechnicalPreviewSvg
-                        modelCode={model.modelCode}
-                        title={model.title}
-                        className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
-                      />
+                    {/* Esquerda (md:w-[38%]): Foto arquitetônica 4:3 (quando disponível) ou esquema técnico limpo */}
+                    <div className="md:w-[38%] shrink-0 aspect-[4/3] md:aspect-auto md:min-h-[225px] w-full bg-[#F5F8FA] overflow-hidden border-b md:border-b-0 md:border-r border-[#ADB8C2]/30">
+                      {showPhoto && photo ? (
+                        <img
+                          src={photo.imageUrl}
+                          alt={photo.imageAlt}
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                          onError={() =>
+                            setFailedCardImages((prev) => ({ ...prev, [model.id]: true }))
+                          }
+                          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                        />
+                      ) : (
+                        <ModelTechnicalPreviewSvg
+                          modelCode={model.modelCode}
+                          title={model.title}
+                          className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                        />
+                      )}
                     </div>
 
                     {/* Direita (md:w-[62%]): Conteúdo técnico, comercial e ações */}
                     <div className="md:w-[62%] p-5 sm:p-6 flex flex-col justify-between gap-4">
                       <div className="space-y-2.5">
-                        <span className="inline-block text-[11px] font-bold uppercase tracking-[0.06em] text-[#123B60] bg-[#F5F8FA] border border-[#ADB8C2]/45 px-2.5 py-0.5 rounded-sm">
+                        <p className="text-xs font-semibold tracking-[0.04em] text-[#123B60] font-mono-tech tabular-nums">
                           {model.modelCode} · {model.kicker}
-                        </span>
+                        </p>
 
                         <h3 className="text-lg sm:text-[20px] font-bold text-[#123B60] leading-snug">
                           {model.title}
@@ -759,11 +1093,16 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation();
-                            handleOpenBotWithModel(model.variant, model.modelCode, model.title);
+                            handleSelectModelForQuote(
+                              model.variant,
+                              model.modelCode,
+                              model.title,
+                              'orcador-box'
+                            );
                           }}
-                          className="px-4 py-2 bg-[#123B60] hover:bg-[#45B8E8] text-[#FFFFFF] hover:text-[#123B60] text-xs font-bold rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+                          className="px-4 py-2 bg-[#45B8E8] hover:bg-[#123B60] text-[#123B60] hover:text-[#FFFFFF] text-xs font-bold rounded-sm transition-colors cursor-pointer whitespace-nowrap"
                         >
-                          Simular e Orçar*
+                          Solicitar orçamento*
                         </button>
 
                         <button
@@ -838,10 +1177,10 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
                             </div>
                             <div>
                               <dt className="font-bold text-[#123B60] uppercase tracking-wider text-[10px]">
-                                Garantia &amp; Medição
+                                Medição &amp; Instalação
                               </dt>
                               <dd className="text-[#343D46] mt-0.5">
-                                Medição técnica no local · 2 anos em ferragens e vedação*
+                                Conferência de prumo, nível e esquadro in loco antes da têmpera*
                               </dd>
                             </div>
                           </dl>
@@ -862,6 +1201,17 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
               );
             })}
           </div>
+
+          <div className="pt-4 flex justify-end">
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#123B60] hover:text-[#45B8E8] transition-colors cursor-pointer"
+            >
+              <ArrowUp className="w-3.5 h-3.5" />
+              <span>Voltar ao topo</span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -879,81 +1229,106 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
         <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-8 relative z-10">
           <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-14">
             <span className="text-xs font-bold uppercase tracking-[0.08em] text-[#45B8E8] mb-2">
-              Pronta-Entrega &amp; Alta Demanda
+              Alta Demanda · Umuarama e Região
             </span>
             <h2 className="text-3xl sm:text-[40px] font-bold text-[#FFFFFF] tracking-[-0.025em]">
               Os Mais Procurados em Umuarama
             </h2>
             <p className="text-[15px] text-[#F5F8FA]/90 mt-2 leading-relaxed">
-              Configurações testadas e aprovadas em residências e obras de Umuarama com
-              instalação rápida e garantia de fábrica.
+              Configurações testadas em residências e suítes de Umuarama com instalação sob
+              medida e ferragens certificadas.
             </p>
           </div>
 
           <div data-st-group className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-            {MOST_WANTED_UMUARAMA.map((card) => (
-              <div
-                key={card.id}
-                data-st-card
-                className="bg-[#FFFFFF]/8 backdrop-blur-md p-6 rounded-2xl border border-[#ADB8C2]/25 flex flex-col justify-between hover:bg-[#FFFFFF]/12 transition-all"
-              >
-                <div>
-                  <div className="w-full aspect-[4/3] rounded-xl overflow-hidden mb-5 bg-[#0D2B47] border border-[#ADB8C2]/25">
-                    <ModelTechnicalPreviewSvg
-                      modelCode={card.modelCode}
-                      title={card.title}
-                    />
-                  </div>
-                  <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#45B8E8] mb-1.5">
-                    {card.tag}
-                  </div>
-                  <h3 className="text-[18px] font-bold text-[#FFFFFF]">{card.title}</h3>
-                  <p className="text-[13px] text-[#F5F8FA]/85 mt-2 leading-relaxed">
-                    {card.description}
-                  </p>
-                </div>
+            {MOST_WANTED_UMUARAMA.map((card) => {
+              const mwPhoto = BOX_MEDIA_BUNDLES[card.modelCode];
+              const mwFailed = Boolean(failedCardImages[card.id]);
 
-                <div className="pt-4 mt-5 border-t border-[#ADB8C2]/20 flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#ADB8C2]">
-                    {card.footerMeta}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => handleOpenBotWithModel(card.variant, card.modelCode, card.title)}
-                    className="text-xs font-bold text-[#45B8E8] hover:text-[#FFFFFF] inline-flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap"
-                  >
-                    <span>Simular este modelo</span>
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
+              return (
+                <div
+                  key={card.id}
+                  data-st-card
+                  className="bg-[#FFFFFF]/8 backdrop-blur-md p-6 rounded-2xl border border-[#ADB8C2]/25 flex flex-col justify-between hover:bg-[#FFFFFF]/12 transition-all"
+                >
+                  <div>
+                    <div className="w-full aspect-[4/3] rounded-xl overflow-hidden mb-5 bg-[#0D2B47] border border-[#ADB8C2]/25">
+                      {mwPhoto && !mwFailed ? (
+                        <img
+                          src={mwPhoto.imageUrl}
+                          alt={mwPhoto.imageAlt}
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                          onError={() =>
+                            setFailedCardImages((prev) => ({ ...prev, [card.id]: true }))
+                          }
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <ModelTechnicalPreviewSvg
+                          modelCode={card.modelCode}
+                          title={card.title}
+                        />
+                      )}
+                    </div>
+                    <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#45B8E8] mb-1.5">
+                      {card.tag}
+                    </div>
+                    <h3 className="text-[18px] font-bold text-[#FFFFFF]">{card.title}</h3>
+                    <p className="text-[13px] text-[#F5F8FA]/85 mt-2 leading-relaxed">
+                      {card.description}
+                    </p>
+                  </div>
+
+                  <div className="pt-4 mt-5 border-t border-[#ADB8C2]/20 flex items-center justify-between">
+                    <span className="text-xs font-semibold text-[#ADB8C2]">
+                      {card.footerMeta}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleSelectModelForQuote(
+                          card.variant,
+                          card.modelCode,
+                          card.title,
+                          'simulador-box'
+                        )
+                      }
+                      className="text-xs font-bold text-[#45B8E8] hover:text-[#FFFFFF] inline-flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <span>Simular este modelo</span>
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
-          {/* Action Box Banner (Sem ir para o WhatsApp — aciona o Bot de Triagem abaixo) */}
+          {/* Action Box Banner */}
           <div className="w-full bg-[#FFFFFF]/10 backdrop-blur-xl p-8 lg:p-12 rounded-2xl border border-[#45B8E8]/35 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-2xl">
             <div className="flex flex-col gap-2 text-center lg:text-left max-w-xl">
               <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#45B8E8]">
-                Triagem Rápida Online · Vidraçaria Liderança
+                Simulador Interativo · Vidraçaria Liderança
               </div>
               <h3 className="text-2xl sm:text-[28px] font-bold text-[#FFFFFF] tracking-tight">
-                Quer saber a especificação ideal para o seu banheiro?
+                Quer simular a especificação ideal para o seu banheiro?
               </h3>
               <p className="text-[15px] text-[#F5F8FA]/90 leading-relaxed">
                 Use nosso simulador interativo logo abaixo para testar a abertura do seu
-                modelo (Canto em L, Camarão, Padrão ou Elegance) e responder às perguntas
-                rápidas do nosso filtro.
+                modelo (Canto em L, Camarão, Padrão ou Elegance) e enviar direto para o
+                orçamento.
               </p>
             </div>
 
             <div className="flex flex-col gap-3 shrink-0 w-full lg:w-auto lg:max-w-md">
               <button
                 type="button"
-                onClick={() => scrollToSection('bot-triagem-box')}
+                onClick={() => scrollToSection('simulador-box')}
                 className="w-full inline-flex items-center justify-center gap-2.5 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] font-bold text-base px-8 py-4 rounded-xl shadow-[0_8px_30px_rgba(69,184,232,0.3)] transition-all text-center cursor-pointer whitespace-nowrap"
               >
-                <Bot className="w-5 h-5" />
-                <span>Iniciar Filtro de Orçamento*</span>
+                <SlidersHorizontal className="w-5 h-5" />
+                <span>Abrir Simulador de Box*</span>
               </button>
             </div>
           </div>
@@ -973,20 +1348,15 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
               Seg a Sex 08h às 18h · Sáb 08h às 12h
             </span>
           </div>
-
-          <TechnicalDirectiveNotice
-            variant="dark"
-            specialtySlug="box-para-banheiro"
-            className="pt-6 text-center max-w-4xl mx-auto"
-          />
         </div>
       </section>
 
-      {/* 5. BOT DE TRIAGEM E SIMULAÇÃO TÉCNICA (100% Interno na Página - Sem Redirecionar ao WhatsApp) */}
+      {/* 5. SIMULADOR INTERATIVO DE BOX (REAPROVEITADO) */}
       <BoxTriageBot
         selectedModelVariant={botModelVariant}
         onChangeModelVariant={setBotModelVariant}
         activeModelCodeLabel={botModelCodeLabel}
+        quoteSectionId="orcador-box"
       />
 
       {/* ORÇADOR MULTI-ITENS INTEGRADO */}
@@ -1006,7 +1376,7 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
             Perguntas Frequentes sobre Box para Banheiro
           </h2>
           <p className="text-sm text-[#343D46] mt-1.5">
-            Especificações de segurança, prazos de têmpera e manutenção preventiva.
+            Especificações de segurança, medidas e manutenção preventiva.
           </p>
         </div>
 
@@ -1049,6 +1419,77 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
+      {/* SEÇÃO DE FLUXO: "Seu projeto começa com uma conversa." */}
+      <section className="bg-[#FFFFFF] border-t border-[#ADB8C2]/30 py-14 sm:py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-4">
+              <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#123B60] leading-tight">
+                Seu projeto começa com uma conversa.
+              </h2>
+            </div>
+
+            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
+              {BOX_CONVERSATION_STEPS.map((step) => (
+                <div key={step.number} className="flex items-start gap-3.5">
+                  <span className="font-editorial text-3xl sm:text-4xl font-medium text-[#ADB8C2] leading-none select-none tabular-nums">
+                    {step.number}
+                  </span>
+                  <div className="space-y-1">
+                    <h3 className="text-sm font-bold text-[#123B60]">{step.title}</h3>
+                    <p className="text-xs text-[#343D46]/85 leading-relaxed">
+                      {step.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* BANNER DE FECHAMENTO */}
+      <section className="relative bg-[#123B60] text-[#FFFFFF] overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          {!bannerImgFailed && (
+            <img
+              src={boxMedia.heroImageUrl}
+              alt=""
+              aria-hidden="true"
+              referrerPolicy="no-referrer"
+              onError={() => setBannerImgFailed(true)}
+              className="w-full h-full object-cover object-right opacity-55"
+            />
+          )}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,59,96,0.94)_0%,rgba(18,59,96,0.88)_100%)] md:bg-[linear-gradient(90deg,rgba(18,59,96,0.98)_0%,rgba(18,59,96,0.92)_48%,rgba(18,59,96,0.20)_100%)]"
+          />
+        </div>
+
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+          <div className="max-w-lg space-y-4">
+            <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#FFFFFF] leading-tight">
+              Vamos transformar seu banheiro com box sob medida?
+            </h2>
+            <p className="text-sm text-[#F5F8FA]/85 leading-relaxed">
+              Box em vidro temperado sob medida com medição e instalação pela Vidraçaria
+              Liderança em Umuarama e região.
+            </p>
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={() => scrollToSection('orcador-box')}
+                className="inline-flex items-center gap-2 px-6 py-3 bg-[#45B8E8] hover:bg-[#FFFFFF] text-[#123B60] font-bold text-sm rounded-sm transition-colors shadow-md cursor-pointer"
+              >
+                <span>Conversar sobre meu projeto*</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 7. EXPLORE OUTRAS ESPECIALIDADES */}
       <section data-st-section className="w-full bg-[#FFFFFF] border-t border-[#ADB8C2]/50 py-14">
         <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-8">
@@ -1063,10 +1504,10 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
             </div>
             <button
               type="button"
-              onClick={() => onNavigate('/test-home')}
+              onClick={() => onNavigate('/simulador')}
               className="inline-flex items-center gap-2 text-xs font-bold text-[#123B60] hover:text-[#45B8E8] transition-colors cursor-pointer whitespace-nowrap"
             >
-              <span>Ver Vitrine Editorial das 15 Especialidades</span>
+              <span>Abrir Simulador Interativo das 15 Especialidades</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -1104,13 +1545,8 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
                       )}
                     </div>
                     <div className="p-4 space-y-1.5">
-                      <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-[0.06em]">
-                        <span className="text-[#123B60]">
-                          {item.indexNumber} · Sob Medida
-                        </span>
-                        <span className="text-[#343D46] font-normal normal-case tracking-normal text-[10px]">
-                          {itemMedia.provenanceLabel}**
-                        </span>
+                      <div className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#123B60]">
+                        {item.indexNumber} · Sob Medida
                       </div>
                       <h3 className="text-base font-bold text-[#123B60] group-hover:text-[#45B8E8] transition-colors">
                         {item.shortName}
@@ -1121,7 +1557,7 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
                     </div>
                   </div>
                   <div className="px-4 py-3 border-t border-[#ADB8C2]/40 flex items-center justify-between text-xs font-bold text-[#123B60]">
-                    <span>Abrir simulador</span>
+                    <span>Explorar especialidade</span>
                     <ArrowRight className="w-3.5 h-3.5 text-[#45B8E8] group-hover:translate-x-0.5 transition-transform" />
                   </div>
                 </button>
@@ -1131,16 +1567,24 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
+      {/* RODAPÉ DE NOTAS TÉCNICAS */}
+      <div className="bg-[#FFFFFF] pt-8 pb-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <TechnicalDirectiveNotice specialtySlug="box-para-banheiro" />
+        </div>
+      </div>
+
       {/* Modal Reutilizável: Carrossel Automático (4s) com Barra de Progresso #45B8E8 */}
       <ModelVariationCarouselModal
         model={activeCarouselModel}
         onClose={() => setActiveCarouselModel(null)}
         onRequestQuote={(selected) => {
           const found = BOX_MODELS_DATA.find((m) => m.id === selected.id);
-          handleOpenBotWithModel(
+          handleSelectModelForQuote(
             selected.simVariant as BoxModelVariant,
             found?.modelCode,
-            selected.title
+            selected.title,
+            'orcador-box'
           );
         }}
       />

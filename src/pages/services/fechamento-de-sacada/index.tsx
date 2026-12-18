@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight,
   ArrowDown,
+  ArrowUp,
   ChevronDown,
   ChevronUp,
   Images,
@@ -12,15 +13,13 @@ import { getServiceBySlug } from '../../../domain/catalogData';
 import { SPECIALTY_MEDIA_REGISTRY } from '../../../domain/specialtyMedia';
 import { SPECIALTY_PAGE_CONFIGS } from '../../../domain/specialtyConfigs';
 import { applyPageSeo } from '../../../utils/seo';
-import {
-  SpecialtyKinematicSimulator,
-  SpecialtyTriageBot,
-} from '../../../components/SpecialtyVisualizers';
+import { SpecialtyKinematicSimulator } from '../../../components/SpecialtyVisualizers';
 import {
   ModelVariationCarouselModal,
   type CarouselModelItem,
   type ModelVariationSlide,
 } from '../../../components/ModelVariationCarouselModal';
+import { TechnicalDirectiveNotice } from '../../../components/TechnicalDirectiveNotice';
 import { TechnicalQuoteCart } from '../../../components/TechnicalQuoteCart';
 import { useQuoteCart } from '../../../context/QuoteCartContext';
 import { useServiceScrollTrigger } from '../../../hooks/useMobileScrollTrigger';
@@ -439,8 +438,12 @@ export const FechamentoDeSacadaPage: React.FC<PageProps> = ({ onNavigate }) => {
   const [failedCardImages, setFailedCardImages] = useState<Record<string, boolean>>({});
   const [expandedSpecId, setExpandedSpecId] = useState<string | null>(null);
   const [activeCarouselModel, setActiveCarouselModel] = useState<CarouselModelItem | null>(null);
-  const [botVariant, setBotVariant] = useState<string>(config.defaultVariant);
-  const [botModelId, setBotModelId] = useState<string>('sac-04-01');
+  const [selectedModel, setSelectedModel] = useState<StackedSacadaModel>(SACADA_STACKED_MODELS[0]);
+  const [simFinishId, setSimFinishId] = useState<string>(config.finishOptions[0]?.id || 'incolor');
+  const [simSecondaryId, setSimSecondaryId] = useState<string>(
+    config.secondaryOptions[0]?.id || 'preto'
+  );
+  const [simControlPercent, setSimControlPercent] = useState<number>(62);
   const pageRef = useRef<HTMLDivElement>(null);
 
   useServiceScrollTrigger(pageRef, []);
@@ -461,21 +464,26 @@ export const FechamentoDeSacadaPage: React.FC<PageProps> = ({ onNavigate }) => {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const handleSimulateModel = (variant: string, modelId?: string) => {
+  const resolveCatalogModelLabel = (card: StackedSacadaModel): string => {
+    return (
+      service.models.find((m) => m.startsWith(`${card.code} · `)) ||
+      `${card.code} · ${card.title}`
+    );
+  };
+
+  const handleSimulateModel = (
+    variant: string,
+    modelId?: string,
+    targetId = 'orcador-sacada'
+  ) => {
     const matchedCard = modelId
       ? SACADA_STACKED_MODELS.find((c) => c.id === modelId)
       : SACADA_STACKED_MODELS.find((c) => c.simVariant === variant);
-    setBotVariant(variant);
     if (matchedCard) {
-      setBotModelId(matchedCard.id);
-      const exactCatalogModel =
-        service.models.find((m) => m.startsWith(`${matchedCard.code} · `)) ||
-        service.models[0];
-      if (exactCatalogModel) {
-        preselectServiceModel('fechamento-de-sacada', exactCatalogModel);
-      }
+      setSelectedModel(matchedCard);
+      preselectServiceModel('fechamento-de-sacada', resolveCatalogModelLabel(matchedCard));
     }
-    scrollToSection('bot-triagem-fechamento-de-sacada');
+    scrollToSection(targetId);
   };
 
   const openCarouselForModel = (card: StackedSacadaModel) => {
@@ -527,11 +535,11 @@ export const FechamentoDeSacadaPage: React.FC<PageProps> = ({ onNavigate }) => {
 
           <button
             type="button"
-            onClick={() => scrollToSection('bot-triagem-fechamento-de-sacada')}
+            onClick={() => scrollToSection('simulador-fechamento-de-sacada')}
             className="hidden sm:inline-flex items-center gap-1.5 font-semibold text-[#123B60] hover:text-[#45B8E8] transition-colors cursor-pointer"
           >
             <SlidersHorizontal className="w-3.5 h-3.5 text-[#45B8E8]" />
-            <span>Simulador &amp; Triagem</span>
+            <span>Simulador &amp; Orçamento</span>
           </button>
         </div>
       </div>
@@ -585,17 +593,19 @@ export const FechamentoDeSacadaPage: React.FC<PageProps> = ({ onNavigate }) => {
 
             <p className="text-sm sm:text-[15px] text-[#F5F8FA]/90 leading-relaxed">
               Proteção contra vento, chuva e ruídos com recolhimento total de painéis. Soluções
-              técnicas em conformidade com as normas ABNT NBR 16259 e NBR 7199 em Umuarama e 41
-              cidades da região.***
+              técnicas em conformidade com as normas ABNT NBR 16259, NBR 6123 e NBR 7199:2025 em
+              Umuarama e região.***
             </p>
 
             <div className="pt-3 flex flex-wrap items-center gap-3.5">
               <button
                 type="button"
-                onClick={() => handleSimulateModel('cortina-90')}
+                onClick={() =>
+                  handleSimulateModel(selectedModel.simVariant, selectedModel.id, 'orcador-sacada')
+                }
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#45B8E8] hover:bg-[#FFFFFF] text-[#123B60] font-bold text-sm rounded-sm transition-colors shadow-md cursor-pointer whitespace-nowrap"
               >
-                <span>Simular projeto</span>
+                <span>Solicitar orçamento*</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
@@ -652,7 +662,7 @@ export const FechamentoDeSacadaPage: React.FC<PageProps> = ({ onNavigate }) => {
                   aria-label={`Ampliar 3 variações de ${card.tag} — ${card.title}`}
                   className="flex flex-col md:flex-row cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#45B8E8] focus-visible:ring-inset"
                 >
-                  {/* Esquerda (md:w-[38%]): Fotografia arquitetônica limpa (sem selo "Imagem ilustrativa") */}
+                  {/* Esquerda (md:w-[38%]): Fotografia arquitetônica limpa */}
                   <div className="md:w-[38%] shrink-0 aspect-[4/3] md:aspect-auto md:min-h-[225px] bg-[#123B60] overflow-hidden">
                     {imgFailed ? (
                       <div className="w-full h-full flex items-center justify-center p-2">
@@ -682,7 +692,7 @@ export const FechamentoDeSacadaPage: React.FC<PageProps> = ({ onNavigate }) => {
                   {/* Direita (md:w-[62%] p-6): Conteúdo técnico e comercial de alta densidade */}
                   <div className="md:w-[62%] p-5 sm:p-6 flex flex-col justify-between gap-4">
                     <div>
-                      <span className="inline-block text-[11px] font-semibold text-[#123B60] bg-[#F5F8FA] border border-[#ADB8C2]/45 px-2.5 py-0.5 rounded-sm mb-2.5">
+                      <span className="inline-block text-xs font-semibold text-[#123B60] font-mono-tech tabular-nums mb-2">
                         {card.tag}
                       </span>
 
@@ -806,16 +816,152 @@ export const FechamentoDeSacadaPage: React.FC<PageProps> = ({ onNavigate }) => {
             );
           })}
         </div>
+
+        <div className="pt-2 flex justify-end">
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#123B60] hover:text-[#45B8E8] transition-colors cursor-pointer"
+          >
+            <ArrowUp className="w-3.5 h-3.5" />
+            <span>Voltar ao topo</span>
+          </button>
+        </div>
       </section>
 
-      {/* SIMULADOR INTERATIVO + BOT DE TRIAGEM INTERNO VL- */}
-      <SpecialtyTriageBot
-        config={config}
-        activeVariant={botVariant}
-        onChangeVariant={setBotVariant}
-        activeModelId={botModelId}
-        onSelectModel={(m) => setBotModelId(m.id)}
-      />
+      {/* SIMULADOR INTERATIVO COMPACTO OPCIONAL (PADRÃO GUARDA-CORPO, SEM TRIAGEM VL-) */}
+      <section
+        id="simulador-fechamento-de-sacada"
+        className="bg-[#FFFFFF] border-t border-[#ADB8C2]/35 py-10 scroll-mt-16"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-[#F5F8FA] border border-[#ADB8C2]/45 rounded-lg p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-5 space-y-4">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#123B60]">
+                  Simulador Interativo · {selectedModel.code}
+                </p>
+                <h3 className="text-lg sm:text-xl font-bold text-[#123B60] mt-1">
+                  {selectedModel.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#343D46] mt-1.5 leading-relaxed">
+                  {selectedModel.technicalSummary}
+                </p>
+              </div>
+
+              <div className="space-y-2">
+                <label
+                  htmlFor="sacada-model-select"
+                  className="block text-xs font-semibold text-[#123B60]"
+                >
+                  Sistema de Fechamento
+                </label>
+                <select
+                  id="sacada-model-select"
+                  value={selectedModel.id}
+                  onChange={(e) => {
+                    const found = SACADA_STACKED_MODELS.find((m) => m.id === e.target.value);
+                    if (found) {
+                      setSelectedModel(found);
+                      preselectServiceModel('fechamento-de-sacada', resolveCatalogModelLabel(found));
+                    }
+                  }}
+                  className="w-full border border-[#ADB8C2] rounded-sm px-3 py-2 text-xs sm:text-sm text-[#123B60] bg-white focus:outline-none focus:border-[#45B8E8]"
+                >
+                  {SACADA_STACKED_MODELS.map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.code} · {m.title}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <span className="block text-xs font-semibold text-[#123B60] mb-1.5">
+                    Tipo de Vidro
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {config.finishOptions.map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setSimFinishId(opt.id)}
+                        className={`px-2.5 py-1 text-[11px] font-semibold rounded-sm border transition-colors cursor-pointer ${
+                          simFinishId === opt.id
+                            ? 'bg-[#123B60] text-white border-[#123B60]'
+                            : 'bg-white text-[#343D46] border-[#ADB8C2] hover:border-[#45B8E8]'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <span className="block text-xs font-semibold text-[#123B60] mb-1.5">
+                    {config.secondaryOptionLabel}
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {config.secondaryOptions.map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setSimSecondaryId(opt.id)}
+                        className={`px-2.5 py-1 text-[11px] font-semibold rounded-sm border transition-colors cursor-pointer ${
+                          simSecondaryId === opt.id
+                            ? 'bg-[#123B60] text-white border-[#123B60]'
+                            : 'bg-white text-[#343D46] border-[#ADB8C2] hover:border-[#45B8E8]'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between text-xs font-semibold text-[#123B60]">
+                  <span>Simular recolhimento das folhas</span>
+                  <span className="font-mono-tech tabular-nums">{simControlPercent}%</span>
+                </div>
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  value={simControlPercent}
+                  onChange={(e) => setSimControlPercent(Number(e.target.value))}
+                  aria-label="Ajustar abertura simulada do fechamento de sacada"
+                  className="w-full accent-[#123B60] cursor-pointer"
+                />
+              </div>
+
+              <button
+                type="button"
+                onClick={() =>
+                  handleSimulateModel(selectedModel.simVariant, selectedModel.id, 'orcador-sacada')
+                }
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#45B8E8] hover:bg-[#123B60] text-[#123B60] hover:text-[#FFFFFF] font-bold text-xs sm:text-sm rounded-sm transition-colors cursor-pointer"
+              >
+                <span>Levar configuração para o orçamento*</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="lg:col-span-7 rounded-lg overflow-hidden border border-[#ADB8C2]/45 bg-[#123B60] aspect-[16/10]">
+              <SpecialtyKinematicSimulator
+                family="sacada"
+                variant={selectedModel.simVariant}
+                finishId={simFinishId}
+                secondaryId={simSecondaryId}
+                controlPercent={simControlPercent}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* ORÇADOR MULTI-ITENS INTEGRADO */}
       <TechnicalQuoteCart defaultServiceSlug="fechamento-de-sacada" sectionId="orcador-sacada" />
@@ -833,7 +979,7 @@ export const FechamentoDeSacadaPage: React.FC<PageProps> = ({ onNavigate }) => {
             <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
               {CONVERSATION_STEPS.map((step) => (
                 <div key={step.number} className="flex items-start gap-3.5">
-                  <span className="font-editorial text-3xl sm:text-4xl font-medium text-[#ADB8C2] leading-none select-none">
+                  <span className="font-editorial text-3xl sm:text-4xl font-medium text-[#ADB8C2] leading-none select-none tabular-nums">
                     {step.number}
                   </span>
                   <div className="space-y-1">
@@ -874,15 +1020,18 @@ export const FechamentoDeSacadaPage: React.FC<PageProps> = ({ onNavigate }) => {
               Vamos transformar sua sacada?
             </h2>
             <p className="text-sm text-[#F5F8FA]/85 leading-relaxed">
-              Envidraçamento sob medida com a qualidade e segurança da Vidraçaria Liderança.
+              Envidraçamento sob medida com medição e instalação pela Vidraçaria Liderança em
+              Umuarama e região.
             </p>
             <div className="pt-1">
               <button
                 type="button"
-                onClick={() => scrollToSection('bot-triagem-fechamento-de-sacada')}
+                onClick={() =>
+                  handleSimulateModel(selectedModel.simVariant, selectedModel.id, 'orcador-sacada')
+                }
                 className="inline-flex items-center gap-2 px-6 py-3 bg-[#45B8E8] hover:bg-[#FFFFFF] text-[#123B60] font-bold text-sm rounded-sm transition-colors shadow-md cursor-pointer"
               >
-                <span>Conversar sobre meu projeto</span>
+                <span>Conversar sobre meu projeto*</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -890,29 +1039,10 @@ export const FechamentoDeSacadaPage: React.FC<PageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 4. RODAPÉ DE NOTAS TÉCNICAS (ESTILO FOOTNOTE *, **, ***) */}
+      {/* 4. RODAPÉ DE NOTAS TÉCNICAS (DIRETRIZ VL · ABNT NBR 16259, NBR 6123 & NBR 7199:2025) */}
       <div className="bg-[#FFFFFF] pt-8 pb-10">
-        <div
-          role="note"
-          aria-label="Notas técnicas e comerciais"
-          className="text-[10px] leading-snug text-[#64748B] border-t border-gray-200 pt-4 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-1"
-        >
-          <p>
-            * Nota Técnica · Diretriz VL (ABNT NBR 16259 &amp; NBR 7199): Medidas, ferragens e
-            materiais são definidos na avaliação técnica. Todo pedido só é efetivado após medição
-            in loco. Instalações em conformidade com as normas ABNT NBR 16259, NBR 7199 e NBR
-            14207. A Vidraçaria Liderança atua exclusivamente na venda e instalação sob medida, não
-            se responsabilizando por projetos estruturais ou de engenharia, que devem contar com
-            responsável técnico (ART/RRT) próprio.
-          </p>
-          <p>
-            ** Imagens meramente ilustrativas de referência arquitetônica. Tonalidades, perfis e
-            ferragens variam conforme disponibilidade e especificação final do projeto.
-          </p>
-          <p>
-            *** Fechamentos de sacadas em edifícios exigem autorização prévia do condomínio e
-            laudo/ART ou RRT estrutural emitido por engenheiro ou arquiteto responsável pelo imóvel.
-          </p>
+        <div className="border-t border-gray-200 pt-4 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <TechnicalDirectiveNotice specialtySlug="fechamento-de-sacada" />
         </div>
       </div>
 
@@ -920,7 +1050,9 @@ export const FechamentoDeSacadaPage: React.FC<PageProps> = ({ onNavigate }) => {
       <ModelVariationCarouselModal
         model={activeCarouselModel}
         onClose={() => setActiveCarouselModel(null)}
-        onRequestQuote={(selected) => handleSimulateModel(selected.simVariant, selected.id)}
+        onRequestQuote={(selected) =>
+          handleSimulateModel(selected.simVariant, selected.id, 'orcador-sacada')
+        }
       />
     </motion.div>
   );

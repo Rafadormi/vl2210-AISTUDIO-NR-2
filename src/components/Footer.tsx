@@ -71,7 +71,7 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
           </div>
 
-          {/* Coluna 3: Endereço, Horário e Triagem */}
+          {/* Coluna 3: Endereço, Horário e Orçamentos */}
           <div className="lg:col-span-3 space-y-4">
             <h2 className="text-base font-bold text-[#FFFFFF] tracking-tight">
               Atendimento e Localização
@@ -84,14 +84,14 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
 
             <div className="text-sm text-[#ADB8C2] space-y-1.5 pt-1">
-              <p className="font-semibold text-white">Central de Triagem e Orçamentos:</p>
+              <p className="font-semibold text-white">Central de Orçamentos:</p>
               <button
                 type="button"
                 onClick={() => onOpenQuoteSection('box-para-banheiro')}
                 className="inline-flex items-center gap-2 text-white hover:text-[#45B8E8] font-bold transition-colors cursor-pointer"
               >
                 <Phone className="w-4 h-4 text-[#45B8E8]" />
-                <span>{COMPANY_INFO.whatsapp.displayPhone} (Abrir Bot de Triagem)</span>
+                <span>{COMPANY_INFO.whatsapp.displayPhone} (Solicitar Orçamento)</span>
               </button>
               <p className="text-xs text-[#ADB8C2]/85 pt-1">
                 Segunda a Sexta: 08:00 às 18:00 · Sábado: 08:00 às 12:00

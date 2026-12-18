@@ -467,7 +467,7 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
             </div>
           </motion.div>
 
-          {/* Lado Direito: Resumo do Projeto + Geração de Protocolo */}
+          {/* Lado Direito: Resumo do Projeto e Envio pelo WhatsApp */}
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -487,7 +487,7 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
 
             <div className="bg-white border border-t-0 border-[#ADB8C2]/80 shadow-xs rounded-b-sm flex-grow flex flex-col justify-between">
               <div className="p-6 flex-grow overflow-y-auto max-h-[420px]">
-                {/* CONFIRMAÇÃO DE SOLICITAÇÃO ENCAMINHADA + AGRADECIMENTO + PROTOCOLO */}
+                {/* CONFIRMAÇÃO DE RESUMO PRONTO PARA ENVIO AO WHATSAPP */}
                 <AnimatePresence>
                   {lastProtocol && (
                     <motion.div
@@ -502,21 +502,18 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                         <CheckCircle2 className="w-6 h-6 text-[#123B60] shrink-0 mt-0.5" />
                         <div className="space-y-1">
                           <h4 className="text-base font-bold text-[#123B60]">
-                            Sua solicitação já foi encaminhada e será analisada!
+                            Resumo do orçamento pronto para envio!
                           </h4>
                           <p className="text-xs sm:text-sm text-[#343D46] leading-relaxed">
-                            Muito obrigado pelo seu contato e pela confiança na <strong>Vidraçaria Liderança</strong>. Nossa equipe em Umuarama já registrou seu pedido para análise e atendimento.
+                            Muito obrigado pela preferência na <strong>Vidraçaria Liderança</strong>. Clique abaixo para enviar sua lista diretamente ao nosso atendimento em Umuarama.
                           </p>
                         </div>
                       </div>
 
                       <div className="p-3.5 rounded-sm bg-white border border-[#ADB8C2] flex items-center justify-between gap-3">
                         <div>
-                          <span className="block text-[11px] text-[#343D46]">
-                            Número de Protocolo Gerado:
-                          </span>
-                          <span className="font-mono-tech text-lg font-extrabold text-[#123B60]">
-                            #{lastProtocol.protocolNumber}
+                          <span className="block text-[11px] font-semibold text-[#123B60]">
+                            Pedido Sob Medida Montado
                           </span>
                           <span className="block text-[11px] text-[#343D46]/80 mt-0.5">
                             {lastProtocol.createdAtFormatted} · {lastProtocol.items.length} peça(s)
@@ -550,7 +547,7 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                           className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-sm bg-[#123B60] hover:bg-[#343D46] text-white font-bold text-sm transition-colors text-center shadow-md border border-[#45B8E8]/40"
                         >
                           <Send className="w-4 h-4 text-[#45B8E8]" />
-                          <span>Enviar no WhatsApp com Protocolo #{lastProtocol.protocolNumber}</span>
+                          <span>Enviar Orçamento pelo WhatsApp</span>
                         </a>
                         <button
                           type="button"
@@ -657,10 +654,14 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                   <span>Enviar Projeto para Consultor*</span>
                 </motion.button>
 
-                <TechnicalDirectiveNotice includeImageNote={false} className="pt-1" />
+                <TechnicalDirectiveNotice
+                  includeImageNote={false}
+                  specialtySlug={activeCatalogService.slug}
+                  className="pt-1"
+                />
 
                 <div className="flex items-center justify-between text-xs text-[#343D46]">
-                  <span>Gera protocolo automático de atendimento</span>
+                  <span>Envio direto para atendimento via WhatsApp</span>
                   {items.length > 0 && (
                     <button
                       type="button"

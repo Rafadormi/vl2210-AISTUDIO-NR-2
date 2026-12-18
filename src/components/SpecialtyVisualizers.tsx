@@ -4,12 +4,8 @@ import {
   ChevronRight,
   Sliders,
   CheckCircle2,
-  Copy,
-  Check,
-  RotateCcw,
-  Bot,
-  AlertCircle,
-  Sparkles,
+  ArrowRight,
+  Plus,
 } from 'lucide-react';
 import {
   SimulatorFamily,
@@ -21,66 +17,6 @@ import {
 import { getServiceBySlug } from '../domain/catalogData';
 import { useQuoteCart } from '../context/QuoteCartContext';
 import { TechnicalDirectiveNotice } from './TechnicalDirectiveNotice';
-
-const CITIES_41_REGION = [
-  'Umuarama',
-  'Umuarama — Zona I',
-  'Umuarama — Zona II',
-  'Umuarama — Zona III',
-  'Umuarama — Zona IV',
-  'Umuarama — Zona V',
-  'Umuarama — Zona VI / VII',
-  'Umuarama — Parque Industrial',
-  'Umuarama — Serra dos Dourados',
-  'Umuarama — Lovat',
-  'Umuarama — Santa Eliza',
-  'Umuarama — Roberto Silveira',
-  'Cruzeiro do Oeste',
-  'Maria Helena',
-  'Xambrê',
-  'Perobal',
-  'Douradina',
-  'Ivaté',
-  'Icaraíma',
-  'Alto Piquiri',
-  'Altônia',
-  'Tapejara',
-  'Tuneiras do Oeste',
-  'Mariluz',
-  'Pérola',
-  'Cafezal do Sul',
-  'Esperança Nova',
-  'Francisco Alves',
-  'Iporã',
-  'São Jorge do Patrocínio',
-  'Tapira',
-  'Cidade Gaúcha',
-  'Nova Olímpia',
-  'Brasilândia do Sul',
-  'Alto Paraíso',
-  'Porto Camargo',
-  'Porto Figueira',
-  'Vila Yara',
-  'Porto Caiuá (MS)',
-  'Porto Santo Antônio',
-  'Prainha da Amizade',
-];
-
-function formatPhoneBR(raw: string): string {
-  const digits = raw.replace(/\D/g, '').slice(0, 11);
-  if (digits.length <= 2) return digits;
-  if (digits.length <= 7) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
-  return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
-}
-
-function generateProtocolVL(): string {
-  const now = new Date();
-  const yyyy = now.getFullYear();
-  const mm = String(now.getMonth() + 1).padStart(2, '0');
-  const dd = String(now.getDate()).padStart(2, '0');
-  const rand = String(Math.floor(1000 + Math.random() * 9000));
-  return `VL-${yyyy}${mm}${dd}-${rand}`;
-}
 
 function resolveGlassVisual(finishId: string): { fill: string; stroke: string; opacity: number } {
   switch (finishId) {
@@ -1171,7 +1107,7 @@ export const SpecialtyKinematicSimulator: React.FC<{
 };
 
 /* ============================================================================
-   4. BOT DE TRIAGEM TÉCNICA INTERNO (ZERO REDIRECIONAMENTO AO WHATSAPP)
+   4. SIMULADOR INTERATIVO SOB MEDIDA (CONECTADO AO ORÇADOR MULTI-ITENS / WHATSAPP)
    ============================================================================ */
 export const SpecialtyTriageBot: React.FC<{
   config: SpecialtyPageConfig;
@@ -1179,34 +1115,31 @@ export const SpecialtyTriageBot: React.FC<{
   onChangeVariant: (variant: string) => void;
   activeModelId?: string;
   onSelectModel?: (model: SpecialtyModelCard) => void;
-}> = ({ config, activeVariant, onChangeVariant, activeModelId, onSelectModel }) => {
-  const { preselectServiceModel } = useQuoteCart();
+  quoteSectionId?: string;
+}> = ({
+  config,
+  activeVariant,
+  onChangeVariant,
+  activeModelId,
+  onSelectModel,
+  quoteSectionId,
+}) => {
+  const { preselectServiceModel, addItem } = useQuoteCart();
   const [finishId, setFinishId] = useState(config.finishOptions[0]?.id || 'incolor');
   const [secondaryId, setSecondaryId] = useState(config.secondaryOptions[0]?.id || 'preto');
   const [controlPercent, setControlPercent] = useState(55);
 
   const [dimPrimary, setDimPrimary] = useState(config.dimensionLabels.primaryDefault);
   const [dimSecondary, setDimSecondary] = useState(config.dimensionLabels.secondaryDefault);
-  const [customerName, setCustomerName] = useState('');
-  const [customerPhone, setCustomerPhone] = useState('');
-  const [customerCity, setCustomerCity] = useState('Umuarama');
-  const [urgency, setUrgency] = useState('Esta semana');
   const [notes, setNotes] = useState('');
-  const [lgpdAccepted, setLgpdAccepted] = useState(true);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [protocolResult, setProtocolResult] = useState<{
-    code: string;
-    summaryText: string;
-  } | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [addedFeedback, setAddedFeedback] = useState(false);
 
   useEffect(() => {
     setFinishId(config.finishOptions[0]?.id || 'incolor');
     setSecondaryId(config.secondaryOptions[0]?.id || 'preto');
     setDimPrimary(config.dimensionLabels.primaryDefault);
     setDimSecondary(config.dimensionLabels.secondaryDefault);
-    setProtocolResult(null);
-    setErrorMsg(null);
+    setAddedFeedback(false);
   }, [config.slug]);
 
   const parsedA = parseFloat(dimPrimary.replace(',', '.'));
@@ -1221,79 +1154,82 @@ export const SpecialtyTriageBot: React.FC<{
     config.models.find((m) => m.simVariant === activeVariant) ||
     config.models[0];
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setErrorMsg(null);
+  const finishLabel = config.finishOptions.find((f) => f.id === finishId)?.label || finishId;
+  const secondaryLabel =
+    config.secondaryOptions.find((s) => s.id === secondaryId)?.label || secondaryId;
 
-    if (customerName.trim().length < 2) {
-      setErrorMsg('Informe seu nome completo para gerar o protocolo de triagem.');
-      return;
-    }
-    const phoneDigits = customerPhone.replace(/\D/g, '');
-    if (phoneDigits.length < 10) {
-      setErrorMsg('Informe um telefone com DDD válido — exemplo: (44) 99999-9999.');
-      return;
-    }
-    if (!customerCity.trim()) {
-      setErrorMsg('Informe a cidade ou bairro em Umuarama / região AMERIOS.');
-      return;
-    }
-    if (!lgpdAccepted) {
-      setErrorMsg('Marque a concordância LGPD para registrar seu protocolo interno.');
-      return;
-    }
-
-    const code = generateProtocolVL();
-    const finishLabel = config.finishOptions.find((f) => f.id === finishId)?.label || finishId;
-    const secondaryLabel =
-      config.secondaryOptions.find((s) => s.id === secondaryId)?.label || secondaryId;
-
-    const summaryText = [
-      `VIDRAÇARIA LIDERANÇA — PROTOCOLO ${code}`,
-      `Especialidade: ${config.indexNumber}. ${config.shortName}`,
-      `Modelo selecionado: ${activeModelObj?.title || activeVariant}`,
-      `Acabamento / Material: ${finishLabel}`,
-      `${config.secondaryOptionLabel}: ${secondaryLabel}`,
-      `${config.dimensionLabels.primary}: ${dimPrimary} | ${config.dimensionLabels.secondary}: ${dimSecondary}${
-        computedArea && config.dimensionMode !== 'diagnostic' ? ` (${computedArea} m²)` : ''
-      }`,
-      `Cliente: ${customerName.trim()} · Tel: ${customerPhone}`,
-      `Localidade: ${customerCity.trim()} · Urgência: ${urgency}`,
-      notes.trim() ? `Observações: ${notes.trim()}` : null,
-      `Status: Triagem registrada localmente (sem redirecionamento externo ao WhatsApp).`,
-    ]
-      .filter(Boolean)
-      .join('\n');
-
-    setProtocolResult({ code, summaryText });
+  const resolveCatalogModelLabel = (): string => {
+    const svc = getServiceBySlug(config.slug);
+    if (!svc) return activeModelObj?.title || activeVariant;
+    const match =
+      (activeModelObj?.code
+        ? svc.models.find((cm) => cm.startsWith(`${activeModelObj.code} · `))
+        : undefined) ||
+      svc.models.find((cm) =>
+        cm.toLowerCase().includes((activeModelObj?.title || '').toLowerCase().slice(0, 14))
+      );
+    return match || svc.models[0] || activeModelObj?.title || activeVariant;
   };
 
-  const handleCopy = async () => {
-    if (!protocolResult) return;
-    try {
-      await navigator.clipboard.writeText(protocolResult.summaryText);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
-    } catch {
-      setCopied(false);
+  const scrollToOrcador = () => {
+    const target =
+      (quoteSectionId ? document.getElementById(quoteSectionId) : null) ||
+      document.getElementById(`orcador-${config.slug}`) ||
+      document.querySelector('[id^="orcador-"]');
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleSendToOrcador = (e: React.FormEvent) => {
+    e.preventDefault();
+    const svc = getServiceBySlug(config.slug);
+    const modelLabel = resolveCatalogModelLabel();
+    preselectServiceModel(config.slug, modelLabel);
+
+    const widthNum = !isNaN(parsedA) && parsedA > 0 ? (parsedA > 20 ? parsedA / 100 : parsedA) : 1.5;
+    const heightNum = !isNaN(parsedB) && parsedB > 0 ? (parsedB > 20 ? parsedB / 100 : parsedB) : 2.1;
+
+    if (svc && config.dimensionMode !== 'diagnostic') {
+      addItem({
+        serviceSlug: config.slug,
+        serviceName: svc.shortName,
+        model: modelLabel,
+        widthMeters: Number(widthNum.toFixed(2)),
+        heightMeters: Number(heightNum.toFixed(2)),
+        glassType: svc.glassTypes[0] || 'Sob medida',
+        thickness: svc.thicknessOptions[0] || 'Conforme projeto',
+        glassColor: finishLabel,
+        finishLine: secondaryLabel,
+        quantity: 1,
+        notes: notes.trim() || undefined,
+        abntNorm: 'Padrão VL',
+        abntTechnicalNotes: [],
+        estimatedMinBrl: 0,
+        estimatedMaxBrl: 0,
+      });
+      setAddedFeedback(true);
+      setTimeout(() => setAddedFeedback(false), 3500);
     }
+
+    scrollToOrcador();
   };
 
   return (
     <section
-      id={`bot-triagem-${config.slug}`}
-      className="w-full bg-[#F5F8FA] py-16 lg:py-24 border-y border-[#ADB8C2]/60"
+      id={`simulador-${config.slug}`}
+      className="w-full bg-[#F5F8FA] py-16 lg:py-20 border-y border-[#ADB8C2]/60 scroll-mt-16"
     >
-      <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-8">
+      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-10">
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.08em] text-[#123B60]">
-            <Bot className="w-4 h-4 text-[#45B8E8]" />
-            <span>Simulador &amp; Filtro de Orçamento Interno · Protocolo VL-</span>
+            <Sliders className="w-4 h-4 text-[#45B8E8]" />
+            <span>Simulador Interativo Sob Medida · {config.shortName}</span>
           </div>
-          <h2 className="text-3xl sm:text-[38px] font-bold text-[#123B60] tracking-[-0.025em] mt-1.5">
+          <h2 className="text-2xl sm:text-[34px] font-bold text-[#123B60] tracking-[-0.02em] mt-1.5">
             {config.botTitle}
           </h2>
-          <p className="text-[15px] text-[#343D46] mt-2 leading-relaxed">{config.botSubtitle}</p>
+          <p className="text-sm sm:text-[15px] text-[#343D46] mt-2 leading-relaxed">
+            {config.botSubtitle}
+          </p>
           {config.technicalDisclaimer && (
             <p className="mt-3 text-xs font-semibold text-[#123B60] bg-[#FFFFFF] border border-[#ADB8C2] rounded-lg px-4 py-2.5">
               {config.technicalDisclaimer}
@@ -1303,7 +1239,7 @@ export const SpecialtyTriageBot: React.FC<{
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Coluna Esquerda: Simulador Interativo ao Vivo */}
-          <div className="lg:col-span-6 bg-[#FFFFFF] rounded-2xl p-6 border border-[#ADB8C2]/60 shadow-xs space-y-5">
+          <div className="lg:col-span-7 bg-[#FFFFFF] rounded-2xl p-6 border border-[#ADB8C2]/60 shadow-xs space-y-5">
             <div>
               <label className="block text-xs font-bold uppercase tracking-[0.06em] text-[#343D46] mb-2">
                 1. Escolha o Modelo para Simular
@@ -1434,216 +1370,112 @@ export const SpecialtyTriageBot: React.FC<{
             </div>
           </div>
 
-          {/* Coluna Direita: Formulário do Bot de Triagem Interno */}
-          <div className="lg:col-span-6 bg-[#FFFFFF] rounded-2xl p-6 sm:p-8 border border-[#ADB8C2]/60 shadow-xs">
-            {protocolResult ? (
-              <div className="space-y-6">
-                <div className="flex items-start gap-4 bg-[#123B60] text-white p-6 rounded-xl border border-[#45B8E8]/40">
-                  <div className="w-11 h-11 rounded-lg bg-[#45B8E8]/20 flex items-center justify-center shrink-0">
-                    <Sparkles className="w-5 h-5 text-[#45B8E8]" />
-                  </div>
-                  <div>
-                    <span className="text-[11px] font-mono uppercase tracking-widest text-[#45B8E8]">
-                      Triagem Concluída com Sucesso
+          {/* Coluna Direita: Medidas Estimadas + Envio ao Orçamento Direto */}
+          <div className="lg:col-span-5 bg-[#FFFFFF] rounded-2xl p-6 sm:p-8 border border-[#ADB8C2]/60 shadow-xs">
+            <form onSubmit={handleSendToOrcador} className="space-y-5">
+              <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#ADB8C2]/40">
+                <div>
+                  <h3 className="text-lg font-bold text-[#123B60]">
+                    2. Medidas e Envio para Orçamento
+                  </h3>
+                  <p className="text-xs text-[#343D46]">
+                    Medição e instalação sob medida · Conferência in loco
+                  </p>
+                </div>
+                {computedArea && config.dimensionMode !== 'diagnostic' && (
+                  <div className="text-right shrink-0">
+                    <span className="block text-[10px] uppercase font-bold text-[#343D46]">
+                      Área Estimada
                     </span>
-                    <h3 className="text-2xl font-bold mt-1 tabular-nums">{protocolResult.code}</h3>
-                    <p className="text-xs text-[#ADB8C2] mt-1">
-                      Protocolo salvo nesta tela para a etapa de atendimento com Diego e Jonathan (sem redirecionamento externo).
-                    </p>
-                  </div>
-                </div>
-
-                <pre className="bg-[#F5F8FA] border border-[#ADB8C2]/60 rounded-xl p-4 text-xs text-[#123B60] whitespace-pre-wrap font-mono leading-relaxed">
-                  {protocolResult.summaryText}
-                </pre>
-
-                <div className="flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={handleCopy}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#123B60] hover:bg-[#343D46] text-white text-sm font-semibold transition-colors cursor-pointer"
-                  >
-                    {copied ? <Check className="w-4 h-4 text-[#45B8E8]" /> : <Copy className="w-4 h-4 text-[#45B8E8]" />}
-                    <span>{copied ? 'Resumo Copiado!' : 'Copiar Resumo do Protocolo'}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setProtocolResult(null)}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#F5F8FA] hover:bg-[#ADB8C2]/25 text-[#123B60] border border-[#ADB8C2]/50 text-sm font-semibold transition-colors cursor-pointer"
-                  >
-                    <RotateCcw className="w-4 h-4" />
-                    <span>Fazer Nova Simulação</span>
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#ADB8C2]/40">
-                  <div>
-                    <h3 className="text-lg font-bold text-[#123B60]">
-                      2. Dados da Obra para Protocolo VL-
-                    </h3>
-                    <p className="text-xs text-[#343D46]">
-                      Atendimento direto em Umuarama e região · Medida conferida no local
-                    </p>
-                  </div>
-                  {computedArea && config.dimensionMode !== 'diagnostic' && (
-                    <div className="text-right shrink-0">
-                      <span className="block text-[10px] uppercase font-bold text-[#343D46]">
-                        Área Estimada
-                      </span>
-                      <span className="text-base font-bold text-[#123B60] tabular-nums">
-                        {computedArea} m²
-                      </span>
-                    </div>
-                  )}
-                </div>
-
-                {errorMsg && (
-                  <div className="flex items-start gap-2.5 p-3.5 rounded-lg bg-[#123B60] border border-[#45B8E8] text-xs font-semibold text-[#F5F8FA]">
-                    <AlertCircle className="w-4 h-4 text-[#45B8E8] shrink-0 mt-0.5" />
-                    <span>{errorMsg}</span>
+                    <span className="text-base font-bold text-[#123B60] tabular-nums">
+                      {computedArea} m²
+                    </span>
                   </div>
                 )}
+              </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-[#123B60] mb-1.5">
-                      {config.dimensionLabels.primary}
-                    </label>
-                    <input
-                      type="text"
-                      value={dimPrimary}
-                      onChange={(e) => setDimPrimary(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#ADB8C2] bg-[#F5F8FA] text-sm text-[#123B60] focus:outline-none focus:border-[#45B8E8]"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-[#123B60] mb-1.5">
-                      {config.dimensionLabels.secondary}
-                    </label>
-                    <input
-                      type="text"
-                      value={dimSecondary}
-                      onChange={(e) => setDimSecondary(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#ADB8C2] bg-[#F5F8FA] text-sm text-[#123B60] focus:outline-none focus:border-[#45B8E8]"
-                    />
-                  </div>
+              <div className="bg-[#F5F8FA] rounded-xl p-4 border border-[#ADB8C2]/50 space-y-1.5 text-xs">
+                <div className="flex justify-between gap-2">
+                  <span className="text-[#343D46]">Sistema:</span>
+                  <strong className="text-[#123B60] text-right">
+                    {activeModelObj?.code ? `${activeModelObj.code} · ` : ''}
+                    {activeModelObj?.title || activeVariant}
+                  </strong>
                 </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-[#123B60] mb-1.5">
-                      Nome completo *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="Seu nome"
-                      value={customerName}
-                      onChange={(e) => setCustomerName(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#ADB8C2] bg-[#F5F8FA] text-sm text-[#123B60] focus:outline-none focus:border-[#45B8E8]"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-[#123B60] mb-1.5">
-                      Telefone com DDD *
-                    </label>
-                    <input
-                      type="tel"
-                      required
-                      placeholder="(44) 99999-9999"
-                      value={customerPhone}
-                      onChange={(e) => setCustomerPhone(formatPhoneBR(e.target.value))}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#ADB8C2] bg-[#F5F8FA] text-sm text-[#123B60] focus:outline-none focus:border-[#45B8E8]"
-                    />
-                  </div>
+                <div className="flex justify-between gap-2">
+                  <span className="text-[#343D46]">Material / Vidro:</span>
+                  <strong className="text-[#123B60] text-right">{finishLabel}</strong>
                 </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-[#123B60] mb-1.5">
-                      Cidade / Bairro (41 localidades) *
-                    </label>
-                    <input
-                      type="text"
-                      list={`cities-${config.slug}`}
-                      value={customerCity}
-                      onChange={(e) => setCustomerCity(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#ADB8C2] bg-[#F5F8FA] text-sm text-[#123B60] focus:outline-none focus:border-[#45B8E8]"
-                    />
-                    <datalist id={`cities-${config.slug}`}>
-                      {CITIES_41_REGION.map((city) => (
-                        <option key={city} value={city} />
-                      ))}
-                    </datalist>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-[#123B60] mb-1.5">
-                      Prazo / Urgência
-                    </label>
-                    <div className="grid grid-cols-2 gap-1.5">
-                      {['Hoje', 'Esta semana', 'Este mês', 'Só orçamento'].map((u) => (
-                        <button
-                          key={u}
-                          type="button"
-                          onClick={() => setUrgency(u)}
-                          className={`px-2.5 py-2 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer ${
-                            urgency === u
-                              ? 'bg-[#123B60] text-white border-[#123B60]'
-                              : 'bg-[#F5F8FA] text-[#343D46] border-[#ADB8C2]/70 hover:bg-[#FFFFFF]'
-                          }`}
-                        >
-                          {u}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
+                <div className="flex justify-between gap-2">
+                  <span className="text-[#343D46]">{config.secondaryOptionLabel}:</span>
+                  <strong className="text-[#123B60] text-right">{secondaryLabel}</strong>
                 </div>
+              </div>
 
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-[#123B60] mb-1.5">
-                    Observações do local (opcional)
+                    {config.dimensionLabels.primary}
                   </label>
-                  <textarea
-                    rows={2}
-                    placeholder="Ex.: obra em fase de acabamento, condomínio, segundo andar..."
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-lg border border-[#ADB8C2] bg-[#F5F8FA] text-sm text-[#123B60] focus:outline-none focus:border-[#45B8E8]"
+                  <input
+                    type="text"
+                    value={dimPrimary}
+                    onChange={(e) => setDimPrimary(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#ADB8C2] bg-[#F5F8FA] text-sm text-[#123B60] focus:outline-none focus:border-[#45B8E8]"
                   />
                 </div>
-
-                <label className="flex items-start gap-2.5 text-xs text-[#343D46] cursor-pointer">
+                <div>
+                  <label className="block text-xs font-bold text-[#123B60] mb-1.5">
+                    {config.dimensionLabels.secondary}
+                  </label>
                   <input
-                    type="checkbox"
-                    checked={lgpdAccepted}
-                    onChange={(e) => setLgpdAccepted(e.target.checked)}
-                    className="mt-0.5 accent-[#123B60]"
+                    type="text"
+                    value={dimSecondary}
+                    onChange={(e) => setDimSecondary(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#ADB8C2] bg-[#F5F8FA] text-sm text-[#123B60] focus:outline-none focus:border-[#45B8E8]"
                   />
-                  <span>
-                    Concordo com o uso destes dados para triagem técnica e conferência de medidas pela equipe da Vidraçaria Liderança (LGPD).
-                  </span>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-[#123B60] mb-1.5">
+                  Observações do local (opcional)
                 </label>
-
-                <button
-                  type="submit"
-                  className="w-full py-3.5 px-6 rounded-xl bg-[#123B60] hover:bg-[#343D46] text-white font-bold text-sm transition-colors shadow-[0_6px_22px_rgba(18,59,96,0.22)] cursor-pointer"
-                >
-                  Gerar Protocolo VL- de Triagem Técnica*
-                </button>
-
-                <TechnicalDirectiveNotice
-                  includeImageNote={false}
-                  specialtySlug={config.slug}
-                  className="pt-1"
+                <textarea
+                  rows={2}
+                  placeholder="Ex.: obra em fase de acabamento, condomínio, pavimento..."
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  className="w-full px-3.5 py-2 rounded-lg border border-[#ADB8C2] bg-[#F5F8FA] text-sm text-[#123B60] focus:outline-none focus:border-[#45B8E8]"
                 />
-              </form>
-            )}
+              </div>
+
+              {addedFeedback && (
+                <div className="flex items-center gap-2 p-3 rounded-lg bg-[#F5F8FA] border border-[#45B8E8] text-xs font-semibold text-[#123B60]">
+                  <CheckCircle2 className="w-4 h-4 text-[#45B8E8] shrink-0" />
+                  <span>Configuração incluída no seu orçamento abaixo!</span>
+                </div>
+              )}
+
+              <button
+                type="submit"
+                className="w-full py-3.5 px-6 rounded-xl bg-[#45B8E8] hover:bg-[#123B60] text-[#123B60] hover:text-white font-bold text-sm transition-colors shadow-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <Plus className="w-4 h-4" />
+                <span>Levar configuração para o orçamento*</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+
+              <TechnicalDirectiveNotice
+                includeImageNote={false}
+                specialtySlug={config.slug}
+                className="pt-1"
+              />
+            </form>
           </div>
         </div>
       </div>
     </section>
   );
 };
+

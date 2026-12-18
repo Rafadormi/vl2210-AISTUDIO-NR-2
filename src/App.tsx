@@ -28,6 +28,7 @@ import { VitrinesComerciaisPage } from './pages/services/vitrines-comerciais';
 import { ManutencaoDeVidrosPage } from './pages/services/manutencao-de-vidros';
 import { RevestimentoAcmPage } from './pages/services/revestimento-acm';
 import { MuroDeVidroPage } from './pages/services/muro-de-vidro';
+import { SimuladorPage } from './pages/SimuladorPage';
 import { HomeStudioTest } from './pages/HomeStudioTest';
 
 const AppRouter: React.FC = () => {
@@ -90,22 +91,14 @@ const AppRouter: React.FC = () => {
     if (preselectSlug) {
       setActiveServiceSlug(preselectSlug);
     }
-    const activeBotEl = document.querySelector('[id^="bot-triagem-"]');
-    if (activeBotEl) {
-      activeBotEl.scrollIntoView({ behavior: 'smooth' });
+    const targetEl =
+      document.querySelector('[id^="orcador-"]') ||
+      document.querySelector('[id^="simulador-"]');
+    if (targetEl) {
+      targetEl.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    const targetId = currentRoute.startsWith('/servicos/')
-      ? 'orcador-servico'
-      : 'orcador-tecnico';
-    const el = document.getElementById(targetId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      handleNavigate(
-        preselectSlug ? `/servicos/${preselectSlug}` : '/servicos/box-para-banheiro'
-      );
-    }
+    handleNavigate(preselectSlug ? `/servicos/${preselectSlug}` : '/simulador');
   };
 
   // Isolamento do layout de laboratório /test-home apenas para desenvolvimento
@@ -145,6 +138,8 @@ const AppRouter: React.FC = () => {
         return <RevestimentoAcmPage key="revestimento-acm" onNavigate={handleNavigate} />;
       case '/servicos/muro-de-vidro':
         return <MuroDeVidroPage key="muro-de-vidro" onNavigate={handleNavigate} />;
+      case '/simulador':
+        return <SimuladorPage key="simulador" onNavigate={handleNavigate} />;
       default:
         return (
           <HomePage
