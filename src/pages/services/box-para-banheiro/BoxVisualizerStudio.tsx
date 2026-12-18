@@ -1263,14 +1263,17 @@ export const BOX_BOT_MODELS: BoxBotModelOption[] = [
 interface BoxTriageBotProps {
   selectedModelVariant: BoxModelVariant;
   onChangeModelVariant: (variant: BoxModelVariant) => void;
+  activeModelCodeLabel?: string;
 }
 
 export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
   selectedModelVariant,
   onChangeModelVariant,
+  activeModelCodeLabel,
 }) => {
   const currentModel =
     BOX_BOT_MODELS.find((m) => m.variant === selectedModelVariant) || BOX_BOT_MODELS[0];
+  const displayModelTitle = activeModelCodeLabel || currentModel.title;
 
   const [dimA, setDimA] = useState<number>(120);
   const [dimB, setDimB] = useState<number>(95);
@@ -1348,7 +1351,7 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
   const handleCopySummary = () => {
     if (!generatedProtocol) return;
     const text = `Protocolo ${generatedProtocol.code} - Vidraçaria Liderança\nModelo: ${
-      currentModel.title
+      displayModelTitle
     }\nMedidas: ${
       isCornerModel
         ? `Lado A ${dimA}cm x Lado B ${dimB}cm`
@@ -1388,11 +1391,11 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
 
           <div className="text-xs font-semibold text-[#343D46] bg-[#F5F8FA] px-4 py-2.5 rounded-xl border border-[#ADB8C2]/60">
             Modelo em exibição:{' '}
-            <strong className="text-[#123B60]">{currentModel.title}</strong>
+            <strong className="text-[#123B60]">{displayModelTitle}</strong>
           </div>
         </div>
 
-        {/* Seletor Rápido dos 7 Modelos */}
+        {/* Seletor Rápido das 7 Cinemáticas Base */}
         <div className="mb-8">
           <div className="text-xs font-bold uppercase tracking-wider text-[#343D46] mb-2.5">
             Passo 1 · Clique no modelo para ver a simulação exata da abertura:
@@ -1766,7 +1769,7 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
                 <div className="bg-white rounded-xl p-4 border border-[#ADB8C2]/60 space-y-2.5 text-xs">
                   <div className="flex justify-between py-1 border-b border-[#F5F8FA]">
                     <span className="text-[#343D46]">Modelo Selecionado:</span>
-                    <strong className="text-[#123B60]">{currentModel.title}</strong>
+                    <strong className="text-[#123B60] text-right">{displayModelTitle}</strong>
                   </div>
                   <div className="flex justify-between py-1 border-b border-[#F5F8FA]">
                     <span className="text-[#343D46]">Medidas do Vão:</span>

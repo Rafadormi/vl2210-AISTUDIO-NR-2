@@ -15,8 +15,11 @@ import {
   SimulatorFamily,
   SpecialtyAnatomyTab,
   SpecialtyHardwareSlide,
+  SpecialtyModelCard,
   SpecialtyPageConfig,
 } from '../domain/specialtyConfigs';
+import { getServiceBySlug } from '../domain/catalogData';
+import { useQuoteCart } from '../context/QuoteCartContext';
 import { TechnicalDirectiveNotice } from './TechnicalDirectiveNotice';
 
 const CITIES_41_REGION = [
@@ -1025,7 +1028,7 @@ export const SpecialtyKinematicSimulator: React.FC<{
             </text>
             <rect x="20" y="28" width="244" height="142" fill="#0D2234" stroke={frame} strokeWidth="4" />
 
-            {variant === 'pivotante' || variant === 'giro-simples' ? (
+            {variant === 'pivotante' || variant === 'giro-simples' || variant === 'vai-e-vem' ? (
               <g>
                 <rect x="26" y="34" width="108" height="130" fill={glass.fill} fillOpacity={glass.opacity} stroke={glass.stroke} strokeWidth="1.4" />
                 <polygon
@@ -1036,7 +1039,7 @@ export const SpecialtyKinematicSimulator: React.FC<{
                   strokeWidth="1.8"
                 />
                 <text x="282" y="18" fill="#45B8E8" fontSize="9" fontWeight="700">
-                  PLANTA · GIRO
+                  PLANTA · {variant === 'vai-e-vem' ? '180°' : 'GIRO'}
                 </text>
                 <rect x="280" y="28" width="120" height="142" fill="#0D2234" stroke="#334155" rx="4" />
                 <line x1="294" y1="88" x2="334" y2="88" stroke="#94A3B8" strokeWidth="3" />
@@ -1044,6 +1047,69 @@ export const SpecialtyKinematicSimulator: React.FC<{
                   <line x1="0" y1="0" x2="54" y2="0" stroke="#45B8E8" strokeWidth="3" />
                 </g>
                 <path d="M 388 88 A 54 54 0 0 0 334 34" fill="none" stroke="#45B8E8" strokeDasharray="3 3" strokeOpacity="0.6" />
+              </g>
+            ) : variant === 'giro-visor' ? (
+              <g>
+                {/* Folha Fixa Lateral (1F) + Folha de Giro 90° (1M) */}
+                <rect x="26" y="34" width="96" height="130" fill={glass.fill} fillOpacity={glass.opacity} stroke={glass.stroke} strokeWidth="1.4" />
+                <line x1="122" y1="34" x2="122" y2="164" stroke="#94A3B8" strokeWidth="2.5" />
+                <polygon
+                  points={`124,34 ${254 - p * 44},${34 + p * 12} ${254 - p * 44},${164 - p * 12} 124,164`}
+                  fill={glass.fill}
+                  fillOpacity={glass.opacity + 0.16}
+                  stroke="#45B8E8"
+                  strokeWidth="1.8"
+                />
+                <circle cx="127" cy="60" r="2.5" fill="#E2E8F0" />
+                <circle cx="127" cy="138" r="2.5" fill="#E2E8F0" />
+                <text x="74" y="102" textAnchor="middle" fill="#CBD5E1" fontSize="8" fontWeight="700">
+                  FIXO 1F
+                </text>
+                <text x="282" y="18" fill="#45B8E8" fontSize="9" fontWeight="700">
+                  PLANTA · 1F + 1M
+                </text>
+                <rect x="280" y="28" width="120" height="142" fill="#0D2234" stroke="#334155" rx="4" />
+                <line x1="292" y1="92" x2="334" y2="92" stroke="#94A3B8" strokeWidth="3.5" />
+                <g transform={`translate(334, 92) rotate(${-p * 88})`}>
+                  <line x1="0" y1="0" x2="54" y2="0" stroke="#45B8E8" strokeWidth="3" />
+                </g>
+                <path d="M 388 92 A 54 54 0 0 0 334 38" fill="none" stroke="#45B8E8" strokeDasharray="3 3" strokeOpacity="0.65" />
+              </g>
+            ) : variant === 'portinha-bancada' ? (
+              <g>
+                {/* Tampo da Bancada / Balcão */}
+                <rect x="22" y="34" width="240" height="14" fill="#334155" stroke="#94A3B8" strokeWidth="1.2" rx="2" />
+                <text x="142" y="44" textAnchor="middle" fill="#E2E8F0" fontSize="7.5" fontWeight="700">
+                  TAMPO / BANCADA EXISTENTE
+                </text>
+                {/* Interior escuro do gabinete */}
+                <rect x="30" y="48" width="224" height="114" fill="#081623" stroke="#1E293B" strokeWidth="1.5" />
+                {/* 2 Portinhas de Giro sob Bancada articulando para fora */}
+                <polygon
+                  points={`32,50 ${140 - p * 46},${50 + p * 8} ${140 - p * 46},${160 - p * 8} 32,160`}
+                  fill={glass.fill}
+                  fillOpacity={glass.opacity + 0.16}
+                  stroke="#45B8E8"
+                  strokeWidth="1.8"
+                />
+                <polygon
+                  points={`252,50 ${144 + p * 46},${50 + p * 8} ${144 + p * 46},${160 - p * 8} 252,160`}
+                  fill={glass.fill}
+                  fillOpacity={glass.opacity + 0.16}
+                  stroke="#45B8E8"
+                  strokeWidth="1.8"
+                />
+                <text x="282" y="18" fill="#45B8E8" fontSize="9" fontWeight="700">
+                  PLANTA · BALCÃO
+                </text>
+                <rect x="280" y="28" width="120" height="142" fill="#0D2234" stroke="#334155" rx="4" />
+                <rect x="292" y="42" width="96" height="44" fill="#1E293B" stroke="#475569" strokeWidth="1" />
+                <g transform={`translate(294, 86) rotate(${p * 82})`}>
+                  <line x1="0" y1="0" x2="45" y2="0" stroke="#45B8E8" strokeWidth="3" />
+                </g>
+                <g transform={`translate(386, 86) rotate(${180 - p * 82})`}>
+                  <line x1="0" y1="0" x2="45" y2="0" stroke="#45B8E8" strokeWidth="3" />
+                </g>
               </g>
             ) : variant === 'persiana-integrada' ? (
               <g>
@@ -1111,7 +1177,10 @@ export const SpecialtyTriageBot: React.FC<{
   config: SpecialtyPageConfig;
   activeVariant: string;
   onChangeVariant: (variant: string) => void;
-}> = ({ config, activeVariant, onChangeVariant }) => {
+  activeModelId?: string;
+  onSelectModel?: (model: SpecialtyModelCard) => void;
+}> = ({ config, activeVariant, onChangeVariant, activeModelId, onSelectModel }) => {
+  const { preselectServiceModel } = useQuoteCart();
   const [finishId, setFinishId] = useState(config.finishOptions[0]?.id || 'incolor');
   const [secondaryId, setSecondaryId] = useState(config.secondaryOptions[0]?.id || 'preto');
   const [controlPercent, setControlPercent] = useState(55);
@@ -1148,7 +1217,9 @@ export const SpecialtyTriageBot: React.FC<{
       : null;
 
   const activeModelObj =
-    config.models.find((m) => m.simVariant === activeVariant) || config.models[0];
+    (activeModelId ? config.models.find((m) => m.id === activeModelId) : undefined) ||
+    config.models.find((m) => m.simVariant === activeVariant) ||
+    config.models[0];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -1239,18 +1310,35 @@ export const SpecialtyTriageBot: React.FC<{
               </label>
               <div className="flex flex-wrap gap-2">
                 {config.models.map((m) => {
-                  const isActive = m.simVariant === activeVariant;
+                  const isActive = activeModelId
+                    ? m.id === activeModelId
+                    : m.simVariant === activeVariant;
                   return (
                     <button
                       key={m.id}
                       type="button"
-                      onClick={() => onChangeVariant(m.simVariant)}
+                      onClick={() => {
+                        onChangeVariant(m.simVariant);
+                        onSelectModel?.(m);
+                        const svc = getServiceBySlug(config.slug);
+                        if (svc) {
+                          const match =
+                            (m.code
+                              ? svc.models.find((cm) => cm.startsWith(`${m.code} · `))
+                              : undefined) ||
+                            svc.models.find((cm) =>
+                              cm.toLowerCase().includes(m.title.toLowerCase().slice(0, 14))
+                            );
+                          if (match) preselectServiceModel(config.slug, match);
+                        }
+                      }}
                       className={`px-3 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                         isActive
                           ? 'bg-[#123B60] text-white shadow-xs'
                           : 'bg-[#F5F8FA] text-[#123B60] hover:bg-[#ADB8C2]/25'
                       }`}
                     >
+                      {m.code ? `${m.code} · ` : ''}
                       {m.title}
                     </button>
                   );

@@ -41,7 +41,6 @@ export interface SpecialtyMediaRecord {
   alt: string;
   regionalCaption: string;
   fallbackToSvgSimulator: boolean;
-  isFlagship?: boolean;
 }
 
 export const HOME_HERO_MEDIA: HomeHeroMediaRecord = {
@@ -140,7 +139,7 @@ export const SPECIALTY_MEDIA_REGISTRY: Record<ServiceSlug, SpecialtyMediaRecord>
     provenance: 'ai-provisional',
     provenanceLabel: 'Referência arquitetônica',
     illustrativeCaption:
-      'Integração sala e área gourmet · 15 sistemas de abertura sob medida',
+      'Integração sala e área gourmet · 16 sistemas de abertura sob medida',
     alt: 'Integração entre sala de estar e área gourmet externa por meio de portas de vidro temperado e esquadrias de alumínio sob medida conforme projeto em tom grafite.',
     regionalCaption: 'Integração sala e área gourmet · portas sob medida',
     fallbackToSvgSimulator: true,
@@ -205,7 +204,7 @@ export const SPECIALTY_MEDIA_REGISTRY: Record<ServiceSlug, SpecialtyMediaRecord>
     provenance: 'ai-provisional',
     provenanceLabel: 'Imagem ilustrativa',
     illustrativeCaption: 'Imagem ilustrativa** · Pele de Vidro corporativa · Umuarama e região',
-    alt: 'Edifício comercial corporativo de três pavimentos em Umuarama, Paraná, com fachada contínua em pele de vidro azul-acinzentado com colagem estrutural e perfis em alumínio grafite escuro.',
+    alt: 'Edifício comercial corporativo de dois pavimentos em Umuarama, Paraná, com fachada contínua em pele de vidro azul-acinzentado com colagem estrutural e perfis em alumínio grafite escuro.',
     regionalCaption: 'Pele de Vidro corporativa · Umuarama e região',
     fallbackToSvgSimulator: true,
   },
@@ -235,23 +234,9 @@ export const SPECIALTY_MEDIA_REGISTRY: Record<ServiceSlug, SpecialtyMediaRecord>
     regionalCaption: 'Regulagem de roldanas em inox e alinhamento de trilhos',
     fallbackToSvgSimulator: true,
   },
-  'revestimento-acm': {
-    slug: 'revestimento-acm',
-    indexNumber: '14',
-    imageUrl: heroAcmImg,
-    heroImageUrl: heroAcmImg,
-    provenance: 'ai-provisional',
-    provenanceLabel: 'Imagem ilustrativa',
-    illustrativeCaption:
-      'Imagem ilustrativa** · Carro-chefe comercial · fachada em ACM modulado',
-    alt: 'Fachada comercial moderna em Umuarama, Paraná, revestida em painéis arquitetônicos de ACM grafite escuro e metálico com juntas precisas, geometria limpa e portas de entrada em vidro transparente integradas.',
-    regionalCaption: 'Carro-chefe comercial · fachada em ACM modulado',
-    fallbackToSvgSimulator: true,
-    isFlagship: true,
-  },
   'muro-de-vidro': {
     slug: 'muro-de-vidro',
-    indexNumber: '15',
+    indexNumber: '14',
     imageUrl: heroMurosImg,
     heroImageUrl: heroMurosImg,
     provenance: 'ai-provisional',
@@ -260,6 +245,19 @@ export const SPECIALTY_MEDIA_REGISTRY: Record<ServiceSlug, SpecialtyMediaRecord>
       'Imagem ilustrativa** · Muro de vidro temperado com portão integrado · Umuarama e região',
     alt: 'Perímetro frontal de residência térrea contemporânea em Umuarama, Paraná, com muro de vidro temperado transparente montado sobre mureta branca com prolongadores em aço inox escovado e portão social de vidro integrado.',
     regionalCaption: 'Muro de vidro temperado com portão integrado · Umuarama e região',
+    fallbackToSvgSimulator: true,
+  },
+  'revestimento-acm': {
+    slug: 'revestimento-acm',
+    indexNumber: '15',
+    imageUrl: heroAcmImg,
+    heroImageUrl: heroAcmImg,
+    provenance: 'ai-provisional',
+    provenanceLabel: 'Imagem ilustrativa',
+    illustrativeCaption:
+      'Imagem ilustrativa** · Fachada modular em ACM · Umuarama e região',
+    alt: 'Fachada comercial moderna em Umuarama, Paraná, revestida em painéis arquitetônicos de ACM grafite escuro e metálico com juntas precisas, geometria limpa e portas de entrada em vidro transparente integradas.',
+    regionalCaption: 'Fachada modular em ACM · Umuarama e região',
     fallbackToSvgSimulator: true,
   },
 };
@@ -322,55 +320,59 @@ export const PORTAS_MODELS_MEDIA: Record<string, PortaModelMediaEntry> = {
   },
   '06.10': {
     code: '06.10',
-    imageUrl: '/assets/images/modelos/portas/porta_06_10.jpg',
-    alt: 'Porta pivotante em vidro temperado com eixo vertical deslocado e puxador vertical em aço inox.',
+    imageUrl: '/assets/images/modelos/portas/porta_06_09.jpg',
+    alt: 'Porta de abrir giro 90° com visor fixo lateral (1F + 1M) em vidro temperado.',
   },
   '06.11': {
     code: '06.11',
-    imageUrl: '/assets/images/modelos/portas/porta_06_11.jpg',
-    alt: 'Porta vai-e-vem com giro bidirecional 180° e mola hidráulica de piso para circulação comercial.',
+    imageUrl: '/assets/images/modelos/portas/porta_06_10.jpg',
+    alt: 'Porta pivotante em vidro temperado com eixo vertical deslocado e puxador vertical em aço inox.',
   },
   '06.12': {
     code: '06.12',
-    imageUrl: '/assets/images/modelos/portas/porta_06_12.jpg',
-    alt: 'Porta articulada camarão sanfonada em vidro e alumínio dobrando em zigue-zague para área gourmet.',
+    imageUrl: '/assets/images/modelos/portas/porta_06_11.jpg',
+    alt: 'Porta vai-e-vem com giro bidirecional 180° e mola hidráulica de piso para circulação comercial.',
   },
   '06.13': {
     code: '06.13',
-    imageUrl: '/assets/images/modelos/portas/porta_06_13.jpg',
-    alt: 'Porta osciloparalela (1F + 1M) com inclinação superior para ventilação e deslizamento paralelo vedado.',
+    imageUrl: '/assets/images/modelos/portas/porta_06_09.jpg',
+    alt: 'Portinhas de giro sob bancada e balcão em vidro temperado sob medida (0F+1M ou 0F+2M).',
   },
   '06.14': {
     code: '06.14',
-    imageUrl: '/assets/images/modelos/portas/porta_06_14.jpg',
-    alt: 'Porta em ACM com visor de vidro e porta em esquadria de alumínio com persiana integrada.',
+    imageUrl: '/assets/images/modelos/portas/porta_06_12.jpg',
+    alt: 'Porta articulada camarão sanfonada em vidro e alumínio dobrando em zigue-zague para área gourmet.',
   },
   '06.15': {
     code: '06.15',
-    imageUrl: '/assets/images/modelos/portas/porta_06_15.jpg',
-    alt: 'Portas automáticas deslizantes e giratórias com sensores de presença para recepções e lojas.',
+    imageUrl: '/assets/images/modelos/portas/porta_06_13.jpg',
+    alt: 'Porta osciloparalela (1F + 1M) com inclinação superior para ventilação e deslizamento paralelo vedado.',
+  },
+  '06.16': {
+    code: '06.16',
+    imageUrl: '/assets/images/modelos/portas/porta_06_14.jpg',
+    alt: 'Porta em ACM com visor de vidro e porta em esquadria de alumínio com persiana integrada.',
   },
 };
 
 /**
- * Ordem editorial recomendada para vitrines e home:
- * coloca Revestimento em ACM (14 — carro-chefe) em posição de destaque logo no início,
- * preservando os identificadores numéricos originais (01 a 15) de cada especialidade.
+ * Ordem editorial recomendada para vitrines e home (01 a 15):
+ * prioriza as especialidades principais de vidro mantendo a numeração oficial (01 a 15).
  */
 export const EDITORIAL_FEATURED_ORDER: ServiceSlug[] = [
-  'revestimento-acm',
   'box-para-banheiro',
-  'muro-de-vidro',
-  'fachadas-de-vidro',
-  'esquadrias-de-aluminio',
-  'fechamento-de-sacada',
-  'guarda-corpo-de-vidro',
   'portas-de-vidro',
-  'vidro-temperado',
-  'cobertura-de-vidro',
-  'espelhos-sob-medida',
+  'fechamento-de-sacada',
   'janelas-e-troca-de-vidro',
+  'espelhos-sob-medida',
+  'guarda-corpo-de-vidro',
+  'vidro-temperado',
+  'esquadrias-de-aluminio',
+  'cobertura-de-vidro',
   'divisorias-de-vidro',
+  'fachadas-de-vidro',
   'vitrines-comerciais',
   'manutencao-de-vidros',
+  'muro-de-vidro',
+  'revestimento-acm',
 ];

@@ -21,6 +21,8 @@ import {
   type CarouselModelItem,
   type ModelVariationSlide,
 } from '../../../components/ModelVariationCarouselModal';
+import { TechnicalQuoteCart } from '../../../components/TechnicalQuoteCart';
+import { useQuoteCart } from '../../../context/QuoteCartContext';
 import { useServiceScrollTrigger } from '../../../hooks/useMobileScrollTrigger';
 
 // Imagens dedicadas (4:3) para os 6 cards empilhados horizontais (04.01 a 04.06)
@@ -51,6 +53,7 @@ interface PageProps {
 
 interface StackedSacadaModel {
   id: string;
+  code: string;
   tag: string;
   title: string;
   technicalSummary: string;
@@ -71,6 +74,7 @@ interface StackedSacadaModel {
 const SACADA_STACKED_MODELS: StackedSacadaModel[] = [
   {
     id: 'sac-04-01',
+    code: '04.01',
     tag: '04.01 · Cortina Europeia Unilateral',
     title: 'Puxa, Vira 90° e Empilha (3 a 15+ painéis)',
     technicalSummary:
@@ -126,6 +130,7 @@ const SACADA_STACKED_MODELS: StackedSacadaModel[] = [
   },
   {
     id: 'sac-04-02',
+    code: '04.02',
     tag: '04.02 · Cortina Europeia Bilateral',
     title: 'Abertura Central em 2 Cantos (4 a 15+ painéis)',
     technicalSummary:
@@ -181,6 +186,7 @@ const SACADA_STACKED_MODELS: StackedSacadaModel[] = [
   },
   {
     id: 'sac-04-03',
+    code: '04.03',
     tag: '04.03 · Cortina de Vidro em L, U ou Curva',
     title: 'Continuidade sem montantes verticais em quinas',
     technicalSummary:
@@ -236,6 +242,7 @@ const SACADA_STACKED_MODELS: StackedSacadaModel[] = [
   },
   {
     id: 'sac-04-04',
+    code: '04.04',
     tag: '04.04 · Deslizante Paralelo Multi-Trilhos — Sem Giro 90°',
     title: 'Deslizamento em Pistas Paralelas (2 a 6+ painéis)',
     technicalSummary:
@@ -291,6 +298,7 @@ const SACADA_STACKED_MODELS: StackedSacadaModel[] = [
   },
   {
     id: 'sac-04-05',
+    code: '04.05',
     tag: '04.05 · Roldanas Aparentes vs. Trilho Embutido',
     title: 'Sistemas de rolamento e vedação estrutural',
     technicalSummary:
@@ -346,6 +354,7 @@ const SACADA_STACKED_MODELS: StackedSacadaModel[] = [
   },
   {
     id: 'sac-04-06',
+    code: '04.06',
     tag: '04.06 · Sacadas Especiais e Pé-Direito Duplo',
     title: 'Projetos de grande porte e carga de vento',
     technicalSummary:
@@ -424,12 +433,14 @@ export const FechamentoDeSacadaPage: React.FC<PageProps> = ({ onNavigate }) => {
   const config = SPECIALTY_PAGE_CONFIGS['fechamento-de-sacada'];
   const media = SPECIALTY_MEDIA_REGISTRY['fechamento-de-sacada'];
 
+  const { preselectServiceModel } = useQuoteCart();
   const [heroImgFailed, setHeroImgFailed] = useState(false);
   const [bannerImgFailed, setBannerImgFailed] = useState(false);
   const [failedCardImages, setFailedCardImages] = useState<Record<string, boolean>>({});
   const [expandedSpecId, setExpandedSpecId] = useState<string | null>(null);
   const [activeCarouselModel, setActiveCarouselModel] = useState<CarouselModelItem | null>(null);
   const [botVariant, setBotVariant] = useState<string>(config.defaultVariant);
+  const [botModelId, setBotModelId] = useState<string>('sac-04-01');
   const pageRef = useRef<HTMLDivElement>(null);
 
   useServiceScrollTrigger(pageRef, []);
@@ -450,8 +461,20 @@ export const FechamentoDeSacadaPage: React.FC<PageProps> = ({ onNavigate }) => {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const handleSimulateModel = (variant: string) => {
+  const handleSimulateModel = (variant: string, modelId?: string) => {
+    const matchedCard = modelId
+      ? SACADA_STACKED_MODELS.find((c) => c.id === modelId)
+      : SACADA_STACKED_MODELS.find((c) => c.simVariant === variant);
     setBotVariant(variant);
+    if (matchedCard) {
+      setBotModelId(matchedCard.id);
+      const exactCatalogModel =
+        service.models.find((m) => m.startsWith(`${matchedCard.code} · `)) ||
+        service.models[0];
+      if (exactCatalogModel) {
+        preselectServiceModel('fechamento-de-sacada', exactCatalogModel);
+      }
+    }
     scrollToSection('bot-triagem-fechamento-de-sacada');
   };
 
@@ -678,7 +701,7 @@ export const FechamentoDeSacadaPage: React.FC<PageProps> = ({ onNavigate }) => {
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-                          handleSimulateModel(card.simVariant);
+                          handleSimulateModel(card.simVariant, card.id);
                         }}
                         className="px-4 py-2 bg-[#123B60] hover:bg-[#45B8E8] text-[#FFFFFF] hover:text-[#123B60] text-xs font-bold rounded-sm transition-colors cursor-pointer whitespace-nowrap"
                       >
@@ -790,7 +813,12 @@ export const FechamentoDeSacadaPage: React.FC<PageProps> = ({ onNavigate }) => {
         config={config}
         activeVariant={botVariant}
         onChangeVariant={setBotVariant}
+        activeModelId={botModelId}
+        onSelectModel={(m) => setBotModelId(m.id)}
       />
+
+      {/* ORÇADOR MULTI-ITENS INTEGRADO */}
+      <TechnicalQuoteCart defaultServiceSlug="fechamento-de-sacada" sectionId="orcador-sacada" />
 
       {/* 3. SEÇÃO DE FLUXO: "Seu projeto começa com uma conversa." */}
       <section className="bg-[#FFFFFF] border-t border-[#ADB8C2]/30 py-14 sm:py-16">
@@ -892,7 +920,7 @@ export const FechamentoDeSacadaPage: React.FC<PageProps> = ({ onNavigate }) => {
       <ModelVariationCarouselModal
         model={activeCarouselModel}
         onClose={() => setActiveCarouselModel(null)}
-        onRequestQuote={(selected) => handleSimulateModel(selected.simVariant)}
+        onRequestQuote={(selected) => handleSimulateModel(selected.simVariant, selected.id)}
       />
     </motion.div>
   );

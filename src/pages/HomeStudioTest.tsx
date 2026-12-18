@@ -305,7 +305,7 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
                 onClick={() => scrollToAnchor('acm-destaque')}
                 className="text-left py-2 hover:text-[#45B8E8] cursor-pointer"
               >
-                14 · Revestimento em ACM (Carro-Chefe)
+                15 · Revestimento em ACM
               </button>
               <button
                 type="button"
@@ -391,7 +391,7 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
                   onClick={() => navigate('/servicos/revestimento-acm')}
                   className="inline-flex items-center gap-3 px-6 py-4 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] font-mono text-xs font-bold uppercase tracking-[0.1em] rounded-[3px] transition-colors cursor-pointer"
                 >
-                  <span>Explorar Carro-Chefe: ACM*</span>
+                  <span>Explorar Linha ACM*</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
@@ -414,19 +414,19 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
               <div className="divide-y divide-white/10">
                 {[
                   {
-                    code: '14',
+                    code: '15',
                     label: 'Revestimento em ACM',
-                    note: 'Carro-Chefe · Fachadas & Marquises',
+                    note: 'Fachadas, Marquises & Totens',
                     route: '/servicos/revestimento-acm',
                   },
                   {
                     code: '01',
                     label: 'Box para Banheiro',
-                    note: '7 Modelos · Simulador 3D',
+                    note: '18 Modelos · Simulador 3D',
                     route: '/servicos/box-para-banheiro',
                   },
                   {
-                    code: '15',
+                    code: '14',
                     label: 'Muro de Vidro',
                     note: 'Temperado 10mm · Fachadas de Residências',
                     route: '/servicos/muro-de-vidro',
@@ -476,7 +476,7 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
         </div>
       </section>
 
-      {/* 3. DESTAQUE COMERCIAL: REVESTIMENTO EM ACM (CARRO-CHEFE) */}
+      {/* 3. DESTAQUE ARQUITETÔNICO: REVESTIMENTO EM ACM */}
       <section
         id="acm-destaque"
         className="py-20 sm:py-28 px-5 sm:px-8 lg:px-12 border-b border-white/[0.08] bg-[#123B60]/35"
@@ -484,7 +484,7 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-6 space-y-6">
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#45B8E8]">
-              Especialidade 14 · Carro-Chefe Comercial
+              Especialidade 15 · Fachadas &amp; Marquises
             </p>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06] text-white">
               Revestimento em ACM para Fachadas Comerciais e Residenciais
@@ -611,17 +611,12 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
           }
         >
           {orderedSpecialties.map(({ service, media }) => {
-            const isAcm = service.slug === 'revestimento-acm';
             const isMuro = service.slug === 'muro-de-vidro';
             return (
               <article
                 key={service.slug}
                 onClick={() => navigate(`/servicos/${service.slug}`)}
-                className={`group cursor-pointer flex flex-col justify-between bg-[#123B60]/28 border transition-all duration-300 rounded-[4px] overflow-hidden ${
-                  isAcm
-                    ? 'border-[#45B8E8]/65 hover:border-[#45B8E8]'
-                    : 'border-[#ADB8C2]/20 hover:border-[#45B8E8]/60'
-                } ${
+                className={`group cursor-pointer flex flex-col justify-between bg-[#123B60]/28 border border-[#ADB8C2]/20 hover:border-[#45B8E8]/60 transition-all duration-300 rounded-[4px] overflow-hidden ${
                   reducedMotion
                     ? 'w-full'
                     : isMobileViewport
@@ -654,13 +649,9 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
 
                   <div className="p-6 sm:p-7 space-y-3">
                     <div className="flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.12em]">
-                      <span className={isAcm ? 'text-[#45B8E8] font-semibold' : 'text-[#45B8E8]/85'}>
+                      <span className="text-[#45B8E8]/85">
                         {service.indexNumber}
-                        {isAcm
-                          ? ' · Carro-Chefe Comercial'
-                          : isMuro
-                          ? ' · Fachada Residencial'
-                          : ' · Sob Medida'}
+                        {isMuro ? ' · Fachada Residencial' : ' · Sob Medida'}
                       </span>
                       <span className="text-[#ADB8C2]/65 normal-case tracking-normal text-[10px]">
                         {media.provenanceLabel}**
@@ -745,8 +736,8 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
                   Escopo Transparente
                 </h3>
                 <p className="text-xs text-[#ADB8C2]/85 leading-relaxed">
-                  Executamos vidro, alumínio, ferragens mecânicas e ACM sob medida. Não trabalhamos
-                  com automação motorizada ou sensores em portas.
+                  Executamos projetos sob medida em vidro temperado e laminado, esquadrias de
+                  alumínio, ferragens mecânicas de precisão e revestimento em ACM.
                 </p>
               </div>
               <div className="space-y-2">

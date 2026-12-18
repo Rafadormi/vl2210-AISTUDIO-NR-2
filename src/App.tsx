@@ -103,7 +103,7 @@ const AppRouter: React.FC = () => {
       el.scrollIntoView({ behavior: 'smooth' });
     } else {
       handleNavigate(
-        preselectSlug ? `/servicos/${preselectSlug}` : '/servicos/revestimento-acm'
+        preselectSlug ? `/servicos/${preselectSlug}` : '/servicos/box-para-banheiro'
       );
     }
   };

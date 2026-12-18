@@ -9,23 +9,35 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     h1Title: 'Box para Banheiro em Umuarama | Vidraçaria Liderança',
     seoTitle: 'Box para Banheiro em Umuarama | Vidraçaria Liderança',
     seoDescription:
-      'Box para banheiro sob medida em Umuarama - PR: Padrão, Canto, Articulado, Roldanas Aparentes, Elegance e Piso ao Teto com acabamento de alto padrão.',
+      'Box para banheiro sob medida em Umuarama - PR: 18 sistemas entre correr (F1, F2, F3, telescópico e roldana aparente), canto L, U, giro, camarão, pentagonal, curvo, walk-in, banheira e piso-teto.',
     heroSubtitle:
-      'Transforme seu banheiro com sistemas de abertura leve: roldanas aparentes, articulado, de canto ou piso ao teto, feitos sob medida em Umuarama.',
+      '18 soluções sob medida para o seu banheiro em Umuarama: correr convencional, roldana aparente, canto em L, box em U, giro, articulado, curvo, walk-in e piso-teto.',
     fullDescription: [
-      'A Vidraçaria Liderança projeta e instala Box para Banheiro sob medida em Umuarama e região com rigoroso padrão de segurança e acabamento impecável. Nossos sistemas combinam vedação eficiente, deslizamento macio e ferragens em alumínio ou aço inox nas cores preto fosco, dourado, branco ou cromado.',
-      'Cada peça é medida e ajustada com precisão milimétrica para que as portas corram com suavidade e valorizem a estética da sua suíte ou banheiro social.',
+      'A Vidraçaria Liderança projeta e instala Box para Banheiro sob medida em Umuarama e região com rigoroso padrão de segurança (ABNT NBR 14207) e acabamento impecável. Nossos sistemas combinam vedação eficiente, deslizamento macio e ferragens em alumínio ou aço inox nas cores preto fosco, dourado, branco ou cromado.',
+      'Cada peça é medida e ajustada com precisão milimétrica in loco para que as portas corram ou articulem com suavidade e valorizem a estética da sua suíte ou banheiro social.',
     ],
-    abntNormCode: 'Padrão VL · Banheiros',
+    abntNormCode: 'ABNT NBR 14207 · Banheiros',
     abntNormSummary:
-      'Folhas de correr calibradas com ajuste milimétrico nos trilhos, travas de segurança e roldanas blindadas de alta durabilidade.',
+      '18 sistemas calibrados com ajuste milimétrico nos trilhos, travas de segurança e ferragens blindadas de alta durabilidade.',
     models: [
-      'Box com Roldanas Aparentes (Linha Elegance)',
-      'Box Padrão de Correr',
-      'Box de Canto (Em L)',
-      'Box Articulado (Sistema Camarão)',
-      'Box Piso ao Teto',
-      'Box de Vidro Curvo',
+      '01.01 · Correr Convencional F1 (1F + 1M ou 2M paralelas)',
+      '01.02 · Correr Convencional F2 — 3 Folhas (2F + 1M central)',
+      '01.03 · Correr Convencional F3 — 4 Folhas (2F + 2M centrais)',
+      '01.04 · Correr Telescópico / Multi-Trilho (1F + 2M ou multi-folha)',
+      '01.05 · Correr com Roldana Aparente (1F+1M, 2F+1M, 1F+2M, 2F+2M)',
+      '01.06 · Canto em L 90 graus Convencional (2F + 2M ou 2F + 1M)',
+      '01.07 · Canto em L 90 graus com Roldana Aparente (2F + 2M ou 2F + 1M)',
+      '01.08 · Box em U — 3 Faces (3F + 1M ou 4F + 2M)',
+      '01.09 · Abrir / Giro 90 graus Parede-Vidro (0F + 1M ou 0F + 2M)',
+      '01.10 · Abrir / Giro 90 graus com Visor Fixo Lateral (1F + 1M ou 2F + 1M)',
+      '01.11 · Vai-e-Vem / Pivotante 180 graus (0F + 1M ou 1F + 1M)',
+      '01.12 · Articulado / Camarão / Sanfonado (2M, 1F+2M, 3M, 4M ou em L)',
+      '01.13 · Pentagonal / Chanfrado 135 graus (2F + 1M)',
+      '01.14 · Meia-Lua / Curvo (1F + 1M curvo)',
+      '01.15 · Walk-In Fixo (1F) e Walk-In com Defletor Móvel (1F + 1M)',
+      '01.16 · Box sobre Banheira (Fixo 1F, 180 graus, com Aba ou Correr)',
+      '01.17 · Box Piso-Teto Integral ou Bipartido',
+      '01.18 · Cabines Sanitárias Elevadas (Referência Cruzada Banheiros Coletivos)',
     ],
     glassTypes: [
       'Vidro Temperado 8mm de Segurança',
@@ -47,7 +59,7 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
       'Suítes residenciais e banheiros sociais modernos',
       'Banheiros compactos que pedem abertura articulada (camarão) ou de canto',
       'Suítes master com fechamento piso ao teto para reter o vapor do banho',
-      'Projetos de hotelaria, clínicas e espaços de bem-estar em Umuarama',
+      'Projetos de hotelaria, clínicas e banheiros coletivos em Umuarama',
     ],
     benefits: [
       {
@@ -60,41 +72,31 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
       },
       {
         title: 'Rigoroso Padrão de Segurança',
-        description: 'Vidros certificados, batedores amortecidos e instalação limpa realizada por equipe própria.',
+        description: 'Vidros certificados ABNT NBR 14207, batedores amortecidos e instalação limpa realizada por equipe própria.',
       },
     ],
     catalogItems: [
       {
-        name: 'Box Elegance com Roldanas Aparentes',
-        description: 'Modelo contemporâneo com tubo superior e roldanas aparentes em destaque, trazendo leveza e sofisticação ao banho.',
-        applications: 'Suítes e banheiros de alto padrão',
-        tag: 'Destaque em Design',
-      },
-      {
-        name: 'Box Padrão de Correr',
-        description: 'Solução prática, resistente e versátil, com excelente vedação e fácil limpeza no dia a dia.',
-        applications: 'Banheiros residenciais e sociais',
+        name: '01.01 a 01.05 · Linha Correr e Roldana Aparente (F1, F2, F3, Telescópico e Elegance)',
+        description: 'Do correr convencional 2 a 4 folhas e multi-trilhos telescópicos ao sistema com roldanas aparentes em aço inox.',
+        applications: 'Suítes e banheiros residenciais de pequenos a grandes vãos',
         tag: 'Mais Pedido',
       },
       {
-        name: 'Box de Canto (Configuração em L)',
-        description: 'Ideal para banheiros onde o chuveiro fica posicionado no canto, aproveitando ao máximo o espaço útil.',
-        applications: 'Banheiros pequenos ou médios',
+        name: '01.06 a 01.08 · Box de Canto em L 90° e Box em U (3 Faces)',
+        description: 'Configurações em L (convencional ou roldana aparente) e em U com 3 faces para aproveitamento total do espaço.',
+        applications: 'Banheiros quadrados, de canto ou chuveiros centrais',
       },
       {
-        name: 'Box Articulado (Sistema Camarão)',
-        description: 'Folhas que dobram suavemente umas sobre as outras, garantindo ampla passagem mesmo em vãos estreitos.',
-        applications: 'Banheiros compactos e acessibilidade',
+        name: '01.09 a 01.12 · Box de Abrir 90°, Pivotante 180° e Articulado Camarão',
+        description: 'Soluções de giro parede-vidro, com visor fixo lateral, vai-e-vem 180° e sanfonado/camarão para vãos estreitos.',
+        applications: 'Banheiros compactos e projetos com ampla acessibilidade',
       },
       {
-        name: 'Box Piso ao Teto',
-        description: 'Fechamento contínuo até o forro ou laje, retendo o vapor quente e criando um visual de spa em casa.',
-        applications: 'Suítes master e projetos contemporâneos',
-      },
-      {
-        name: 'Box de Vidro Curvo',
-        description: 'Solução exclusiva com vidro moldado sob medida para projetos diferenciados.',
-        applications: 'Banheiros personalizados',
+        name: '01.13 a 01.18 · Especiais (Pentagonal 135°, Curvo, Walk-In, Banheira, Piso-Teto e Cabines)',
+        description: 'Fechamentos especiais chanfrados, meia-lua curvos, painéis Walk-In com defletor, box sobre banheira, piso-teto e cabines coletivas.',
+        applications: 'Suítes master, projetos personalizados e ambientes coletivos',
+        tag: 'Linha Especial',
       },
     ],
     gallery: [
@@ -158,12 +160,11 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     abntNormSummary:
       'Vidros temperados e especiais com lapidação diamantada, recortes precisos e rigoroso controle de qualidade.',
     models: [
-      'Fechamento de Área Gourmet em Vidro Temperado',
-      'Painel Fixo / Divisão de Lavanderia',
-      'Lousa de Vidro (Branca / Preta / Magnética / Com Logotipo)',
-      'Painel em Vidro Extra Clear / Controle Solar / Acústico',
-      'Piso de Vidro ou Visor de Piscina',
-      'Tampo de Mesa e Prateleiras Sob Medida',
+      '02.01 · Painéis Fixos Autoportantes sem Caixilho',
+      '02.02 · Portas e Janelas Autoportantes com Ferragens (Correr, Giro 90 graus, Pivotante, Vai-e-Vem 180 graus)',
+      '02.03 · Sistemas Deslizantes Suspensos e Retráteis Pré-Furados',
+      '02.04 · Portinhas de Giro sob Bancada, Tampos, Prateleiras e Aparadores',
+      '02.05 · Guia Comparativo de Vidros (Temperado, Laminado, Multilaminado, Duplo, Controle Solar e Fosco)',
     ],
     glassTypes: [
       'Vidro Temperado de Segurança',
@@ -297,12 +298,11 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     abntNormSummary:
       'Lapidação diamantada, bisotê de precisão, iluminação LED aconchegante e fixação especial anti-manchas.',
     models: [
-      'Espelho com Iluminação LED (Quente / Neutro / Frio)',
-      'Espelho Lapidado Sob Medida',
-      'Espelho com Bisotê (Borda Chanfrada Elegante)',
-      'Painel de Parede Inteira (Sala de Jantar / Hall)',
-      'Espelho Orgânico / Redondo / Arco',
-      'Revestimento de Portas de Closet e Móveis',
+      '03.01 · Fixo Colado Oculto na Parede (Prata, Fumê ou Bronze)',
+      '03.02 · Parede Inteira e Painéis de Academia (Juntas Visíveis)',
+      '03.03 · Fixo com Botões Inox, Moldura ou Iluminação LED Traseira',
+      '03.04 · Revestimento em Portas Móveis de Guarda-Roupa e Marcenaria',
+      '03.05 · Espelho Basculante / Articulado de Parede e Mosaico Geométrico',
     ],
     glassTypes: [
       'Espelho Prata Cristal (Reflexo Clássico)',
@@ -428,10 +428,12 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     abntNormSummary:
       'Sistemas retráteis com abertura total de canto, alta resistência ao vento e compatibilidade com o padrão do seu condomínio.',
     models: [
-      'Cortina de Vidro com Roldanas (Abertura Total no Canto)',
-      'Sacada Panorâmica sem Roldanas',
-      'Sistema Roll Door (Painéis Deslizantes Paralelos)',
-      'Sacada Especial (Pé-Direito Duplo / Vidro Refletivo)',
+      '04.01 · Cortina Europeia Unilateral — Puxa, Vira 90 graus e Empilha (3 a 15+ painéis)',
+      '04.02 · Cortina Europeia Bilateral — Abertura Central em 2 Cantos (4 a 15+ painéis)',
+      '04.03 · Cortina de Vidro em L, U ou Curva',
+      '04.04 · Deslizante Paralelo Multi-Trilhos — Sem Giro 90 graus (2 a 6+ painéis)',
+      '04.05 · Sistemas com Roldanas Aparentes vs. Trilho Embutido',
+      '04.06 · Sacadas Especiais / Pé-Direito Duplo',
     ],
     glassTypes: [
       'Vidro Laminado de Segurança (8mm / 10mm)',
@@ -551,11 +553,12 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     abntNormSummary:
       'Fixação estrutural reforçada, vidros laminados de segurança e acabamento impecável em inox ou alumínio.',
     models: [
-      'Guarda-Corpo Autoportante Embutido (Só o Vidro Aparente)',
-      'Guarda-Corpo em Botões de Aço Inox (Escadas)',
-      'Guarda-Corpo em Torres / Pinças de Inox',
-      'Guarda-Corpo Autoportante com Perfil na Base',
-      'Guarda-Corpo com Montantes em Aço Inox ou Alumínio',
+      '05.01 · Autoportante com Perfil U Embutido no Piso',
+      '05.02 · Autoportante com Perfil U Aparente Sobreposto',
+      '05.03 · Fixação Pontual por Botões / Spigots na Base',
+      '05.04 · Fixação Lateral ou Frontal por Torres / Pinças (Standoff)',
+      '05.05 · Encaixilhado (Gradil / Montantes + Corrimão), Inox ou Alumínio sem Vidro',
+      '05.06 · Portinhola Móvel Integrada (Giro 90 graus com Mola e Trava)',
     ],
     glassTypes: [
       'Vidro Laminado de Segurança (8mm / 10mm / 12mm)',
@@ -663,13 +666,13 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     indexNumber: '06',
     shortName: 'Portas de Vidro',
     h1Title: 'Portas de Vidro Sob Medida em Umuarama | Vidraçaria Liderança',
-    seoTitle: 'Portas de Vidro Sob Medida em Umuarama | 15 Sistemas de Abertura',
+    seoTitle: 'Portas de Vidro Sob Medida em Umuarama | 16 Sistemas de Abertura',
     seoDescription:
-      '15 sistemas de portas de vidro temperado e esquadrias de alumínio sob medida em Umuarama - PR: correr 2 a 6 folhas, telescópica, Roll Door, HSW 90°, giro, pivotante, vai-e-vem, camarão, osciloparalela, ACM e automáticas.',
+      '16 sistemas de portas de vidro temperado e esquadrias de alumínio sob medida em Umuarama - PR: correr 2 a 6 folhas, telescópica, Roll Door, HSW 90°, giro, visor lateral, pivotante, vai-e-vem, portinhas sob bancada, camarão, osciloparalela e ACM.',
     heroSubtitle:
-      '15 sistemas de abertura sob medida em vidro temperado e esquadrias de alumínio para integrar ambientes residenciais e comerciais.',
+      '16 sistemas de abertura sob medida em vidro temperado e esquadrias de alumínio para integrar ambientes residenciais e comerciais.',
     fullDescription: [
-      'As Portas de Vidro da Vidraçaria Liderança integram salas, áreas gourmet, entradas sociais e acessos comerciais em Umuarama e região com 15 sistemas de abertura sob medida em vidro temperado e esquadrias de alumínio sob medida conforme projeto.',
+      'As Portas de Vidro da Vidraçaria Liderança integram salas, áreas gourmet, entradas sociais e acessos comerciais em Umuarama e região com 16 sistemas de abertura sob medida em vidro temperado e esquadrias de alumínio sob medida conforme projeto.',
       'Cada sistema é dimensionado na avaliação técnica in loco considerando largura útil do vão, carga de vento (ABNT NBR 6123), vidro de segurança (ABNT NBR 7199 e NBR 14698) e ferragens de precisão em aço inox e alumínio.',
     ],
     abntNormCode: 'ABNT NBR 7199 & NBR 14698',
@@ -678,19 +681,20 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     models: [
       '06.01 · Correr Convencional 2 Folhas (1F + 1M ou 2M paralelas)',
       '06.02 · Correr Convencional 3 Folhas (2F + 1M central)',
-      '06.03 · Correr Convencional 4 Folhas Abertura Central (2F + 2M)',
+      '06.03 · Correr Convencional 4 Folhas (2F + 2M abertura central)',
       '06.04 · Correr 6 Folhas para Grandes Vãos (4F + 2M ou 3F + 3M)',
       '06.05 · Correr Telescópica / Multi-Trilhos (3F 1F+2M, 6F 2F+4M até 10–12+ painéis)',
       '06.06 · Correr sobre Parede sem Fixo de Vidro (0F + 1M ou 0F + 2M)',
       '06.07 · Correr com Roldana Aparente (Roll Door — 0F+1M, 1F+1M, 2F+1M, 2F+2M)',
       '06.08 · Deslizante-Giratória 90° / Parede Móvel Suspensa (HSW — 3 a 15+ painéis)',
       '06.09 · Abrir / Giro 90° (1 folha 0F+1M ou 2 folhas 0F+2M)',
-      '06.10 · Pivotante (1 ou 2 folhas em eixo vertical deslocado ou central)',
-      '06.11 · Vai-e-Vem / Giro Bidirecional 180° (1 ou 2 folhas)',
-      '06.12 · Articulada / Camarão / Sanfonada (de 2 até 6 ou 8+ folhas)',
-      '06.13 · Osciloparalela (1F + 1M)',
-      '06.14 · Porta em ACM com Visor de Vidro e Porta com Persiana Integrada',
-      '06.15 · Portas Automáticas Deslizantes e Giratórias (1M, 2M, telescópica, curva ou 3–4 asas)',
+      '06.10 · Abrir / Giro 90° com Visor Fixo Lateral (1F + 1M)',
+      '06.11 · Pivotante (1 ou 2 folhas em eixo vertical deslocado ou central)',
+      '06.12 · Vai-e-Vem / Giro Bidirecional 180° (1 ou 2 folhas)',
+      '06.13 · Portinhas de Giro sob Bancada / Balcão (0F+1M ou 0F+2M)',
+      '06.14 · Articulada / Camarão / Sanfonada (de 2 até 6 ou 8+ folhas)',
+      '06.15 · Osciloparalela (1F + 1M)',
+      '06.16 · Porta em ACM com Visor de Vidro e Porta com Persiana Integrada',
     ],
     glassTypes: [
       'Vidro Temperado 10mm (NBR 14698)',
@@ -710,14 +714,14 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     applications: [
       'Integração entre sala de estar, cozinha, jardim e varanda gourmet',
       'Entradas residenciais imponentes em vidro temperado ou ACM com visor',
-      'Acessos comerciais, clínicas, escritórios e recepções de alto tráfego em Umuarama',
+      'Acessos comerciais, clínicas, escritórios e recepções em Umuarama',
       'Divisões internas com piso contínuo (Roll Door e Parede Móvel Suspensa HSW)',
     ],
     benefits: [
       {
-        title: '15 Sistemas de Abertura Sob Medida',
+        title: '16 Sistemas de Abertura Sob Medida',
         description:
-          'Do correr convencional 2 folhas às paredes móveis suspensas HSW, osciloparalela, ACM com visor e automáticas para alto tráfego.',
+          'Do correr convencional 2 folhas às paredes móveis suspensas HSW, giro com visor lateral, portinhas sob bancada, osciloparalela e ACM com visor.',
       },
       {
         title: 'Conformidade ABNT NBR 7199 & NBR 14698',
@@ -795,46 +799,53 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
         tag: '06.09',
       },
       {
-        name: '06.10 · Pivotante (1 ou 2 folhas em eixo vertical deslocado ou central)',
+        name: '06.10 · Abrir / Giro 90° com Visor Fixo Lateral (1F + 1M)',
         description:
-          'Gira em torno de pinos superior e inferior recuados da borda; suporta portas amplas e monumentais, considerando o avanço da borda traseira ao abrir.',
-        applications: 'Entradas principais residenciais e acessos corporativos',
+          'Porta de abrir lateral combinada com painel fixo adjacente que amplia a luminosidade da entrada sem aumentar o peso da folha móvel.',
+        applications: 'Entradas residenciais, escritórios e recepções',
         tag: '06.10',
       },
       {
-        name: '06.11 · Vai-e-Vem / Giro Bidirecional 180° (1 ou 2 folhas)',
+        name: '06.11 · Pivotante (1 ou 2 folhas em eixo vertical deslocado ou central)',
         description:
-          'Pivô ou mola hidráulica de piso permite empurrar a folha nos dois sentidos com retorno automático controlado à posição fechada.',
-        applications: 'Clínicas, comércios e passagens de fluxo contínuo',
+          'Gira em torno de pinos superior e inferior recuados da borda; suporta portas amplas e monumentais, considerando o avanço da borda traseira ao abrir.',
+        applications: 'Entradas principais residenciais e acessos corporativos',
         tag: '06.11',
       },
       {
-        name: '06.12 · Articulada / Camarão / Sanfonada (de 2 até 6 ou 8+ folhas)',
+        name: '06.12 · Vai-e-Vem / Giro Bidirecional 180° (1 ou 2 folhas)',
         description:
-          'Folhas ligadas em zigue-zague que dobram para um lado (unilateral) ou para ambos os lados (bilateral), exigindo recuo lateral compatível ao pacote dobrado.',
-        applications: 'Áreas gourmet e vãos com abertura ampla dobrável',
+          'Pivô ou mola hidráulica de piso permite empurrar a folha nos dois sentidos com retorno controlado à posição fechada.',
+        applications: 'Clínicas, comércios e passagens de fluxo contínuo',
         tag: '06.12',
       },
       {
-        name: '06.13 · Osciloparalela (1F + 1M)',
+        name: '06.13 · Portinhas de Giro sob Bancada / Balcão (0F+1M ou 0F+2M)',
         description:
-          'Um comando na maçaneta inclina o topo da folha para ventilação segura; outro afasta a folha para correr paralelamente sobre o painel fixo com vedação multiponto.',
-        applications: 'Salas e dormitórios que pedem alta vedação termoacústica com correr paralelo',
+          'Folhas compactas em vidro temperado com dobradiças dedicadas para fechamento de armários inferiores de cozinha, banheiro e áreas gourmet.',
+        applications: 'Sob bancadas de pias, balcões e gabinetes planejados',
         tag: '06.13',
       },
       {
-        name: '06.14 · Porta em ACM com Visor de Vidro e Porta com Persiana Integrada',
+        name: '06.14 · Articulada / Camarão / Sanfonada (de 2 até 6 ou 8+ folhas)',
         description:
-          'Folha pivotante ou de giro revestida em ACM resistente à abrasão do toque diário (com ou sem visor de vidro), ou porta em esquadria de alumínio com persiana embutida no caixilho.',
-        applications: 'Entradas sociais de privacidade e dormitórios com controle de luminosidade',
+          'Folhas ligadas em zigue-zague que dobram para um lado (unilateral) ou para ambos os lados (bilateral), exigindo recuo lateral compatível ao pacote dobrado.',
+        applications: 'Áreas gourmet e vãos com abertura ampla dobrável',
         tag: '06.14',
       },
       {
-        name: '06.15 · Portas Automáticas Deslizantes e Giratórias (1M, 2M, telescópica, curva ou 3–4 asas)',
+        name: '06.15 · Osciloparalela (1F + 1M)',
         description:
-          'Acionamento motorizado com sensores de presença, controle de acesso e dispositivos de segurança antiesmagamento para alto tráfego.',
-        applications: 'Lojas, clínicas, hospitais e recepções comerciais em Umuarama e região',
+          'Um comando na maçaneta inclina o topo da folha para ventilação segura; outro afasta a folha para correr paralelamente sobre o painel fixo com vedação multiponto.',
+        applications: 'Salas e dormitórios que pedem alta vedação termoacústica com correr paralelo',
         tag: '06.15',
+      },
+      {
+        name: '06.16 · Porta em ACM com Visor de Vidro e Porta com Persiana Integrada',
+        description:
+          'Folha pivotante ou de giro revestida em ACM resistente à abrasão do toque diário (com ou sem visor de vidro), ou porta em esquadria de alumínio com persiana integrada manual.',
+        applications: 'Entradas sociais de privacidade e dormitórios com controle de luminosidade',
+        tag: '06.16',
       },
     ],
     gallery: [
@@ -854,8 +865,8 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
       },
       {
         id: 'por-3',
-        title: 'Parede Móvel Suspensa HSW 90° e Portas Automáticas',
-        subtitle: 'Projetos Comerciais e Grandes Vãos',
+        title: 'Parede Móvel Suspensa HSW 90° e Articulada Camarão',
+        subtitle: 'Grandes Vãos Residenciais e Comerciais',
         specs: 'Dimensionamento Técnico in loco · ABNT NBR 7199',
         sceneType: 'portas',
       },
@@ -864,7 +875,7 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
       {
         question: 'Qual o melhor tipo de porta para integrar a sala com a área gourmet?',
         answer:
-          'Para vãos amplos, as portas de correr de 4 ou 6 folhas (06.03 / 06.04), telescópicas multi-trilhos (06.05), articuladas camarão (06.12) e a parede móvel suspensa HSW 90° (06.08) oferecem excelente integração, definidas conforme a largura útil e a estrutura superior do local.',
+          'Para vãos amplos, as portas de correr de 4 ou 6 folhas (06.03 / 06.04), telescópicas multi-trilhos (06.05), articuladas camarão (06.14) e a parede móvel suspensa HSW 90° (06.08) oferecem excelente integração, definidas conforme a largura útil e a estrutura superior do local.',
       },
       {
         question: 'Qual a diferença entre correr convencional, telescópica e Roll Door?',
@@ -898,13 +909,24 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     abntNormSummary:
       'Excelente vedação contra chuva e vento, deslize silencioso e reposição rápida de vidros sob medida.',
     models: [
-      'Janela de Correr (2 ou 4 Folhas)',
-      'Janela Maxim-Ar (Projeção Externa)',
-      'Janela Basculante',
-      'Janela Panorâmica / Piso-Teto',
-      'Janela Acústica / Controle Solar',
-      'Janela de Abrir ou Pivotante',
-      'Troca / Reposição de Vidro Quebrado',
+      '07.01 · Fixa Retangular (1F) e Bandeira Fixa Superior',
+      '07.02 · Fixa Especial / Geométrica (Arco, Triangular, Trapezoidal, Óculo)',
+      '07.03 · Correr 2 Folhas (1F + 1M ou 2M paralelas)',
+      '07.04 · Correr 3 Folhas (2F + 1M ou 1F + 2M telescópica)',
+      '07.05 · Correr 4 Folhas (2F + 2M ou 4M)',
+      '07.06 · Correr 6 Folhas (4F + 2M, 3F + 3M ou 2F + 4M telescópica)',
+      '07.07 · Abrir / Giro Vertical (1 ou 2 folhas, para dentro ou para fora)',
+      '07.08 · Maxim-ar (Projetante Deslizante)',
+      '07.09 · Projetante de Topo',
+      '07.10 · De Tombar (Tombamento Interno)',
+      '07.11 · Basculante (1 folha ou múltiplos módulos acoplados)',
+      '07.12 · Pivotante Vertical e Reversível',
+      '07.13 · Oscilobatente (1 ou 2 folhas)',
+      '07.14 · Osciloparalela (1F + 1M)',
+      '07.15 · Articulada / Camarão / Sanfonada (2M, 3M ou 4M)',
+      '07.16 · Guilhotina Vertical (2M ou 3M telescópica)',
+      '07.17 · Com Veneziana de Correr (3 ou 6 folhas) e com Persiana Integrada',
+      '07.18 · Panorâmica, Piso-Teto e Janela Acústica',
     ],
     glassTypes: [
       'Vidro Temperado 8mm / 10mm',
@@ -1007,7 +1029,7 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
       {
         question: 'Vocês também fazem janela com persiana blackout embutida?',
         answer:
-          'Fazemos sim! Nossas janelas com persiana integrada permitem escurecer 100% o quarto na hora de dormir, com opção manual ou por controle remoto.',
+          'Fazemos sim! Nossas janelas com persiana integrada permitem escurecer 100% o quarto na hora de dormir com recolhimento manual prático e vedação perimetral.',
       },
     ],
     baseRatePerSqm: 460,
@@ -1025,19 +1047,17 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
       'Esquadrias de alumínio sob medida conforme projeto: perfis para pequenos e grandes vãos, linhas minimalistas, persianas integradas, portas em ACM e ripados de alumínio.',
     fullDescription: [
       'As Esquadrias de Alumínio da Vidraçaria Liderança são fabricadas sob medida para obras residenciais e comerciais em Umuarama que buscam vedação perfeita, durabilidade e acabamento sofisticado.',
-      'Trabalhamos com esquadrias de alumínio sob medida conforme projeto — de perfis versáteis de 25mm a estruturas robustas de 32mm a 42mm para grandes vãos, design minimalista, persianas integradas motorizadas, portas em ACM e ripados.',
+      'Trabalhamos com esquadrias de alumínio sob medida conforme projeto — de perfis versáteis de 25mm a estruturas robustas de 32mm a 42mm para grandes vãos, design minimalista, persianas integradas com acionamento manual, portas em ACM e ripados.',
     ],
     abntNormCode: 'Padrão VL · Esquadrias Premium',
     abntNormSummary:
       'Perfis estruturais com pintura eletrostática, cortes de precisão em 45° e vedação superior contra chuva e vento.',
     models: [
-      'Esquadria Perfil Residencial 25mm (Ótimo Custo-Benefício)',
-      'Esquadria Estrutural 32mm (Alto Padrão / Grandes Vãos)',
-      'Esquadria Minimalista (Perfis Ultra Finos)',
-      'Esquadria com Persiana Integrada (Manual ou Controle Remoto)',
-      'Esquadria Estrutural 42mm / Padrão Europeu',
-      'Porta Pivotante em ACM',
-      'Ripado de Alumínio Decorativo',
+      '08.01 · Correr Multi-Trilhos Reforçada (2 a 6+ folhas)',
+      '08.02 · Giro, Oscilobatente e Osciloparalela Multiponto',
+      '08.03 · Articulada / Camarão Guiada de Grande Porte (2 a 8+ folhas)',
+      '08.04 · Sistemas com Persiana Integrada, Veneziana e Tela Mosquiteira',
+      '08.05 · Contramarcos, Painéis Fixos Minimalistas, Bandeiras e Ripados',
     ],
     glassTypes: [
       'Vidro Temperado 6mm / 8mm / 10mm',
@@ -1067,8 +1087,8 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
         description: 'Ajudamos você a dimensionar esquadrias de alumínio sob medida conforme projeto — perfis estruturais 32–42mm nos grandes vãos e perfis 25mm nos ambientes internos.',
       },
       {
-        title: 'Persianas Blackout com Controle Remoto',
-        description: 'Conforto total nas suítes para abrir e fechar a persiana sem sair da cama.',
+        title: 'Persianas Blackout e Tela Mosquiteira',
+        description: 'Conforto térmico e escurecimento total nas suítes com veneziana, persiana integrada manual e tela mosquiteira.',
       },
       {
         title: 'Acabamento Preto ou Amadeirado que Não Desbota',
@@ -1077,31 +1097,30 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     ],
     catalogItems: [
       {
-        name: 'Esquadrias Sob Medida · Perfil 25mm',
-        description: 'Equilíbrio ideal entre beleza, vedação e investimento para portas e janelas residenciais e comerciais.',
-        applications: 'Casas, apartamentos e escritórios',
-        tag: 'Versátil',
-      },
-      {
-        name: 'Esquadrias Estruturais · Perfis 32–42mm',
-        description: 'Perfis mais encorpados e roldanas de alta capacidade, desenvolvidos para portas amplas e projetos de alto padrão.',
-        applications: 'Grandes vãos, salas e áreas gourmet',
+        name: '08.01 · Correr Multi-Trilhos Reforçada (2 a 6+ folhas)',
+        description: 'Perfis de 25mm e estruturais de 32–42mm para portas amplas de sala e área gourmet com roldanas de alta capacidade.',
+        applications: 'Grandes vãos, salas, varandas e escritórios',
         tag: 'Alto Padrão',
       },
       {
-        name: 'Esquadrias Minimalistas & Padrão Europeu',
-        description: 'Perfis super finos que deixam quase só o vidro aparente, ou sistemas europeus de máximo isolamento acústico.',
-        applications: 'Arquitetura contemporânea de luxo',
+        name: '08.02 · Giro, Oscilobatente e Osciloparalela Multiponto',
+        description: 'Fechamento multiponto com guarnições EPDM perimetrais que elevam o desempenho contra vento, chuva e ruído externo.',
+        applications: 'Dormitórios, suítes e ambientes climatizados',
       },
       {
-        name: 'Janelas e Portas com Persiana Integrada',
-        description: 'Bloqueio de 100% da luz externa com acionamento manual ou motorizado por controle remoto.',
-        applications: 'Suítes e quartos',
+        name: '08.03 · Articulada / Camarão Guiada de Grande Porte (2 a 8+ folhas)',
+        description: 'Folhas enquadradas em alumínio estrutural dobrando suavemente com trilho guia superior e inferior.',
+        applications: 'Áreas gourmet e integração com jardim',
       },
       {
-        name: 'Portas em ACM & Ripado de Alumínio',
-        description: 'Portas pivotantes modernas e painéis ripados em alumínio preto ou amadeirado de altíssima durabilidade.',
-        applications: 'Fachadas e entradas principais',
+        name: '08.04 · Sistemas com Persiana Integrada, Veneziana e Tela Mosquiteira',
+        description: 'Escurecimento blackout com acionamento manual, ventilação por veneziana e proteção contra insetos no mesmo conjunto.',
+        applications: 'Suítes, quartos e áreas ventiladas',
+      },
+      {
+        name: '08.05 · Contramarcos, Painéis Fixos Minimalistas, Bandeiras e Ripados',
+        description: 'Contramarcos nivelados na obra, bandeiras fixas e painéis ripados em alumínio preto ou amadeirado de alta durabilidade.',
+        applications: 'Fachadas, vãos técnicos e acabamento arquitetônico',
       },
     ],
     gallery: [
@@ -1114,9 +1133,9 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
       },
       {
         id: 'esq-2',
-        title: 'Suíte com Janela de Persiana Integrada Motorizada',
-        subtitle: 'Conforto Blackout',
-        specs: 'Acionamento por Controle Remoto · Isolamento Térmico',
+        title: 'Suíte com Janela de Persiana Integrada Blackout',
+        subtitle: 'Conforto Térmico e Escurecimento',
+        specs: 'Recolhimento Manual · Isolamento Térmico',
         sceneType: 'esquadrias',
       },
       {
@@ -1152,24 +1171,24 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     indexNumber: '09',
     shortName: 'Cobertura de Vidro',
     h1Title: 'Cobertura de Vidro em Umuarama | Vidraçaria Liderança',
-    seoTitle: 'Cobertura de Vidro e Pergolados em Umuarama | Fixa e Retrátil',
+    seoTitle: 'Cobertura de Vidro e Pergolados em Umuarama | Fixa e Retrátil Manual',
     seoDescription:
-      'Cobertura de vidro fixa, retrátil manual ou automática e pergolados em Umuarama - PR com vidro laminado de controle solar.',
+      'Cobertura de vidro fixa, retrátil manual, telescópica e claraboias em Umuarama - PR com vidro laminado de controle solar.',
     heroSubtitle:
-      'Proteja seu pergolado, área gourmet ou jardim da chuva sem perder a luz natural, com opções fixas ou retráteis e controle de calor solar.',
+      'Proteja seu pergolado, área gourmet ou jardim da chuva sem perder a luz natural, com opções fixas, retrátil manual, telescópica e controle de calor solar.',
     fullDescription: [
       'As Coberturas de Vidro e Pergolados da Vidraçaria Liderança transformam áreas externas, corredores, jardins de inverno e espaços gourmet em ambientes iluminados e protegidos contra a chuva.',
-      'Trabalhamos com vidros laminados de segurança com tecnologia de Controle Solar (que reduzem o calor do sol) e opções de cobertura fixa ou retrátil (manual ou motorizada por controle remoto).',
+      'Trabalhamos com vidros laminados de segurança com tecnologia de Controle Solar (que reduzem o calor do sol) e opções de cobertura fixa, retrátil manual deslizante, telescópica e claraboia zenital.',
     ],
     abntNormCode: 'Padrão VL · Coberturas & Pergolados',
     abntNormSummary:
-      'Vidros laminados de proteção solar, vedação completa contra infiltrações e opção de abertura retrátil.',
+      'Vidros laminados de proteção solar, vedação completa contra infiltrações e opção de abertura retrátil manual ou telescópica.',
     models: [
-      'Pergolado de Vidro (Sobre Madeira / Alumínio / Ferro)',
-      'Cobertura de Vidro Fixa',
-      'Cobertura Retrátil Manual',
-      'Cobertura Retrátil Automática (Motorizada)',
-      'Cobertura Autolimpante / Acústica',
+      '09.01 · Cobertura Fixa Plana Inclinada / Sobre Pergolado',
+      '09.02 · Cobertura Retrátil Manual de Correr (2 a 4+ módulos)',
+      '09.04 · Cobertura Telescópica de Múltiplos Planos (3 a 6+ módulos)',
+      '09.05 · Claraboia / Zenital Fixa ou Basculante / Maxim-ar',
+      '09.06 · Configurações Especiais (Controle Solar, Acústico, Autolimpante e Insulado)',
     ],
     glassTypes: [
       'Vidro Laminado de Controle Solar / Refletivo (Reduz Calor)',
@@ -1187,8 +1206,8 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     ],
     applications: [
       'Pergolados de madeira, ferro ou alumínio em jardins e piscinas',
-      'Coberturas retráteis para áreas gourmet e churrasqueiras',
-      'Corredores laterais, entradas sociais e garagens',
+      'Coberturas retráteis manuais e telescópicas para áreas gourmet e churrasqueiras',
+      'Claraboias zenitais para escadas, corredores laterais e entradas sociais',
       'Jardins de inverno e áreas comerciais em Umuarama',
     ],
     benefits: [
@@ -1197,8 +1216,8 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
         description: 'Vidros laminados seletivos que bloqueiam até 99% dos raios UV e diminuem muito o calor sob o pergolado.',
       },
       {
-        title: 'Opção de Abertura Retrátil',
-        description: 'Abra o teto de vidro nos dias frescos para ventilar e feche rapidamente quando começar a chover.',
+        title: 'Opção de Abertura Retrátil Manual e Telescópica',
+        description: 'Deslize os módulos manualmente pelos trilhos nos dias frescos para ventilar e feche rapidamente quando começar a chover.',
       },
       {
         title: 'Vedação Profissional sem Goteiras',
@@ -1207,26 +1226,26 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     ],
     catalogItems: [
       {
-        name: 'Pergolado de Vidro & Cobertura Fixa',
+        name: '09.01 · Cobertura Fixa Plana Inclinada / Sobre Pergolado',
         description: 'Instalado sobre estruturas de madeira, ferro ou alumínio, mantendo o charme do pergolado livre da chuva.',
         applications: 'Decks, jardins, varandas e corredores',
         tag: 'Mais Pedido',
       },
       {
-        name: 'Cobertura Retrátil Manual ou Automática',
-        description: 'Painéis deslizantes que permitem abrir o teto manualmente ou por controle remoto para circulação de ar.',
+        name: '09.02 e 09.04 · Cobertura Retrátil Manual e Telescópica de Múltiplos Planos',
+        description: 'Módulos deslizantes manuais (2 a 4+) e sistemas telescópicos de múltiplos planos (3 a 6+ módulos) para ventilação controlada.',
         applications: 'Espaços gourmet, jardins de inverno e terraços',
         tag: 'Efeito Retrátil',
       },
       {
-        name: 'Cobertura com Vidro de Controle Solar',
-        description: 'Filtra o calor excessivo do sol sem escurecer o ambiente, garantindo conforto térmico o dia todo.',
-        applications: 'Áreas externas ensolaradas',
+        name: '09.05 · Claraboia / Zenital Fixa ou Basculante / Maxim-ar',
+        description: 'Iluminação zenital para halls, escadas e corredores com opção de abertura basculante/maxim-ar para troca de ar quente.',
+        applications: 'Corredores internos, banheiros e pés-direitos altos',
       },
       {
-        name: 'Cobertura Autolimpante e Acústica',
-        description: 'Vidro com camada especial que usa a própria água da chuva para facilitar a limpeza e reduzir ruídos.',
-        applications: 'Coberturas altas ou de difícil acesso',
+        name: '09.06 · Configurações Especiais (Controle Solar, Acústico, Autolimpante e Insulado)',
+        description: 'Vidros técnicos que filtram o calor solar, reduzem ruído da chuva e facilitam a limpeza de coberturas altas.',
+        applications: 'Coberturas ensolaradas ou de difícil acesso',
       },
     ],
     gallery: [
@@ -1239,14 +1258,14 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
       },
       {
         id: 'cob-2',
-        title: 'Cobertura de Vidro Retrátil Motorizada',
+        title: 'Cobertura de Vidro Retrátil Manual e Telescópica',
         subtitle: 'Espaço Gourmet',
-        specs: 'Abertura por Controle Remoto · Ventilação Sob Medida',
+        specs: 'Deslizamento Manual · Ventilação Sob Medida',
         sceneType: 'cobertura',
       },
       {
         id: 'cob-3',
-        title: 'Cobertura de Vidro para Corredor e Entrada',
+        title: 'Claraboia Zenital e Cobertura de Corredor',
         subtitle: 'Proteção e Claridade',
         specs: 'Estrutura em Alumínio · Calha Integrada',
         sceneType: 'cobertura',
@@ -1290,13 +1309,13 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     abntNormSummary:
       'Perfis slim de alta precisão, isolamento acústico para salas de reunião e design industrial contemporâneo.',
     models: [
-      'Divisória Estilo Industrial (Perfis Pretos)',
-      'Divisória de Vidro Piso-Teto Corporativa',
-      'Divisória Acústica para Sala de Reunião',
-      'Divisória Minimalista (Singola / Duplicatta Sottile)',
-      'Divisória com Persiana Interna Entre Vidros',
-      'Divisória Móvel / Recolhível',
-      'Divisória Polarizada Inteligente (Fica Fosca no Botão)',
+      '10.01 · Fixa Piso-Teto Contínua',
+      '10.02 · Piso-Teto com Porta de Abrir (Giro 90 graus, com Visor Fixo Lateral ou Pivotante)',
+      '10.03 · Piso-Teto com Vai-e-Vem 180 graus ou Portinhola de Recepção',
+      '10.04 · Piso-Teto com Correr Convencional, Telescópica ou Roldana Aparente (Roll Door)',
+      '10.05 · Móvel Recolhível em 90 graus sem Trilho no Piso (HSW — 3 a 15+ painéis)',
+      '10.06 · Estilo Industrial / Quadriculada (Fixa, Correr ou Camarão)',
+      '10.07 · Acústica, Controle de Privacidade e Cabines Sanitárias Coletivas',
     ],
     glassTypes: [
       'Vidro Temperado 8mm / 10mm',
@@ -1353,7 +1372,7 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
       },
       {
         name: 'Divisória Polarizada Inteligente (Vitreo Lateo)',
-        description: 'Alterna de transparente para fosco instantaneamente ao apertar um botão ou controle remoto.',
+        description: 'Alterna de transparente para fosco instantaneamente ao acionar o interruptor na parede.',
         applications: 'Salas de reunião e clínicas de alto padrão',
       },
     ],
@@ -1418,12 +1437,11 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     abntNormSummary:
       'Sistemas Pele de Vidro, Spider Glass e ACM com vidros laminados de proteção solar e alta resistência.',
     models: [
-      'Pele de Vidro (Glazing — Sem Alumínio Aparente)',
-      'Fachada Residencial de Pé-Direito Duplo',
-      'Fachada Comercial com ACM e Vidro',
-      'Fachada Spider Glass (Fixação em Inox)',
-      'Fachada Grid / Cortina de Vidro',
-      'Brise de Alumínio para Controle Solar',
+      '11.01 · Pele de Vidro Sistema Stick e Sistema Unitizado',
+      '11.02 · Structural Glazing (SSG) e Fachada Grid',
+      '11.03 · Spider Glass e Vidro Estrutural Portante',
+      '11.04 · Fachada Inclinada (acima de 15 graus) e Fachada Ventilada',
+      '11.05 · Aberturas Integradas (Maxim-ar Oculta) e Brises Fixos ou Móveis',
     ],
     glassTypes: [
       'Vidro Laminado de Controle Solar (Refletivo / Espelhado / Neutro)',
@@ -1549,11 +1567,12 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     abntNormSummary:
       'Máxima visibilidade para exposição de produtos com vidros de segurança e acabamento comercial impecável.',
     models: [
-      'Vitrine para Loja de Rua',
-      'Vitrine Padrão Shopping / Galeria',
-      'Vitrine de Segurança em Vidro Laminado',
-      'Vitrine Cristalina em Vidro Extra Clear',
-      'Vitrine de Canto com Junta Seca (Sem Coluna)',
+      '12.01 · Vitrine Fixa Panorâmica Térrea ou de Galeria',
+      '12.02 · Vitrine com Porta Integrada (Giro 90 graus, com Fixo Lateral, Pivotante ou Vai-e-Vem 180 graus)',
+      '12.03 · Vitrine com Correr Convencional, Telescópica ou Roldana Aparente (Roll Door)',
+      '12.04 · Vitrine Totalmente Recolhível em 90 graus (HSW — 4 a 15+ painéis)',
+      '12.05 · Vitrine Articulada / Camarão para Frentes de Lojas e Cafés',
+      '12.06 · Guichês, Passa-Volumes, Balcões Envidraçados e Portinholas',
     ],
     glassTypes: [
       'Vidro Laminado de Segurança (Anti-Vandalismo)',
@@ -1567,7 +1586,7 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
       'Perfil Discreto Piso-Teto com Junta Seca',
       'Preto Fosco Comercial',
       'Aço Inox Polido / Escovado',
-      'Com Porta Pivotante ou Automática Integrada',
+      'Com Porta Pivotante, Giro ou Vai-e-Vem Integrada',
     ],
     applications: [
       'Lojas de roupas, calçados, óticas e joalherias em Umuarama',
@@ -1669,12 +1688,10 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     abntNormSummary:
       'Troca de roldanas, regulagem de molas de piso, alinhamento de folhas e vedação contra infiltração.',
     models: [
-      'Troca de Roldanas e Regulagem de Box de Banheiro',
-      'Regulagem e Troca de Roldanas de Porta / Janela de Correr',
-      'Substituição / Ajuste de Mola de Piso Hidráulica',
-      'Revisão Completa de Fechamento de Sacada',
-      'Renovação de Vedação de Cobertura de Vidro',
-      'Troca de Fechaduras, Puxadores e Escovas de Vedação',
+      '13.01 · Manutenção de Sistemas de Correr, Telescópicos e Roldana Aparente',
+      '13.02 · Manutenção de Cortinas de Sacada (Europeia e Roldanas)',
+      '13.03 · Manutenção de Portas de Giro, Pivotantes e Vai-e-Vem',
+      '13.04 · Manutenção de Janelas Projetantes, Basculantes, Coberturas e Troca de Vidro',
     ],
     glassTypes: [
       'Manutenção nas Ferragens / Vedação (Sem Troca de Vidro)',
@@ -1775,139 +1792,28 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     sceneType: 'manutencao',
   },
   {
-    slug: 'revestimento-acm',
-    indexNumber: '14',
-    shortName: 'Revestimento em ACM',
-    h1Title: 'Revestimento em ACM em Umuarama | Vidraçaria Liderança',
-    seoTitle: 'Fachadas e Revestimento em ACM em Umuarama | Carro-Chefe Comercial',
-    seoDescription:
-      'Revestimento em ACM sob medida em Umuarama e região: fachadas comerciais, marquises, pilares, pórticos, portas pivotantes em ACM e retrofit integrado com vidro.',
-    heroSubtitle:
-      'Carro-chefe comercial da Vidraçaria Liderança: revestimento arquitetônico em Alumínio Composto (ACM) com modulação precisa, pintura PVDF resistente ao sol do Paraná e integração total com vidros.',
-    fullDescription: [
-      'O Revestimento em ACM (Alumínio Composto) é um dos carros-chefes da Vidraçaria Liderança em Umuarama e em toda a região AMERIOS. Entregamos fachadas comerciais imponentes, marquises, revestimento de pilares, pórticos e portas pivotantes com planicidade impecável e acabamento contemporâneo.',
-      'Cada painel é usinado sob medida em formato de bandeja sobre subestrutura de alumínio dimensionada para resistir ao sol intenso e aos ventos do Noroeste do Paraná, com juntas alinhadas e vedação estrutural em silicone neutro.',
-    ],
-    abntNormCode: 'Padrão VL · Fachadas em ACM',
-    abntNormSummary:
-      'Painéis em alumínio composto 3mm/4mm com pintura PVDF/Poliéster, subestrutura anticorrosiva e modulação precisa.',
-    models: [
-      'Fachada Comercial Completa em ACM + Vidro',
-      'Retrofit / Modernização de Fachada Antiga em ACM',
-      'Marquise, Pórtico e Revestimento de Pilares',
-      'Porta Pivotante em ACM (Preto, Corten ou Amadeirado)',
-      'Painéis em ACM com Frisos e Volumetria 3D',
-    ],
-    glassTypes: [
-      'ACM 3mm (Poliéster — Comércio e Interiores)',
-      'ACM 4mm PVDF (Alta Resistência Externa ao Sol/UV)',
-      'ACM Amadeirado / Aço Corten / Escovado',
-      'Composição ACM + Vidro Laminado de Controle Solar',
-    ],
-    thicknessOptions: ['ACM 3mm (Padrão Comercial)', 'ACM 4mm PVDF (Grandes Fachadas)'],
-    glassColors: ['Preto Fosco', 'Grafite / Chumbo', 'Champanhe Escovado', 'Prata Metálico', 'Amadeirado / Corten', 'Branco'],
-    finishLines: [
-      'Sistema Bandeja Usinada com Junta Seca + Silicone Neutro',
-      'Subestrutura em Alumínio Estrutural 40x40mm',
-      'Integração com Brises de Alumínio e Pele de Vidro',
-      'Acabamento em Cantoneiras e Rufos Dobrados',
-    ],
-    applications: [
-      'Lojas de rua, clínicas médicas, farmácias, concessionárias e escritórios em Umuarama',
-      'Retrofit rápido de fachadas antigas sem quebra-quebra pesado de alvenaria',
-      'Marquises, platibandas, colunas estruturais e entradas corporativas',
-      'Portas pivotantes residenciais e comerciais de alta durabilidade ao sol e chuva',
-    ],
-    benefits: [
-      {
-        title: 'Transformação Visual Rápida e Limpa',
-        description: 'Reveste alvenaria antiga ou estrutura metálica com montagem seca, elevando imediatamente o valor percebido do imóvel ou empresa.',
-      },
-      {
-        title: 'Resistência ao Sol Forte do Noroeste do PR',
-        description: 'Chapas com pintura PVDF mantêm a estabilidade de cor, não enferrujam e exigem apenas limpeza periódica simples.',
-      },
-      {
-        title: 'Integração Completa ACM + Vidro em Uma Única Equipe',
-        description: 'Diego e Jonathan coordenam a medição conjunta do ACM, das vitrines e das esquadrias, eliminando desalinhamentos entre fornecedores.',
-      },
-    ],
-    catalogItems: [
-      {
-        name: 'Fachada Comercial em ACM com Modulação de Bandejas',
-        description: 'Painéis usinados com vincos e juntas precisas de 10mm a 15mm, garantindo planicidade sem ondulações sob o sol.',
-        applications: 'Lojas, clínicas, sedes empresariais e galerias',
-        tag: 'Carro-Chefe',
-      },
-      {
-        name: 'Retrofit de Fachadas Comerciais + Vidros',
-        description: 'Modernização completa cobrindo fachadas desgastadas com subestrutura em alumínio e integração de vitrines e portas.',
-        applications: 'Reformas comerciais em avenidas de Umuarama e região',
-        tag: 'Alto Retorno',
-      },
-      {
-        name: 'Marquises, Pórticos e Pilares em ACM',
-        description: 'Revestimento geométrico de volumes em balanço, pórticos de entrada e colunas com cantos dobrados sem emendas aparentes.',
-        applications: 'Comércios, condomínios e recepções',
-      },
-      {
-        name: 'Portas Pivotantes e Detalhes em ACM Amadeirado / Preto',
-        description: 'Portas monumentais leves e estáveis que não empenam no sol e na chuva, com puxador em aço inox.',
-        applications: 'Entradas residenciais e corporativas',
-      },
-    ],
-    gallery: [
-      {
-        id: 'acm-1',
-        title: 'Fachada Comercial em ACM Grafite e Champanhe',
-        subtitle: 'Referência Arquitetônica — Umuarama',
-        specs: 'ACM 4mm PVDF · Junta Estrutural · Integração com Vidro',
-        sceneType: 'revestimento-acm',
-      },
-    ],
-    faqs: [
-      {
-        question: 'Qual a diferença entre ACM 3mm e ACM 4mm para fachadas em Umuarama?',
-        answer:
-          'O ACM 4mm com pintura PVDF possui chapa de alumínio mais espessa e revestimento de alta proteção contra raios UV, sendo o mais indicado para fachadas externas amplas expostas ao sol intenso do Noroeste do Paraná. O 3mm atende muito bem marquises protegidas, detalhes e ambientes internos.',
-      },
-      {
-        question: 'Vocês fazem o revestimento em ACM junto com os vidros e portas da fachada?',
-        answer:
-          'Sim! Esse é um dos maiores diferenciais da Vidraçaria Liderança: medimos e executamos tanto o revestimento em ACM quanto as vitrines, Pele de Vidro e portas em um projeto unificado, garantindo encaixe perfeito.',
-      },
-      {
-        question: 'Preciso rebocar ou pintar a parede antiga antes de revestir com ACM?',
-        answer:
-          'Não precisa acabamento fino de pintura. Como o ACM é montado sobre uma subestrutura nivelada em alumínio, ele corrige pequenas irregularidades da alvenaria antiga de forma rápida e limpa.',
-      },
-    ],
-    baseRatePerSqm: 580,
-    sceneType: 'revestimento-acm',
-  },
-  {
     slug: 'muro-de-vidro',
-    indexNumber: '15',
+    indexNumber: '14',
     shortName: 'Muro de Vidro',
     h1Title: 'Muro de Vidro Sob Medida em Umuarama | Vidraçaria Liderança',
     seoTitle: 'Muro de Vidro em Umuarama | Frente de Residência e Segurança',
     seoDescription:
-      'Muro de vidro temperado e laminado sob medida em Umuarama - PR: valorize o jardim e a fachada da sua casa com colunas de alumínio, inox ou fixação embutida.',
+      'Muro de vidro temperado e laminado sob medida em Umuarama - PR: valorize o jardim e a fachada da sua casa com perfil U embutido, botões inox, montantes e portões integrados.',
     heroSubtitle:
-      'Valorize a fachada e o paisagismo da sua residência em Umuarama com Muros de Vidro de alta resistência que unem proteção perimetral, amplitude e design contemporâneo.',
+      'Valorize a fachada e o paisagismo da sua residência em Umuarama com Muros de Vidro de alta resistência e portões sociais ou veiculares integrados.',
     fullDescription: [
       'O Muro de Vidro transforma a frente da residência ao substituir paredes fechadas por painéis estruturais de alta resistência que deixam a arquitetura e o jardim em evidência, mantendo a segurança e a delimitação clara do terreno.',
-      'Na Vidraçaria Liderança, dimensionamos cada vão considerando a altura da mureta, incidência de vento e tipo de fixação (colunas estruturais em alumínio reforçado, perfil U embutido ou torres de aço inox 304), sempre com vidros de segurança temperados ou laminados.',
+      'Na Vidraçaria Liderança, dimensionamos cada vão considerando a altura da mureta, incidência de vento, tipo de fixação (perfil U embutido no baldrame, botões/spigots em inox 304 ou montantes verticais) e portões sociais e veiculares integrados em vidro.',
     ],
     abntNormCode: 'Padrão VL · Fechamento Perimetral',
     abntNormSummary:
       'Vidros temperados 10mm ou laminados de segurança com colunas estruturais e chumbamento reforçado para área externa.',
     models: [
-      'Muro de Vidro com Colunas de Alumínio Preto Fosco',
-      'Muro de Vidro com Perfil U Embutido na Mureta',
-      'Muro de Vidro em Torres / Pinças de Aço Inox 304',
-      'Muro de Vidro Fumê ou Verde (Mais Privacidade)',
-      'Muro de Vidro Integrado com Portão Social',
+      '14.01 · Muro Fixo com Perfil U Embutido no Baldrame / Mureta',
+      '14.02 · Muro Fixo com Botões / Spigots de Aço Inox',
+      '14.03 · Muro Fixo com Montantes / Pilares Verticais',
+      '14.04 · Portão Social Integrado (Giro 90 graus, Pivotante ou Portinhola Baixa)',
+      '14.05 · Portão Veicular Integrado em Vidro (Correr, Basculante ou Articulado)',
     ],
     glassTypes: [
       'Vidro Temperado 10mm de Alta Resistência',
@@ -1921,12 +1827,12 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
       'Colunas Estruturais em Alumínio Preto Fosco',
       'Colunas em Alumínio Branco / Bronze / Amadeirado',
       'Perfil U Embutido na Mureta de Concreto',
-      'Torres Maciças em Aço Inox 304',
+      'Torres / Botões Maciços em Aço Inox 304',
     ],
     applications: [
       'Frentes de residências contemporâneas em bairros e condomínios de Umuarama',
       'Lotes de esquina que desejam valorizar o jardim frontal e a iluminação natural',
-      'Divisas internas entre área social, piscina e jardim',
+      'Divisas internas entre área social, piscina e jardim com portões integrados',
       'Fachadas comerciais e clínicas com recuo ajardinado',
     ],
     benefits: [
@@ -1939,32 +1845,32 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
         description: 'Disponível em vidro incolor cristalino ou fumê/refletivo que restringe a visão de quem passa na calçada durante o dia.',
       },
       {
-        title: 'Zero Manutenção de Pintura ou Ferrugem',
-        description: 'Colunas em alumínio com pintura eletrostática ou aço inox 304 que resistem à chuva, sol e irrigação do jardim.',
+        title: 'Portões Sociais e Veiculares no Mesmo Alinhamento',
+        description: 'Integramos portões sociais de giro/pivotante e portões veiculares em vidro mantendo a harmonia visual da frente.',
       },
     ],
     catalogItems: [
       {
-        name: 'Muro de Vidro com Colunas Estruturais de Alumínio',
-        description: 'Montantes verticais em alumínio preto fosco ou branco chumbados na mureta, oferecendo máxima firmeza contra ventos fortes.',
-        applications: 'Frentes residenciais amplas e lotes de esquina',
-        tag: 'Mais Pedido',
-      },
-      {
-        name: 'Muro de Vidro com Fixação Embutida (Perfil U)',
-        description: 'Visual minimalista com os painéis encaixados diretamente no perfil estrutural sobre a mureta de concreto.',
+        name: '14.01 · Muro Fixo com Perfil U Embutido no Baldrame / Mureta',
+        description: 'Visual minimalista com os painéis encaixados diretamente no perfil estrutural sobre a mureta ou baldrame de concreto.',
         applications: 'Projetos contemporâneos limpos',
         tag: 'Minimalista',
       },
       {
-        name: 'Muro de Vidro Fumê ou Refletivo (Privacidade)',
-        description: 'Reduz a visibilidade de fora para dentro durante o dia mantendo a leveza estética do vidro na fachada.',
-        applications: 'Casas em ruas de maior movimento',
+        name: '14.02 · Muro Fixo com Botões / Spigots de Aço Inox',
+        description: 'Fixação em aço inox 304 que deixa vão inferior para escoamento de água e fácil limpeza da mureta.',
+        applications: 'Jardins elevados e áreas externas',
       },
       {
-        name: 'Muro de Vidro com Torres de Aço Inox 304',
-        description: 'Pinças maciças em aço inox que deixam vão inferior para escoamento de água e fácil limpeza da mureta.',
-        applications: 'Jardins elevados e áreas externas',
+        name: '14.03 · Muro Fixo com Montantes / Pilares Verticais',
+        description: 'Montantes verticais em alumínio chumbados na mureta, oferecendo máxima firmeza contra ventos fortes.',
+        applications: 'Frentes residenciais amplas e lotes de esquina',
+        tag: 'Mais Pedido',
+      },
+      {
+        name: '14.04 e 14.05 · Portão Social e Portão Veicular Integrados em Vidro',
+        description: 'Acesso social (giro 90° ou pivotante) e portão veicular (correr, basculante ou articulado) com estrutura reforçada.',
+        applications: 'Entradas residenciais completas com alinhamento único',
       },
     ],
     gallery: [
@@ -1995,6 +1901,118 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     ],
     baseRatePerSqm: 640,
     sceneType: 'muro-de-vidro',
+  },
+  {
+    slug: 'revestimento-acm',
+    indexNumber: '15',
+    shortName: 'Revestimento em ACM',
+    h1Title: 'Revestimento em ACM em Umuarama | Vidraçaria Liderança',
+    seoTitle: 'Fachadas e Revestimento em ACM em Umuarama | Vidraçaria Liderança',
+    seoDescription:
+      'Revestimento em ACM sob medida em Umuarama e região: fachadas bandeja/cassete, VHB, encamisamento de platibandas, fachada ventilada FR, portas sociais, janelas e portões em ACM.',
+    heroSubtitle:
+      'Revestimento arquitetônico em Alumínio Composto (ACM) com modulação precisa em bandeja ou VHB, pintura PVDF resistente ao sol do Paraná e integração com portas, janelas e vitrines.',
+    fullDescription: [
+      'O Revestimento em ACM (Alumínio Composto) da Vidraçaria Liderança em Umuarama e região AMERIOS entrega fachadas comerciais e residenciais, platibandas, marquises, pilares, portas sociais e portões com planicidade impecável e acabamento contemporâneo.',
+      'Cada painel é usinado sob medida em formato de bandeja ou fixação VHB sobre subestrutura de alumínio dimensionada para resistir ao sol intenso e aos ventos do Noroeste do Paraná, com juntas alinhadas e vedação estrutural em silicone neutro.',
+    ],
+    abntNormCode: 'Padrão VL · Fachadas em ACM',
+    abntNormSummary:
+      'Painéis em alumínio composto 3mm/4mm com pintura PVDF/Poliéster, núcleos FR quando aplicável, subestrutura anticorrosiva e modulação precisa.',
+    models: [
+      '15.01 · Fachada em ACM Sistema Bandeja / Cassete Parafusada',
+      '15.02 · Revestimento em ACM com Fixação por Fita Estrutural VHB',
+      '15.03 · Encamisamento de Platibandas, Marquises, Testeiras e Pilares',
+      '15.04 · Fachada Ventilada em ACM e Núcleos Retardantes ao Fogo (FR / Minerais)',
+      '15.05 · Porta Social em ACM (Pivotante ou Giro 90–180 graus)',
+      '15.06 · Janela com Acabamento / Emolduramento em ACM',
+      '15.07 · Portão Veicular e Social em ACM (Correr ou Basculante)',
+    ],
+    glassTypes: [
+      'ACM 3mm (Poliéster — Comércio e Interiores)',
+      'ACM 4mm PVDF (Alta Resistência Externa ao Sol/UV)',
+      'ACM com Núcleo Retardante ao Fogo (FR / Mineral)',
+      'Composição ACM + Vidro Laminado de Controle Solar',
+    ],
+    thicknessOptions: ['ACM 3mm (Padrão Comercial)', 'ACM 4mm PVDF (Grandes Fachadas)'],
+    glassColors: ['Preto Fosco', 'Grafite / Chumbo', 'Champanhe Escovado', 'Prata Metálico', 'Amadeirado / Corten', 'Branco'],
+    finishLines: [
+      'Sistema Bandeja Usinada com Junta Seca + Silicone Neutro',
+      'Fixação com Fita Estrutural VHB',
+      'Subestrutura em Alumínio Estrutural 40x40mm',
+      'Integração com Brises de Alumínio, Portas e Vitrines',
+    ],
+    applications: [
+      'Lojas de rua térreas, salas comerciais de até 2 pavimentos, clínicas e escritórios em Umuarama',
+      'Retrofit rápido de fachadas antigas sem quebra-quebra pesado de alvenaria',
+      'Platibandas, marquises, testeiras, pilares e fachadas ventiladas',
+      'Portas sociais pivotantes/giro, janelas emolduradas e portões veiculares em ACM',
+    ],
+    benefits: [
+      {
+        title: 'Transformação Visual Rápida e Limpa',
+        description: 'Reveste alvenaria antiga ou estrutura metálica com montagem seca, renovando a apresentação do imóvel ou empresa.',
+      },
+      {
+        title: 'Resistência ao Sol Forte do Noroeste do PR',
+        description: 'Chapas com pintura PVDF mantêm a estabilidade de cor, não enferrujam e exigem apenas limpeza periódica simples.',
+      },
+      {
+        title: 'Integração Completa ACM + Vidro em Uma Única Equipe',
+        description: 'Diego e Jonathan coordenam a medição conjunta do ACM, das vitrines e das esquadrias, eliminando desalinhamentos entre fornecedores.',
+      },
+    ],
+    catalogItems: [
+      {
+        name: '15.01 e 15.02 · Fachada Bandeja / Cassete Parafusada e Fixação Estrutural VHB',
+        description: 'Painéis usinados com vincos e juntas precisas de 10mm a 15mm ou fixação VHB, garantindo planicidade sem ondulações.',
+        applications: 'Lojas térreas, clínicas, escritórios e galerias',
+        tag: 'Sistema Fachada',
+      },
+      {
+        name: '15.03 e 15.04 · Encamisamento de Platibandas/Marquises e Fachada Ventilada FR',
+        description: 'Revestimento geométrico de platibandas, marquises e pilares, além de fachadas ventiladas com núcleos retardantes ao fogo (FR).',
+        applications: 'Comércios, condomínios e obras técnicas',
+      },
+      {
+        name: '15.05 e 15.06 · Porta Social em ACM e Janela com Emolduramento em ACM',
+        description: 'Portas sociais pivotantes ou de giro (90–180°) e acabamento externo/emolduramento limpo de janelas em ACM.',
+        applications: 'Entradas residenciais e corporativas',
+      },
+      {
+        name: '15.07 · Portão Veicular e Social em ACM (Correr ou Basculante)',
+        description: 'Portões leves e estáveis revestidos em ACM com estrutura metálica dimensionada para abertura de correr ou basculante.',
+        applications: 'Frentes residenciais e acessos de garagem',
+      },
+    ],
+    gallery: [
+      {
+        id: 'acm-1',
+        title: 'Fachada Comercial em ACM Grafite e Champanhe',
+        subtitle: 'Referência Arquitetônica — Umuarama',
+        specs: 'ACM 4mm PVDF · Junta Estrutural · Integração com Vidro',
+        sceneType: 'revestimento-acm',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Qual a diferença entre ACM 3mm e ACM 4mm para fachadas em Umuarama?',
+        answer:
+          'O ACM 4mm com pintura PVDF possui chapa de alumínio mais espessa e revestimento de alta proteção contra raios UV, sendo o mais indicado para fachadas externas amplas expostas ao sol intenso do Noroeste do Paraná. O 3mm atende muito bem marquises protegidas, detalhes e ambientes internos.',
+      },
+      {
+        question: 'Vocês fazem o revestimento em ACM junto com os vidros e portas da fachada?',
+        answer:
+          'Sim! Medimos e executamos tanto o revestimento em ACM quanto as vitrines, Pele de Vidro e portas em um projeto unificado, garantindo alinhamento preciso.',
+      },
+      {
+        question: 'Preciso rebocar ou pintar a parede antiga antes de revestir com ACM?',
+        answer:
+          'Não precisa acabamento fino de pintura. Como o ACM é montado sobre uma subestrutura nivelada em alumínio, ele corrige pequenas irregularidades da alvenaria antiga de forma rápida e limpa.',
+      },
+    ],
+    baseRatePerSqm: 580,
+    sceneType: 'revestimento-acm',
   },
 ];
 

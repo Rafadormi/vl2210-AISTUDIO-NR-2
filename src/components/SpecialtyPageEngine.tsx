@@ -6,18 +6,19 @@ import {
   ArrowDown,
   ChevronRight,
   ChevronDown,
+  ChevronUp,
+  Images,
   MapPin,
   Phone,
   Clock,
   CheckCircle2,
   Bot,
-  Eye,
   Layers,
 } from 'lucide-react';
 import { getServiceBySlug, SERVICES_CATALOG } from '../domain/catalogData';
 import { COMPANY_INFO, SPECIALTY_EXTRA_FOOTNOTES } from '../domain/companyData';
 import { SPECIALTY_MEDIA_REGISTRY } from '../domain/specialtyMedia';
-import { SPECIALTY_PAGE_CONFIGS } from '../domain/specialtyConfigs';
+import { SPECIALTY_PAGE_CONFIGS, type SpecialtyModelCard } from '../domain/specialtyConfigs';
 import { ServiceSlug } from '../domain/types';
 import { applyPageSeo } from '../utils/seo';
 import {
@@ -29,6 +30,12 @@ import {
 import { TechnicalDirectiveNotice } from './TechnicalDirectiveNotice';
 import { ModelTechnicalPreviewSvg, ModelTechnicalCode } from './ModelTechnicalPreviewSvg';
 import { ArchitecturalIllustration } from './ArchitecturalIllustration';
+import {
+  ModelVariationCarouselModal,
+  type CarouselModelItem,
+} from './ModelVariationCarouselModal';
+import { TechnicalQuoteCart } from './TechnicalQuoteCart';
+import { useQuoteCart } from '../context/QuoteCartContext';
 import { useServiceScrollTrigger } from '../hooks/useMobileScrollTrigger';
 
 interface SpecialtyPageEngineProps {
@@ -38,38 +45,27 @@ interface SpecialtyPageEngineProps {
 
 function resolveModelTechnicalCode(
   slug: Exclude<ServiceSlug, 'box-para-banheiro'>,
-  simVariant: string
+  model: SpecialtyModelCard
 ): ModelTechnicalCode | null {
-  if (slug === 'portas-de-vidro') {
-    const portaMap: Record<string, ModelTechnicalCode> = {
-      'correr-2folhas': '06.01',
-      'correr-3folhas': '06.02',
-      'correr-4folhas': '06.03',
-      'correr-6folhas': '06.04',
-      'correr-telescopica': '06.05',
-      'correr-sobre-parede': '06.06',
-      'roll-door-porta': '06.07',
-      'parede-movel-hsw': '06.08',
-      'giro-simples': '06.09',
-      pivotante: '06.10',
-      'vai-e-vem': '06.11',
-      'articulada-camarao': '06.12',
-      osciloparalela: '06.13',
-      'acm-persiana': '06.14',
-      'automatica-deslizante': '06.15',
-    };
-    return portaMap[simVariant] || '06.01';
+  if (
+    model.code &&
+    (slug === 'portas-de-vidro' ||
+      slug === 'fachadas-de-vidro' ||
+      slug === 'muro-de-vidro' ||
+      slug === 'revestimento-acm')
+  ) {
+    return model.code as ModelTechnicalCode;
   }
   if (slug === 'fachadas-de-vidro') {
-    if (simVariant === 'pele-vidro') return '11.01';
-    if (simVariant === 'pe-direito-duplo') return '11.02';
-    if (simVariant === 'spider-glass') return '11.03';
+    if (model.simVariant === 'pele-vidro') return '11.01';
+    if (model.simVariant === 'pe-direito-duplo') return '11.02';
+    if (model.simVariant === 'spider-glass') return '11.03';
     return '11.01';
   }
   if (slug === 'muro-de-vidro') {
-    if (simVariant === 'colunas-preto') return '14.01';
-    if (simVariant === 'perfil-u' || simVariant === 'fume-privacidade') return '14.02';
-    if (simVariant === 'torres-inox') return '14.04';
+    if (model.simVariant === 'colunas-preto') return '14.01';
+    if (model.simVariant === 'perfil-u' || model.simVariant === 'fume-privacidade') return '14.02';
+    if (model.simVariant === 'torres-inox') return '14.04';
     return '14.01';
   }
   return null;
@@ -83,24 +79,26 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
   const config = SPECIALTY_PAGE_CONFIGS[slug];
   const media = SPECIALTY_MEDIA_REGISTRY[slug];
 
-  const [activeFilter, setActiveFilter] = useState<string>('todos');
+  const { preselectServiceModel } = useQuoteCart();
+
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
-  const [cardSimulatingId, setCardSimulatingId] = useState<string | null>(null);
+  const [expandedSpecId, setExpandedSpecId] = useState<string | null>(null);
+  const [activeCarouselModel, setActiveCarouselModel] = useState<CarouselModelItem | null>(null);
   const [botVariant, setBotVariant] = useState<string>(config.defaultVariant);
+  const [botModelId, setBotModelId] = useState<string>(config.models[0]?.id || '');
   const [heroImgFailed, setHeroImgFailed] = useState(false);
-  const [cardPhotoFailed, setCardPhotoFailed] = useState(false);
   const [failedCrossNavImages, setFailedCrossNavImages] = useState<Record<string, boolean>>({});
   const pageRef = useRef<HTMLDivElement>(null);
 
-  useServiceScrollTrigger(pageRef, [slug, activeFilter]);
+  useServiceScrollTrigger(pageRef, [slug]);
 
   useEffect(() => {
-    setActiveFilter('todos');
     setOpenFaqIndex(0);
-    setCardSimulatingId(null);
+    setExpandedSpecId(null);
+    setActiveCarouselModel(null);
     setBotVariant(config.defaultVariant);
+    setBotModelId(config.models[0]?.id || '');
     setHeroImgFailed(false);
-    setCardPhotoFailed(false);
 
     applyPageSeo({
       title: service.seoTitle,
@@ -110,35 +108,127 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
       faqs: service.faqs,
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [slug, service, config.defaultVariant]);
-
-  const filteredModels = config.models.filter((item) => {
-    if (activeFilter === 'todos') return true;
-    return item.categories.includes(activeFilter);
-  });
+  }, [slug, service, config.defaultVariant, config.models]);
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const handleOpenBotWithVariant = (variant: string) => {
+  const resolveCatalogModelLabel = (model: SpecialtyModelCard): string => {
+    if (model.code) {
+      const exact = service.models.find((m) => m.startsWith(`${model.code} · `));
+      if (exact) return exact;
+    }
+    const byTitle = service.models.find((m) =>
+      m.toLowerCase().includes(model.title.toLowerCase().slice(0, 14))
+    );
+    return byTitle || service.models[0] || '';
+  };
+
+  const handleOpenBotWithVariant = (variant: string, model?: SpecialtyModelCard) => {
+    const resolvedModel =
+      model || config.models.find((m) => m.simVariant === variant) || config.models[0];
     setBotVariant(variant);
+    if (resolvedModel) {
+      setBotModelId(resolvedModel.id);
+      const catalogLabel = resolveCatalogModelLabel(resolvedModel);
+      if (catalogLabel) {
+        preselectServiceModel(slug, catalogLabel);
+      }
+    }
     scrollToSection(`bot-triagem-${config.slug}`);
   };
 
-  // Navegação cruzada: garante destaque comercial do Revestimento em ACM (carro-chefe)
-  const crossNavSpecialties = (() => {
-    const others = SERVICES_CATALOG.filter((s) => s.slug !== slug);
-    const acm = others.find((s) => s.slug === 'revestimento-acm');
-    const muro = others.find((s) => s.slug === 'muro-de-vidro');
-    const box = others.find((s) => s.slug === 'box-para-banheiro');
-    const prioritized = [acm, muro, box, ...others].filter(
-      (item, idx, arr): item is NonNullable<typeof item> =>
-        Boolean(item) && arr.findIndex((x) => x?.slug === item?.slug) === idx
-    );
-    return prioritized.slice(0, 4);
-  })();
+  const openCarouselForSpecialtyModel = (model: SpecialtyModelCard, idx: number) => {
+    const techCode = resolveModelTechnicalCode(slug, model) ?? undefined;
+    const finishId = config.finishOptions[idx % config.finishOptions.length]?.id || 'incolor';
+    const secondaryId =
+      config.secondaryOptions[idx % config.secondaryOptions.length]?.id || 'preto';
+
+    setActiveCarouselModel({
+      id: model.id,
+      codeTag: `${config.indexNumber} · ${model.kicker}`,
+      title: model.title,
+      subtitle: model.specs,
+      simVariant: model.simVariant,
+      fallbackFamily: config.simulatorFamily,
+      fallbackSvgCode: techCode,
+      slides: [
+        {
+          id: `${model.id}-v1`,
+          shortLabel: 'Referência Visual',
+          title: `${model.title} — Aplicação Arquitetônica`,
+          caption: model.technicalDescription || model.description,
+          kind: 'image',
+          imageUrl: media.imageUrl,
+          imageAlt: `${model.title} — ${media.alt}`,
+        },
+        {
+          id: `${model.id}-v2`,
+          shortLabel: 'Simular Abertura',
+          title: `Simulador Interativo — ${model.title}`,
+          caption:
+            'Movimente o controle abaixo para avaliar o funcionamento, enquadramento e vão livre do sistema.',
+          kind: 'kinematic',
+          kinematic: {
+            family: config.simulatorFamily,
+            variant: model.simVariant,
+            finishId,
+            secondaryId,
+            initialPercent: 60,
+          },
+        },
+        techCode
+          ? {
+              id: `${model.id}-v3`,
+              shortLabel: 'Esquema Técnico',
+              title: `${model.title} — Detalhamento ABNT`,
+              caption: `${model.specs} · ${config.safetyBadge}.`,
+              kind: 'svg',
+              svgCode: techCode,
+            }
+          : {
+              id: `${model.id}-v3`,
+              shortLabel: 'Ficha Técnica',
+              title: 'Especificações de Engenharia e Normas ABNT',
+              caption:
+                'Dimensionamento definitivo, ferragens e espessuras validados na medição técnica in loco.*',
+              kind: 'technical',
+              technical: {
+                eyebrow: `${config.indexNumber} · ${model.kicker}`,
+                headline: model.title,
+                highlights: [
+                  {
+                    label: 'Conformidade Normativa',
+                    value: model.abntRef || config.safetyBadge,
+                  },
+                  {
+                    label: 'Resumo Técnico',
+                    value: model.specs,
+                  },
+                  {
+                    label: 'Vidro / Material',
+                    value:
+                      model.glassSpec ||
+                      `${config.shortName} sob medida conforme projeto e avaliação técnica`,
+                  },
+                  {
+                    label: 'Ferragens & Observações',
+                    value:
+                      model.restrictions ||
+                      model.hardwareSpec ||
+                      'Ferragens e perfis especificados na conferência técnica presencial.*',
+                  },
+                ],
+              },
+            },
+      ],
+    });
+  };
+
+  // Navegação cruzada padronizada entre especialidades
+  const crossNavSpecialties = SERVICES_CATALOG.filter((s) => s.slug !== slug).slice(0, 4);
 
   return (
     <motion.div
@@ -351,130 +441,204 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
         </div>
       </section>
 
-      {/* 3. CATÁLOGO FILTRÁVEL DE MODELOS COM DESENHO TÉCNICO / PLANTA & 3D / REFERÊNCIA IA */}
+      {/* 3. CATÁLOGO DE MODELOS EM CARDS EMPILHADOS HORIZONTAIS (SEM FILTROS) */}
       <section id="modelos" data-st-section className="w-full bg-[#F5F8FA] py-16 lg:py-24">
-        <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-            <div className="max-w-xl">
-              <span className="text-xs font-bold uppercase tracking-[0.08em] text-[#123B60]">
-                {config.catalogEyebrow}
-              </span>
-              <h2 className="text-3xl sm:text-[40px] font-bold text-[#123B60] tracking-[-0.025em] leading-tight mt-1">
-                {config.catalogTitle}
-              </h2>
-              <p className="text-[15px] text-[#343D46] mt-2">{config.catalogSubtitle}</p>
-            </div>
-
-            <div
-              role="tablist"
-              aria-label={`Filtrar modelos de ${config.shortName}`}
-              className="flex flex-wrap gap-2 bg-[#FFFFFF] border border-[#ADB8C2]/60 p-1.5 rounded-xl self-start lg:self-auto"
-            >
-              {config.filters.map((tab) => {
-                const isActive = activeFilter === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveFilter(tab.id)}
-                    className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                      isActive
-                        ? 'bg-[#123B60] text-[#FFFFFF] shadow-xs'
-                        : 'text-[#343D46] hover:bg-[#F5F8FA]'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
+        <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mb-10 space-y-2">
+            <span className="text-xs font-bold uppercase tracking-[0.08em] text-[#123B60]">
+              {config.catalogEyebrow}
+            </span>
+            <h2 className="text-3xl sm:text-[36px] font-bold text-[#123B60] tracking-[-0.025em] leading-tight">
+              {config.catalogTitle}
+            </h2>
+            <p className="text-[15px] text-[#343D46]">
+              {config.catalogSubtitle} Clique em qualquer modelo para ampliar as 3 variações em
+              carrossel automático.**
+            </p>
           </div>
 
-          <div data-st-group className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {filteredModels.map((model, idx) => {
-              const showPhotoMode = cardSimulatingId === model.id;
-              const techCode = resolveModelTechnicalCode(slug, model.simVariant);
+          <div data-st-group className="flex flex-col gap-5">
+            {config.models.map((model, idx) => {
+              const isExpanded = expandedSpecId === model.id;
+              const techCode = resolveModelTechnicalCode(slug, model);
+              const finishId =
+                config.finishOptions[idx % config.finishOptions.length]?.id || 'incolor';
+              const secondaryId =
+                config.secondaryOptions[idx % config.secondaryOptions.length]?.id || 'preto';
 
               return (
-                <div
+                <article
                   key={model.id}
                   data-st-card
-                  className="bg-[#FFFFFF] rounded-2xl overflow-hidden shadow-[0_4px_20px_-2px_rgba(18,59,96,0.05)] hover:shadow-[0_16px_40px_-6px_rgba(18,59,96,0.12)] border border-[#ADB8C2]/60 transition-all flex flex-col group"
+                  className="group bg-[#FFFFFF] border border-[#ADB8C2]/45 rounded-xl overflow-hidden hover:shadow-md hover:border-[#45B8E8] transition-all"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#123B60]">
-                    {showPhotoMode && !cardPhotoFailed ? (
-                      <>
-                        <img
-                          src={media.imageUrl}
-                          alt={`${model.title} — ${media.alt}`}
-                          referrerPolicy="no-referrer"
-                          onError={() => setCardPhotoFailed(true)}
-                          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                        />
-                        <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-[#123B60]/85 text-[10px] text-[#F5F8FA]">
-                          {media.provenanceLabel}**
-                        </span>
-                      </>
-                    ) : techCode ? (
-                      <ModelTechnicalPreviewSvg modelCode={techCode} title={model.title} />
-                    ) : (
-                      <SpecialtyKinematicSimulator
-                        family={config.simulatorFamily}
-                        variant={model.simVariant}
-                        finishId={
-                          config.finishOptions[idx % config.finishOptions.length]?.id || 'incolor'
-                        }
-                        secondaryId={
-                          config.secondaryOptions[idx % config.secondaryOptions.length]?.id ||
-                          'preto'
-                        }
-                        controlPercent={60}
-                        compact
-                      />
-                    )}
-
-                    <button
-                      type="button"
-                      onClick={() => setCardSimulatingId(showPhotoMode ? null : model.id)}
-                      className="absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#123B60]/90 hover:bg-[#45B8E8] hover:text-[#123B60] text-[#FFFFFF] text-[11px] font-bold backdrop-blur-md border border-[#ADB8C2]/40 transition-colors cursor-pointer whitespace-nowrap"
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => openCarouselForSpecialtyModel(model, idx)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openCarouselForSpecialtyModel(model, idx);
+                      }
+                    }}
+                    aria-label={`Ampliar 3 variações de ${model.kicker} — ${model.title}`}
+                    className="flex flex-col md:flex-row cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#45B8E8] focus-visible:ring-inset"
+                  >
+                    {/* Esquerda (md:w-[38%]): Visual técnico limpo sem selos sobrepostos */}
+                    <div
+                      className={`md:w-[38%] shrink-0 aspect-[4/3] w-full overflow-hidden border-b md:border-b-0 md:border-r border-[#ADB8C2]/30 ${
+                        techCode ? 'bg-[#F5F8FA]' : 'bg-[#123B60]'
+                      }`}
                     >
-                      <Eye className="w-3.5 h-3.5" />
-                      <span>
-                        {showPhotoMode
-                          ? techCode
-                            ? 'Ver Projeto Técnico'
-                            : 'Ver Planta & 3D'
-                          : 'Ver Referência IA'}
-                      </span>
-                    </button>
-                  </div>
-
-                  <div className="p-6 flex flex-col flex-1 justify-between gap-4">
-                    <div>
-                      <span className="text-[11px] font-bold tracking-[0.04em] text-[#45B8E8] bg-[#123B60] px-2 py-0.5 rounded inline-block">
-                        {model.kicker}
-                      </span>
-                      <h3 className="text-[18px] font-bold text-[#123B60] mt-2">{model.title}</h3>
-                      <p className="text-[13px] text-[#343D46] mt-2 leading-relaxed">
-                        {model.description}
-                      </p>
+                      {techCode ? (
+                        <ModelTechnicalPreviewSvg
+                          modelCode={techCode}
+                          title={model.title}
+                          className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                        />
+                      ) : (
+                        <SpecialtyKinematicSimulator
+                          family={config.simulatorFamily}
+                          variant={model.simVariant}
+                          finishId={finishId}
+                          secondaryId={secondaryId}
+                          controlPercent={60}
+                          compact
+                        />
+                      )}
                     </div>
 
-                    <div className="pt-3 border-t border-[#ADB8C2]/40 space-y-3">
-                      <div className="text-[11px] text-[#343D46] font-medium">{model.specs}</div>
-                      <button
-                        type="button"
-                        onClick={() => handleOpenBotWithVariant(model.simVariant)}
-                        className="w-full inline-flex items-center justify-between text-[#123B60] hover:text-[#45B8E8] font-bold text-[13px] pt-1 transition-colors cursor-pointer"
+                    {/* Direita (md:w-[62%]): Conteúdo técnico e comercial de alta densidade */}
+                    <div className="md:w-[62%] p-5 sm:p-6 flex flex-col justify-between gap-4">
+                      <div className="space-y-2.5">
+                        <span className="inline-block text-[11px] font-bold tracking-[0.04em] text-[#123B60] bg-[#F5F8FA] border border-[#ADB8C2]/45 px-2.5 py-0.5 rounded-sm">
+                          {model.kicker}
+                        </span>
+
+                        <h3 className="text-lg sm:text-[20px] font-bold text-[#123B60] leading-snug">
+                          {model.title}
+                        </h3>
+
+                        <p className="text-xs sm:text-[13px] font-medium text-[#123B60]/85">
+                          {model.specs}
+                        </p>
+
+                        <p className="text-xs sm:text-[13px] text-[#343D46] leading-relaxed">
+                          {model.technicalDescription || model.description}
+                        </p>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-3 pt-1">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleOpenBotWithVariant(model.simVariant, model);
+                          }}
+                          className="px-4 py-2 bg-[#123B60] hover:bg-[#45B8E8] text-[#FFFFFF] hover:text-[#123B60] text-xs font-bold rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+                        >
+                          Simular e Orçar*
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            openCarouselForSpecialtyModel(model, idx);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-[#45B8E8]/70 bg-[#F5F8FA] hover:bg-[#45B8E8] text-[#123B60] text-xs font-semibold rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+                        >
+                          <Images className="w-3.5 h-3.5 text-[#45B8E8] group-hover:text-[#123B60] transition-colors" />
+                          <span>Ver 3 variações</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setExpandedSpecId(isExpanded ? null : model.id);
+                          }}
+                          aria-expanded={isExpanded}
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#123B60] hover:text-[#45B8E8] underline underline-offset-4 transition-colors cursor-pointer"
+                        >
+                          <span>
+                            {isExpanded
+                              ? 'Ocultar especificações técnicas'
+                              : 'Ver especificações técnicas'}
+                          </span>
+                          {isExpanded ? (
+                            <ChevronUp className="w-3.5 h-3.5" />
+                          ) : (
+                            <ChevronDown className="w-3.5 h-3.5" />
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Gaveta Técnica Expansível + Prévia Cinemática Interativa */}
+                  <AnimatePresence initial={false}>
+                    {isExpanded && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.22 }}
+                        className="overflow-hidden border-t border-[#ADB8C2]/35 bg-[#F5F8FA]"
                       >
-                        <span>Orçar este modelo</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-                </div>
+                        <div className="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                          <dl className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-xs">
+                            <div>
+                              <dt className="font-bold text-[#123B60] uppercase tracking-wider text-[10px]">
+                                Normas &amp; Segurança
+                              </dt>
+                              <dd className="text-[#343D46] mt-0.5">
+                                {model.abntRef || config.safetyBadge}
+                              </dd>
+                            </div>
+                            <div>
+                              <dt className="font-bold text-[#123B60] uppercase tracking-wider text-[10px]">
+                                Especificação Técnica
+                              </dt>
+                              <dd className="text-[#343D46] mt-0.5">{model.specs}</dd>
+                            </div>
+                            <div>
+                              <dt className="font-bold text-[#123B60] uppercase tracking-wider text-[10px]">
+                                Vidro / Material
+                              </dt>
+                              <dd className="text-[#343D46] mt-0.5">
+                                {model.glassSpec ||
+                                  `${config.shortName} sob medida conforme projeto`}
+                              </dd>
+                            </div>
+                            <div>
+                              <dt className="font-bold text-[#123B60] uppercase tracking-wider text-[10px]">
+                                Ferragens &amp; Observações
+                              </dt>
+                              <dd className="text-[#343D46] mt-0.5">
+                                {model.restrictions ||
+                                  model.hardwareSpec ||
+                                  'Definidos na medição técnica presencial in loco.*'}
+                              </dd>
+                            </div>
+                          </dl>
+
+                          <div className="lg:col-span-5 rounded-lg overflow-hidden border border-[#ADB8C2]/45 bg-[#123B60] aspect-[16/10]">
+                            <SpecialtyKinematicSimulator
+                              family={config.simulatorFamily}
+                              variant={model.simVariant}
+                              finishId={finishId}
+                              secondaryId={secondaryId}
+                              controlPercent={65}
+                              compact
+                            />
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </article>
               );
             })}
           </div>
@@ -604,7 +768,12 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
         config={config}
         activeVariant={botVariant}
         onChangeVariant={setBotVariant}
+        activeModelId={botModelId}
+        onSelectModel={(m) => setBotModelId(m.id)}
       />
+
+      {/* ORÇADOR MULTI-ITENS INTEGRADO */}
+      <TechnicalQuoteCart defaultServiceSlug={slug} sectionId={`orcador-${slug}`} />
 
       {/* 6. FAQ TÉCNICO */}
       <section
@@ -658,7 +827,7 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
         </div>
       </section>
 
-      {/* 7. OUTRAS ESPECIALIDADES (DESTAQUE COMERCIAL PARA REVESTIMENTO EM ACM) */}
+      {/* 7. OUTRAS ESPECIALIDADES */}
       <section data-st-section className="py-14 bg-[#FFFFFF] border-t border-[#ADB8C2]/50">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-8 space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -683,15 +852,12 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {crossNavSpecialties.map((item) => {
               const itemMedia = SPECIALTY_MEDIA_REGISTRY[item.slug];
-              const isAcm = item.slug === 'revestimento-acm';
               return (
                 <button
                   key={item.slug}
                   type="button"
                   onClick={() => onNavigate(`/servicos/${item.slug}`)}
-                  className={`text-left rounded-2xl overflow-hidden bg-[#F5F8FA] border transition-all hover:shadow-md cursor-pointer flex flex-col ${
-                    isAcm ? 'border-[#45B8E8] ring-1 ring-[#45B8E8]/35' : 'border-[#ADB8C2]/60'
-                  }`}
+                  className="text-left rounded-2xl overflow-hidden bg-[#F5F8FA] border border-[#ADB8C2]/60 transition-all hover:shadow-md cursor-pointer flex flex-col"
                 >
                   <div className="relative aspect-[16/10] w-full bg-[#123B60] overflow-hidden">
                     {failedCrossNavImages[item.slug] ? (
@@ -720,8 +886,7 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
                   <div className="p-4 flex-1 flex flex-col justify-between gap-2">
                     <div>
                       <div className="text-[11px] font-mono text-[#343D46]">
-                        {item.indexNumber}
-                        {isAcm ? ' · Carro-Chefe Comercial' : ' · Especialidade VL'}
+                        {item.indexNumber} · Especialidade VL
                       </div>
                       <div className="text-base font-bold text-[#123B60] mt-0.5">
                         {item.shortName}
@@ -737,6 +902,16 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
           </div>
         </div>
       </section>
+
+      {/* Modal Reutilizável: Carrossel Automático (4s) com Barra de Progresso #45B8E8 */}
+      <ModelVariationCarouselModal
+        model={activeCarouselModel}
+        onClose={() => setActiveCarouselModel(null)}
+        onRequestQuote={(selected) => {
+          const found = config.models.find((m) => m.id === selected.id);
+          handleOpenBotWithVariant(selected.simVariant, found);
+        }}
+      />
     </motion.div>
   );
 };

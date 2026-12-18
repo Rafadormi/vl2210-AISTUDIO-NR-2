@@ -7,6 +7,7 @@ import {
   ChevronUp,
   ShieldCheck,
   CheckCircle2,
+  Images,
   Ruler,
   Wrench,
   Sliders,
@@ -16,10 +17,30 @@ import { SPECIALTY_MEDIA_REGISTRY } from '../../../domain/specialtyMedia';
 import { SPECIALTY_PAGE_CONFIGS, SpecialtyModelCard } from '../../../domain/specialtyConfigs';
 import { applyPageSeo } from '../../../utils/seo';
 import { useQuoteCart } from '../../../context/QuoteCartContext';
-import { ModelTechnicalPreviewSvg } from '../../../components/ModelTechnicalPreviewSvg';
+import { ModelTechnicalPreviewSvg, type ModelTechnicalCode } from '../../../components/ModelTechnicalPreviewSvg';
 import { SpecialtyKinematicSimulator } from '../../../components/SpecialtyVisualizers';
+import {
+  ModelVariationCarouselModal,
+  type CarouselModelItem,
+  type ModelVariationSlide,
+} from '../../../components/ModelVariationCarouselModal';
 import { TechnicalQuoteCart } from '../../../components/TechnicalQuoteCart';
 import { useServiceScrollTrigger } from '../../../hooks/useMobileScrollTrigger';
+
+// Fotos arquitetônicas existentes de portas
+import portaCorrerBaseImg from '../../../assets/images/porta_01_correr_1797557343814.jpg';
+import portaPivotanteBaseImg from '../../../assets/images/porta_02_pivotante_1797557344935.jpg';
+import portaGiroBaseImg from '../../../assets/images/porta_03_giro_1797557346530.jpg';
+import portaRolldoorBaseImg from '../../../assets/images/porta_04_rolldoor_1797557346388.jpg';
+import portaEsquadriaBaseImg from '../../../assets/images/porta_05_esquadria_1797557345998.jpg';
+
+// 6 novas fotos arquitetônicas prioritárias (4:3) geradas para 06 · Portas de Vidro
+import porta01VarandaImg from '../../../assets/images/porta_01_varanda_integrada_1797611604110.jpg';
+import porta034FolhasImg from '../../../assets/images/porta_03_4folhas_central_1797611605753.jpg';
+import porta07RollDoorInoxImg from '../../../assets/images/porta_07_roll_door_inox_1797611604752.jpg';
+import porta09GiroBandeiraImg from '../../../assets/images/porta_09_giro_bandeira_1797611606075.jpg';
+import porta10PivotanteEntradaImg from '../../../assets/images/porta_10_pivotante_entrada_1797611605968.jpg';
+import porta12CamaraoGourmetImg from '../../../assets/images/porta_12_camarao_gourmet_1797611606287.jpg';
 
 interface PageProps {
   onNavigate: (route: string) => void;
@@ -50,6 +71,99 @@ const PROCESS_STEPS = [
   },
 ];
 
+interface PortaMediaBundle {
+  coverImageUrl?: string;
+  coverImageAlt?: string;
+  secondaryImageUrl?: string;
+  secondaryImageAlt?: string;
+  secondaryLabel?: string;
+  secondaryTitle?: string;
+  secondaryCaption?: string;
+}
+
+const PORTA_MEDIA_BUNDLES: Record<string, PortaMediaBundle> = {
+  '06.01': {
+    coverImageUrl: portaCorrerBaseImg,
+    coverImageAlt:
+      'Porta de correr convencional 2 folhas em vidro temperado integrando ambientes internos com trilho em alumínio.',
+    secondaryImageUrl: porta01VarandaImg,
+    secondaryImageAlt:
+      'Sala de estar integrada à varanda gourmet por porta de correr 2 folhas em vidro temperado e esquadria preto fosco.',
+    secondaryLabel: 'Sala e Varanda',
+    secondaryTitle: 'Integração Sala & Varanda Gourmet em Trilho Embutido',
+    secondaryCaption:
+      'Deslizamento leve sem invadir a circulação interna, ideal para apartamentos e áreas sociais.',
+  },
+  '06.03': {
+    coverImageUrl: porta034FolhasImg,
+    coverImageAlt:
+      'Porta de correr 4 folhas com abertura central simétrica conectando sala contemporânea ao deck e piscina.',
+    secondaryImageUrl: portaCorrerBaseImg,
+    secondaryImageAlt:
+      'Configuração em trilho reforçado para portas deslizantes em vidro temperado de 10 mm.',
+    secondaryLabel: 'Detalhe de Vão',
+    secondaryTitle: 'Folhas Centrais Simétricas com Encontro Vedado',
+    secondaryCaption:
+      'Duas folhas fixas laterais e duas móveis centrais com vedação por escovas de alta densidade.',
+  },
+  '06.04': {
+    coverImageUrl: portaEsquadriaBaseImg,
+    coverImageAlt:
+      'Porta de correr multi-folhas em esquadrias de alumínio grafite para grandes vãos arquitetônicos.',
+  },
+  '06.07': {
+    coverImageUrl: portaRolldoorBaseImg,
+    coverImageAlt:
+      'Porta Roll Door com roldanas aparentes em aço inox sobre tubo superior deixando o piso contínuo.',
+    secondaryImageUrl: porta07RollDoorInoxImg,
+    secondaryImageAlt:
+      'Detalhe técnico das roldanas aparentes AISI 304 escovadas e puxador tubular em porta Roll Door sem trilho no chão.',
+    secondaryLabel: 'Roldana Inox 304',
+    secondaryTitle: 'Rodízios Aparentes em Aço Inox & Piso Contínuo',
+    secondaryCaption:
+      'Ferragem aparente de 50 a 100 kg/folha com amortecimento de fim de curso e zero trilho atravessando o piso.',
+  },
+  '06.09': {
+    coverImageUrl: portaGiroBaseImg,
+    coverImageAlt:
+      'Porta de giro 90 graus em vidro temperado com dobradiças reforçadas e fechadura lateral.',
+    secondaryImageUrl: porta09GiroBandeiraImg,
+    secondaryImageAlt:
+      'Acesso corporativo com porta de giro em vidro temperado, bandeira fixa superior e mola hidráulica de piso.',
+    secondaryLabel: 'Bandeira & Mola',
+    secondaryTitle: 'Porta de Giro com Bandeira Superior e Mola Hidráulica',
+    secondaryCaption:
+      'Vedação eficiente para entradas sociais, consultórios e escritórios com fechamento suave controlado.',
+  },
+  '06.11': {
+    coverImageUrl: portaPivotanteBaseImg,
+    coverImageAlt:
+      'Porta pivotante em vidro temperado com eixo vertical deslocado e puxador tubular em aço inox.',
+    secondaryImageUrl: porta10PivotanteEntradaImg,
+    secondaryImageAlt:
+      'Entrada residencial contemporânea com porta pivotante monumental piso-teto em vidro fumê e puxador longo inox.',
+    secondaryLabel: 'Entrada Social',
+    secondaryTitle: 'Porta Pivotante Monumental Piso-Teto em Vidro Fumê',
+    secondaryCaption:
+      'Presença arquitetônica com eixo vertical recuado, mola de piso calibrada e puxador tubular em aço inox.',
+  },
+  '06.12': {
+    coverImageUrl: porta09GiroBandeiraImg,
+    coverImageAlt:
+      'Porta vai-e-vem de giro bidirecional 180 graus com mola hidráulica embutida no piso para fluxo contínuo.',
+  },
+  '06.14': {
+    coverImageUrl: porta12CamaraoGourmetImg,
+    coverImageAlt:
+      'Porta articulada camarão sanfonada de 6 folhas dobrada lateralmente integrando cozinha gourmet e jardim.',
+  },
+  '06.16': {
+    coverImageUrl: portaEsquadriaBaseImg,
+    coverImageAlt:
+      'Porta em ACM com visor de vidro e porta em esquadria de alumínio com persiana integrada.',
+  },
+};
+
 export const PortasDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
   const service = getServiceBySlug('portas-de-vidro')!;
   const config = SPECIALTY_PAGE_CONFIGS['portas-de-vidro'];
@@ -60,6 +174,7 @@ export const PortasDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
   const [bannerImgFailed, setBannerImgFailed] = useState(false);
   const [failedCardImages, setFailedCardImages] = useState<Record<string, boolean>>({});
   const [expandedSpecId, setExpandedSpecId] = useState<string | null>(null);
+  const [activeCarouselModel, setActiveCarouselModel] = useState<CarouselModelItem | null>(null);
   const [selectedModel, setSelectedModel] = useState<SpecialtyModelCard>(config.models[0]);
   const [simPercent, setSimPercent] = useState<number>(60);
   const pageRef = useRef<HTMLDivElement>(null);
@@ -92,6 +207,122 @@ export const PortasDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
     setSelectedModel(model);
     preselectServiceModel('portas-de-vidro', resolveCatalogModelLabel(model));
     scrollToSection('orcador-portas');
+  };
+
+  const openCarouselForPorta = (model: SpecialtyModelCard) => {
+    const modelCode = (model.code || '06.01') as ModelTechnicalCode;
+    const bundle = PORTA_MEDIA_BUNDLES[modelCode];
+    const slides: ModelVariationSlide[] = [];
+
+    if (bundle?.coverImageUrl) {
+      slides.push({
+        id: `${model.id}-v1`,
+        shortLabel: 'Referência Real',
+        title: `${model.title} — Aplicação Arquitetônica`,
+        caption: model.technicalDescription || model.description,
+        kind: 'image',
+        imageUrl: bundle.coverImageUrl,
+        imageAlt: bundle.coverImageAlt || model.title,
+      });
+    } else {
+      slides.push({
+        id: `${model.id}-v1`,
+        shortLabel: 'Projeto Técnico',
+        title: `${model.title} — Esquema Arquitetônico`,
+        caption: model.technicalDescription || model.description,
+        kind: 'svg',
+        svgCode: modelCode,
+      });
+    }
+
+    if (bundle?.secondaryImageUrl) {
+      slides.push({
+        id: `${model.id}-v2`,
+        shortLabel: bundle.secondaryLabel || 'Variação 02',
+        title: bundle.secondaryTitle || `${model.title} — Vista Complementar`,
+        caption: bundle.secondaryCaption || model.description,
+        kind: 'image',
+        imageUrl: bundle.secondaryImageUrl,
+        imageAlt: bundle.secondaryImageAlt || model.title,
+      });
+    } else {
+      slides.push({
+        id: `${model.id}-v2`,
+        shortLabel: 'Simular Abertura',
+        title: `Dinâmica de Abertura — ${model.title}`,
+        caption:
+          'Movimente o controle abaixo para testar o curso de abertura, sobreposição e vão livre.',
+        kind: 'kinematic',
+        kinematic: {
+          family: 'porta',
+          variant: model.simVariant,
+          finishId: 'incolor',
+          secondaryId: 'preto',
+          initialPercent: 60,
+        },
+      });
+    }
+
+    if (bundle?.secondaryImageUrl) {
+      slides.push({
+        id: `${model.id}-v3`,
+        shortLabel: 'Simular Abertura',
+        title: `Dinâmica de Abertura — ${model.title}`,
+        caption:
+          'Movimente o controle abaixo para testar o curso de abertura, sobreposição e vão livre.',
+        kind: 'kinematic',
+        kinematic: {
+          family: 'porta',
+          variant: model.simVariant,
+          finishId: 'incolor',
+          secondaryId: 'preto',
+          initialPercent: 62,
+        },
+      });
+    } else {
+      slides.push({
+        id: `${model.id}-v3`,
+        shortLabel: 'Ficha Técnica',
+        title: 'Especificações ABNT, Vidros e Ferragens',
+        caption:
+          'Parâmetros de engenharia definidos na medição técnica presencial in loco em Umuarama e região.',
+        kind: 'technical',
+        technical: {
+          eyebrow: model.kicker,
+          headline: model.title,
+          highlights: [
+            {
+              label: 'Normas ABNT',
+              value: model.abntRef || 'ABNT NBR 7199 & NBR 14698',
+            },
+            {
+              label: 'Vidro Recomendado',
+              value: model.glassSpec || 'Vidro temperado 8 mm / 10 mm sob medida',
+            },
+            {
+              label: 'Ferragens e Perfis',
+              value:
+                model.hardwareSpec || 'Esquadrias de alumínio e ferragens de precisão sob medida',
+            },
+            {
+              label: 'Observações de Vão',
+              value: model.restrictions || model.specs,
+            },
+          ],
+        },
+      });
+    }
+
+    setActiveCarouselModel({
+      id: model.id,
+      codeTag: model.kicker,
+      title: model.title,
+      subtitle: model.specs,
+      simVariant: model.simVariant,
+      fallbackFamily: 'porta',
+      fallbackSvgCode: modelCode,
+      slides,
+    });
   };
 
   return (
@@ -187,7 +418,7 @@ export const PortasDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
             </h1>
 
             <p className="text-base sm:text-lg text-[#F5F8FA]/90 leading-relaxed max-w-lg">
-              15 sistemas de abertura sob medida em vidro temperado e esquadrias de alumínio para
+              16 sistemas de abertura sob medida em vidro temperado e esquadrias de alumínio para
               integrar ambientes residenciais e comerciais.
             </p>
 
@@ -239,7 +470,7 @@ export const PortasDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
         </div>
       </div>
 
-      {/* D. SEÇÃO PRINCIPAL — 15 CARDS EMPILHADOS HORIZONTAIS (06.01 A 06.15) */}
+      {/* D. SEÇÃO PRINCIPAL — 16 CARDS EMPILHADOS HORIZONTAIS (06.01 A 06.16) */}
       <section
         id="modelos-portas"
         data-st-section
@@ -251,7 +482,8 @@ export const PortasDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
               Sistemas de Abertura e Modelos de Portas
             </h2>
             <p className="text-sm sm:text-base text-[#343D46]">
-              Soluções de engenharia sob medida em vidro temperado e esquadrias de alumínio.
+              Soluções de engenharia sob medida em vidro temperado e esquadrias de alumínio. Clique em
+              qualquer modelo para ampliar as 3 variações em carrossel automático.**
             </p>
           </div>
 
@@ -259,27 +491,41 @@ export const PortasDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
             {config.models.map((card) => {
               const isExpanded = expandedSpecId === card.id;
               const imgFailed = Boolean(failedCardImages[card.id]);
-              const modelCode = card.code || '06.01';
+              const modelCode = (card.code || '06.01') as ModelTechnicalCode;
+              const bundle = PORTA_MEDIA_BUNDLES[modelCode];
+              const cardImgUrl = bundle?.coverImageUrl;
 
               return (
                 <article
                   key={card.id}
                   data-st-card
-                  className="bg-white border border-[#ADB8C2]/40 rounded-xl overflow-hidden hover:shadow-md hover:border-[#45B8E8]/60 transition-all duration-200"
+                  className="group bg-white border border-[#ADB8C2]/40 rounded-xl overflow-hidden hover:shadow-md hover:border-[#45B8E8] transition-all duration-200"
                 >
-                  <div className="flex flex-col md:flex-row">
-                    {/* Lado Esquerdo (md:w-[38%]): Foto 4:3 sem margens nem selo; fallback automático para ModelTechnicalPreviewSvg */}
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => openCarouselForPorta(card)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openCarouselForPorta(card);
+                      }
+                    }}
+                    aria-label={`Ampliar 3 variações de ${card.kicker} — ${card.title}`}
+                    className="flex flex-col md:flex-row cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#45B8E8] focus-visible:ring-inset"
+                  >
+                    {/* Lado Esquerdo (md:w-[38%]): Foto 4:3 limpa ou ModelTechnicalPreviewSvg */}
                     <div className="md:w-[38%] shrink-0 aspect-[4/3] w-full bg-[#F5F8FA] overflow-hidden border-b md:border-b-0 md:border-r border-[#ADB8C2]/30">
-                      {!imgFailed && card.imageUrl ? (
+                      {!imgFailed && cardImgUrl ? (
                         <img
-                          src={card.imageUrl}
-                          alt={card.imageAlt || card.title}
+                          src={cardImgUrl}
+                          alt={bundle?.coverImageAlt || card.imageAlt || card.title}
                           loading="lazy"
                           referrerPolicy="no-referrer"
                           onError={() =>
                             setFailedCardImages((prev) => ({ ...prev, [card.id]: true }))
                           }
-                          className="w-full h-full object-cover block"
+                          className="w-full h-full object-cover block group-hover:scale-[1.03] transition-transform duration-500"
                         />
                       ) : (
                         <ModelTechnicalPreviewSvg
@@ -314,7 +560,10 @@ export const PortasDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
                       <div className="flex flex-wrap items-center gap-3 pt-2">
                         <button
                           type="button"
-                          onClick={() => handleSelectForQuote(card)}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleSelectForQuote(card);
+                          }}
                           className="bg-[#45B8E8] hover:bg-[#35a7d8] text-[#123B60] font-semibold px-4 py-2 rounded-lg text-sm transition-colors cursor-pointer whitespace-nowrap"
                         >
                           Simular e Orçar*
@@ -322,7 +571,22 @@ export const PortasDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
 
                         <button
                           type="button"
-                          onClick={() => setExpandedSpecId(isExpanded ? null : card.id)}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            openCarouselForPorta(card);
+                          }}
+                          className="inline-flex items-center gap-1.5 border border-[#45B8E8]/70 bg-[#F5F8FA] hover:bg-[#45B8E8] text-[#123B60] font-semibold px-3.5 py-2 rounded-lg text-sm transition-colors cursor-pointer whitespace-nowrap"
+                        >
+                          <Images className="w-4 h-4 text-[#45B8E8] group-hover:text-[#123B60] transition-colors" />
+                          <span>Ver 3 variações</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setExpandedSpecId(isExpanded ? null : card.id);
+                          }}
                           aria-expanded={isExpanded}
                           className="inline-flex items-center gap-1.5 border border-[#ADB8C2] text-[#123B60] hover:bg-[#F5F8FA] font-medium px-4 py-2 rounded-lg text-sm transition-colors cursor-pointer whitespace-nowrap"
                         >
@@ -556,6 +820,16 @@ export const PortasDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
           <p>** As imagens representam modelos de referência para instalações sob medida.</p>
         </div>
       </div>
+
+      {/* Modal Reutilizável: Carrossel Automático (4s) com Barra de Progresso #45B8E8 */}
+      <ModelVariationCarouselModal
+        model={activeCarouselModel}
+        onClose={() => setActiveCarouselModel(null)}
+        onRequestQuote={(selected) => {
+          const found = config.models.find((m) => m.id === selected.id);
+          if (found) handleSelectForQuote(found);
+        }}
+      />
     </motion.div>
   );
 };

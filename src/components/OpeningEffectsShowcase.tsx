@@ -51,7 +51,7 @@ const OPENING_MODELS: OpeningModel[] = [
     serviceSlug: 'esquadrias-de-aluminio',
     description:
       'A folha gira sobre pinos pivotantes deslocados da borda ou mola de piso hidráulica, criando um efeito arquitetônico imponente na entrada.',
-    highlights: ['Fechamento automático suave', 'Ideal para entradas principais', 'Puxadores alongados em inox ou preto'],
+    highlights: ['Fechamento hidráulico suave', 'Ideal para entradas principais', 'Puxadores alongados em inox ou preto'],
     mechanism: 'pivotante',
   },
   {
@@ -70,8 +70,8 @@ const OPENING_MODELS: OpeningModel[] = [
     categoryLabel: 'Pergolados e Espaços Gourmet',
     serviceSlug: 'cobertura-de-vidro',
     description:
-      'Módulos superiores em vidro laminado de controle solar que recuam (manualmente ou por controle remoto) para abrir o ambiente ao ar livre.',
-    highlights: ['Controle remoto ou manual', 'Vidro com proteção de calor solar', 'Vedação total quando fechada'],
+      'Módulos superiores em vidro laminado de controle solar que recuam suavemente sobre trilhos para abrir o ambiente ao ar livre.',
+    highlights: ['Acionamento deslizante manual ou conforme projeto', 'Vidro com proteção de calor solar', 'Vedação total quando fechada'],
     mechanism: 'retratil',
   },
 ];

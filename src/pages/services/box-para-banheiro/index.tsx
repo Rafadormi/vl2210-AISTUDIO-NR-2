@@ -6,12 +6,13 @@ import {
   ArrowDown,
   ChevronRight,
   ChevronDown,
+  ChevronUp,
+  Images,
   MapPin,
   Phone,
   Clock,
   CheckCircle2,
   Bot,
-  Eye,
 } from 'lucide-react';
 import { getServiceBySlug, SERVICES_CATALOG } from '../../../domain/catalogData';
 import { SPECIALTY_MEDIA_REGISTRY } from '../../../domain/specialtyMedia';
@@ -27,6 +28,12 @@ import {
 import { TechnicalDirectiveNotice } from '../../../components/TechnicalDirectiveNotice';
 import { ModelTechnicalPreviewSvg, ModelTechnicalCode } from '../../../components/ModelTechnicalPreviewSvg';
 import { ArchitecturalIllustration } from '../../../components/ArchitecturalIllustration';
+import {
+  ModelVariationCarouselModal,
+  type CarouselModelItem,
+} from '../../../components/ModelVariationCarouselModal';
+import { TechnicalQuoteCart } from '../../../components/TechnicalQuoteCart';
+import { useQuoteCart } from '../../../context/QuoteCartContext';
 import { useServiceScrollTrigger } from '../../../hooks/useMobileScrollTrigger';
 
 interface PageProps {
@@ -46,81 +53,202 @@ interface BoxCatalogModel {
 
 const BOX_MODELS_DATA: BoxCatalogModel[] = [
   {
-    id: 'box-padrao',
+    id: 'box-01-01',
     modelCode: '01.01',
     variant: 'padrao',
     category: ['compactos'],
-    kicker: 'Clássico · Mais Pedido no Brasil',
-    title: 'Box Padrão (De Correr)',
+    kicker: 'Clássico · Correr Convencional F1',
+    title: 'Correr Convencional F1 (1F + 1M ou 2M paralelas)',
     description:
       'Trilho superior fechado em alumínio anodizado (branco, preto fosco, brilhante ou champagne) com roldanas duplas embutidas e vedação anti-vazamento.',
-    specs: 'Temperado 8mm · 1 Fixo + 1 Correr · Trilho Embutido',
+    specs: 'Temperado 8mm · 1 Fixo + 1 Correr · Trilho Embutido · NBR 14207',
   },
   {
-    id: 'box-canto',
-    modelCode: '01.05',
-    variant: 'canto',
+    id: 'box-01-02',
+    modelCode: '01.02',
+    variant: 'padrao',
     category: ['compactos'],
-    kicker: 'Otimização de Espaço · Quina 90°',
-    title: 'Box de Canto (Em L)',
+    kicker: 'Vãos Médios · 3 Folhas',
+    title: 'Correr Convencional F2 — 3 Folhas (2F + 1M central)',
     description:
-      'Ideal para banheiros quadrados ou chuveiros posicionados no canto. Duas folhas fixas laterais e duas portas de correr que se encontram em ângulo de 90°.',
-    specs: 'Temperado 8mm · 2 Fixos + 2 Correr · Abertura Central no Vértice',
+      'Dois painéis fixos laterais e uma porta móvel central deslizante, equilibrando vão de passagem e área protegida em banheiros amplos.',
+    specs: 'Temperado 8mm · 2 Fixos + 1 Correr Central · NBR 14207',
   },
   {
-    id: 'box-articulado',
-    modelCode: '01.06',
-    variant: 'articulado',
+    id: 'box-01-03',
+    modelCode: '01.03',
+    variant: 'padrao',
     category: ['compactos'],
-    kicker: 'Vãos Estreitos · Dobra em V',
-    title: 'Box Articulado (Camarão)',
+    kicker: 'Grandes Vãos · Abertura Central',
+    title: 'Correr Convencional F3 — 4 Folhas (2F + 2M centrais)',
     description:
-      'Sistema pantográfico com dobradiças em inox ou latão que recolhe as duas folhas dobradas contra a parede, liberando até 90% da passagem.',
-    specs: 'Temperado 8mm · 2 Folhas Dobráveis · Ideal para Vãos de 70 a 95cm',
+      'Abertura simétrica central com duas folhas móveis que deslizam sobre dois painéis fixos nas extremidades, com fecho central preciso.',
+    specs: 'Temperado 8mm · 2 Fixos + 2 Correr · Abertura Central Simétrica',
   },
   {
-    id: 'box-elegance',
+    id: 'box-01-04',
     modelCode: '01.04',
+    variant: 'padrao',
+    category: ['compactos'],
+    kicker: 'Multi-Trilhos · Maior Passagem',
+    title: 'Correr Telescópico / Multi-Trilho (1F + 2M ou multi-folha)',
+    description:
+      'Folhas correndo em trilhos paralelos sincronizados que estacionam sobre o módulo fixo, ampliando o vão útil de entrada em suítes.',
+    specs: 'Temperado 8mm · Pistas Paralelas · Até ~66% de Vão Livre',
+  },
+  {
+    id: 'box-01-05',
+    modelCode: '01.05',
     variant: 'elegance',
     category: ['elegance'],
     kicker: 'Linha Arquitetura · Suítes',
-    title: 'Roldanas Aparentes (Elegance)',
+    title: 'Correr com Roldana Aparente (1F+1M, 2F+1M, 1F+2M, 2F+2M)',
     description:
-      'Roldanas maciças aparentes em Aço Inox 304 escovado ou preto fosco deslizando sobre varão estrutural superior. Design leve sem perfil fechado.',
+      'Roldanas maciças aparentes em Aço Inox 304 escovado ou preto fosco deslizando sobre varão ou trilho aparente superior sem perfil fechado.',
     specs: 'Temperado 8mm · Roldana Inox 304 Maciça · Rolamento Blindado',
   },
   {
-    id: 'box-piso-teto',
-    modelCode: '01.12',
-    variant: 'piso-teto',
-    category: ['piso-teto', 'elegance'],
-    kicker: 'Efeito Sauna · Fechamento Total',
-    title: 'Box Piso ao Teto (Thermal)',
+    id: 'box-01-06',
+    modelCode: '01.06',
+    variant: 'canto',
+    category: ['compactos'],
+    kicker: 'Otimização de Espaço · Quina 90°',
+    title: 'Canto em L 90 graus Convencional (2F + 2M ou 2F + 1M)',
     description:
-      'Fechamento contínuo do piso até o forro de gesso ou laje. Mantém o calor do banho dentro da área molhada e evita embaçar o espelho do banheiro.',
-    specs: 'Temperado 10mm ou Laminado · Vedação Integral até o Teto',
+      'Ideal para banheiros quadrados ou chuveiros posicionados no canto. Duas folhas fixas laterais e portas de correr que se encontram em ângulo de 90°.',
+    specs: 'Temperado 8mm · Trilho em L 90° · Abertura no Vértice',
   },
   {
-    id: 'box-curvo',
-    modelCode: '01.curvo',
+    id: 'box-01-07',
+    modelCode: '01.07',
+    variant: 'canto',
+    category: ['elegance'],
+    kicker: 'Quina 90° · Roldana Aparente',
+    title: 'Canto em L 90 graus com Roldana Aparente (2F + 2M ou 2F + 1M)',
+    description:
+      'Combina o aproveitamento em L 90° para chuveiros de canto com rodízios aparentes em aço inox e acabamento minimalista.',
+    specs: 'Temperado 8mm · Quina 90° + Roldana Aparente Inox 304',
+  },
+  {
+    id: 'box-01-08',
+    modelCode: '01.08',
+    variant: 'canto',
+    category: ['elegance'],
+    kicker: '3 Faces Livres · Área Central',
+    title: 'Box em U — 3 Faces (3F + 1M ou 4F + 2M)',
+    description:
+      'Configuração em três lados de vidro para banheiros em que o chuveiro fica encostado apenas na parede de fundo.',
+    specs: 'Temperado 8mm · 3 Faces Envidraçadas · Fixação Estrutural',
+  },
+  {
+    id: 'box-01-09',
+    modelCode: '01.09',
+    variant: 'articulado',
+    category: ['compactos'],
+    kicker: 'Giro 90° · Sem Fixo',
+    title: 'Abrir / Giro 90 graus Parede-Vidro (0F + 1M ou 0F + 2M)',
+    description:
+      'Porta com dobradiças laterais diretamente na parede em giro 90°, liberando a passagem total em vãos estreitos sem trilhos superiores.',
+    specs: 'Temperado 8mm · Dobradiças Latão/Inox · Abertura Livre 90°',
+  },
+  {
+    id: 'box-01-10',
+    modelCode: '01.10',
+    variant: 'articulado',
+    category: ['compactos'],
+    kicker: 'Giro 90° · Com Visor Fixo',
+    title: 'Abrir / Giro 90 graus com Visor Fixo Lateral (1F + 1M ou 2F + 1M)',
+    description:
+      'Folha de giro articulada em 90° acoplada a painel fixo lateral, ideal para banheiros onde vaso sanitário ou bancada limitam a folha única.',
+    specs: 'Temperado 8mm · Fixo Lateral + Porta de Giro · Vedação Magnética',
+  },
+  {
+    id: 'box-01-11',
+    modelCode: '01.11',
+    variant: 'articulado',
+    category: ['compactos'],
+    kicker: 'Duplo Giro · Bidirecional',
+    title: 'Vai-e-Vem / Pivotante 180 graus (0F + 1M ou 1F + 1M)',
+    description:
+      'Pivô vertical superior/inferior que permite abrir para dentro e para fora em até 180°, facilitando circulação e acessibilidade.',
+    specs: 'Temperado 8mm · Pivô Inox/Latão 180° · Acessibilidade',
+  },
+  {
+    id: 'box-01-12',
+    modelCode: '01.12',
+    variant: 'articulado',
+    category: ['compactos'],
+    kicker: 'Vãos Estreitos · Dobra em V',
+    title: 'Articulado / Camarão / Sanfonado (2M, 1F+2M, 3M, 4M ou em L)',
+    description:
+      'Sistema pantográfico com dobradiças em inox ou latão que recolhe as folhas dobradas contra a parede, liberando até 90% da passagem.',
+    specs: 'Temperado 8mm · Folhas Dobráveis · Vãos Compactos e Especiais',
+  },
+  {
+    id: 'box-01-13',
+    modelCode: '01.13',
+    variant: 'canto',
+    category: ['elegance'],
+    kicker: 'Canto Chanfrado · 135°',
+    title: 'Pentagonal / Chanfrado 135 graus (2F + 1M)',
+    description:
+      'Dois painéis fixos laterais ligados por porta diagonal a 135°, suavizando a circulação em banheiros com layout compacto.',
+    specs: 'Temperado 8mm · Ângulos 135° · Porta Central de Giro',
+  },
+  {
+    id: 'box-01-14',
+    modelCode: '01.14',
     variant: 'curvo',
     category: ['elegance'],
     kicker: 'Exclusividade Orgânica',
-    title: 'Box Vidro Curvo',
+    title: 'Meia-Lua / Curvo (1F + 1M curvo)',
     description:
       'Vidro temperado termoformado em raio curvo contínuo, acompanhando cantos arredondados com deslize suave e aproveitamento ergonômico.',
     specs: 'Temperado Curvo Sob Medida · Trilho Radial · Projeto Especial',
   },
   {
-    id: 'box-walkin',
+    id: 'box-01-15',
     modelCode: '01.15',
     variant: 'walkin',
     category: ['elegance', 'piso-teto'],
     kicker: 'Painel Fixo Único · Sem Portas',
-    title: 'Box Walk-in / Painel Fixo',
+    title: 'Walk-In Fixo (1F) e Walk-In com Defletor Móvel (1F + 1M)',
     description:
-      'Apenas um painel fixo estrutural com perfil U discreto no piso e na parede, deixando a passagem livre sem portas ou roldanas móveis. Fácil de limpar.',
+      'Painel fixo estrutural com perfil U discreto e opção de aba defletora articulada para conter respingos mantendo passagem livre sem trilhos.',
     specs: 'Temperado 8mm ou 10mm · Fixação Estrutural · Entrada Livre',
+  },
+  {
+    id: 'box-01-16',
+    modelCode: '01.16',
+    variant: 'walkin',
+    category: ['elegance'],
+    kicker: 'Sobre Borda de Banheira',
+    title: 'Box sobre Banheira (Fixo 1F, 180 graus, com Aba ou Correr)',
+    description:
+      'Painéis dimensionados sobre a borda da banheira em versões fixa, articulada 180°, com aba ou correr, protegendo o piso externo de respingos.',
+    specs: 'Temperado 8mm · Vedação Inferior PVC · Medição sobre Borda',
+  },
+  {
+    id: 'box-01-17',
+    modelCode: '01.17',
+    variant: 'piso-teto',
+    category: ['piso-teto', 'elegance'],
+    kicker: 'Efeito Sauna · Fechamento Total',
+    title: 'Box Piso-Teto Integral ou Bipartido',
+    description:
+      'Fechamento contínuo do piso até o forro de gesso ou laje (integral ou com bandeira superior), retendo o vapor quente e evitando embaçar o espelho.',
+    specs: 'Temperado 10mm ou Laminado · Vedação Integral até o Teto',
+  },
+  {
+    id: 'box-01-18',
+    modelCode: '01.18',
+    variant: 'walkin',
+    category: ['piso-teto'],
+    kicker: 'Ambientes Coletivos · Corporativo',
+    title: 'Cabines Sanitárias Elevadas (Referência Cruzada Banheiros Coletivos)',
+    description:
+      'Divisórias e portas elevadas do piso com pés e ferragens em aço inox ou alumínio para vestiários, academias, clínicas e banheiros corporativos.',
+    specs: 'Temperado/Laminado 8–10mm · Pés Elevados Inox · Alta Durabilidade',
   },
 ];
 
@@ -145,7 +273,7 @@ const MOST_WANTED_UMUARAMA: {
   },
   {
     id: 'mw-elegance',
-    modelCode: '01.04',
+    modelCode: '01.05',
     variant: 'elegance',
     tag: 'Mais vendido em suítes',
     title: 'Box Elegance Roldanas Inox',
@@ -155,7 +283,7 @@ const MOST_WANTED_UMUARAMA: {
   },
   {
     id: 'mw-piso-teto',
-    modelCode: '01.12',
+    modelCode: '01.17',
     variant: 'piso-teto',
     tag: 'Projeto de Alto Padrão',
     title: 'Box Piso ao Teto Float',
@@ -174,21 +302,19 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
     SERVICES_CATALOG.find((s) => s.slug === 'espelhos-sob-medida')!,
     SERVICES_CATALOG.find((s) => s.slug === 'fechamento-de-sacada')!,
   ].filter(Boolean);
-  const [activeFilter, setActiveFilter] = useState<
-    'todos' | 'elegance' | 'compactos' | 'piso-teto'
-  >('todos');
+  const { preselectServiceModel } = useQuoteCart();
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
-
-  // Estado que controla qual modelo está aberto em "Vista 3D / Planta" dentro do próprio card
-  const [cardSimulatingId, setCardSimulatingId] = useState<string | null>(null);
+  const [expandedSpecId, setExpandedSpecId] = useState<string | null>(null);
+  const [activeCarouselModel, setActiveCarouselModel] = useState<CarouselModelItem | null>(null);
 
   // Estado que controla o modelo ativo no Bot de Triagem Interno (sem ir para o WhatsApp)
   const [botModelVariant, setBotModelVariant] = useState<BoxModelVariant>('padrao');
+  const [botModelCodeLabel, setBotModelCodeLabel] = useState<string>(service.models[0] || '');
   const [heroImgFailed, setHeroImgFailed] = useState(false);
   const [failedCrossNavImages, setFailedCrossNavImages] = useState<Record<string, boolean>>({});
   const pageRef = useRef<HTMLDivElement>(null);
 
-  useServiceScrollTrigger(pageRef, [activeFilter]);
+  useServiceScrollTrigger(pageRef, []);
 
   useEffect(() => {
     setHeroImgFailed(false);
@@ -203,11 +329,6 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [service]);
 
-  const filteredModels = BOX_MODELS_DATA.filter((item) => {
-    if (activeFilter === 'todos') return true;
-    return item.category.includes(activeFilter);
-  });
-
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
@@ -215,13 +336,108 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
     }
   };
 
+  const resolveCatalogModelLabel = (modelCode?: string, fallbackTitle?: string): string => {
+    if (modelCode) {
+      const exact = service.models.find((m) => m.startsWith(`${modelCode} · `));
+      if (exact) return exact;
+    }
+    if (fallbackTitle) {
+      const byTitle = service.models.find((m) =>
+        m.toLowerCase().includes(fallbackTitle.toLowerCase())
+      );
+      if (byTitle) return byTitle;
+    }
+    return service.models[0] || '';
+  };
+
   /**
-   * Aciona o Bot de Triagem na própria página (NUNCA redireciona para o WhatsApp externo)
-   * e já carrega a simulação específica do modelo clicado (ex: Canto em L 90°, Camarão, etc.)
+   * Aciona o Bot de Triagem na própria página (NUNCA redireciona para o WhatsApp externo),
+   * carrega a simulação específica do modelo clicado e pré-seleciona o modelo no carrinho multi-itens.
    */
-  const handleOpenBotWithModel = (variant: BoxModelVariant) => {
+  const handleOpenBotWithModel = (
+    variant: BoxModelVariant,
+    modelCode?: string,
+    title?: string
+  ) => {
+    const resolvedLabel = resolveCatalogModelLabel(modelCode, title);
     setBotModelVariant(variant);
+    setBotModelCodeLabel(resolvedLabel);
+    if (resolvedLabel) {
+      preselectServiceModel('box-para-banheiro', resolvedLabel);
+    }
     scrollToSection('bot-triagem-box');
+  };
+
+  const openCarouselForBox = (model: BoxCatalogModel) => {
+    setActiveCarouselModel({
+      id: model.id,
+      codeTag: `${model.modelCode} · ${model.kicker}`,
+      title: model.title,
+      subtitle: model.specs,
+      simVariant: model.variant,
+      fallbackSvgCode: model.modelCode,
+      slides: [
+        {
+          id: `${model.id}-v1`,
+          shortLabel: 'Planta & 3D',
+          title: `${model.title} — Esquema Técnico & Planta Baixa`,
+          caption: model.description,
+          kind: 'svg',
+          svgCode: model.modelCode,
+        },
+        {
+          id: `${model.id}-v2`,
+          shortLabel: 'Simular Abertura',
+          title: `Simulador Interativo — ${model.title}`,
+          caption:
+            'Movimente o controle abaixo para observar o percurso das folhas e o vão livre de entrada.',
+          kind: 'kinematic',
+          kinematic: {
+            initialPercent: 60,
+            renderCustom: (percent) => (
+              <BoxKinematicSimulator
+                variant={model.variant}
+                glassColor="incolor"
+                hardwareColor={model.variant === 'elegance' ? 'inox' : 'preto'}
+                openPercent={percent}
+              />
+            ),
+          },
+        },
+        {
+          id: `${model.id}-v3`,
+          shortLabel: 'Ficha NBR 14207',
+          title: 'Especificações de Engenharia e Segurança ABNT',
+          caption:
+            'Configuração definida após medição técnica presencial de prumo, nível e esquadro no local.*',
+          kind: 'technical',
+          technical: {
+            eyebrow: `${model.modelCode} · ${model.kicker}`,
+            headline: model.title,
+            highlights: [
+              {
+                label: 'Norma Técnica Aplicada',
+                value: 'ABNT NBR 14207 (Boxes de Banheiro) & NBR 7199 / NBR 14698',
+              },
+              {
+                label: 'Especificação do Sistema',
+                value: model.specs,
+              },
+              {
+                label: 'Acabamentos Disponíveis',
+                value:
+                  'Vidro Incolor, Fumê, Verde, Acidato ou Canelado · Ferragens em Preto Fosco, Inox Escovado, Branco ou Brilhante',
+              },
+              {
+                label: 'Vedação & Garantia',
+                value:
+                  'Perfis anti-vazamento em PVC/silicone com 2 anos de garantia de ferragens e vedação após conferência in loco.*',
+              },
+            ],
+          },
+        },
+      ],
+    });
   };
 
   return (
@@ -265,7 +481,7 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
               onClick={() => scrollToSection('modelos')}
               className="hover:text-[#123B60] transition-colors cursor-pointer whitespace-nowrap"
             >
-              7 Tipos de Box
+              18 Tipos de Box
             </button>
             <button
               type="button"
@@ -355,7 +571,7 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
                 onClick={() => scrollToSection('modelos')}
                 className="inline-flex items-center justify-center gap-2 bg-[#123B60]/65 hover:bg-[#45B8E8]/15 text-[#FFFFFF] border border-[#45B8E8]/60 font-semibold text-[15px] px-6 py-3.5 rounded-lg transition-all w-full sm:w-auto text-center cursor-pointer whitespace-nowrap"
               >
-                <span>Explorar os 7 Modelos</span>
+                <span>Explorar os 18 Modelos</span>
                 <ArrowDown className="w-4 h-4 text-[#45B8E8]" />
               </button>
             </div>
@@ -469,132 +685,180 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 3. CATÁLOGO DOS 7 MODELOS DE BOX (Desenho Técnico SVG + Simulação Individual 3D/Planta) */}
+      {/* 3. CATÁLOGO DOS 18 MODELOS DE BOX (CARDS EMPILHADOS HORIZONTAIS SEM FILTROS) */}
       <section id="modelos" data-st-section className="w-full bg-[#F5F8FA] py-16 lg:py-24">
-        <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-            <div className="max-w-xl">
-              <span className="text-xs font-bold uppercase tracking-[0.08em] text-[#123B60]">
-                Catálogo Completo de Tipologias
-              </span>
-              <h2 className="text-3xl sm:text-[40px] font-bold text-[#123B60] tracking-[-0.025em] leading-tight mt-1">
-                Encontre o Box Ideal para o seu Espaço
-              </h2>
-              <p className="text-[15px] text-[#343D46] mt-2">
-                Clique em <strong className="text-[#123B60]">Ver Planta &amp; 3D</strong> em
-                qualquer card para ver a planta baixa e a abertura exata daquele modelo, ou
-                clique em <strong className="text-[#123B60]">Orçar este modelo</strong> para
-                abrir o filtro abaixo.
-              </p>
-            </div>
-
-            {/* Filtros Funcionais */}
-            <div
-              role="tablist"
-              aria-label="Filtrar modelos de box por categoria"
-              className="flex flex-wrap gap-2 bg-[#FFFFFF] border border-[#ADB8C2]/60 p-1.5 rounded-xl self-start lg:self-auto"
-            >
-              {[
-                { id: 'todos', label: 'Todos os Modelos (7)' },
-                { id: 'elegance', label: 'Linha Elegance' },
-                { id: 'compactos', label: 'Compactos' },
-                { id: 'piso-teto', label: 'Piso ao Teto' },
-              ].map((tab) => {
-                const isActive = activeFilter === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() =>
-                      setActiveFilter(
-                        tab.id as 'todos' | 'elegance' | 'compactos' | 'piso-teto'
-                      )
-                    }
-                    className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                      isActive
-                        ? 'bg-[#123B60] text-[#FFFFFF] shadow-xs'
-                        : 'text-[#343D46] hover:bg-[#F5F8FA]'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
+        <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mb-10 space-y-2">
+            <span className="text-xs font-bold uppercase tracking-[0.08em] text-[#123B60]">
+              Catálogo Completo · 18 Sistemas (01.01 a 01.18)
+            </span>
+            <h2 className="text-3xl sm:text-[36px] font-bold text-[#123B60] tracking-[-0.025em] leading-tight">
+              Encontre o Box Ideal para o seu Espaço
+            </h2>
+            <p className="text-[15px] text-[#343D46]">
+              Clique em qualquer modelo para ampliar as 3 variações em carrossel automático (Planta
+              &amp; 3D, simulador interativo de abertura e ficha técnica NBR 14207).**
+            </p>
           </div>
 
-          {/* Grid Uniforme dos 7 Modelos */}
-          <div data-st-group className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {filteredModels.map((model) => {
-              const isSimulatingThisCard = cardSimulatingId === model.id;
+          {/* Lista Empilhada Horizontal dos 18 Modelos */}
+          <div data-st-group className="flex flex-col gap-5">
+            {BOX_MODELS_DATA.map((model) => {
+              const isExpanded = expandedSpecId === model.id;
 
               return (
-                <div
+                <article
                   key={model.id}
                   data-st-card
-                  className="bg-[#FFFFFF] rounded-2xl overflow-hidden shadow-[0_4px_20px_-2px_rgba(18,59,96,0.05)] hover:shadow-[0_16px_40px_-6px_rgba(18,59,96,0.12)] border border-[#ADB8C2]/60 transition-all flex flex-col group"
+                  className="group bg-[#FFFFFF] border border-[#ADB8C2]/45 rounded-xl overflow-hidden hover:shadow-md hover:border-[#45B8E8] transition-all"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F5F8FA]">
-                    {!isSimulatingThisCard ? (
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => openCarouselForBox(model)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openCarouselForBox(model);
+                      }
+                    }}
+                    aria-label={`Ampliar 3 variações de ${model.modelCode} — ${model.title}`}
+                    className="flex flex-col md:flex-row cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#45B8E8] focus-visible:ring-inset"
+                  >
+                    {/* Esquerda (md:w-[38%]): Esquema técnico limpo sem selos sobrepostos */}
+                    <div className="md:w-[38%] shrink-0 aspect-[4/3] w-full bg-[#F5F8FA] overflow-hidden border-b md:border-b-0 md:border-r border-[#ADB8C2]/30">
                       <ModelTechnicalPreviewSvg
                         modelCode={model.modelCode}
                         title={model.title}
+                        className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
                       />
-                    ) : (
-                      <BoxKinematicSimulator
-                        variant={model.variant}
-                        glassColor="incolor"
-                        hardwareColor={model.variant === 'elegance' ? 'inox' : 'preto'}
-                        openPercent={60}
-                      />
-                    )}
-
-                    {/* Botão para alternar entre Desenho Técnico 4:3 e Geometria 3D + Planta Baixa */}
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setCardSimulatingId(isSimulatingThisCard ? null : model.id)
-                      }
-                      className="absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#123B60]/90 hover:bg-[#45B8E8] hover:text-[#123B60] text-[#FFFFFF] text-[11px] font-bold backdrop-blur-md border border-[#ADB8C2]/40 transition-colors cursor-pointer whitespace-nowrap"
-                    >
-                      <Eye className="w-3.5 h-3.5" />
-                      <span>
-                        {isSimulatingThisCard ? 'Ver Desenho' : 'Ver Planta & 3D'}
-                      </span>
-                    </button>
-                  </div>
-
-                  <div className="p-6 flex flex-col flex-1 justify-between gap-4">
-                    <div>
-                      <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#45B8E8] bg-[#123B60] px-2 py-0.5 rounded inline-block">
-                        {model.kicker}
-                      </span>
-                      <h3 className="text-[18px] font-bold text-[#123B60] mt-2">
-                        {model.title}
-                      </h3>
-                      <p className="text-[13px] text-[#343D46] mt-2 leading-relaxed">
-                        {model.description}
-                      </p>
                     </div>
 
-                    <div className="pt-3 border-t border-[#ADB8C2]/40 space-y-3">
-                      <div className="text-[11px] text-[#343D46] font-medium">
-                        {model.specs}
+                    {/* Direita (md:w-[62%]): Conteúdo técnico, comercial e ações */}
+                    <div className="md:w-[62%] p-5 sm:p-6 flex flex-col justify-between gap-4">
+                      <div className="space-y-2.5">
+                        <span className="inline-block text-[11px] font-bold uppercase tracking-[0.06em] text-[#123B60] bg-[#F5F8FA] border border-[#ADB8C2]/45 px-2.5 py-0.5 rounded-sm">
+                          {model.modelCode} · {model.kicker}
+                        </span>
+
+                        <h3 className="text-lg sm:text-[20px] font-bold text-[#123B60] leading-snug">
+                          {model.title}
+                        </h3>
+
+                        <p className="text-xs sm:text-[13px] font-medium text-[#123B60]/85">
+                          {model.specs}
+                        </p>
+
+                        <p className="text-xs sm:text-[13px] text-[#343D46] leading-relaxed">
+                          {model.description}
+                        </p>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => handleOpenBotWithModel(model.variant)}
-                        className="w-full inline-flex items-center justify-between text-[#123B60] hover:text-[#45B8E8] font-bold text-[13px] pt-1 transition-colors cursor-pointer"
-                      >
-                        <span>Orçar este modelo</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </button>
+                      <div className="flex flex-wrap items-center gap-3 pt-1">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleOpenBotWithModel(model.variant, model.modelCode, model.title);
+                          }}
+                          className="px-4 py-2 bg-[#123B60] hover:bg-[#45B8E8] text-[#FFFFFF] hover:text-[#123B60] text-xs font-bold rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+                        >
+                          Simular e Orçar*
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            openCarouselForBox(model);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-[#45B8E8]/70 bg-[#F5F8FA] hover:bg-[#45B8E8] text-[#123B60] text-xs font-semibold rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+                        >
+                          <Images className="w-3.5 h-3.5 text-[#45B8E8] group-hover:text-[#123B60] transition-colors" />
+                          <span>Ver 3 variações</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setExpandedSpecId(isExpanded ? null : model.id);
+                          }}
+                          aria-expanded={isExpanded}
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#123B60] hover:text-[#45B8E8] underline underline-offset-4 transition-colors cursor-pointer"
+                        >
+                          <span>
+                            {isExpanded
+                              ? 'Ocultar especificações técnicas'
+                              : 'Ver especificações técnicas'}
+                          </span>
+                          {isExpanded ? (
+                            <ChevronUp className="w-3.5 h-3.5" />
+                          ) : (
+                            <ChevronDown className="w-3.5 h-3.5" />
+                          )}
+                        </button>
+                      </div>
                     </div>
                   </div>
-                </div>
+
+                  {/* Gaveta Técnica Expansível + Simulador Interativo do Box */}
+                  <AnimatePresence initial={false}>
+                    {isExpanded && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.22 }}
+                        className="overflow-hidden border-t border-[#ADB8C2]/35 bg-[#F5F8FA]"
+                      >
+                        <div className="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                          <dl className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-xs">
+                            <div>
+                              <dt className="font-bold text-[#123B60] uppercase tracking-wider text-[10px]">
+                                Normas Aplicáveis
+                              </dt>
+                              <dd className="text-[#343D46] mt-0.5">
+                                ABNT NBR 14207 · NBR 7199 · NBR 14698
+                              </dd>
+                            </div>
+                            <div>
+                              <dt className="font-bold text-[#123B60] uppercase tracking-wider text-[10px]">
+                                Configuração do Sistema
+                              </dt>
+                              <dd className="text-[#343D46] mt-0.5">{model.specs}</dd>
+                            </div>
+                            <div>
+                              <dt className="font-bold text-[#123B60] uppercase tracking-wider text-[10px]">
+                                Vidros &amp; Cores
+                              </dt>
+                              <dd className="text-[#343D46] mt-0.5">
+                                Incolor, Fumê, Verde, Acidato ou Canelado (8 mm / 10 mm)
+                              </dd>
+                            </div>
+                            <div>
+                              <dt className="font-bold text-[#123B60] uppercase tracking-wider text-[10px]">
+                                Garantia &amp; Medição
+                              </dt>
+                              <dd className="text-[#343D46] mt-0.5">
+                                Medição técnica no local · 2 anos em ferragens e vedação*
+                              </dd>
+                            </div>
+                          </dl>
+
+                          <div className="lg:col-span-5 rounded-lg overflow-hidden border border-[#ADB8C2]/45 bg-[#123B60] aspect-[16/10]">
+                            <BoxKinematicSimulator
+                              variant={model.variant}
+                              glassColor="incolor"
+                              hardwareColor={model.variant === 'elegance' ? 'inox' : 'preto'}
+                              openPercent={60}
+                            />
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </article>
               );
             })}
           </div>
@@ -655,7 +919,7 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
                   </span>
                   <button
                     type="button"
-                    onClick={() => handleOpenBotWithModel(card.variant)}
+                    onClick={() => handleOpenBotWithModel(card.variant, card.modelCode, card.title)}
                     className="text-xs font-bold text-[#45B8E8] hover:text-[#FFFFFF] inline-flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <span>Simular este modelo</span>
@@ -722,7 +986,11 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
       <BoxTriageBot
         selectedModelVariant={botModelVariant}
         onChangeModelVariant={setBotModelVariant}
+        activeModelCodeLabel={botModelCodeLabel}
       />
+
+      {/* ORÇADOR MULTI-ITENS INTEGRADO */}
+      <TechnicalQuoteCart defaultServiceSlug="box-para-banheiro" sectionId="orcador-box" />
 
       {/* 6. PERGUNTAS FREQUENTES (FAQ) SOBRE BOX PARA BANHEIRO */}
       <section
@@ -781,7 +1049,7 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 7. EXPLORE OUTRAS ESPECIALIDADES (Destaque Comercial para Revestimento em ACM + Muro de Vidro) */}
+      {/* 7. EXPLORE OUTRAS ESPECIALIDADES */}
       <section data-st-section className="w-full bg-[#FFFFFF] border-t border-[#ADB8C2]/50 py-14">
         <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
@@ -806,17 +1074,12 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {crossNavServices.map((item) => {
               const itemMedia = SPECIALTY_MEDIA_REGISTRY[item.slug];
-              const isAcm = item.slug === 'revestimento-acm';
               return (
                 <button
                   key={item.slug}
                   type="button"
                   onClick={() => onNavigate(`/servicos/${item.slug}`)}
-                  className={`group text-left bg-[#F5F8FA] rounded-xl overflow-hidden border transition-all flex flex-col justify-between cursor-pointer ${
-                    isAcm
-                      ? 'border-[#45B8E8] shadow-[0_8px_24px_-6px_rgba(69,184,232,0.2)] hover:border-[#123B60]'
-                      : 'border-[#ADB8C2]/60 hover:border-[#123B60] hover:shadow-md'
-                  }`}
+                  className="group text-left bg-[#F5F8FA] rounded-xl overflow-hidden border border-[#ADB8C2]/60 hover:border-[#123B60] hover:shadow-md transition-all flex flex-col justify-between cursor-pointer"
                 >
                   <div>
                     <div className="aspect-[16/10] w-full overflow-hidden bg-[#123B60]">
@@ -842,8 +1105,8 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
                     </div>
                     <div className="p-4 space-y-1.5">
                       <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-[0.06em]">
-                        <span className={isAcm ? 'text-[#45B8E8] bg-[#123B60] px-1.5 py-0.5 rounded' : 'text-[#123B60]'}>
-                          {item.indexNumber} · {isAcm ? 'Carro-Chefe' : 'Sob Medida'}
+                        <span className="text-[#123B60]">
+                          {item.indexNumber} · Sob Medida
                         </span>
                         <span className="text-[#343D46] font-normal normal-case tracking-normal text-[10px]">
                           {itemMedia.provenanceLabel}**
@@ -867,6 +1130,20 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
           </div>
         </div>
       </section>
+
+      {/* Modal Reutilizável: Carrossel Automático (4s) com Barra de Progresso #45B8E8 */}
+      <ModelVariationCarouselModal
+        model={activeCarouselModel}
+        onClose={() => setActiveCarouselModel(null)}
+        onRequestQuote={(selected) => {
+          const found = BOX_MODELS_DATA.find((m) => m.id === selected.id);
+          handleOpenBotWithModel(
+            selected.simVariant as BoxModelVariant,
+            found?.modelCode,
+            selected.title
+          );
+        }}
+      />
     </motion.div>
   );
 };

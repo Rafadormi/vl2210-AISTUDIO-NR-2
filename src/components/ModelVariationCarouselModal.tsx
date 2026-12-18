@@ -8,10 +8,12 @@ import {
   Layers,
   Pause,
   Play,
+  Ruler,
   ShieldCheck,
   SlidersHorizontal,
 } from 'lucide-react';
 import { SpecialtyKinematicSimulator } from './SpecialtyVisualizers';
+import { ModelTechnicalPreviewSvg, type ModelTechnicalCode } from './ModelTechnicalPreviewSvg';
 import type { SimulatorFamily } from '../domain/specialtyConfigs';
 
 export interface TechnicalSpecItem {
@@ -24,17 +26,20 @@ export interface ModelVariationSlide {
   shortLabel: string;
   title: string;
   caption: string;
-  kind: 'image' | 'kinematic' | 'technical';
+  kind: 'image' | 'kinematic' | 'technical' | 'svg';
   imageUrl?: string;
   imageAlt?: string;
+  /** Used when kind === 'svg' or as fallback */
+  svgCode?: ModelTechnicalCode;
   /** Used when kind === 'kinematic' */
   kinematic?: {
-    family: SimulatorFamily;
-    variant: string;
+    family?: SimulatorFamily;
+    variant?: string;
     finishId?: string;
     secondaryId?: string;
     initialPercent?: number;
     helperNote?: string;
+    renderCustom?: (percent: number) => React.ReactNode;
   };
   /** Used when kind === 'technical' */
   technical?: {
@@ -56,6 +61,8 @@ export interface CarouselModelItem {
   title: string;
   subtitle: string;
   simVariant: string;
+  fallbackFamily?: SimulatorFamily;
+  fallbackSvgCode?: ModelTechnicalCode;
   slides: ModelVariationSlide[];
 }
 
@@ -306,17 +313,34 @@ export const ModelVariationCarouselModal: React.FC<ModelVariationCarouselModalPr
                         }
                         className="w-full h-full object-cover"
                       />
+                    ) : activeSlide.kind === 'svg' && activeSlide.svgCode ? (
+                      <div className="w-full h-full bg-[#F5F8FA] flex items-center justify-center p-3 sm:p-6">
+                        <div className="w-full h-full max-w-2xl rounded-md overflow-hidden border border-[#ADB8C2]/40 bg-[#FFFFFF] shadow-sm">
+                          <ModelTechnicalPreviewSvg
+                            modelCode={activeSlide.svgCode}
+                            title={activeSlide.title}
+                          />
+                        </div>
+                      </div>
                     ) : activeSlide.kind === 'kinematic' && activeSlide.kinematic ? (
                       <div className="w-full h-full bg-[#123B60] flex flex-col justify-between p-4 sm:p-6">
                         <div className="flex-1 min-h-0 flex items-center justify-center">
                           <div className="w-full h-full max-w-2xl">
-                            <SpecialtyKinematicSimulator
-                              family={activeSlide.kinematic.family}
-                              variant={activeSlide.kinematic.variant}
-                              finishId={activeSlide.kinematic.finishId ?? 'incolor'}
-                              secondaryId={activeSlide.kinematic.secondaryId ?? 'preto'}
-                              controlPercent={kinematicPercent}
-                            />
+                            {activeSlide.kinematic.renderCustom ? (
+                              activeSlide.kinematic.renderCustom(kinematicPercent)
+                            ) : (
+                              <SpecialtyKinematicSimulator
+                                family={
+                                  activeSlide.kinematic.family ||
+                                  model.fallbackFamily ||
+                                  'sacada'
+                                }
+                                variant={activeSlide.kinematic.variant || model.simVariant}
+                                finishId={activeSlide.kinematic.finishId ?? 'incolor'}
+                                secondaryId={activeSlide.kinematic.secondaryId ?? 'preto'}
+                                controlPercent={kinematicPercent}
+                              />
+                            )}
                           </div>
                         </div>
 
@@ -400,11 +424,20 @@ export const ModelVariationCarouselModal: React.FC<ModelVariationCarouselModalPr
                           </dl>
                         </div>
                       </div>
+                    ) : model.fallbackSvgCode ? (
+                      <div className="w-full h-full bg-[#F5F8FA] flex items-center justify-center p-4">
+                        <div className="w-full h-full max-w-2xl rounded-md overflow-hidden border border-[#ADB8C2]/40 bg-[#FFFFFF]">
+                          <ModelTechnicalPreviewSvg
+                            modelCode={model.fallbackSvgCode}
+                            title={model.title}
+                          />
+                        </div>
+                      </div>
                     ) : (
                       <div className="w-full h-full bg-[#123B60] flex items-center justify-center p-6">
                         <div className="w-full max-w-xl aspect-video">
                           <SpecialtyKinematicSimulator
-                            family="sacada"
+                            family={model.fallbackFamily || 'sacada'}
                             variant={model.simVariant}
                             finishId="incolor"
                             secondaryId="preto"
@@ -521,6 +554,13 @@ export const ModelVariationCarouselModal: React.FC<ModelVariationCarouselModalPr
                               referrerPolicy="no-referrer"
                               className="w-full h-full object-cover group-hover/thumb:scale-105 transition-transform duration-300"
                             />
+                          ) : slide.kind === 'svg' ? (
+                            <div className="w-full h-full flex flex-col items-center justify-center bg-[#FFFFFF] text-[#123B60] px-2 text-center gap-1 border-b border-[#ADB8C2]/30">
+                              <Ruler className="w-4 h-4 text-[#45B8E8]" />
+                              <span className="text-[10px] font-bold text-[#123B60] leading-tight">
+                                Esquema Técnico
+                              </span>
+                            </div>
                           ) : slide.kind === 'kinematic' ? (
                             <div className="w-full h-full flex flex-col items-center justify-center bg-[#123B60] text-[#FFFFFF] px-2 text-center gap-1">
                               <SlidersHorizontal className="w-4 h-4 text-[#45B8E8]" />
@@ -565,7 +605,10 @@ export const ModelVariationCarouselModal: React.FC<ModelVariationCarouselModalPr
                     <Layers className="w-4 h-4 text-[#45B8E8] shrink-0 mt-0.5" />
                     <p className="leading-relaxed">
                       <span className="font-semibold text-[#123B60]">{model.subtitle}</span>
-                      <span className="text-[#64748B]"> · Clique fora ou em ← Voltar para retornar ao catálogo.**</span>
+                      <span className="text-[#64748B]">
+                        {' '}
+                        · Clique fora ou em ← Voltar para retornar ao catálogo.**
+                      </span>
                     </p>
                   </div>
 

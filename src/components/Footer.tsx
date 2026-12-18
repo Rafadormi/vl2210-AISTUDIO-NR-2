@@ -55,27 +55,19 @@ export const Footer: React.FC<FooterProps> = ({
               15 Especialidades Sob Medida
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
-              {SERVICES_CATALOG.map((service) => {
-                const isAcm = service.slug === 'revestimento-acm';
-                return (
+              {SERVICES_CATALOG.map((service) => (
                   <button
                     key={service.slug}
                     type="button"
                     onClick={() => onNavigate(`/servicos/${service.slug}`)}
-                    className={`text-left text-xs sm:text-sm transition-colors truncate py-0.5 cursor-pointer ${
-                      isAcm
-                        ? 'text-[#45B8E8] font-semibold hover:text-[#FFFFFF]'
-                        : 'text-[#ADB8C2] hover:text-[#45B8E8]'
-                    }`}
+                    className="text-left text-xs sm:text-sm transition-colors truncate py-0.5 cursor-pointer text-[#ADB8C2] hover:text-[#45B8E8]"
                   >
                     <span className="font-mono-tech text-[11px] text-[#45B8E8]/80 mr-1.5">
                       {service.indexNumber}.
                     </span>
                     {service.shortName}
-                    {isAcm ? ' · Destaque' : ''}
                   </button>
-                );
-              })}
+              ))}
             </div>
           </div>
 
@@ -95,7 +87,7 @@ export const Footer: React.FC<FooterProps> = ({
               <p className="font-semibold text-white">Central de Triagem e Orçamentos:</p>
               <button
                 type="button"
-                onClick={() => onOpenQuoteSection('revestimento-acm')}
+                onClick={() => onOpenQuoteSection('box-para-banheiro')}
                 className="inline-flex items-center gap-2 text-white hover:text-[#45B8E8] font-bold transition-colors cursor-pointer"
               >
                 <Phone className="w-4 h-4 text-[#45B8E8]" />

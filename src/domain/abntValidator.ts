@@ -122,7 +122,7 @@ export function calculateEstimatedRange(
   }
 
   const fl = finishLine.toLowerCase();
-  if (fl.includes('gold') || fl.includes('minimalista') || fl.includes('inox') || fl.includes('automática')) {
+  if (fl.includes('gold') || fl.includes('minimalista') || fl.includes('inox')) {
     multiplier += 0.25;
   } else if (fl.includes('42') || fl.includes('elegance') || fl.includes('roldanas aparentes')) {
     multiplier += 0.15;
