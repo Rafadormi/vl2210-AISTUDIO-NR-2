@@ -41,11 +41,24 @@ function resolveModelTechnicalCode(
   simVariant: string
 ): ModelTechnicalCode | null {
   if (slug === 'portas-de-vidro') {
-    if (simVariant === 'correr-4folhas') return '06.01';
-    if (simVariant === 'pivotante') return '06.05';
-    if (simVariant === 'roll-door-porta') return '06.10';
-    if (simVariant === 'giro-simples') return '06.07';
-    return '06.08';
+    const portaMap: Record<string, ModelTechnicalCode> = {
+      'correr-2folhas': '06.01',
+      'correr-3folhas': '06.02',
+      'correr-4folhas': '06.03',
+      'correr-6folhas': '06.04',
+      'correr-telescopica': '06.05',
+      'correr-sobre-parede': '06.06',
+      'roll-door-porta': '06.07',
+      'parede-movel-hsw': '06.08',
+      'giro-simples': '06.09',
+      pivotante: '06.10',
+      'vai-e-vem': '06.11',
+      'articulada-camarao': '06.12',
+      osciloparalela: '06.13',
+      'acm-persiana': '06.14',
+      'automatica-deslizante': '06.15',
+    };
+    return portaMap[simVariant] || '06.01';
   }
   if (slug === 'fachadas-de-vidro') {
     if (simVariant === 'pele-vidro') return '11.01';

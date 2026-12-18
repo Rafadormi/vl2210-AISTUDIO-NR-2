@@ -663,125 +663,221 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     indexNumber: '06',
     shortName: 'Portas de Vidro',
     h1Title: 'Portas de Vidro Sob Medida em Umuarama | Vidraçaria Liderança',
-    seoTitle: 'Portas de Vidro em Umuarama | Correr, Pivotante e Grandes Vãos',
+    seoTitle: 'Portas de Vidro Sob Medida em Umuarama | 15 Sistemas de Abertura',
     seoDescription:
-      'Portas de vidro temperado 8mm e 10mm sob medida em Umuarama - PR: correr, pivotante com mola de piso, giro e sistema Roll Door. Ferragens em inox e alumínio.',
+      '15 sistemas de portas de vidro temperado e esquadrias de alumínio sob medida em Umuarama - PR: correr 2 a 6 folhas, telescópica, Roll Door, HSW 90°, giro, pivotante, vai-e-vem, camarão, osciloparalela, ACM e automáticas.',
     heroSubtitle:
-      'Integre salas, áreas gourmet e acessos comerciais com portas de correr, pivotantes com mola hidráulica e grandes vãos em vidro temperado 8/10mm.',
+      '15 sistemas de abertura sob medida em vidro temperado e esquadrias de alumínio para integrar ambientes residenciais e comerciais.',
     fullDescription: [
-      'As Portas de Vidro da Vidraçaria Liderança trazem luminosidade, amplitude e praticidade para salas, cozinhas gourmet, entradas sociais e estabelecimentos comerciais em Umuarama e região.',
-      'Fabricamos sob medida portas de correr de 2 a 6 folhas com trilhos suaves, portas pivotantes com mola hidráulica de piso e portas de giro com ferragens em aço inox. Observação técnica: executamos a porta de vidro, o trilho e toda a ferragem mecânica — não trabalhamos com automação de portas (motores ou sensores).',
+      'As Portas de Vidro da Vidraçaria Liderança integram salas, áreas gourmet, entradas sociais e acessos comerciais em Umuarama e região com 15 sistemas de abertura sob medida em vidro temperado e esquadrias de alumínio sob medida conforme projeto.',
+      'Cada sistema é dimensionado na avaliação técnica in loco considerando largura útil do vão, carga de vento (ABNT NBR 6123), vidro de segurança (ABNT NBR 7199 e NBR 14698) e ferragens de precisão em aço inox e alumínio.',
     ],
-    abntNormCode: 'Padrão VL · Aberturas e Acessos',
+    abntNormCode: 'ABNT NBR 7199 & NBR 14698',
     abntNormSummary:
-      'Deslizamento leve em múltiplos trilhos, molas hidráulicas calibradas e ferragens reforçadas em aço inox e alumínio.',
+      'Vidro de segurança temperado e laminado, esquadrias de alumínio sob medida conforme projeto e ferragens de precisão dimensionadas após medição in loco.',
     models: [
-      'Porta de Correr (2, 3, 4 ou 6 Folhas)',
-      'Porta Pivotante com Mola de Piso',
-      'Porta de Grande Dimensão (Integração Sala / Gourmet)',
-      'Porta de Giro / Abrir (Trava e Fechadura Inox)',
-      'Porta Sistema Roll Door (Trilho Embutido)',
+      '06.01 · Correr Convencional 2 Folhas (1F + 1M ou 2M paralelas)',
+      '06.02 · Correr Convencional 3 Folhas (2F + 1M central)',
+      '06.03 · Correr Convencional 4 Folhas Abertura Central (2F + 2M)',
+      '06.04 · Correr 6 Folhas para Grandes Vãos (4F + 2M ou 3F + 3M)',
+      '06.05 · Correr Telescópica / Multi-Trilhos (3F 1F+2M, 6F 2F+4M até 10–12+ painéis)',
+      '06.06 · Correr sobre Parede sem Fixo de Vidro (0F + 1M ou 0F + 2M)',
+      '06.07 · Correr com Roldana Aparente (Roll Door — 0F+1M, 1F+1M, 2F+1M, 2F+2M)',
+      '06.08 · Deslizante-Giratória 90° / Parede Móvel Suspensa (HSW — 3 a 15+ painéis)',
+      '06.09 · Abrir / Giro 90° (1 folha 0F+1M ou 2 folhas 0F+2M)',
+      '06.10 · Pivotante (1 ou 2 folhas em eixo vertical deslocado ou central)',
+      '06.11 · Vai-e-Vem / Giro Bidirecional 180° (1 ou 2 folhas)',
+      '06.12 · Articulada / Camarão / Sanfonada (de 2 até 6 ou 8+ folhas)',
+      '06.13 · Osciloparalela (1F + 1M)',
+      '06.14 · Porta em ACM com Visor de Vidro e Porta com Persiana Integrada',
+      '06.15 · Portas Automáticas Deslizantes e Giratórias (1M, 2M, telescópica, curva ou 3–4 asas)',
     ],
     glassTypes: [
-      'Vidro Temperado 10mm',
-      'Vidro Temperado 8mm Encaixilhado',
+      'Vidro Temperado 10mm (NBR 14698)',
+      'Vidro Temperado 8mm (NBR 14698)',
       'Vidro Laminado de Segurança',
       'Vidro Refletivo / Controle Solar',
       'Vidro Jateado / Acidato (Privacidade)',
     ],
-    thicknessOptions: ['8mm (Com Perfil de Alumínio)', '10mm (Padrão Estrutural)', '12mm (Grandes Alturas)'],
+    thicknessOptions: ['8mm (Vãos Internos / Caixilho)', '10mm (Padrão Estrutural)', '12mm (Grandes Alturas)'],
     glassColors: ['Incolor', 'Extra Clear', 'Verde', 'Fumê', 'Bronze', 'Refletivo', 'Jateado'],
     finishLines: [
       'Preto Fosco com Puxador Inox/Preto',
       'Esquadrias de alumínio sob medida conforme projeto',
-      'Perfil Minimalista Slim',
       'Ferragens em Aço Inox 304 Polido ou Escovado',
+      'Branco Eletrostático / Champanhe',
     ],
     applications: [
-      'Integração entre sala de estar, cozinha e varanda gourmet',
-      'Entradas de lojas, clínicas, consultórios e escritórios em Umuarama',
-      'Acessos residenciais e corporativos com mola hidráulica de piso',
-      'Grandes vãos residenciais de frente para o jardim ou piscina',
+      'Integração entre sala de estar, cozinha, jardim e varanda gourmet',
+      'Entradas residenciais imponentes em vidro temperado ou ACM com visor',
+      'Acessos comerciais, clínicas, escritórios e recepções de alto tráfego em Umuarama',
+      'Divisões internas com piso contínuo (Roll Door e Parede Móvel Suspensa HSW)',
     ],
     benefits: [
       {
-        title: 'Deslizamento Leve e Silencioso',
-        description: 'Trilhos e roldanas blindadas de alta capacidade que permitem abrir grandes folhas de vidro sem esforço.',
+        title: '15 Sistemas de Abertura Sob Medida',
+        description:
+          'Do correr convencional 2 folhas às paredes móveis suspensas HSW, osciloparalela, ACM com visor e automáticas para alto tráfego.',
       },
       {
-        title: 'Molas Hidráulicas e Ferragens Inox',
-        description: 'Fechamento suave calibrado em portas pivotantes e travamento seguro com fechaduras de alta precisão.',
+        title: 'Conformidade ABNT NBR 7199 & NBR 14698',
+        description:
+          'Vidro de segurança temperado ou laminado especificado conforme largura do vão, peso por folha e carga de vento (NBR 6123).',
       },
       {
-        title: 'Acabamento Personalizado',
-        description: 'Puxadores tubulares em inox ou preto fosco, perfis sob medida e escovas de vedação de alta densidade.',
+        title: 'Ferragens de Precisão e Medição in loco',
+        description:
+          'Trilhos, roldanas em aço inox, molas hidráulicas de piso e fechos multiponto definidos após conferência técnica presencial.',
       },
     ],
     catalogItems: [
       {
-        name: 'Portas de Correr e Sistema Roll Door',
-        description: 'Ideais para integrar sala e área gourmet, com folhas que correm suavemente e liberam amplo vão de passagem.',
-        applications: 'Salas, varandas gourmet e divisões internas',
-        tag: 'Mais Procurada',
+        name: '06.01 · Correr Convencional 2 Folhas (1F + 1M ou 2M paralelas)',
+        description:
+          'Folha móvel desliza sobre o fixo (ou duas móveis alternadas), sem invadir a circulação; em 1F+1M libera até cerca de 50% do vão (ABNT NBR 7199 exige vidro de segurança na porta e até 600 mm ao lado).',
+        applications: 'Divisões internas e acessos cotidianos sem ocupar espaço de giro',
+        tag: '06.01',
       },
       {
-        name: 'Portas de Grande Dimensão',
-        description: 'Estruturas reforçadas para vãos largos e pé-direito alto, valorizando a arquitetura e a ventilação natural.',
-        applications: 'Residências de alto padrão e entradas amplas',
+        name: '06.02 · Correr Convencional 3 Folhas (2F + 1M central)',
+        description:
+          'Dois painéis fixos laterais e uma folha móvel no centro que corre sobre um dos lados em trilho superior/inferior.',
+        applications: 'Fachadas e passagens com móveis ou pilares próximos às laterais',
+        tag: '06.02',
       },
       {
-        name: 'Portas Pivotantes com Mola de Piso',
-        description: 'Giro suave e amortecido com mola hidráulica embutida no piso e puxador tubular sob medida.',
-        applications: 'Entradas comerciais, consultórios e residências',
-        tag: 'Comercial & Social',
+        name: '06.03 · Correr Convencional 4 Folhas Abertura Central (2F + 2M)',
+        description:
+          'Dois fixos nas extremidades e duas folhas centrais que correm para lados opostos abrindo simetricamente pelo meio.',
+        applications: 'Salas de estar, varandas e integrações residenciais simétricas',
+        tag: '06.03',
       },
       {
-        name: 'Portas de Giro com Ferragem Inox',
-        description: 'Abertura convencional com dobradiças reforçadas, bate-fecha e excelente vedação para acessos internos e externos.',
-        applications: 'Escritórios, clínicas e áreas de serviço',
+        name: '06.04 · Correr 6 Folhas para Grandes Vãos (4F + 2M ou 3F + 3M)',
+        description:
+          'Múltiplas folhas em 2 ou 3 trilhos com esquadrias de alumínio sob medida conforme projeto e carga de vento (NBR 6123) para vencer larguras amplas.',
+        applications: 'Grandes vãos entre sala, jardim e área gourmet',
+        tag: '06.04',
+      },
+      {
+        name: '06.05 · Correr Telescópica / Multi-Trilhos (3F 1F+2M, 6F 2F+4M até 10–12+ painéis)',
+        description:
+          'Folhas móveis em pistas paralelas arrastam-se juntas atrás dos painéis fixos, ampliando o vão útil de passagem para até cerca de 70% ou mais.',
+        applications: 'Passagens amplas sem invadir o interior do ambiente',
+        tag: '06.05',
+      },
+      {
+        name: '06.06 · Correr sobre Parede sem Fixo de Vidro (0F + 1M ou 0F + 2M)',
+        description:
+          'Folha suspensa em trilho superior desliza inteiramente sobre a alvenaria lateral, liberando quase toda a largura do vão sem dividir a abertura com vidro fixo.',
+        applications: 'Passagens internas com parede lateral livre para recolhimento',
+        tag: '06.06',
+      },
+      {
+        name: '06.07 · Correr com Roldana Aparente (Roll Door — 0F+1M, 1F+1M, 2F+1M, 2F+2M)',
+        description:
+          'Folhas suspensas por rodízios visíveis em tubo ou barra superior em aço inox; kits operam tipicamente na faixa de 50 a 100 kg por folha sem trilho atravessando o piso.',
+        applications: 'Salas, cozinhas integradas e suítes com piso contínuo',
+        tag: '06.07',
+      },
+      {
+        name: '06.08 · Deslizante-Giratória 90° / Parede Móvel Suspensa (HSW — 3 a 15+ painéis)',
+        description:
+          'Painéis suspensos apenas no teto (sem trilho no piso) que deslizam, giram 90° e empilham juntos no canto; aceita porta de giro integrada e exige viga superior dimensionada.',
+        applications: 'Integração flexível de grandes salões, lojas e áreas gourmet sem trilho no piso',
+        tag: '06.08',
+      },
+      {
+        name: '06.09 · Abrir / Giro 90° (1 folha 0F+1M ou 2 folhas 0F+2M)',
+        description:
+          'Articulação lateral por dobradiças no batente ou parede (em 2 folhas, uma ativa e outra com trinco); exige arco livre de abertura no ambiente.',
+        applications: 'Entradas, escritórios, clínicas e áreas internas',
+        tag: '06.09',
+      },
+      {
+        name: '06.10 · Pivotante (1 ou 2 folhas em eixo vertical deslocado ou central)',
+        description:
+          'Gira em torno de pinos superior e inferior recuados da borda; suporta portas amplas e monumentais, considerando o avanço da borda traseira ao abrir.',
+        applications: 'Entradas principais residenciais e acessos corporativos',
+        tag: '06.10',
+      },
+      {
+        name: '06.11 · Vai-e-Vem / Giro Bidirecional 180° (1 ou 2 folhas)',
+        description:
+          'Pivô ou mola hidráulica de piso permite empurrar a folha nos dois sentidos com retorno automático controlado à posição fechada.',
+        applications: 'Clínicas, comércios e passagens de fluxo contínuo',
+        tag: '06.11',
+      },
+      {
+        name: '06.12 · Articulada / Camarão / Sanfonada (de 2 até 6 ou 8+ folhas)',
+        description:
+          'Folhas ligadas em zigue-zague que dobram para um lado (unilateral) ou para ambos os lados (bilateral), exigindo recuo lateral compatível ao pacote dobrado.',
+        applications: 'Áreas gourmet e vãos com abertura ampla dobrável',
+        tag: '06.12',
+      },
+      {
+        name: '06.13 · Osciloparalela (1F + 1M)',
+        description:
+          'Um comando na maçaneta inclina o topo da folha para ventilação segura; outro afasta a folha para correr paralelamente sobre o painel fixo com vedação multiponto.',
+        applications: 'Salas e dormitórios que pedem alta vedação termoacústica com correr paralelo',
+        tag: '06.13',
+      },
+      {
+        name: '06.14 · Porta em ACM com Visor de Vidro e Porta com Persiana Integrada',
+        description:
+          'Folha pivotante ou de giro revestida em ACM resistente à abrasão do toque diário (com ou sem visor de vidro), ou porta em esquadria de alumínio com persiana embutida no caixilho.',
+        applications: 'Entradas sociais de privacidade e dormitórios com controle de luminosidade',
+        tag: '06.14',
+      },
+      {
+        name: '06.15 · Portas Automáticas Deslizantes e Giratórias (1M, 2M, telescópica, curva ou 3–4 asas)',
+        description:
+          'Acionamento motorizado com sensores de presença, controle de acesso e dispositivos de segurança antiesmagamento para alto tráfego.',
+        applications: 'Lojas, clínicas, hospitais e recepções comerciais em Umuarama e região',
+        tag: '06.15',
       },
     ],
     gallery: [
       {
         id: 'por-1',
-        title: 'Porta de Correr em 4 Folhas para Área Gourmet',
+        title: 'Porta de Correr 4 e 6 Folhas para Área Gourmet',
         subtitle: 'Integração Residencial — Umuarama',
-        specs: 'Vidro 10mm · Abertura Ampla Central · Perfil Preto',
+        specs: 'Vidro Temperado NBR 14698 · Esquadrias de alumínio sob medida',
         sceneType: 'portas',
       },
       {
         id: 'por-2',
-        title: 'Porta Pivotante com Puxador Alongado',
-        subtitle: 'Entrada Social e Corporativa',
-        specs: 'Mola de Piso Suave · Acabamento Sofisticado',
+        title: 'Porta Pivotante e Roll Door em Aço Inox',
+        subtitle: 'Entrada Social e Interiores',
+        specs: 'Piso Contínuo · Ferragens de Precisão',
         sceneType: 'portas',
       },
       {
         id: 'por-3',
-        title: 'Porta Sistema Roll Door em Grandes Vãos',
-        subtitle: 'Conexão Sala e Jardim',
-        specs: 'Trilho Embutido · Deslizamento Leve',
+        title: 'Parede Móvel Suspensa HSW 90° e Portas Automáticas',
+        subtitle: 'Projetos Comerciais e Grandes Vãos',
+        specs: 'Dimensionamento Técnico in loco · ABNT NBR 7199',
         sceneType: 'portas',
       },
     ],
     faqs: [
       {
-        question: 'Vocês fazem porta automática com motor ou sensor de presença?',
-        answer:
-          'Não trabalhamos com automação de portas (motores, sensores ou controle de acesso eletrônico). Fazemos a porta de vidro temperado, o trilho e toda a ferragem mecânica sob medida — caso deseje automação, o motor pode ser instalado posteriormente por empresa especializada.',
-      },
-      {
         question: 'Qual o melhor tipo de porta para integrar a sala com a área gourmet?',
         answer:
-          'As portas de correr de 3, 4 ou 6 folhas (ou sistema Roll Door em trilhos múltiplos) são perfeitas porque permitem recolher grande parte das folhas para a lateral, integrando totalmente os dois ambientes.',
+          'Para vãos amplos, as portas de correr de 4 ou 6 folhas (06.03 / 06.04), telescópicas multi-trilhos (06.05), articuladas camarão (06.12) e a parede móvel suspensa HSW 90° (06.08) oferecem excelente integração, definidas conforme a largura útil e a estrutura superior do local.',
       },
       {
-        question: 'A porta de vidro veda bem contra vento e poeira?',
+        question: 'Qual a diferença entre correr convencional, telescópica e Roll Door?',
         answer:
-          'Sim. Aplicamos perfis de vedação com escovas de alta densidade e, para locais onde bate chuva direta, temos a opção de portas estruturadas em esquadrias de alumínio sob medida conforme projeto.',
+          'A correr convencional 1F+1M libera até cerca de 50% do vão; a telescópica multi-trilhos empilha folhas em pistas paralelas atrás do fixo elevando o vão útil para cerca de 70% ou mais; já a Roll Door (06.07) suspende o vidro em roldanas aparentes de inox sem trilho atravessando o piso.',
+      },
+      {
+        question: 'Quais normas ABNT se aplicam às portas de vidro?',
+        answer:
+          'Todas as instalações seguem rigorosamente as normas ABNT NBR 7199 (vidro de segurança na porta e até 600 mm adjacentes), ABNT NBR 14698 (vidro temperado) e ABNT NBR 6123 para cálculo de carga de vento em grandes vãos, sempre validadas após medição técnica presencial.',
       },
     ],
-    baseRatePerSqm: 520,
+    baseRatePerSqm: 540,
     sceneType: 'portas',
   },
   {

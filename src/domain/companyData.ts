@@ -59,8 +59,6 @@ export const SPECIALTY_EXTRA_FOOTNOTES: Partial<Record<string, string>> = {
     'Fechamentos de sacadas em edifícios exigem autorização prévia do condomínio e laudo/ART ou RRT estrutural emitido por engenheiro ou arquiteto responsável pelo imóvel.',
   'janelas-e-troca-de-vidro':
     'Janelas projetantes (maxim-ar e basculantes) em pavimentos elevados devem respeitar limitador de abertura de até 250 mm conforme critérios de segurança da ABNT NBR 10821.',
-  'portas-de-vidro':
-    'O fornecimento contempla exclusivamente vidros, trilhos e ferragens mecânicas; sistemas de automação (motores/sensores) não integram o escopo. Modelos fora de linha (como Dual Door) são substituídos por sistemas vigentes equivalentes.',
   'box-para-banheiro':
     'Recomenda-se manutenção preventiva anual de roldanas, guias e vedações em conformidade com a ABNT NBR 14207 para preservar a segurança do conjunto.',
   'guarda-corpo-de-vidro':

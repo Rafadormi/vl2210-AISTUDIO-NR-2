@@ -31,6 +31,8 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
     items,
     activeServiceSlug,
     setActiveServiceSlug,
+    activeModelName,
+    setActiveModelName,
     addItem,
     removeItem,
     clearCart,
@@ -70,20 +72,25 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
 
   useEffect(() => {
     const svc = getServiceBySlug(effectiveSlug) || SERVICES_CATALOG[0];
+    const matchedModel =
+      activeModelName && svc.models.includes(activeModelName)
+        ? activeModelName
+        : svc.models[0] || '';
     setFormState((prev) => ({
       ...prev,
       serviceSlug: svc.slug,
-      model: svc.models[0] || '',
+      model: matchedModel,
       glassType: svc.glassTypes[0] || '',
       thickness: svc.thicknessOptions[0] || '',
       glassColor: svc.glassColors[0] || '',
       finishLine: svc.finishLines[0] || '',
     }));
     setErrorMsg('');
-  }, [effectiveSlug]);
+  }, [effectiveSlug, activeModelName]);
 
   const handleCategoryChange = (newSlug: ServiceSlug) => {
     setActiveServiceSlug(newSlug);
+    setActiveModelName(null);
     const svc = getServiceBySlug(newSlug) || SERVICES_CATALOG[0];
     setFormState((prev) => ({
       ...prev,

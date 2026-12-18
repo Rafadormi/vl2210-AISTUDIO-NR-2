@@ -2,7 +2,6 @@ import { ServiceSlug } from './types';
 // Etapa 1 — 6 especialidades prioritárias
 import heroVidroTemperadoImg from '../assets/images/hero_vidro_temperado_1797549243312.jpg';
 import heroGuardaCorpoImg from '../assets/images/hero_guarda_corpo_1797549243927.jpg';
-import heroPortasVidroImg from '../assets/images/hero_portas_vidro_1797549243941.jpg';
 import heroJanelasImg from '../assets/images/hero_janelas_1797549244035.jpg';
 import heroEsquadriasImg from '../assets/images/hero_esquadrias_1797549246675.jpg';
 import heroCoberturaImg from '../assets/images/hero_cobertura_1797549245031.jpg';
@@ -136,14 +135,14 @@ export const SPECIALTY_MEDIA_REGISTRY: Record<ServiceSlug, SpecialtyMediaRecord>
   'portas-de-vidro': {
     slug: 'portas-de-vidro',
     indexNumber: '06',
-    imageUrl: '/assets/images/services/portas_vidro_umuarama_1795653037657.jpg',
-    heroImageUrl: heroPortasVidroImg,
+    imageUrl: '/assets/images/heroes/hero_portas_vidro.jpg',
+    heroImageUrl: '/assets/images/heroes/hero_portas_vidro.jpg',
     provenance: 'ai-provisional',
-    provenanceLabel: 'Imagem ilustrativa',
+    provenanceLabel: 'Referência arquitetônica',
     illustrativeCaption:
-      'Imagem ilustrativa** · Integração sala e área gourmet · portas pivotante e de correr',
-    alt: 'Integração entre sala de estar e área gourmet externa por meio de grande porta pivotante em vidro com perfis grafite e divisória deslizante contínua ao nível do piso.',
-    regionalCaption: 'Integração sala e área gourmet · portas pivotante e de correr',
+      'Integração sala e área gourmet · 15 sistemas de abertura sob medida',
+    alt: 'Integração entre sala de estar e área gourmet externa por meio de portas de vidro temperado e esquadrias de alumínio sob medida conforme projeto em tom grafite.',
+    regionalCaption: 'Integração sala e área gourmet · portas sob medida',
     fallbackToSvgSimulator: true,
   },
   'janelas-e-troca-de-vidro': {
@@ -268,6 +267,90 @@ export const SPECIALTY_MEDIA_REGISTRY: Record<ServiceSlug, SpecialtyMediaRecord>
 export function getSpecialtyMedia(slug: ServiceSlug): SpecialtyMediaRecord {
   return SPECIALTY_MEDIA_REGISTRY[slug];
 }
+
+export interface PortaModelMediaEntry {
+  code: string;
+  imageUrl: string;
+  alt: string;
+}
+
+export const PORTAS_MODELS_MEDIA: Record<string, PortaModelMediaEntry> = {
+  '06.01': {
+    code: '06.01',
+    imageUrl: '/assets/images/modelos/portas/porta_06_01.jpg',
+    alt: 'Porta de correr convencional 2 folhas (1F + 1M ou 2M paralelas) em vidro temperado e esquadrias de alumínio sob medida.',
+  },
+  '06.02': {
+    code: '06.02',
+    imageUrl: '/assets/images/modelos/portas/porta_06_02.jpg',
+    alt: 'Porta de correr convencional 3 folhas (2F + 1M central) em vidro temperado com abertura centralizada.',
+  },
+  '06.03': {
+    code: '06.03',
+    imageUrl: '/assets/images/modelos/portas/porta_06_03.jpg',
+    alt: 'Porta de correr convencional 4 folhas abertura central (2F + 2M) integrando sala e varanda.',
+  },
+  '06.04': {
+    code: '06.04',
+    imageUrl: '/assets/images/modelos/portas/porta_06_04.jpg',
+    alt: 'Porta de correr 6 folhas para grandes vãos em esquadrias de alumínio sob medida integrando sala e jardim.',
+  },
+  '06.05': {
+    code: '06.05',
+    imageUrl: '/assets/images/modelos/portas/porta_06_05.jpg',
+    alt: 'Porta de correr telescópica multi-trilhos com folhas paralelas estacionando atrás do painel fixo.',
+  },
+  '06.06': {
+    code: '06.06',
+    imageUrl: '/assets/images/modelos/portas/porta_06_06.jpg',
+    alt: 'Porta de correr sobre parede sem fixo de vidro em trilho superior com passagem ampla.',
+  },
+  '06.07': {
+    code: '06.07',
+    imageUrl: '/assets/images/modelos/portas/porta_06_07.jpg',
+    alt: 'Porta de correr com roldana aparente (Roll Door) em aço inox sem trilho atravessando o piso.',
+  },
+  '06.08': {
+    code: '06.08',
+    imageUrl: '/assets/images/modelos/portas/porta_06_08.jpg',
+    alt: 'Parede móvel suspensa deslizante-giratória 90° (HSW) com painéis recolhendo no canto sem trilho no piso.',
+  },
+  '06.09': {
+    code: '06.09',
+    imageUrl: '/assets/images/modelos/portas/porta_06_09.jpg',
+    alt: 'Porta de abrir com giro 90° em vidro temperado com dobradiças laterais de alta precisão.',
+  },
+  '06.10': {
+    code: '06.10',
+    imageUrl: '/assets/images/modelos/portas/porta_06_10.jpg',
+    alt: 'Porta pivotante em vidro temperado com eixo vertical deslocado e puxador vertical em aço inox.',
+  },
+  '06.11': {
+    code: '06.11',
+    imageUrl: '/assets/images/modelos/portas/porta_06_11.jpg',
+    alt: 'Porta vai-e-vem com giro bidirecional 180° e mola hidráulica de piso para circulação comercial.',
+  },
+  '06.12': {
+    code: '06.12',
+    imageUrl: '/assets/images/modelos/portas/porta_06_12.jpg',
+    alt: 'Porta articulada camarão sanfonada em vidro e alumínio dobrando em zigue-zague para área gourmet.',
+  },
+  '06.13': {
+    code: '06.13',
+    imageUrl: '/assets/images/modelos/portas/porta_06_13.jpg',
+    alt: 'Porta osciloparalela (1F + 1M) com inclinação superior para ventilação e deslizamento paralelo vedado.',
+  },
+  '06.14': {
+    code: '06.14',
+    imageUrl: '/assets/images/modelos/portas/porta_06_14.jpg',
+    alt: 'Porta em ACM com visor de vidro e porta em esquadria de alumínio com persiana integrada.',
+  },
+  '06.15': {
+    code: '06.15',
+    imageUrl: '/assets/images/modelos/portas/porta_06_15.jpg',
+    alt: 'Portas automáticas deslizantes e giratórias com sensores de presença para recepções e lojas.',
+  },
+};
 
 /**
  * Ordem editorial recomendada para vitrines e home:

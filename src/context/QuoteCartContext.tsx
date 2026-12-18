@@ -6,6 +6,9 @@ interface QuoteCartContextValue {
   items: QuoteCartItem[];
   activeServiceSlug: ServiceSlug;
   setActiveServiceSlug: (slug: ServiceSlug) => void;
+  activeModelName: string | null;
+  setActiveModelName: (model: string | null) => void;
+  preselectServiceModel: (slug: ServiceSlug, modelName: string) => void;
   addItem: (item: Omit<QuoteCartItem, 'id'>) => void;
   removeItem: (id: string) => void;
   clearCart: () => void;
@@ -37,6 +40,12 @@ export const QuoteCartProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   });
 
   const [activeServiceSlug, setActiveServiceSlug] = useState<ServiceSlug>('box-para-banheiro');
+  const [activeModelName, setActiveModelName] = useState<string | null>(null);
+
+  const preselectServiceModel = (slug: ServiceSlug, modelName: string) => {
+    setActiveServiceSlug(slug);
+    setActiveModelName(modelName);
+  };
 
   const [lastProtocol, setLastProtocol] = useState<ProtocolRecord | null>(() => {
     try {
@@ -177,6 +186,9 @@ export const QuoteCartProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         items,
         activeServiceSlug,
         setActiveServiceSlug,
+        activeModelName,
+        setActiveModelName,
+        preselectServiceModel,
         addItem,
         removeItem,
         clearCart,

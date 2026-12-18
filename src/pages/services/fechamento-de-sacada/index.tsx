@@ -1,12 +1,620 @@
-import React from 'react';
-import { SpecialtyPageEngine } from '../../../components/SpecialtyPageEngine';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  ArrowRight,
+  ArrowDown,
+  ChevronDown,
+  ChevronUp,
+  SlidersHorizontal,
+} from 'lucide-react';
+import { getServiceBySlug } from '../../../domain/catalogData';
+import { SPECIALTY_MEDIA_REGISTRY } from '../../../domain/specialtyMedia';
+import { SPECIALTY_PAGE_CONFIGS } from '../../../domain/specialtyConfigs';
+import { applyPageSeo } from '../../../utils/seo';
+import {
+  SpecialtyKinematicSimulator,
+  SpecialtyTriageBot,
+} from '../../../components/SpecialtyVisualizers';
+import { useServiceScrollTrigger } from '../../../hooks/useMobileScrollTrigger';
+
+// Imagens dedicadas (4:3) para os 6 cards empilhados horizontais (04.01 a 04.06)
+import sacadaUnilateralImg from '../../../assets/images/sacada_01_unilateral_1797556497049.jpg';
+import sacadaBilateralImg from '../../../assets/images/sacada_02_bilateral_1797556501570.jpg';
+import sacadaEmLImg from '../../../assets/images/sacada_03_em_l_1797556501214.jpg';
+import sacadaMultitrilhosImg from '../../../assets/images/sacada_04_multitrilhos_1797556500962.jpg';
+import sacadaRoldanasImg from '../../../assets/images/sacada_05_roldanas_1797556501928.jpg';
+import sacadaPeDireitoImg from '../../../assets/images/sacada_06_pe_direito_1797556502193.jpg';
 
 interface PageProps {
   onNavigate: (route: string) => void;
 }
 
+interface StackedSacadaModel {
+  id: string;
+  tag: string;
+  title: string;
+  technicalSummary: string;
+  description: string;
+  imageUrl: string;
+  imageAlt: string;
+  simVariant: string;
+  specs: {
+    norm: string;
+    glass: string;
+    hardware: string;
+    clearance: string;
+    application: string;
+  };
+}
+
+const SACADA_STACKED_MODELS: StackedSacadaModel[] = [
+  {
+    id: 'sac-04-01',
+    tag: '04.01 · Cortina Europeia Unilateral',
+    title: 'Puxa, Vira 90° e Empilha (3 a 15+ painéis)',
+    technicalSummary:
+      'Até 2.800 mm de altura e 800 mm por folha (NBR 16259 / NBR 6123). Rolamentos em aço inox 304, trilhos com drenagem.',
+    description:
+      'Abra quase toda a sua sacada: os painéis deslizam, viram 90 graus e ficam empilhados juntos em um canto, facilitando a limpeza dos dois lados.',
+    imageUrl: sacadaUnilateralImg,
+    imageAlt:
+      'Sacada de apartamento moderno com cortina de vidro europeia unilateral recolhida em 90 graus em um único canto.',
+    simVariant: 'cortina-90',
+    specs: {
+      norm: 'ABNT NBR 16259 · NBR 7199 · NBR 6123',
+      glass: 'Vidro temperado ou laminado 8 mm / 10 mm (incolor, fumê, verde ou controle solar)',
+      hardware: 'Rolamentos blindados em aço inox AISI 304, trava multiponto e trilho com câmara de drenagem',
+      clearance: 'Recolhimento total em 90° em um único canto · limpeza interna segura das duas faces',
+      application: 'Apartamentos residenciais e varandas gourmet lineares',
+    },
+  },
+  {
+    id: 'sac-04-02',
+    tag: '04.02 · Cortina Europeia Bilateral',
+    title: 'Abertura Central em 2 Cantos (4 a 15+ painéis)',
+    technicalSummary:
+      'Divisão de peso e profundidade do pacote em vãos amplos. Ideal para sacadas extensas e gourmet.',
+    description:
+      'Ideal para varandas compridas: dividindo o empilhamento nos dois cantos, o espaço ocupado pelos vidros abertos cai pela metade.',
+    imageUrl: sacadaBilateralImg,
+    imageAlt:
+      'Varanda gourmet ampla com cortina de vidro europeia bilateral aberta a partir do centro e empilhada nos dois cantos.',
+    simVariant: 'cortina-90',
+    specs: {
+      norm: 'ABNT NBR 16259 · NBR 7199',
+      glass: 'Vidro temperado ou laminado 8 mm / 10 mm dimensionado ao vão',
+      hardware: 'Duplo estacionamento lateral em 90° com rolamentos inox 304 e fecho central de segurança',
+      clearance: 'Reduz em até 50% o volume de empilhamento por lado em vãos extensos',
+      application: 'Varandas extensas, sacadas gourmet integradas e coberturas',
+    },
+  },
+  {
+    id: 'sac-04-03',
+    tag: '04.03 · Cortina de Vidro em L, U ou Curva',
+    title: 'Continuidade sem montantes verticais em quinas',
+    technicalSummary:
+      'Folgas técnicas de canto de 15 mm conforme NBR 16259. Estacionamento integrado contornando ângulos de 90°.',
+    description:
+      'Proteção contínua para varandas em L, U ou curvadas sem perder a abertura panorâmica e a integração da vista.',
+    imageUrl: sacadaEmLImg,
+    imageAlt:
+      'Sacada em formato L com cortina de vidro panorâmica contínua contornando o ângulo de 90 graus sem montantes verticais.',
+    simVariant: 'sem-roldana',
+    specs: {
+      norm: 'ABNT NBR 16259 (folgas técnicas de canto de 15 mm)',
+      glass: 'Vidro de segurança 8 mm / 10 mm com veda-frestas translúcidos UV',
+      hardware: 'Trilhos usinados em esquadria contínua para passagem fluida das roldanas pelas quinas',
+      clearance: 'Estacionamento integrado sem colunas estruturais bloqueando a esquina',
+      application: 'Sacadas de esquina em L, varandas em U e fachadas facetadas ou curvas',
+    },
+  },
+  {
+    id: 'sac-04-04',
+    tag: '04.04 · Deslizante Paralelo Multi-Trilhos — Sem Giro 90°',
+    title: 'Deslizamento em Pistas Paralelas (2 a 6+ painéis)',
+    technicalSummary:
+      'Pistas paralelas com sobreposição lateral (sem giro interno). Ideal para locais com móveis encostados.',
+    description:
+      'Tem churrasqueira ou sofá encostado na varanda? Esse sistema desliza em trilhos paralelos sem precisar de espaço interno para virar as folhas.',
+    imageUrl: sacadaMultitrilhosImg,
+    imageAlt:
+      'Fechamento de varanda gourmet com sistema deslizante paralelo em múltiplos trilhos atrás de bancada e poltrona, sem giro interno.',
+    simVariant: 'roll-door',
+    specs: {
+      norm: 'ABNT NBR 7199 · NBR 10821',
+      glass: 'Vidro temperado 8 mm ou 10 mm com transpasse lateral vedado por escovas de alta densidade',
+      hardware: 'Trilhos múltiplos paralelos em alumínio estrutural e roldanas pesadas blindadas',
+      clearance: 'Zero invasão do espaço interno — compatível com cortinas, sofás e bancadas encostadas',
+      application: 'Varandas com churrasqueira próxima ao parapeito e áreas gourmet térreas',
+    },
+  },
+  {
+    id: 'sac-04-05',
+    tag: '04.05 · Roldanas Aparentes vs. Trilho Embutido',
+    title: 'Sistemas de rolamento e vedação estrutural',
+    technicalSummary:
+      'Aço inox AISI 304/316, dreno integrado, vedações em escova e silicone estrutural PU.',
+    description:
+      'Escolha entre visual limpo com componentes ocultos ou roldanas de fácil inspeção, sempre com rolamentos resistentes à oxidação e drenagem prevista.',
+    imageUrl: sacadaRoldanasImg,
+    imageAlt:
+      'Detalhe técnico dos trilhos em alumínio grafite com roldanas duplas em aço inox AISI 304, escova de vedação e canal de drenagem integrado.',
+    simVariant: 'cortina-90',
+    specs: {
+      norm: 'ABNT NBR 16259 · NBR 7199',
+      glass: 'Colagem estrutural em polímero/silicone neutro de alta aderência e resistência UV',
+      hardware: 'Roldanas em aço inox AISI 304/316, escovas com barreira pluvial e furos de escoamento',
+      clearance: 'Configuração de trilho sobreposto ou embutido definida na conferência técnica in loco',
+      application: 'Sacadas sujeitas a chuva de vento e projetos com exigência rigorosa de estanqueidade',
+    },
+  },
+  {
+    id: 'sac-04-06',
+    tag: '04.06 · Sacadas Especiais e Pé-Direito Duplo',
+    title: 'Projetos de grande porte e carga de vento',
+    technicalSummary:
+      'Vidros temperados e laminados de 10 mm a 12 mm em conformidade com NBR 6123 para carga de vento de Umuarama.',
+    description:
+      'Projetos diferenciados para vãos de pé-direito duplo, dimensionados conforme altura, vento da região e regras do condomínio.',
+    imageUrl: sacadaPeDireitoImg,
+    imageAlt:
+      'Sacada monumental com pé-direito duplo envidraçada em grande vão com painéis altos de vidro de segurança e perfis grafite.',
+    simVariant: 'solar-sacada',
+    specs: {
+      norm: 'ABNT NBR 6123 (Forças devidas ao vento) · NBR 16259 · NBR 7199',
+      glass: 'Vidro temperado 10 mm/12 mm ou laminado temperado de segurança com opção de controle solar',
+      hardware: 'Perfis reforçados sob medida e ancoragem dimensionada à altura do pavimento',
+      clearance: 'Exige autorização do condomínio e avaliação estrutural (ART/RRT) própria da obra***',
+      application: 'Coberturas, duplex, terraços de alto padrão e fachadas com pé-direito duplo',
+    },
+  },
+];
+
+const CONVERSATION_STEPS = [
+  {
+    number: '01',
+    title: 'Conte sua ideia',
+    description: 'Fale sobre sua sacada, dimensões aproximadas e o padrão do condomínio.',
+  },
+  {
+    number: '02',
+    title: 'Defina os detalhes',
+    description: 'Avaliamos o sistema de abertura, espessura do vidro e acabamento dos perfis.',
+  },
+  {
+    number: '03',
+    title: 'Solicite seu orçamento',
+    description: 'Receba sua proposta detalhada após medição técnica in loco.*',
+  },
+];
+
 export const FechamentoDeSacadaPage: React.FC<PageProps> = ({ onNavigate }) => {
-  return <SpecialtyPageEngine slug="fechamento-de-sacada" onNavigate={onNavigate} />;
+  const service = getServiceBySlug('fechamento-de-sacada')!;
+  const config = SPECIALTY_PAGE_CONFIGS['fechamento-de-sacada'];
+  const media = SPECIALTY_MEDIA_REGISTRY['fechamento-de-sacada'];
+
+  const [heroImgFailed, setHeroImgFailed] = useState(false);
+  const [bannerImgFailed, setBannerImgFailed] = useState(false);
+  const [failedCardImages, setFailedCardImages] = useState<Record<string, boolean>>({});
+  const [expandedSpecId, setExpandedSpecId] = useState<string | null>(null);
+  const [botVariant, setBotVariant] = useState<string>(config.defaultVariant);
+  const pageRef = useRef<HTMLDivElement>(null);
+
+  useServiceScrollTrigger(pageRef, []);
+
+  useEffect(() => {
+    applyPageSeo({
+      title: service.seoTitle,
+      description: service.seoDescription,
+      path: `/servicos/${service.slug}`,
+      serviceName: service.shortName,
+      faqs: service.faqs,
+    });
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [service]);
+
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleSimulateModel = (variant: string) => {
+    setBotVariant(variant);
+    scrollToSection('bot-triagem-fechamento-de-sacada');
+  };
+
+  return (
+    <motion.div
+      ref={pageRef}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.25 }}
+      className="bg-[#F5F8FA] text-[#343D46]"
+    >
+      {/* Breadcrumb (Migalha de Pão obrigatória VL) */}
+      <div className="bg-[#FFFFFF] border-b border-[#ADB8C2]/35">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-[#343D46]">
+          <nav aria-label="Navegação estrutural" className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => onNavigate('/')}
+              className="font-semibold text-[#123B60] hover:text-[#45B8E8] transition-colors cursor-pointer"
+            >
+              ← Catálogo Geral (Página Mãe)
+            </button>
+            <span className="text-[#ADB8C2]" aria-hidden="true">
+              /
+            </span>
+            <button
+              type="button"
+              onClick={() => onNavigate('/#catalogo-servicos')}
+              className="hover:text-[#123B60] transition-colors cursor-pointer"
+            >
+              Especialidades
+            </button>
+            <span className="text-[#ADB8C2]" aria-hidden="true">
+              /
+            </span>
+            <span className="font-bold text-[#123B60]">Fechamento de Sacada</span>
+          </nav>
+
+          <button
+            type="button"
+            onClick={() => scrollToSection('bot-triagem-fechamento-de-sacada')}
+            className="hidden sm:inline-flex items-center gap-1.5 font-semibold text-[#123B60] hover:text-[#45B8E8] transition-colors cursor-pointer"
+          >
+            <SlidersHorizontal className="w-3.5 h-3.5 text-[#45B8E8]" />
+            <span>Simulador &amp; Triagem</span>
+          </button>
+        </div>
+      </div>
+
+      {/* 1. CABEÇALHO HERO PANORÂMICO (16:9) */}
+      <section className="relative bg-[#123B60] text-[#FFFFFF] overflow-hidden min-h-[460px] md:min-h-[520px] flex items-center">
+        <div className="absolute inset-0 z-0">
+          {!heroImgFailed ? (
+            <img
+              src={media.heroImageUrl}
+              alt={media.alt}
+              referrerPolicy="no-referrer"
+              onError={() => setHeroImgFailed(true)}
+              className="w-full h-full object-cover object-[72%_center] md:object-right"
+            />
+          ) : (
+            <div className="w-full h-full opacity-35 flex items-center justify-end pr-6 sm:pr-12">
+              <div className="w-full max-w-2xl aspect-video">
+                <SpecialtyKinematicSimulator
+                  family="sacada"
+                  variant="cortina-90"
+                  finishId="incolor"
+                  secondaryId="preto"
+                  controlPercent={58}
+                  compact
+                />
+              </div>
+            </div>
+          )}
+
+          {/* Scrim Direcional Navy #123B60 (Vertical Mobile / Lateral Desktop) */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,59,96,0.92)_0%,rgba(18,59,96,0.78)_55%,rgba(18,59,96,0.95)_100%)] md:bg-[linear-gradient(90deg,rgba(18,59,96,0.96)_0%,rgba(18,59,96,0.75)_45%,rgba(18,59,96,0.15)_100%)]"
+          />
+        </div>
+
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-16 w-full">
+          <div className="max-w-xl space-y-4">
+            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#45B8E8]">
+              ESPECIALIDADE 04 · UMUARAMA E REGIÃO
+            </p>
+
+            <h1 className="font-editorial text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-[1.12] tracking-[-0.015em] text-[#FFFFFF]">
+              Fechamento de Sacada com Abertura Panorâmica Total
+            </h1>
+
+            <p className="text-base sm:text-lg font-medium text-[#45B8E8] leading-snug">
+              Sistemas de envidraçamento retrátil e cortina de vidro sob medida para varandas
+            </p>
+
+            <p className="text-sm sm:text-[15px] text-[#F5F8FA]/90 leading-relaxed">
+              Proteção contra vento, chuva e ruídos com recolhimento total de painéis. Soluções
+              técnicas em conformidade com as normas ABNT NBR 16259 e NBR 7199 em Umuarama e 41
+              cidades da região.***
+            </p>
+
+            <div className="pt-3 flex flex-wrap items-center gap-3.5">
+              <button
+                type="button"
+                onClick={() => handleSimulateModel('cortina-90')}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#45B8E8] hover:bg-[#FFFFFF] text-[#123B60] font-bold text-sm rounded-sm transition-colors shadow-md cursor-pointer whitespace-nowrap"
+              >
+                <span>Simular projeto</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => scrollToSection('modelos-sacada')}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-white/55 bg-[#123B60]/45 hover:bg-white/10 text-[#FFFFFF] font-semibold text-sm rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <span>Ver modelos</span>
+                <ArrowDown className="w-4 h-4 text-[#45B8E8]" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. CARDS EMPILHADOS HORIZONTAIS (MODELOS DE PRODUTOS 04.01–04.06) */}
+      <section
+        id="modelos-sacada"
+        data-st-section
+        className="py-12 sm:py-16 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-16"
+      >
+        <div className="mb-8 sm:mb-10 space-y-2">
+          <h2 className="font-editorial text-2xl sm:text-3xl lg:text-[34px] font-semibold text-[#123B60] tracking-[-0.015em]">
+            Sistemas de Abertura e Modelos de Sacada
+          </h2>
+          <p className="text-sm sm:text-base text-[#343D46]">
+            Soluções de engenharia sob medida em cortinas de vidro para sacadas e varandas.**
+          </p>
+        </div>
+
+        <div data-st-group>
+          {SACADA_STACKED_MODELS.map((card) => {
+            const isExpanded = expandedSpecId === card.id;
+            const imgFailed = Boolean(failedCardImages[card.id]);
+
+            return (
+              <article
+                key={card.id}
+                data-st-card
+                className="bg-[#FFFFFF] border border-[#ADB8C2]/40 rounded-lg overflow-hidden mb-6 hover:shadow-md hover:border-[#45B8E8]/60 transition-all"
+              >
+                <div className="flex flex-col md:flex-row">
+                  {/* Esquerda (md:w-[38%]): Fotografia arquitetônica sem selo "Imagem ilustrativa" */}
+                  <div className="md:w-[38%] shrink-0 aspect-[4/3] md:aspect-auto md:min-h-[225px] bg-[#123B60] overflow-hidden">
+                    {imgFailed ? (
+                      <div className="w-full h-full flex items-center justify-center p-2">
+                        <SpecialtyKinematicSimulator
+                          family="sacada"
+                          variant={card.simVariant}
+                          finishId="incolor"
+                          secondaryId="preto"
+                          controlPercent={60}
+                          compact
+                        />
+                      </div>
+                    ) : (
+                      <img
+                        src={card.imageUrl}
+                        alt={card.imageAlt}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        onError={() =>
+                          setFailedCardImages((prev) => ({ ...prev, [card.id]: true }))
+                        }
+                        className="w-full h-full object-cover"
+                      />
+                    )}
+                  </div>
+
+                  {/* Direita (md:w-[62%] p-6): Conteúdo técnico e comercial de alta densidade */}
+                  <div className="md:w-[62%] p-5 sm:p-6 flex flex-col justify-between gap-4">
+                    <div>
+                      <span className="inline-block text-[11px] font-semibold text-[#123B60] bg-[#F5F8FA] border border-[#ADB8C2]/45 px-2.5 py-0.5 rounded-sm mb-2.5">
+                        {card.tag}
+                      </span>
+
+                      <h3 className="text-lg sm:text-[19px] font-bold text-[#123B60] leading-snug mb-3">
+                        {card.title}
+                      </h3>
+
+                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5 lg:gap-6 text-xs sm:text-[13px] leading-relaxed">
+                        <p className="text-[#343D46] font-medium">{card.technicalSummary}</p>
+                        <p className="text-[#343D46]/90">{card.description}</p>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-4 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => handleSimulateModel(card.simVariant)}
+                        className="px-4 py-2 bg-[#123B60] hover:bg-[#45B8E8] text-[#FFFFFF] hover:text-[#123B60] text-xs font-bold rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+                      >
+                        Simular e Orçar*
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => setExpandedSpecId(isExpanded ? null : card.id)}
+                        aria-expanded={isExpanded}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#123B60] hover:text-[#45B8E8] underline underline-offset-4 transition-colors cursor-pointer"
+                      >
+                        <span>
+                          {isExpanded
+                            ? 'Ocultar especificações técnicas'
+                            : 'Ver especificações técnicas'}
+                        </span>
+                        {isExpanded ? (
+                          <ChevronUp className="w-3.5 h-3.5" />
+                        ) : (
+                          <ChevronDown className="w-3.5 h-3.5" />
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Gaveta Técnica Expansível + Prévia Cinemática Interativa */}
+                <AnimatePresence initial={false}>
+                  {isExpanded && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="overflow-hidden border-t border-[#ADB8C2]/35 bg-[#F5F8FA]"
+                    >
+                      <div className="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <dl className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-xs">
+                          <div>
+                            <dt className="font-bold text-[#123B60] uppercase tracking-wider text-[10px]">
+                              Normas Aplicáveis
+                            </dt>
+                            <dd className="text-[#343D46] mt-0.5">{card.specs.norm}</dd>
+                          </div>
+                          <div>
+                            <dt className="font-bold text-[#123B60] uppercase tracking-wider text-[10px]">
+                              Especificação de Vidro
+                            </dt>
+                            <dd className="text-[#343D46] mt-0.5">{card.specs.glass}</dd>
+                          </div>
+                          <div>
+                            <dt className="font-bold text-[#123B60] uppercase tracking-wider text-[10px]">
+                              Ferragens e Vedação
+                            </dt>
+                            <dd className="text-[#343D46] mt-0.5">{card.specs.hardware}</dd>
+                          </div>
+                          <div>
+                            <dt className="font-bold text-[#123B60] uppercase tracking-wider text-[10px]">
+                              Operação e Recolhimento
+                            </dt>
+                            <dd className="text-[#343D46] mt-0.5">{card.specs.clearance}</dd>
+                          </div>
+                          <div className="sm:col-span-2">
+                            <dt className="font-bold text-[#123B60] uppercase tracking-wider text-[10px]">
+                              Indicação Arquitetônica
+                            </dt>
+                            <dd className="text-[#343D46] mt-0.5">{card.specs.application}</dd>
+                          </div>
+                        </dl>
+
+                        <div className="lg:col-span-5 rounded-md overflow-hidden border border-[#ADB8C2]/45 bg-[#123B60] aspect-[16/10]">
+                          <SpecialtyKinematicSimulator
+                            family="sacada"
+                            variant={card.simVariant}
+                            finishId="incolor"
+                            secondaryId="preto"
+                            controlPercent={65}
+                            compact
+                          />
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* SIMULADOR INTERATIVO + BOT DE TRIAGEM INTERNO VL- */}
+      <SpecialtyTriageBot
+        config={config}
+        activeVariant={botVariant}
+        onChangeVariant={setBotVariant}
+      />
+
+      {/* 3. SEÇÃO DE FLUXO: "Seu projeto começa com uma conversa." */}
+      <section className="bg-[#FFFFFF] border-t border-[#ADB8C2]/30 py-14 sm:py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-4">
+              <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#123B60] leading-tight">
+                Seu projeto começa com uma conversa.
+              </h2>
+            </div>
+
+            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
+              {CONVERSATION_STEPS.map((step) => (
+                <div key={step.number} className="flex items-start gap-3.5">
+                  <span className="font-editorial text-3xl sm:text-4xl font-medium text-[#ADB8C2] leading-none select-none">
+                    {step.number}
+                  </span>
+                  <div className="space-y-1">
+                    <h3 className="text-sm font-bold text-[#123B60]">{step.title}</h3>
+                    <p className="text-xs text-[#343D46]/85 leading-relaxed">
+                      {step.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* BANNER DE FECHAMENTO: "Vamos transformar sua sacada?" */}
+      <section className="relative bg-[#123B60] text-[#FFFFFF] overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          {!bannerImgFailed && (
+            <img
+              src={media.heroImageUrl}
+              alt=""
+              aria-hidden="true"
+              referrerPolicy="no-referrer"
+              onError={() => setBannerImgFailed(true)}
+              className="w-full h-full object-cover object-right opacity-55"
+            />
+          )}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,59,96,0.94)_0%,rgba(18,59,96,0.88)_100%)] md:bg-[linear-gradient(90deg,rgba(18,59,96,0.98)_0%,rgba(18,59,96,0.92)_48%,rgba(18,59,96,0.20)_100%)]"
+          />
+        </div>
+
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+          <div className="max-w-lg space-y-4">
+            <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#FFFFFF] leading-tight">
+              Vamos transformar sua sacada?
+            </h2>
+            <p className="text-sm text-[#F5F8FA]/85 leading-relaxed">
+              Envidraçamento sob medida com a qualidade e segurança da Vidraçaria Liderança.
+            </p>
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={() => scrollToSection('bot-triagem-fechamento-de-sacada')}
+                className="inline-flex items-center gap-2 px-6 py-3 bg-[#45B8E8] hover:bg-[#FFFFFF] text-[#123B60] font-bold text-sm rounded-sm transition-colors shadow-md cursor-pointer"
+              >
+                <span>Conversar sobre meu projeto</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. RODAPÉ DE NOTAS TÉCNICAS (ESTILO FOOTNOTE *, **, ***) */}
+      <div className="bg-[#FFFFFF] pt-8 pb-10">
+        <div
+          role="note"
+          aria-label="Notas técnicas e comerciais"
+          className="text-[10px] leading-snug text-[#64748B] border-t border-gray-200 pt-4 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-1"
+        >
+          <p>
+            * Nota Técnica · Diretriz VL (ABNT NBR 16259 &amp; NBR 7199): Medidas, ferragens e
+            materiais são definidos na avaliação técnica. Todo pedido só é efetivado após medição
+            in loco. Instalações em conformidade com as normas ABNT NBR 16259, NBR 7199 e NBR
+            14207. A Vidraçaria Liderança atua exclusivamente na venda e instalação sob medida, não
+            se responsabilizando por projetos estruturais ou de engenharia, que devem contar com
+            responsável técnico (ART/RRT) próprio.
+          </p>
+          <p>
+            ** Imagens meramente ilustrativas de referência arquitetônica. Tonalidades, perfis e
+            ferragens variam conforme disponibilidade e especificação final do projeto.
+          </p>
+          <p>
+            *** Fechamentos de sacadas em edifícios exigem autorização prévia do condomínio e
+            laudo/ART ou RRT estrutural emitido por engenheiro ou arquiteto responsável pelo imóvel.
+          </p>
+        </div>
+      </div>
+    </motion.div>
+  );
 };
 
 export default FechamentoDeSacadaPage;
