@@ -1,6 +1,7 @@
 import { ServiceDefinition, ServiceSlug } from './types';
+import { SPECIALTY_MEDIA_REGISTRY } from './specialtyMedia';
 
-export const SERVICES_CATALOG: ServiceDefinition[] = [
+const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
   {
     slug: 'box-para-banheiro',
     indexNumber: '01',
@@ -668,7 +669,7 @@ export const SERVICES_CATALOG: ServiceDefinition[] = [
     heroSubtitle:
       'Integre salas, áreas gourmet e acessos comerciais com portas de correr, pivotantes com mola hidráulica e grandes vãos em vidro temperado 8/10mm.',
     fullDescription: [
-      'As Portas de Vidro da Vidraçaria Liderança trazem luminosidade, amplitude e praticidade para salas, cozinhas gourmet, entradas sociais e estabelecimentos comerciais em Umuarama e 41 cidades da região.',
+      'As Portas de Vidro da Vidraçaria Liderança trazem luminosidade, amplitude e praticidade para salas, cozinhas gourmet, entradas sociais e estabelecimentos comerciais em Umuarama e região.',
       'Fabricamos sob medida portas de correr de 2 a 6 folhas com trilhos suaves, portas pivotantes com mola hidráulica de piso e portas de giro com ferragens em aço inox. Observação técnica: executamos a porta de vidro, o trilho e toda a ferragem mecânica — não trabalhamos com automação de portas (motores ou sensores).',
     ],
     abntNormCode: 'Padrão VL · Aberturas e Acessos',
@@ -692,7 +693,7 @@ export const SERVICES_CATALOG: ServiceDefinition[] = [
     glassColors: ['Incolor', 'Extra Clear', 'Verde', 'Fumê', 'Bronze', 'Refletivo', 'Jateado'],
     finishLines: [
       'Preto Fosco com Puxador Inox/Preto',
-      'Esquadria Linha Gold / Suprema',
+      'Esquadrias de alumínio sob medida conforme projeto',
       'Perfil Minimalista Slim',
       'Ferragens em Aço Inox 304 Polido ou Escovado',
     ],
@@ -777,7 +778,7 @@ export const SERVICES_CATALOG: ServiceDefinition[] = [
       {
         question: 'A porta de vidro veda bem contra vento e poeira?',
         answer:
-          'Sim. Aplicamos perfis de vedação com escovas de alta densidade e, para locais onde bate chuva direta, temos a opção de portas estruturadas em esquadria de alumínio (Linha Suprema ou Gold).',
+          'Sim. Aplicamos perfis de vedação com escovas de alta densidade e, para locais onde bate chuva direta, temos a opção de portas estruturadas em esquadrias de alumínio sob medida conforme projeto.',
       },
     ],
     baseRatePerSqm: 520,
@@ -820,7 +821,7 @@ export const SERVICES_CATALOG: ServiceDefinition[] = [
     glassColors: ['Incolor', 'Verde', 'Fumê', 'Bronze', 'Refletivo', 'Mini Boreal / Jateado'],
     finishLines: [
       'Ferragem Preta / Branca / Cromada',
-      'Esquadria de Alumínio Linha Suprema / Gold',
+      'Esquadrias de alumínio sob medida conforme projeto',
       'Janela com Persiana Integrada',
       'Reposição na Estrutura Atual',
     ],
@@ -921,24 +922,24 @@ export const SERVICES_CATALOG: ServiceDefinition[] = [
     indexNumber: '08',
     shortName: 'Esquadrias de Alumínio',
     h1Title: 'Esquadrias de Alumínio e Vidro em Umuarama | Vidraçaria Liderança',
-    seoTitle: 'Esquadrias de Alumínio em Umuarama | Linha Gold, Suprema e Minimalista',
+    seoTitle: 'Esquadrias de Alumínio em Umuarama | Sob Medida Conforme Projeto',
     seoDescription:
-      'Esquadrias de alumínio sob medida em Umuarama - PR: Linha Suprema, Linha Gold, Linha 42, Minimalista, Persianas Integradas, Portas em ACM e Ripados.',
+      'Esquadrias de alumínio sob medida conforme projeto em Umuarama - PR: perfis residenciais 25mm, estruturais 32–42mm, minimalistas, persianas integradas, portas em ACM e ripados.',
     heroSubtitle:
-      'Esquadrias de alto padrão nas linhas Suprema, Gold, Linha 42 e Minimalista, além de Persianas Integradas, Portas em ACM e Ripados de Alumínio.',
+      'Esquadrias de alumínio sob medida conforme projeto: perfis para pequenos e grandes vãos, linhas minimalistas, persianas integradas, portas em ACM e ripados de alumínio.',
     fullDescription: [
       'As Esquadrias de Alumínio da Vidraçaria Liderança são fabricadas sob medida para obras residenciais e comerciais em Umuarama que buscam vedação perfeita, durabilidade e acabamento sofisticado.',
-      'Trabalhamos com a versatilidade da Linha Suprema, a robustez da Linha Gold e Linha 42 para grandes vãos, o design limpo das Esquadrias Minimalistas e Padrão Europeu, além de Persianas Integradas motorizadas, Portas em ACM e Ripados.',
+      'Trabalhamos com esquadrias de alumínio sob medida conforme projeto — de perfis versáteis de 25mm a estruturas robustas de 32mm a 42mm para grandes vãos, design minimalista, persianas integradas motorizadas, portas em ACM e ripados.',
     ],
     abntNormCode: 'Padrão VL · Esquadrias Premium',
     abntNormSummary:
       'Perfis estruturais com pintura eletrostática, cortes de precisão em 45° e vedação superior contra chuva e vento.',
     models: [
-      'Esquadria Linha Suprema (Ótimo Custo-Benefício)',
-      'Esquadria Linha Gold (Alto Padrão / Grandes Vãos)',
+      'Esquadria Perfil Residencial 25mm (Ótimo Custo-Benefício)',
+      'Esquadria Estrutural 32mm (Alto Padrão / Grandes Vãos)',
       'Esquadria Minimalista (Perfis Ultra Finos)',
       'Esquadria com Persiana Integrada (Manual ou Controle Remoto)',
-      'Esquadria Linha 42 / Padrão Europeu',
+      'Esquadria Estrutural 42mm / Padrão Europeu',
       'Porta Pivotante em ACM',
       'Ripado de Alumínio Decorativo',
     ],
@@ -949,7 +950,7 @@ export const SERVICES_CATALOG: ServiceDefinition[] = [
       'Vidro de Controle Solar',
       'Painel em ACM / Veneziana de Alumínio',
     ],
-    thicknessOptions: ['Linha Suprema (25mm)', 'Linha Gold (32mm)', 'Linha 42 (42mm)', 'Minimalista Slim / ACM'],
+    thicknessOptions: ['Perfil 25mm (Residencial)', 'Perfil 32mm (Grandes Vãos)', 'Perfil 42mm (Estrutural)', 'Minimalista Slim / ACM'],
     glassColors: ['Incolor', 'Verde', 'Fumê', 'Bronze', 'Refletivo', 'ACM Preto / Amadeirado / Corten'],
     finishLines: [
       'Preto Fosco Eletrostático',
@@ -966,8 +967,8 @@ export const SERVICES_CATALOG: ServiceDefinition[] = [
     ],
     benefits: [
       {
-        title: 'Consultoria para Escolher a Linha Certa',
-        description: 'Ajudamos você a combinar Linha Gold nos grandes vãos e Linha Suprema nos ambientes internos para otimizar seu investimento.',
+        title: 'Consultoria para Escolher o Perfil Ideal',
+        description: 'Ajudamos você a dimensionar esquadrias de alumínio sob medida conforme projeto — perfis estruturais 32–42mm nos grandes vãos e perfis 25mm nos ambientes internos.',
       },
       {
         title: 'Persianas Blackout com Controle Remoto',
@@ -980,13 +981,13 @@ export const SERVICES_CATALOG: ServiceDefinition[] = [
     ],
     catalogItems: [
       {
-        name: 'Esquadrias Linha Suprema',
+        name: 'Esquadrias Sob Medida · Perfil 25mm',
         description: 'Equilíbrio ideal entre beleza, vedação e investimento para portas e janelas residenciais e comerciais.',
         applications: 'Casas, apartamentos e escritórios',
         tag: 'Versátil',
       },
       {
-        name: 'Esquadrias Linha Gold & Linha 42',
+        name: 'Esquadrias Estruturais · Perfis 32–42mm',
         description: 'Perfis mais encorpados e roldanas de alta capacidade, desenvolvidos para portas amplas e projetos de alto padrão.',
         applications: 'Grandes vãos, salas e áreas gourmet',
         tag: 'Alto Padrão',
@@ -1010,7 +1011,7 @@ export const SERVICES_CATALOG: ServiceDefinition[] = [
     gallery: [
       {
         id: 'esq-1',
-        title: 'Esquadrias Linha Gold em Preto Fosco',
+        title: 'Esquadrias de Alumínio Sob Medida em Preto Fosco',
         subtitle: 'Residência Completa — Umuarama',
         specs: 'Grandes Vãos Deslizantes · Vedação Superior',
         sceneType: 'esquadrias',
@@ -1032,12 +1033,12 @@ export const SERVICES_CATALOG: ServiceDefinition[] = [
     ],
     faqs: [
       {
-        question: 'Qual a diferença entre a Linha Suprema e a Linha Gold?',
+        question: 'Qual a diferença entre os perfis de 25mm e os estruturais de 32mm a 42mm?',
         answer:
-          'A Linha Suprema é excelente para janelas e portas de medidas tradicionais. Já a Linha Gold possui perfis mais robustos (32mm), sendo indicada para portas grandes de sala e área gourmet que exigem maior estrutura.',
+          'Os perfis residenciais de 25mm são excelentes para janelas e portas de medidas tradicionais. Já os perfis estruturais de 32mm a 42mm são indicados para portas grandes de sala e área gourmet conforme o projeto.',
       },
       {
-        question: 'Posso usar Linha Gold na sala e Linha Suprema nos quartos?',
+        question: 'Posso combinar perfis estruturais na sala e perfis 25mm nos quartos?',
         answer:
           'Com certeza! Essa combinação mantém o mesmo visual e cor de pintura em toda a casa, garantindo firmeza nos grandes vãos e economia inteligente nos vãos menores.',
       },
@@ -1684,7 +1685,7 @@ export const SERVICES_CATALOG: ServiceDefinition[] = [
     h1Title: 'Revestimento em ACM em Umuarama | Vidraçaria Liderança',
     seoTitle: 'Fachadas e Revestimento em ACM em Umuarama | Carro-Chefe Comercial',
     seoDescription:
-      'Revestimento em ACM sob medida em Umuarama e 41 cidades: fachadas comerciais, marquises, pilares, pórticos, portas pivotantes em ACM e retrofit integrado com vidro.',
+      'Revestimento em ACM sob medida em Umuarama e região: fachadas comerciais, marquises, pilares, pórticos, portas pivotantes em ACM e retrofit integrado com vidro.',
     heroSubtitle:
       'Carro-chefe comercial da Vidraçaria Liderança: revestimento arquitetônico em Alumínio Composto (ACM) com modulação precisa, pintura PVDF resistente ao sol do Paraná e integração total com vidros.',
     fullDescription: [
@@ -1900,6 +1901,22 @@ export const SERVICES_CATALOG: ServiceDefinition[] = [
     sceneType: 'muro-de-vidro',
   },
 ];
+
+export const SERVICES_CATALOG: ServiceDefinition[] = RAW_SERVICES_CATALOG.map((service) => {
+  const media = SPECIALTY_MEDIA_REGISTRY[service.slug];
+  return {
+    ...service,
+    media: {
+      imageUrl: media.imageUrl,
+      heroImageUrl: media.heroImageUrl,
+      alt: media.alt,
+      provenanceLabel: media.provenanceLabel,
+      illustrativeCaption: media.illustrativeCaption,
+      regionalCaption: media.regionalCaption,
+      fallbackToSvgSimulator: media.fallbackToSvgSimulator,
+    },
+  };
+});
 
 export function getServiceBySlug(slug: ServiceSlug | string): ServiceDefinition | undefined {
   return SERVICES_CATALOG.find((s) => s.slug === slug);

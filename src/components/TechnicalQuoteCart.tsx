@@ -634,8 +634,6 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                   </div>
                 )}
 
-                <TechnicalDirectiveNotice compact />
-
                 <motion.button
                   whileHover={items.length > 0 ? { scale: 1.01 } : undefined}
                   whileTap={items.length > 0 ? { scale: 0.99 } : undefined}
@@ -649,8 +647,10 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                   }`}
                 >
                   <Send size={20} className={items.length > 0 ? 'text-[#45B8E8]' : ''} />
-                  <span>Enviar Projeto para Consultor</span>
+                  <span>Enviar Projeto para Consultor*</span>
                 </motion.button>
+
+                <TechnicalDirectiveNotice includeImageNote={false} className="pt-1" />
 
                 <div className="flex items-center justify-between text-xs text-[#343D46]">
                   <span>Gera protocolo automático de atendimento</span>

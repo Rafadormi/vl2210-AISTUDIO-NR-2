@@ -17,7 +17,7 @@ const OPENING_MODELS: OpeningModel[] = [
   {
     id: 'correr',
     name: 'Sistema de Correr & Roldanas Aparentes',
-    categoryLabel: 'Boxes, Portas e Esquadrias Linha Gold/Suprema',
+    categoryLabel: 'Boxes, Portas e Esquadrias Sob Medida',
     serviceSlug: 'portas-de-vidro',
     description:
       'As folhas móveis deslizam paralelamente sobre trilhos de precisão ou varão com roldanas aparentes, sem ocupar espaço de giro no ambiente.',
@@ -363,8 +363,6 @@ export const OpeningEffectsShowcase: React.FC<OpeningEffectsShowcaseProps> = ({
               ))}
             </ul>
 
-            <TechnicalDirectiveNotice variant="dark" compact />
-
             <div className="pt-2 flex flex-wrap gap-3">
               <button
                 type="button"
@@ -375,7 +373,7 @@ export const OpeningEffectsShowcase: React.FC<OpeningEffectsShowcaseProps> = ({
                 }}
                 className="px-5 py-3 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] text-xs sm:text-sm font-bold rounded-sm transition-colors inline-flex items-center gap-2 cursor-pointer"
               >
-                <span>Simular este Modelo no Orçador</span>
+                <span>Simular este Modelo no Orçador*</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
@@ -389,6 +387,8 @@ export const OpeningEffectsShowcase: React.FC<OpeningEffectsShowcaseProps> = ({
             </div>
           </div>
         </div>
+
+        <TechnicalDirectiveNotice variant="dark" className="pt-8" />
       </div>
     </section>
   );

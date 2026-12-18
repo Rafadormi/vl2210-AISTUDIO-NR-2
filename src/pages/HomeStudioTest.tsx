@@ -11,6 +11,7 @@ import {
 import { COMPANY_INFO } from '../domain/companyData';
 import { applyPageSeo } from '../utils/seo';
 import { TechnicalDirectiveNotice } from '../components/TechnicalDirectiveNotice';
+import { ArchitecturalIllustration } from '../components/ArchitecturalIllustration';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -60,6 +61,10 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
   const [activeCardIndex, setActiveCardIndex] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
+  const [heroImgFailed, setHeroImgFailed] = useState(false);
+  const [acmImgFailed, setAcmImgFailed] = useState(false);
+  const [failedCardImages, setFailedCardImages] = useState<Record<string, boolean>>({});
 
   const navigate = (route: string) => {
     setMobileMenuOpen(false);
@@ -88,36 +93,54 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
     applyPageSeo({
       title: 'Vidraçaria Liderança · Vitrine Editorial 15 Especialidades | Umuarama - PR',
       description:
-        'Revestimento em ACM, box sob medida, esquadrias de alumínio, muros de vidro e fachadas arquitetônicas em Umuarama e 41 cidades do Noroeste do Paraná.',
+        'Revestimento em ACM, box sob medida, esquadrias de alumínio, muros de vidro e fachadas arquitetônicas em Umuarama e região no Noroeste do Paraná.',
       path: '/test-home',
     });
     window.scrollTo({ top: 0 });
   }, []);
 
   useEffect(() => {
+    ScrollTrigger.config({
+      ignoreMobileResize: true,
+      limitCallbacks: true,
+    });
+
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const prefersReduced = mediaQuery.matches;
     setReducedMotion(prefersReduced);
 
-    if (prefersReduced) return;
+    const mobileMq = window.matchMedia('(max-width: 1023px)');
+    const syncMobileState = () => setIsMobileViewport(mobileMq.matches);
+    syncMobileState();
+    mobileMq.addEventListener('change', syncMobileState);
+
+    if (prefersReduced) {
+      return () => mobileMq.removeEventListener('change', syncMobileState);
+    }
 
     const section = pinSectionRef.current;
     const track = trackRef.current;
-    if (!section || !track) return;
+    if (!section || !track) {
+      return () => mobileMq.removeEventListener('change', syncMobileState);
+    }
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add('(min-width: 1024px)', () => {
       const getScrollAmount = () => Math.max(0, track.scrollWidth - window.innerWidth + 64);
 
       gsap.to(track, {
         x: () => -getScrollAmount(),
         ease: 'none',
+        force3D: true,
         scrollTrigger: {
           trigger: section,
           start: 'top top',
           end: () => `+=${getScrollAmount()}`,
-          scrub: 1,
+          scrub: 0.65,
           pin: true,
           anticipatePin: 1,
+          fastScrollEnd: true,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             setScrollProgress(self.progress);
@@ -129,16 +152,56 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
           },
         },
       });
-    }, section);
+    });
 
-    const handleResize = () => ScrollTrigger.refresh();
+    mm.add('(max-width: 1023px)', () => {
+      gsap.fromTo(
+        section,
+        { autoAlpha: 0, y: 16 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.45,
+          ease: 'power2.out',
+          force3D: true,
+          clearProps: 'transform,opacity,visibility',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 92%',
+            once: true,
+            fastScrollEnd: true,
+          },
+        }
+      );
+    });
+
+    let resizeTimer: number | undefined;
+    const handleResize = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => ScrollTrigger.refresh(), 160);
+    };
     window.addEventListener('resize', handleResize);
 
     return () => {
+      window.clearTimeout(resizeTimer);
       window.removeEventListener('resize', handleResize);
-      ctx.revert();
+      mobileMq.removeEventListener('change', syncMobileState);
+      mm.revert();
     };
   }, [orderedSpecialties.length]);
+
+  const handleMobileTrackScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    if (!isMobileViewport) return;
+    const el = e.currentTarget;
+    const maxScroll = Math.max(1, el.scrollWidth - el.clientWidth);
+    const progress = Math.min(1, Math.max(0, el.scrollLeft / maxScroll));
+    setScrollProgress(progress);
+    const idx = Math.min(
+      orderedSpecialties.length - 1,
+      Math.round(progress * (orderedSpecialties.length - 1))
+    );
+    setActiveCardIndex(idx);
+  };
 
   const scrollToAnchor = (id: string) => {
     setMobileMenuOpen(false);
@@ -206,7 +269,7 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
               onClick={() => scrollToAnchor('cobertura-section')}
               className="hover:text-[#45B8E8] transition-colors whitespace-nowrap cursor-pointer"
             >
-              41 Cidades
+              Umuarama e Região
             </button>
           </nav>
 
@@ -263,7 +326,7 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
                 onClick={() => scrollToAnchor('cobertura-section')}
                 className="text-left py-2 hover:text-[#45B8E8] cursor-pointer"
               >
-                Cobertura 41 Cidades
+                Cobertura Regional
               </button>
               <button
                 type="button"
@@ -283,11 +346,22 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
         className="relative min-h-screen pt-28 pb-16 sm:pt-36 sm:pb-24 px-5 sm:px-8 lg:px-12 flex flex-col justify-between border-b border-white/[0.08] overflow-hidden"
       >
         <div className="absolute inset-0 z-0 pointer-events-none">
-          <img
-            src={HOME_HERO_MEDIA.imageUrl}
-            alt={HOME_HERO_MEDIA.alt}
-            className="w-full h-full object-cover object-right opacity-25"
-          />
+          {heroImgFailed ? (
+            <ArchitecturalIllustration
+              sceneType="hero-architecture"
+              alt={HOME_HERO_MEDIA.alt}
+              interactiveOpening={false}
+              className="w-full h-full opacity-25"
+            />
+          ) : (
+            <img
+              src={HOME_HERO_MEDIA.imageUrl}
+              alt={HOME_HERO_MEDIA.alt}
+              referrerPolicy="no-referrer"
+              onError={() => setHeroImgFailed(true)}
+              className="w-full h-full object-cover object-right opacity-25"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-r from-[#151515] via-[#151515]/90 to-[#151515]/60" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#151515] via-transparent to-[#151515]/50" />
         </div>
@@ -307,11 +381,9 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
 
               <p className="max-w-2xl text-base sm:text-lg text-[#ADB8C2] leading-relaxed font-light">
                 Da fachada corporativa em alumínio composto ACM ao box sob medida e muro de vidro
-                temperado. Medição técnica conferida pessoalmente por Diego e Jonathan em 41
-                cidades, com oficina própria na Zona V em Umuarama.
+                temperado. Medição técnica conferida pessoalmente por Diego e Jonathan em Umuarama
+                e região, com oficina própria na Zona V.
               </p>
-
-              <TechnicalDirectiveNotice variant="dark" compact className="max-w-2xl" />
 
               <div className="pt-1 flex flex-wrap items-center gap-4">
                 <button
@@ -319,7 +391,7 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
                   onClick={() => navigate('/servicos/revestimento-acm')}
                   className="inline-flex items-center gap-3 px-6 py-4 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] font-mono text-xs font-bold uppercase tracking-[0.1em] rounded-[3px] transition-colors cursor-pointer"
                 >
-                  <span>Explorar Carro-Chefe: ACM</span>
+                  <span>Explorar Carro-Chefe: ACM*</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
@@ -362,7 +434,7 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
                   {
                     code: '08',
                     label: 'Esquadrias de Alumínio',
-                    note: 'Linha Suprema & Gold Sob Medida',
+                    note: 'Esquadrias de Alumínio Sob Medida',
                     route: '/servicos/esquadrias-de-aluminio',
                   },
                 ].map((item) => (
@@ -392,7 +464,7 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
         {/* Rodapé do Hero com Metadados Limpos */}
         <div className="relative z-10 max-w-[1440px] w-full mx-auto pt-12 mt-12 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-6 font-mono text-[11px] uppercase tracking-[0.12em] text-[#ADB8C2]/75">
           <span>7–12 Dias Úteis · Prazo Médio</span>
-          <span>41 Cidades · AMERIOS &amp; Rio Paraná</span>
+          <span>Umuarama e Região · Noroeste PR</span>
           <span>Simulador &amp; Triagem Interna VL</span>
           <button
             type="button"
@@ -461,14 +533,25 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
 
           <div className="lg:col-span-6">
             <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[4px] border border-[#ADB8C2]/20 bg-[#123B60]">
-              <img
-                src={acmMedia.heroImageUrl}
-                alt={acmMedia.alt}
-                className="w-full h-full object-cover object-right"
-              />
+              {acmImgFailed ? (
+                <ArchitecturalIllustration
+                  sceneType="revestimento-acm"
+                  alt={acmMedia.alt}
+                  interactiveOpening={true}
+                  className="w-full h-full"
+                />
+              ) : (
+                <img
+                  src={acmMedia.heroImageUrl}
+                  alt={acmMedia.alt}
+                  referrerPolicy="no-referrer"
+                  onError={() => setAcmImgFailed(true)}
+                  className="w-full h-full object-cover object-right"
+                />
+              )}
             </div>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#ADB8C2]/70">
-              <span>{acmMedia.provenanceLabel}</span>
+              <span>{acmMedia.provenanceLabel}**</span>
               <span>{acmMedia.regionalCaption}</span>
             </div>
           </div>
@@ -480,13 +563,15 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
         id="works-section"
         ref={pinSectionRef}
         className={`relative bg-[#151515] border-b border-white/[0.08] ${
-          reducedMotion ? 'py-20 px-5 sm:px-8 lg:px-12' : 'h-screen overflow-hidden flex flex-col justify-between'
+          reducedMotion || isMobileViewport
+            ? 'py-16 sm:py-20'
+            : 'h-screen overflow-hidden flex flex-col justify-between'
         }`}
       >
         {/* Cabeçalho da Faixa Horizontal */}
         <div
-          className={`w-full max-w-[1440px] mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-4 z-10 ${
-            reducedMotion ? 'mb-10' : 'pt-24 sm:pt-28 px-5 sm:px-8 lg:px-12'
+          className={`w-full max-w-[1440px] mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-4 z-10 px-5 sm:px-8 lg:px-12 ${
+            reducedMotion || isMobileViewport ? 'mb-8' : 'pt-24 sm:pt-28'
           }`}
         >
           <div>
@@ -513,12 +598,15 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
           </div>
         </div>
 
-        {/* Trilha Horizontal GSAP (ou Grid limpo quando prefers-reduced-motion ativo) */}
+        {/* Trilha Horizontal GSAP (Desktop) ou Carrossel Touch Nativo Snap-X (Mobile) */}
         <div
           ref={trackRef}
+          onScroll={handleMobileTrackScroll}
           className={
             reducedMotion
-              ? 'max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8'
+              ? 'max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8'
+              : isMobileViewport
+              ? 'flex items-stretch gap-5 px-5 sm:px-8 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4'
               : 'flex items-center gap-8 sm:gap-10 px-5 sm:px-8 lg:px-12 w-max my-auto py-6'
           }
         >
@@ -536,17 +624,32 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
                 } ${
                   reducedMotion
                     ? 'w-full'
+                    : isMobileViewport
+                    ? 'w-[84vw] sm:w-[420px] shrink-0 snap-center'
                     : 'w-[84vw] sm:w-[460px] lg:w-[500px] shrink-0'
                 }`}
               >
                 <div>
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#123B60]">
-                    <img
-                      src={media.imageUrl}
-                      alt={media.alt}
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700"
-                    />
+                    {failedCardImages[service.slug] ? (
+                      <ArchitecturalIllustration
+                        sceneType={service.sceneType}
+                        alt={media.alt}
+                        interactiveOpening={false}
+                        className="w-full h-full"
+                      />
+                    ) : (
+                      <img
+                        src={media.imageUrl}
+                        alt={media.alt}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        onError={() =>
+                          setFailedCardImages((prev) => ({ ...prev, [service.slug]: true }))
+                        }
+                        className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700"
+                      />
+                    )}
                   </div>
 
                   <div className="p-6 sm:p-7 space-y-3">
@@ -560,7 +663,7 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
                           : ' · Sob Medida'}
                       </span>
                       <span className="text-[#ADB8C2]/65 normal-case tracking-normal text-[10px]">
-                        {media.provenanceLabel}
+                        {media.provenanceLabel}**
                       </span>
                     </div>
 
@@ -589,10 +692,14 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
           })}
         </div>
 
-        {/* Rodapé discreto da seção pinada */}
+        {/* Rodapé discreto da seção */}
         {!reducedMotion && (
-          <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pb-6 flex items-center justify-between font-mono text-[11px] text-[#ADB8C2]/60">
-            <span>Role verticalmente para percorrer as 15 especialidades</span>
+          <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pb-2 lg:pb-6 pt-3 lg:pt-0 flex items-center justify-between font-mono text-[11px] text-[#ADB8C2]/60">
+            <span>
+              {isMobileViewport
+                ? 'Deslize para o lado para percorrer as 15 especialidades'
+                : 'Role verticalmente para percorrer as 15 especialidades'}
+            </span>
             <span className="hidden sm:inline">Clique em qualquer cartão para abrir a página técnica completa</span>
           </div>
         )}
@@ -657,7 +764,7 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
         </div>
       </section>
 
-      {/* 6. SEÇÃO COBERTURA REGIONAL (41 Cidades AMERIOS + Rio Paraná) */}
+      {/* 6. SEÇÃO COBERTURA REGIONAL (Umuarama e Noroeste do Paraná) */}
       <section
         id="cobertura-section"
         className="py-24 sm:py-28 px-5 sm:px-8 lg:px-12 border-b border-white/[0.08] bg-[#123B60]/35"
@@ -669,7 +776,7 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
                 Raio de Atendimento · Noroeste do Paraná
               </p>
               <h2 className="font-display text-3xl sm:text-5xl font-light text-white tracking-[-0.03em]">
-                41 cidades — de Umuarama aos portos do Rio Paraná
+                Umuarama e região — do Noroeste PR aos portos do Rio Paraná
               </h2>
             </div>
             <p className="text-sm text-[#ADB8C2]/85 max-w-md">
@@ -716,7 +823,6 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
               <h2 className="font-display text-3xl sm:text-5xl font-light text-white tracking-[-0.03em]">
                 Pronto para especificar sua obra?
               </h2>
-              <TechnicalDirectiveNotice variant="dark" compact />
             </div>
 
             <div className="flex flex-wrap gap-3">
@@ -725,21 +831,21 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
                 onClick={() => navigate('/servicos/revestimento-acm')}
                 className="px-6 py-3.5 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] font-mono text-xs font-bold uppercase tracking-[0.1em] rounded-[3px] transition-colors cursor-pointer"
               >
-                Simular Revestimento em ACM
+                Simular Revestimento em ACM*
               </button>
               <button
                 type="button"
                 onClick={() => navigate('/servicos/box-para-banheiro')}
                 className="px-6 py-3.5 border border-[#45B8E8]/45 hover:border-[#45B8E8] hover:bg-[#45B8E8]/10 text-[#EAEAEA] font-mono text-xs uppercase tracking-[0.1em] rounded-[3px] transition-colors cursor-pointer"
               >
-                Simular Box para Banheiro
+                Simular Box para Banheiro*
               </button>
               <button
                 type="button"
                 onClick={() => navigate('/servicos/muro-de-vidro')}
                 className="px-6 py-3.5 border border-[#45B8E8]/45 hover:border-[#45B8E8] hover:bg-[#45B8E8]/10 text-[#EAEAEA] font-mono text-xs uppercase tracking-[0.1em] rounded-[3px] transition-colors cursor-pointer"
               >
-                Simular Muro de Vidro
+                Simular Muro de Vidro*
               </button>
             </div>
           </div>
@@ -800,15 +906,16 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
 
             <div className="space-y-1.5 md:text-right">
               <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#45B8E8]">
-                Transparência Visual
+                Atendimento Regional
               </p>
               <p>
-                As fotografias exibidas nesta vitrine são imagens ilustrativas geradas por IA
-                inspiradas na arquitetura do Noroeste do Paraná, provisórias até a publicação do
-                acervo real da obra.
+                Projetos sob medida para residências, comércios e obras em Umuarama e Noroeste do
+                Paraná. Fotografias de referência arquitetônica**.
               </p>
             </div>
           </div>
+
+          <TechnicalDirectiveNotice variant="dark" className="pt-2" />
         </div>
       </footer>
     </div>

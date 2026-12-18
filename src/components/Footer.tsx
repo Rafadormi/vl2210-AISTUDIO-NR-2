@@ -3,13 +3,22 @@ import { Phone } from 'lucide-react';
 import { COMPANY_INFO } from '../domain/companyData';
 import { SERVICES_CATALOG } from '../domain/catalogData';
 import { ServiceSlug } from '../domain/types';
+import { TechnicalDirectiveNotice } from './TechnicalDirectiveNotice';
 
 interface FooterProps {
+  currentRoute?: string;
   onNavigate: (route: string) => void;
   onOpenQuoteSection: (preselectSlug?: ServiceSlug) => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuoteSection }) => {
+export const Footer: React.FC<FooterProps> = ({
+  currentRoute,
+  onNavigate,
+  onOpenQuoteSection,
+}) => {
+  const activeSpecialtySlug = currentRoute?.startsWith('/servicos/')
+    ? currentRoute.replace('/servicos/', '').split('/')[0]
+    : undefined;
   return (
     <footer id="contato" className="bg-[#123B60] text-[#FFFFFF] border-t-2 border-[#45B8E8]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
@@ -110,7 +119,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuoteSection }
                 onClick={() => onOpenQuoteSection()}
                 className="mt-1 w-full py-2.5 px-4 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] text-xs font-bold rounded-sm transition-colors text-center cursor-pointer shadow-sm"
               >
-                Simular Meu Projeto
+                Simular Meu Projeto*
               </button>
             </div>
           </div>
@@ -120,8 +129,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuoteSection }
           <p>
             © {new Date().getFullYear()} {COMPANY_INFO.name} — Transparência que Transforma. Todos os direitos reservados.
           </p>
-          <p>Umuarama - PR · 41 Cidades</p>
+          <p>Umuarama - PR · Atendimento Regional</p>
         </div>
+
+        <TechnicalDirectiveNotice
+          variant="dark"
+          specialtySlug={activeSpecialtySlug}
+          className="pt-5"
+        />
       </div>
     </footer>
   );

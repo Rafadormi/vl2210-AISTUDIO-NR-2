@@ -1727,16 +1727,19 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
                   </div>
                 )}
 
-                {/* Diretriz Técnica Obrigatória imediatamente antes do botão de geração */}
-                <TechnicalDirectiveNotice compact />
-
                 <button
                   type="submit"
                   className="w-full py-3.5 px-5 rounded-xl bg-[#123B60] hover:bg-[#343D46] text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-[0_6px_20px_rgba(18,59,96,0.22)] transition-all cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4 text-[#45B8E8]" />
-                  <span>Concluir Triagem e Gerar Protocolo na Tela</span>
+                  <span>Concluir Triagem e Gerar Protocolo na Tela*</span>
                 </button>
+
+                <TechnicalDirectiveNotice
+                  includeImageNote={false}
+                  specialtySlug="box-para-banheiro"
+                  className="pt-1"
+                />
               </form>
             ) : (
               /* Tela de Confirmação Interna do Bot (Não redireciona para o WhatsApp) */

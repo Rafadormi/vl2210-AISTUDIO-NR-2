@@ -166,8 +166,6 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                 {service.heroSubtitle}
               </p>
 
-              <TechnicalDirectiveNotice variant="dark" compact className="max-w-2xl" />
-
               <div className="pt-1 flex flex-wrap items-center gap-4">
                 <motion.button
                   whileHover={{ scale: 1.02 }}
@@ -176,7 +174,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                   onClick={scrollToOrcador}
                   className="px-6 py-3.5 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] font-bold text-sm rounded-sm transition-colors inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
                 >
-                  <span>Simular Meu Projeto</span>
+                  <span>Simular Meu Projeto*</span>
                   <ArrowRight className="w-4 h-4" />
                 </motion.button>
 
@@ -188,7 +186,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
                   rel="noopener noreferrer"
                   className="px-6 py-3.5 bg-[#343D46] hover:bg-[#45B8E8] text-white hover:text-[#123B60] border border-[#45B8E8]/50 font-semibold text-sm rounded-sm transition-colors whitespace-nowrap"
                 >
-                  Chamar no WhatsApp
+                  Chamar no WhatsApp*
                 </motion.a>
               </div>
 
@@ -546,7 +544,6 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
               <p className="text-sm text-[#ADB8C2] leading-relaxed">
                 Fale diretamente pelo nosso WhatsApp {COMPANY_INFO.whatsapp.displayPhone} e receba orientação personalizada para o seu projeto.
               </p>
-              <TechnicalDirectiveNotice variant="dark" compact />
             </div>
 
             <motion.a
@@ -558,9 +555,11 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
               className="px-6 py-3.5 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] font-bold text-sm rounded-sm transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>Falar no WhatsApp {COMPANY_INFO.whatsapp.displayPhone}</span>
+              <span>Falar no WhatsApp {COMPANY_INFO.whatsapp.displayPhone}*</span>
             </motion.a>
           </motion.div>
+
+          <TechnicalDirectiveNotice specialtySlug={service.slug} />
 
           <motion.div
             variants={fadeUpVariant}

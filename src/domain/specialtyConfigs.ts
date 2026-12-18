@@ -109,7 +109,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     eyebrow: 'Carro-Chefe Comercial · Vidraçaria Liderança',
     heroTitle: 'Revestimento em ACM de Alto Padrão para Fachadas e Pórticos',
     heroLead:
-      'Painéis em Alumínio Composto (ACM 3mm e 4mm PVDF) usinados em bandejas sob medida, subestrutura nivelada em alumínio e integração completa com vitrines e Pele de Vidro em Umuarama e 41 cidades.',
+      'Painéis em Alumínio Composto (ACM 3mm e 4mm PVDF) usinados em bandejas sob medida, subestrutura nivelada em alumínio e integração completa com vitrines e Pele de Vidro em Umuarama e região.',
     heroCtaLabel: 'Simular Fachada em ACM',
     heroTrustTitle: 'Projeto Integrado: ACM + Vidros na Mesma Equipe',
     heroTrustSubtitle: 'Medição a laser no local por Diego e Jonathan · Zero desalinhamento',
@@ -117,7 +117,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
       { value: 'Carro-Chefe', label: 'Especialidade Comercial Destaque', accent: true },
       { value: 'PVDF 4mm / 3mm', label: 'Alta Resistência ao Sol do Noroeste PR' },
       { value: '100% Nivelado', label: 'Subestrutura em Alumínio Anticorrosiva', accent: true },
-      { value: '41 Cidades', label: 'Atendimento Umuarama e Região AMERIOS' },
+      { value: 'Umuarama e Região', label: 'Atendimento Especializado no Noroeste PR' },
     ],
     safetyBadge: 'Engenharia de Fachadas em ACM · Padrão VL',
     safetyRightLabel: 'Planicidade & Proteção UV',
@@ -1600,7 +1600,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     eyebrow: 'Ventilação & Reposição Ágil · Vidraçaria Liderança',
     heroTitle: 'Janelas de Vidro Sob Medida e Troca Rápida de Vidros',
     heroLead:
-      'Janelas de correr (2 e 4 folhas), maxim-ar, basculante, panorâmicas e opções acústicas ou de controle solar, além de substituição ágil de vidros quebrados em Umuarama e 41 cidades.',
+      'Janelas de correr (2 e 4 folhas), maxim-ar, basculante, panorâmicas e opções acústicas ou de controle solar, além de substituição ágil de vidros quebrados em Umuarama e região.',
     heroCtaLabel: 'Simular Janela ou Troca',
     heroTrustTitle: 'Vedação Contra Chuva e Vento do Noroeste PR',
     heroTrustSubtitle: 'Atendimento para obras novas e reposição na estrutura existente',
@@ -1809,29 +1809,29 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     indexNumber: '08',
     shortName: 'Esquadrias de Alumínio',
     eyebrow: 'Obra Completa · Vidraçaria Liderança',
-    heroTitle: 'Esquadrias de Alumínio Sob Medida — Linhas Suprema, Gold e Minimalista',
+    heroTitle: 'Esquadrias de Alumínio Sob Medida Conforme Projeto',
     heroLead:
-      'Fabricação própria em Umuarama para residências e obras comerciais: portas amplas Linha Gold e Linha 42, janelas Suprema, persianas integradas blackout e painéis ripados em alumínio amadeirado ou preto fosco.',
+      'Fabricação própria em Umuarama para residências e obras comerciais: esquadrias de alumínio sob medida conforme projeto para grandes vãos (32–42mm) e dormitórios (25mm), persianas integradas blackout e painéis ripados em alumínio amadeirado ou preto fosco.',
     heroCtaLabel: 'Simular Esquadrias da Obra',
     heroTrustTitle: 'Oficina Própria em Umuarama · Barra 6m Sob Medida',
     heroTrustSubtitle: 'Corte preciso, vedação superior e pintura eletrostática durável',
     kpis: [
-      { value: 'Suprema & Gold', label: 'Perfis Dimensionados para Cada Vão', accent: true },
+      { value: 'Sob Medida', label: 'Perfis Dimensionados para Cada Vão', accent: true },
       { value: 'Persiana Blackout', label: 'Escurecimento 100% em Dormitórios' },
       { value: 'Ripado Alumínio', label: 'Efeito Madeira Sem Empenar nem Verniz', accent: true },
       { value: 'Oficina Própria', label: 'Montagem e Calibração em Umuarama' },
     ],
     safetyBadge: 'Esquadrias de Alto Desempenho · Padrão VL',
     safetyRightLabel: 'Estanqueidade & Acústica',
-    safetyTitle: 'A Linha Certa para Cada Vão da Sua Construção',
+    safetyTitle: 'O Perfil Certo para Cada Vão da Sua Construção',
     safetyIntro:
-      'Combinar Linha Gold nos grandes vãos da sala/gourmet com Linha Suprema nos quartos mantém o mesmo visual na casa inteira com o melhor equilíbrio estrutural e de investimento:',
-    hardwareCarouselTitle: 'Comparativo das Linhas de Alumínio',
+      'Combinar esquadrias de alumínio sob medida conforme projeto — perfis estruturais 32–42mm nos grandes vãos da sala/gourmet e perfis 25mm nos quartos — mantém o mesmo visual na casa inteira com o melhor equilíbrio estrutural e de investimento:',
+    hardwareCarouselTitle: 'Comparativo dos Perfis de Alumínio',
     hardwareSlides: [
       {
         id: 'esq-gold',
-        code: '01 · LINHA GOLD & LINHA 42',
-        title: 'Perfis Encorpados para Grandes Vãos',
+        code: '01 · PERFIS ESTRUTURAIS 32–42MM',
+        title: 'Esquadrias Sob Medida para Grandes Vãos',
         badge: 'Alto Padrão',
         subtitle:
           'Estrutura de 32mm a 42mm com roldanas de alta carga que suportam folhas altas de sala e varanda gourmet com excelente vedação acústica.',
@@ -1844,15 +1844,15 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
       },
       {
         id: 'esq-suprema',
-        code: '02 · LINHA SUPREMA',
+        code: '02 · PERFIL RESIDENCIAL 25MM',
         title: 'Versatilidade e Ótima Vedação',
         badge: 'Melhor Equilíbrio',
         subtitle:
-          'Linha de 25mm consagrada para quartos, janelas, portas balcão e escritórios, com escovas duplas e escoamento de chuva eficiente.',
+          'Perfil de 25mm consagrado para quartos, janelas, portas balcão e escritórios, com escovas duplas e escoamento de chuva eficiente.',
         highlights: [
           'Ótimo desempenho contra vento e chuva',
           'Compatível com tela mosquiteira e persiana integrada',
-          'Mesma pintura eletrostática da Linha Gold',
+          'Mesma pintura eletrostática de toda a residência',
         ],
         visualKey: 'track',
       },
@@ -1906,10 +1906,10 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     catalogEyebrow: 'Linhas de Esquadrias',
     catalogTitle: 'Sistemas em Alumínio para Toda a Residência ou Obra',
     catalogSubtitle:
-      'Compare os perfis Linha Suprema, Linha Gold, Persiana Integrada e Ripados no diagrama técnico abaixo.',
+      'Compare os perfis sob medida (25mm, estrutural 32–42mm), Persiana Integrada e Ripados no diagrama técnico abaixo.',
     filters: [
-      { id: 'todos', label: 'Todas as Linhas (4)' },
-      { id: 'perfis', label: 'Suprema, Gold & Minimalista' },
+      { id: 'todos', label: 'Todas as Opções (4)' },
+      { id: 'perfis', label: 'Perfis 25mm, 32–42mm & Minimalista' },
       { id: 'especiais', label: 'Persiana & Ripados' },
     ],
     models: [
@@ -1918,7 +1918,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         simVariant: 'linha-gold',
         categories: ['perfis'],
         kicker: 'Grandes Vãos · Sala e Gourmet',
-        title: 'Esquadrias Linha Gold / Linha 42',
+        title: 'Esquadrias Estruturais (Perfis 32–42mm)',
         description:
           'Perfis robustos para portas amplas de correr de 2 a 6 folhas, suportando vidros espessos com deslize leve e vedação de alto padrão.',
         specs: 'Perfis 32–42mm · Roldana Pesada · Grandes Vãos',
@@ -1928,7 +1928,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         simVariant: 'linha-suprema',
         categories: ['perfis'],
         kicker: 'Residencial Completo · Versátil',
-        title: 'Esquadrias Linha Suprema',
+        title: 'Esquadrias Residenciais (Perfil 25mm)',
         description:
           'Solução completa para janelas de correr, maxim-ar e portas balcão com excelente vedação contra chuva e poeira.',
         specs: 'Perfil 25mm · Escovas Duplas · Melhor Custo-Benefício',
@@ -1960,7 +1960,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         id: 'mw-esq-1',
         simVariant: 'linha-gold',
         tag: 'Obras Alto Padrão',
-        title: 'Combo Gold na Sala + Suprema nos Quartos',
+        title: 'Combo Sob Medida: 32–42mm na Sala + 25mm nos Quartos',
         description:
           'Firmeza máxima nas portas grandes da área gourmet com economia inteligente nos demais ambientes.',
         footerMeta: 'Projeto Completo',
@@ -2005,8 +2005,8 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
       { id: 'bronze', label: 'Bronze / Corten', swatch: '#5C4033' },
     ],
     secondaryOptions: [
-      { id: 'gold', label: 'Linha Gold / 42' },
-      { id: 'suprema', label: 'Linha Suprema' },
+      { id: 'gold', label: 'Estrutural 32–42mm' },
+      { id: 'suprema', label: 'Residencial 25mm' },
       { id: 'combo', label: 'Combo Obra Completa' },
     ],
     secondaryOptionLabel: 'Linha Estrutural',
@@ -2499,7 +2499,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         highlights: [
           'Iluminação natural monumental no hall e escada',
           'Protege móveis e cortinas contra raios UV',
-          'Integração direta com ACM e esquadrias Linha Gold',
+          'Integração direta com ACM e esquadrias de alumínio sob medida conforme projeto',
         ],
         visualKey: 'pillar',
       },
@@ -2563,7 +2563,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         kicker: 'Condomínios & Sobrados Modernos',
         title: 'Fachada Residencial Pé-Direito Duplo',
         description:
-          'Grandes vãos envidraçados para salas e halls duplos com perfis Linha Gold/42 e vidros de conforto térmico.',
+          'Grandes vãos envidraçados para salas e halls duplos com esquadrias de alumínio sob medida conforme projeto e vidros de conforto térmico.',
         specs: 'Laminado 10/12mm · Perfis Reforçados · Alta Luminosidade',
       },
       {

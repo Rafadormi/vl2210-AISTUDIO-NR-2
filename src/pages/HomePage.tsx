@@ -41,9 +41,13 @@ export const HomePage: React.FC<HomePageProps> = ({
     Record<string, boolean>
   >({});
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const [heroImgFailed, setHeroImgFailed] = useState(false);
   const [heroDoorsOpened, setHeroDoorsOpened] = useState(false);
 
   useEffect(() => {
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    }
     applyPageSeo({
       title: 'Vidraçaria Liderança | Vidros e Esquadrias Sob Medida em Umuarama - PR',
       description:
@@ -149,7 +153,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   const portfolioShowcases = [
     {
-      title: 'Fachada Residencial & Esquadrias Linha Gold',
+      title: 'Fachada Residencial & Esquadrias Sob Medida',
       location: 'Condomínio em Umuarama - PR',
       specs: 'Vidro de Controle Solar · Perfis Pretos · Ampla Luminosidade',
       slug: 'fachadas-de-vidro' as ServiceSlug,
@@ -187,7 +191,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       className="bg-[#FFFFFF]"
     >
       {/* SEÇÃO HERO PANORÂMICA 16:9 COM EFEITO DE ABERTURA DE PORTAS DE VIDRO */}
-      <section className="relative bg-[#123B60] text-[#FFFFFF] overflow-hidden min-h-[580px] lg:min-h-[660px] flex items-center border-t-2 border-[#45B8E8]">
+      <section className="relative bg-[#123B60] text-[#FFFFFF] overflow-hidden min-h-[460px] md:min-h-[520px] flex items-center border-t-2 border-[#45B8E8]">
         {/* Portas de Vidro Deslizantes que se Abrem na Entrada do Site */}
         <div
           aria-hidden="true"
@@ -206,23 +210,39 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="w-2.5 h-28 rounded-full bg-white/60" />
         </div>
 
-        {/* Background Fotográfico 16:9 Regional (Enquadramento focado à direita + Scrim à esquerda) */}
+        {/* Background Fotográfico 16:9 Regional (Enquadramento focado à direita + Scrim Navy responsivo à esquerda) */}
         <div className="absolute inset-0 z-0">
-          <img
-            src={HOME_HERO_MEDIA.imageUrl}
-            alt={HOME_HERO_MEDIA.alt}
-            className="w-full h-full object-cover object-right opacity-85"
+          {!heroImgFailed ? (
+            <img
+              src={HOME_HERO_MEDIA.imageUrl}
+              alt={HOME_HERO_MEDIA.alt}
+              referrerPolicy="no-referrer"
+              onError={() => setHeroImgFailed(true)}
+              className="w-full h-full object-cover object-[72%_center] md:object-right opacity-90"
+            />
+          ) : (
+            <div className="w-full h-full opacity-35 flex items-center justify-end pr-8">
+              <div className="w-full max-w-2xl aspect-[16/9]">
+                <ArchitecturalIllustration
+                  sceneType="fachadas"
+                  alt={HOME_HERO_MEDIA.alt}
+                  interactiveOpening={false}
+                />
+              </div>
+            </div>
+          )}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,59,96,0.90)_0%,rgba(18,59,96,0.75)_55%,rgba(18,59,96,0.94)_100%)] md:bg-[linear-gradient(90deg,rgba(18,59,96,0.96)_0%,rgba(18,59,96,0.72)_45%,rgba(18,59,96,0.15)_100%)]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#123B60] via-[#123B60]/88 to-[#123B60]/25" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#123B60] via-transparent to-transparent" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-3xl space-y-6"
+            className="max-w-2xl space-y-5"
           >
             <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm font-semibold text-[#ADB8C2]">
               <span className="text-[#45B8E8] uppercase tracking-wider">
@@ -241,7 +261,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </button>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-[#FFFFFF]">
+            <h1 className="text-[clamp(2.125rem,4vw,3.5rem)] font-extrabold tracking-tight leading-[1.08] text-[#FFFFFF] text-balance">
               Vidros e esquadrias{' '}
               <span className="text-[#45B8E8]">sob medida em Umuarama</span>
             </h1>
@@ -249,8 +269,6 @@ export const HomePage: React.FC<HomePageProps> = ({
             <p className="text-base sm:text-lg lg:text-xl text-[#F5F8FA]/90 leading-relaxed max-w-2xl">
               Revestimento em ACM, box, espelhos, fachadas, muros de vidro e esquadrias com acabamento profissional para residências e empresas.
             </p>
-
-            <TechnicalDirectiveNotice variant="dark" compact className="max-w-2xl" />
 
             <div className="pt-1 flex flex-wrap items-center gap-4">
               <motion.button
@@ -260,7 +278,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 onClick={scrollToOrcador}
                 className="px-7 py-4 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] font-bold text-sm sm:text-base rounded-sm transition-colors inline-flex items-center gap-2 whitespace-nowrap cursor-pointer shadow-lg"
               >
-                <span>Solicitar orçamento</span>
+                <span>Solicitar orçamento*</span>
                 <ArrowRight className="w-4 h-4" />
               </motion.button>
 
@@ -280,7 +298,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 {COMPANY_INFO.address.full} · WhatsApp {COMPANY_INFO.whatsapp.displayPhone}
               </span>
               <span className="text-[11px] text-[#ADB8C2]/75">
-                {HOME_HERO_MEDIA.provenanceLabel} · {HOME_HERO_MEDIA.regionalCaption}
+                {HOME_HERO_MEDIA.illustrativeCaption}
               </span>
             </div>
           </motion.div>
@@ -489,12 +507,27 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <motion.article
                       layout
                       key={service.slug}
+                      role="link"
+                      tabIndex={0}
+                      aria-label={`Abrir página de ${service.shortName}`}
+                      onClick={() => onNavigate(`/servicos/${service.slug}`)}
+                      onKeyDown={(e) => {
+                        if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                          e.preventDefault();
+                          onNavigate(`/servicos/${service.slug}`);
+                        }
+                      }}
                       initial={{ opacity: 0, y: 18 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 0.98 }}
                       transition={{ duration: 0.25 }}
-                      className="md:col-span-2 group bg-[#FFFFFF] border border-[#ADB8C2]/90 hover:border-[#45B8E8] rounded-sm overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch transition-colors duration-200"
+                      className="md:col-span-2 group relative cursor-pointer bg-[#FFFFFF] border border-[#ADB8C2]/90 hover:border-[#45B8E8] rounded-sm overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-[0_18px_38px_-10px_rgba(18,59,96,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#45B8E8]"
                     >
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute top-0 inset-x-0 h-[3px] z-30 bg-[#45B8E8] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
+                      />
+
                       <div className="md:col-span-7 relative min-h-[260px] md:min-h-full bg-[#123B60] overflow-hidden">
                         {isInteractiveMode ? (
                           <div className="w-full h-full min-h-[260px]">
@@ -517,11 +550,22 @@ export const HomePage: React.FC<HomePageProps> = ({
                               onError={() =>
                                 setFailedImages((prev) => ({ ...prev, [service.slug]: true }))
                               }
-                              className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                              className="w-full h-full object-cover group-hover:scale-[1.06] transition-transform duration-500 ease-out"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#123B60]/85 via-[#123B60]/20 to-transparent pointer-events-none" />
-                            <div className="absolute bottom-3 left-4 right-36 text-[11px] text-[#F5F8FA]/90 truncate">
-                              {media.regionalCaption}
+                            <div className="absolute inset-0 bg-gradient-to-t from-[#123B60]/85 via-[#123B60]/20 to-transparent group-hover:via-[#123B60]/35 transition-colors duration-300 pointer-events-none" />
+
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                            >
+                              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xs bg-[#123B60]/90 text-[#FFFFFF] text-xs font-bold border border-[#45B8E8]/70 backdrop-blur-xs translate-y-2 group-hover:translate-y-0 transition-transform duration-200 shadow-lg">
+                                <span>Explorar {service.shortName}</span>
+                                <ArrowRight className="w-3.5 h-3.5 text-[#45B8E8]" />
+                              </span>
+                            </div>
+
+                            <div className="absolute bottom-3 left-4 right-36 text-[11px] text-[#F5F8FA]/90 truncate pointer-events-none">
+                              {media.illustrativeCaption}
                             </div>
                           </>
                         )}
@@ -529,7 +573,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                         {!hasFailedImage && (
                           <button
                             type="button"
-                            onClick={() => toggleCardPreviewMode(service.slug)}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              toggleCardPreviewMode(service.slug);
+                            }}
                             className={`absolute ${
                               isInteractiveMode ? 'top-3 right-3' : 'bottom-3 right-3'
                             } z-20 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xs bg-[#123B60]/90 hover:bg-[#45B8E8] text-white hover:text-[#123B60] border border-white/20 backdrop-blur-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer`}
@@ -549,7 +596,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                         )}
                       </div>
 
-                      <div className="md:col-span-5 p-6 sm:p-7 flex flex-col justify-between bg-[#FFFFFF]">
+                      <div className="md:col-span-5 p-6 sm:p-7 flex flex-col justify-between bg-[#FFFFFF] group-hover:bg-[#F5F8FA]/40 transition-colors duration-200">
                         <div className="space-y-3">
                           <div className="flex items-center justify-between text-xs text-[#343D46]">
                             <span className="font-mono-tech font-bold text-[#123B60] tabular-nums">
@@ -560,14 +607,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                             </span>
                           </div>
 
-                          <h3 className="text-2xl font-extrabold text-[#123B60] tracking-tight">
-                            <button
-                              type="button"
-                              onClick={() => onNavigate(`/servicos/${service.slug}`)}
-                              className="text-left hover:text-[#45B8E8] transition-colors cursor-pointer"
-                            >
-                              {service.shortName}
-                            </button>
+                          <h3 className="text-2xl font-extrabold text-[#123B60] group-hover:text-[#45B8E8] tracking-tight transition-colors duration-200">
+                            {service.shortName}
                           </h3>
 
                           <p className="text-sm text-[#343D46] leading-relaxed">
@@ -587,21 +628,19 @@ export const HomePage: React.FC<HomePageProps> = ({
                         </div>
 
                         <div className="pt-5 mt-5 border-t border-[#ADB8C2]/50 flex items-center justify-between gap-3">
-                          <button
-                            type="button"
-                            onClick={() => onNavigate(`/servicos/${service.slug}`)}
-                            className="text-xs font-bold text-[#123B60] hover:text-[#45B8E8] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                          >
-                            Ver Linha ACM →
-                          </button>
+                          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#123B60] group-hover:text-[#45B8E8] transition-colors whitespace-nowrap shrink-0">
+                            <span>Ver Linha ACM</span>
+                            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />
+                          </span>
 
                           <button
                             type="button"
-                            onClick={() => {
+                            onClick={(e) => {
+                              e.stopPropagation();
                               onSelectServiceForQuote(service.slug);
                               scrollToOrcador();
                             }}
-                            className="px-4 py-2 rounded-xs bg-[#123B60] hover:bg-[#45B8E8] text-white hover:text-[#123B60] text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                            className="relative z-10 px-4 py-2 rounded-xs bg-[#123B60] hover:bg-[#45B8E8] text-white hover:text-[#123B60] text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                           >
                             + Simular Medida
                           </button>
@@ -615,24 +654,41 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <motion.article
                     layout
                     key={service.slug}
+                    role="link"
+                    tabIndex={0}
+                    aria-label={`Abrir página de ${service.shortName}`}
+                    onClick={() => onNavigate(`/servicos/${service.slug}`)}
+                    onKeyDown={(e) => {
+                      if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                        e.preventDefault();
+                        onNavigate(`/servicos/${service.slug}`);
+                      }
+                    }}
                     initial={{ opacity: 0, y: 18 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.98 }}
                     transition={{ duration: 0.22 }}
-                    className="group bg-[#FFFFFF] border border-[#ADB8C2]/80 hover:border-[#45B8E8] rounded-sm overflow-hidden flex flex-col justify-between transition-colors duration-200"
+                    className="group relative cursor-pointer bg-[#FFFFFF] border border-[#ADB8C2]/80 hover:border-[#45B8E8] rounded-sm overflow-hidden flex flex-col justify-between transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-[0_18px_38px_-10px_rgba(18,59,96,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#45B8E8]"
                   >
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-0 inset-x-0 h-[3px] z-30 bg-[#45B8E8] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
+                    />
+
                     <div>
                       <div className="relative aspect-16/10 bg-[#123B60] overflow-hidden">
                         {isInteractiveMode ? (
-                          <ArchitecturalIllustration
-                            sceneType={service.sceneType}
-                            alt={service.h1Title}
-                            width={600}
-                            height={380}
-                            variantIndex={idx}
-                            interactiveOpening={true}
-                            className="w-full h-full"
-                          />
+                          <div className="w-full h-full">
+                            <ArchitecturalIllustration
+                              sceneType={service.sceneType}
+                              alt={service.h1Title}
+                              width={600}
+                              height={380}
+                              variantIndex={idx}
+                              interactiveOpening={true}
+                              className="w-full h-full"
+                            />
+                          </div>
                         ) : (
                           <>
                             <img
@@ -642,11 +698,22 @@ export const HomePage: React.FC<HomePageProps> = ({
                               onError={() =>
                                 setFailedImages((prev) => ({ ...prev, [service.slug]: true }))
                               }
-                              className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                              className="w-full h-full object-cover group-hover:scale-[1.06] transition-transform duration-500 ease-out"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#123B60]/80 via-[#123B60]/15 to-transparent pointer-events-none" />
-                            <div className="absolute bottom-2.5 left-3 right-32 text-[11px] text-[#F5F8FA]/90 truncate">
-                              {media.regionalCaption}
+                            <div className="absolute inset-0 bg-gradient-to-t from-[#123B60]/80 via-[#123B60]/15 to-transparent group-hover:via-[#123B60]/35 transition-colors duration-300 pointer-events-none" />
+
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                            >
+                              <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xs bg-[#123B60]/90 text-[#FFFFFF] text-xs font-bold border border-[#45B8E8]/70 backdrop-blur-xs translate-y-2 group-hover:translate-y-0 transition-transform duration-200 shadow-lg">
+                                <span>Ver Modelos</span>
+                                <ArrowRight className="w-3.5 h-3.5 text-[#45B8E8]" />
+                              </span>
+                            </div>
+
+                            <div className="absolute bottom-2.5 left-3 right-32 text-[11px] text-[#F5F8FA]/90 truncate pointer-events-none">
+                              {media.illustrativeCaption}
                             </div>
                           </>
                         )}
@@ -654,7 +721,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                         {!hasFailedImage && (
                           <button
                             type="button"
-                            onClick={() => toggleCardPreviewMode(service.slug)}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              toggleCardPreviewMode(service.slug);
+                            }}
                             className={`absolute ${
                               isInteractiveMode ? 'top-2.5 right-2.5' : 'bottom-2.5 right-2.5'
                             } z-20 inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold rounded-xs bg-[#123B60]/90 hover:bg-[#45B8E8] text-white hover:text-[#123B60] border border-white/20 backdrop-blur-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer`}
@@ -684,14 +754,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                           </span>
                         </div>
 
-                        <h3 className="text-xl font-bold text-[#123B60]">
-                          <button
-                            type="button"
-                            onClick={() => onNavigate(`/servicos/${service.slug}`)}
-                            className="text-left hover:text-[#45B8E8] transition-colors cursor-pointer"
-                          >
-                            {service.shortName}
-                          </button>
+                        <h3 className="text-xl font-bold text-[#123B60] group-hover:text-[#45B8E8] transition-colors duration-200">
+                          {service.shortName}
                         </h3>
 
                         <p className="text-sm text-[#343D46] leading-relaxed line-clamp-3">
@@ -705,22 +769,20 @@ export const HomePage: React.FC<HomePageProps> = ({
                       </div>
                     </div>
 
-                    <div className="px-6 py-4 bg-[#F5F8FA] border-t border-[#ADB8C2]/60 flex items-center justify-between gap-3">
-                      <button
-                        type="button"
-                        onClick={() => onNavigate(`/servicos/${service.slug}`)}
-                        className="text-xs font-bold text-[#123B60] hover:text-[#45B8E8] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                      >
-                        Ver Modelos e Detalhes →
-                      </button>
+                    <div className="px-6 py-4 bg-[#F5F8FA] group-hover:bg-[#123B60]/5 border-t border-[#ADB8C2]/60 flex items-center justify-between gap-3 transition-colors duration-200">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#123B60] group-hover:text-[#45B8E8] transition-colors whitespace-nowrap shrink-0">
+                        <span>Ver Modelos e Detalhes</span>
+                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />
+                      </span>
 
                       <button
                         type="button"
-                        onClick={() => {
+                        onClick={(e) => {
+                          e.stopPropagation();
                           onSelectServiceForQuote(service.slug);
                           scrollToOrcador();
                         }}
-                        className="px-4 py-2 rounded-xs bg-[#123B60] hover:bg-[#45B8E8] text-white hover:text-[#123B60] text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                        className="relative z-10 px-4 py-2 rounded-xs bg-[#123B60] hover:bg-[#45B8E8] text-white hover:text-[#123B60] text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         + Simular
                       </button>
@@ -776,12 +838,26 @@ export const HomePage: React.FC<HomePageProps> = ({
           {portfolioShowcases.map((item, idx) => (
             <motion.div
               key={idx}
+              role="link"
+              tabIndex={0}
+              aria-label={`Abrir página de ${item.title}`}
+              onClick={() => onNavigate(`/servicos/${item.slug}`)}
+              onKeyDown={(e) => {
+                if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                  e.preventDefault();
+                  onNavigate(`/servicos/${item.slug}`);
+                }
+              }}
               initial={{ opacity: 0, y: 26 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.5, delay: (idx % 2) * 0.1 }}
-              className="border border-[#ADB8C2]/80 rounded-sm overflow-hidden bg-[#FFFFFF] flex flex-col justify-between hover:shadow-lg transition-shadow"
+              className="group relative cursor-pointer border border-[#ADB8C2]/80 hover:border-[#45B8E8] rounded-sm overflow-hidden bg-[#FFFFFF] flex flex-col justify-between transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-[0_18px_38px_-10px_rgba(18,59,96,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#45B8E8]"
             >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 inset-x-0 h-[3px] z-30 bg-[#45B8E8] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
+              />
               <ArchitecturalIllustration
                 sceneType={item.sceneType}
                 alt={item.title}
@@ -792,20 +868,19 @@ export const HomePage: React.FC<HomePageProps> = ({
                 showDisclaimer={true}
                 className="aspect-16/10"
               />
-              <div className="p-6 space-y-3">
+              <div className="p-6 space-y-3 group-hover:bg-[#F5F8FA]/50 transition-colors duration-200">
                 <div className="text-xs text-[#343D46]/80">{item.location}</div>
-                <h3 className="text-xl font-bold text-[#123B60]">{item.title}</h3>
+                <h3 className="text-xl font-bold text-[#123B60] group-hover:text-[#45B8E8] transition-colors duration-200">
+                  {item.title}
+                </h3>
                 <p className="text-xs sm:text-sm text-[#343D46] font-medium">
                   {item.specs}
                 </p>
                 <div className="pt-2">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(`/servicos/${item.slug}`)}
-                    className="text-xs font-bold text-[#123B60] hover:text-[#45B8E8] hover:underline cursor-pointer"
-                  >
-                    Ver todos os modelos desta linha →
-                  </button>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#123B60] group-hover:text-[#45B8E8] transition-colors">
+                    <span>Ver todos os modelos desta linha</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />
+                  </span>
                 </div>
               </div>
             </motion.div>
@@ -834,8 +909,6 @@ export const HomePage: React.FC<HomePageProps> = ({
                 Estamos na {COMPANY_INFO.address.full}. Entre em contato pelo nosso WhatsApp para tirar dúvidas, enviar medidas ou agendar uma visita técnica sem compromisso.
               </p>
 
-              <TechnicalDirectiveNotice compact />
-
               <div className="pt-2 flex flex-wrap items-center gap-4">
                 <a
                   href={`https://wa.me/${COMPANY_INFO.whatsapp.number}`}
@@ -844,7 +917,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   className="inline-flex items-center gap-3 px-6 py-4 rounded-sm bg-[#123B60] hover:bg-[#343D46] text-white font-bold text-sm transition-colors shadow-md border border-[#45B8E8]/50"
                 >
                   <Phone className="w-4 h-4 text-[#45B8E8]" />
-                  <span>Chamar no WhatsApp {COMPANY_INFO.whatsapp.displayPhone}</span>
+                  <span>Chamar no WhatsApp {COMPANY_INFO.whatsapp.displayPhone}*</span>
                 </a>
 
                 <a
@@ -886,6 +959,8 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
             </div>
           </motion.div>
+
+          <TechnicalDirectiveNotice className="pt-8" />
         </div>
       </section>
     </motion.div>

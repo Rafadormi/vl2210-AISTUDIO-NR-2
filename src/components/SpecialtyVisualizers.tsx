@@ -1396,7 +1396,7 @@ export const SpecialtyTriageBot: React.FC<{
                       2. Dados da Obra para Protocolo VL-
                     </h3>
                     <p className="text-xs text-[#343D46]">
-                      Atendimento direto em Umuarama e 41 cidades · Medida conferida no local
+                      Atendimento direto em Umuarama e região · Medida conferida no local
                     </p>
                   </div>
                   {computedArea && config.dimensionMode !== 'diagnostic' && (
@@ -1539,15 +1539,18 @@ export const SpecialtyTriageBot: React.FC<{
                   </span>
                 </label>
 
-                {/* Diretriz Técnica Obrigatória imediatamente antes do botão de protocolo */}
-                <TechnicalDirectiveNotice compact />
-
                 <button
                   type="submit"
                   className="w-full py-3.5 px-6 rounded-xl bg-[#123B60] hover:bg-[#343D46] text-white font-bold text-sm transition-colors shadow-[0_6px_22px_rgba(18,59,96,0.22)] cursor-pointer"
                 >
-                  Gerar Protocolo VL- de Triagem Técnica
+                  Gerar Protocolo VL- de Triagem Técnica*
                 </button>
+
+                <TechnicalDirectiveNotice
+                  includeImageNote={false}
+                  specialtySlug={config.slug}
+                  className="pt-1"
+                />
               </form>
             )}
           </div>

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Shield,
@@ -26,6 +26,8 @@ import {
 } from './BoxVisualizerStudio';
 import { TechnicalDirectiveNotice } from '../../../components/TechnicalDirectiveNotice';
 import { ModelTechnicalPreviewSvg, ModelTechnicalCode } from '../../../components/ModelTechnicalPreviewSvg';
+import { ArchitecturalIllustration } from '../../../components/ArchitecturalIllustration';
+import { useServiceScrollTrigger } from '../../../hooks/useMobileScrollTrigger';
 
 interface PageProps {
   onNavigate: (route: string) => void;
@@ -182,12 +184,18 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
 
   // Estado que controla o modelo ativo no Bot de Triagem Interno (sem ir para o WhatsApp)
   const [botModelVariant, setBotModelVariant] = useState<BoxModelVariant>('padrao');
+  const [heroImgFailed, setHeroImgFailed] = useState(false);
+  const [failedCrossNavImages, setFailedCrossNavImages] = useState<Record<string, boolean>>({});
+  const pageRef = useRef<HTMLDivElement>(null);
+
+  useServiceScrollTrigger(pageRef, [activeFilter]);
 
   useEffect(() => {
+    setHeroImgFailed(false);
     applyPageSeo({
       title: 'Box de Vidro sob Medida em Umuarama | Vidraçaria Liderança',
       description:
-        'Box para banheiro sob medida em Umuarama e 41 cidades: Padrão, Canto em L 90°, Articulado Camarão, Elegance Roldanas Inox, Piso ao Teto e Walk-in. Norma ABNT NBR 14207.',
+        'Box para banheiro sob medida em Umuarama e região: Padrão, Canto em L 90°, Articulado Camarão, Elegance Roldanas Inox, Piso ao Teto e Walk-in. Norma ABNT NBR 14207.',
       path: '/servicos/box-para-banheiro',
       serviceName: service.shortName,
       faqs: service.faqs,
@@ -218,6 +226,7 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
 
   return (
     <motion.div
+      ref={pageRef}
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -10 }}
@@ -277,91 +286,99 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
         </div>
       </div>
 
-      {/* 1. HERO SECTION (Dual-Column Editorial + Imagem Hero 16:9 + Diretriz VL) */}
-      <section className="w-full bg-[#F5F8FA] py-10 lg:py-16 overflow-hidden relative">
-        <div
-          aria-hidden="true"
-          className="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-[#45B8E8]/12 blur-3xl pointer-events-none"
-        />
-        <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-            {/* Left Content Column */}
-            <div className="lg:col-span-6 flex flex-col justify-center items-start gap-5 z-10">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.06em] text-[#123B60]">
-                <span className="text-[#45B8E8]">●</span>
-                <span>Vidraçaria Liderança</span>
-                <span aria-hidden="true">·</span>
-                <span className="text-[#343D46]">Umuarama e 41 Cidades</span>
-              </div>
-
-              <h1 className="text-[36px] sm:text-[44px] lg:text-[54px] font-bold text-[#123B60] tracking-[-0.03em] leading-[1.1] text-balance">
-                Box de Vidro sob Medida para o seu Banheiro
-              </h1>
-
-              <p className="text-base sm:text-[18px] sm:leading-[28px] text-[#343D46] max-w-xl">
-                Vidro temperado certificado de{' '}
-                <strong className="text-[#123B60] font-semibold">8mm e 10mm</strong>,
-                perfis em alumínio anodizado ou roldanas em Aço Inox 304, e medida conferida
-                no local por Diego e Jonathan.
-              </p>
-
-              {/* Nota Técnica Obrigatória imediatamente antes do botão de simulação/orçamento */}
-              <TechnicalDirectiveNotice compact className="w-full max-w-xl" />
-
-              {/* CTAs (100% internos na página — abrem o Bot de Triagem ou exploram modelos) */}
-              <div className="flex flex-wrap items-center gap-4 pt-1 w-full sm:w-auto">
-                <button
-                  type="button"
-                  onClick={() => handleOpenBotWithModel('padrao')}
-                  className="inline-flex items-center justify-center gap-2 bg-[#123B60] hover:bg-[#343D46] text-[#FFFFFF] font-semibold text-[15px] px-7 py-3.5 rounded-lg transition-all shadow-[0_8px_24px_rgba(18,59,96,0.22)] w-full sm:w-auto text-center cursor-pointer whitespace-nowrap"
-                >
-                  <Bot className="w-5 h-5 text-[#45B8E8]" />
-                  <span>Simular Meu Box Agora</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('modelos')}
-                  className="inline-flex items-center justify-center gap-2 bg-[#FFFFFF] hover:bg-[#F5F8FA] text-[#123B60] border border-[#ADB8C2] font-semibold text-[15px] px-6 py-3.5 rounded-lg shadow-xs transition-all w-full sm:w-auto text-center cursor-pointer whitespace-nowrap"
-                >
-                  <span>Explorar os 7 Modelos</span>
-                  <ArrowDown className="w-4 h-4 text-[#123B60]" />
-                </button>
+      {/* 1. HERO SECTION PANORÂMICA 16:9 (Foco à direita + Scrim Navy à esquerda + Diretriz VL) */}
+      <section className="relative bg-[#123B60] text-[#FFFFFF] overflow-hidden min-h-[460px] md:min-h-[520px] flex items-center border-t-2 border-[#45B8E8]">
+        {/* Background Fotográfico 16:9 com fallback para Simulador 3D Interativo */}
+        <div className="absolute inset-0 z-0">
+          {!heroImgFailed ? (
+            <img
+              src={boxMedia.heroImageUrl}
+              alt={boxMedia.alt}
+              referrerPolicy="no-referrer"
+              onError={() => setHeroImgFailed(true)}
+              className="w-full h-full object-cover object-[72%_center] md:object-right"
+            />
+          ) : (
+            <div className="w-full h-full opacity-35 flex items-center justify-end pr-6 sm:pr-12">
+              <div className="w-full max-w-2xl aspect-[16/9]">
+                <BoxKinematicSimulator
+                  variant="elegance"
+                  glassColor="incolor"
+                  hardwareColor="inox"
+                  openPercent={55}
+                />
               </div>
             </div>
+          )}
 
-            {/* Right Architectural Visual Column (Hero 16:9 Panorâmica) */}
-            <div className="lg:col-span-6 relative flex flex-col justify-center">
-              <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden shadow-[0_16px_40px_-6px_rgba(18,59,96,0.16)] bg-[#123B60] border border-[#ADB8C2]/40">
-                <img
-                  src={boxMedia.heroImageUrl}
-                  alt={boxMedia.alt}
-                  className="w-full h-full object-cover object-right"
-                />
+          {/* Scrim Direcional Responsivo: Vertical no Mobile / Lateral à Esquerda no Desktop */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,59,96,0.90)_0%,rgba(18,59,96,0.75)_55%,rgba(18,59,96,0.94)_100%)] md:bg-[linear-gradient(90deg,rgba(18,59,96,0.96)_0%,rgba(18,59,96,0.72)_45%,rgba(18,59,96,0.15)_100%)]"
+          />
+        </div>
 
-                <div className="absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-md bg-[#FFFFFF]/95 backdrop-blur-md p-3.5 rounded-xl shadow-lg border border-[#ADB8C2]/60 flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-[#45B8E8]/18 flex items-center justify-center text-[#123B60] shrink-0">
-                    <CheckCircle2 className="w-5 h-5 text-[#123B60]" />
-                  </div>
-                  <div className="flex flex-col min-w-0">
-                    <span className="text-sm font-bold text-[#123B60] truncate">
-                      Medição Técnica Gratuita no Local
-                    </span>
-                    <span className="text-[11px] text-[#343D46] truncate">
-                      Vedação anti-vazamento · Instalação própria em Umuarama
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <p className="mt-2.5 text-[11px] text-[#343D46] flex items-center justify-between gap-2 px-1">
-                <span>{boxMedia.provenanceLabel}</span>
-                <span className="hidden sm:inline">{boxMedia.regionalCaption}</span>
-              </p>
+        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 lg:px-8 py-12 md:py-16">
+          <div className="max-w-2xl flex flex-col justify-center items-start gap-5">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.06em] text-[#45B8E8]">
+              <span>Vidraçaria Liderança</span>
+              <span aria-hidden="true" className="text-[#ADB8C2]">
+                ·
+              </span>
+              <span className="text-[#F5F8FA]">Umuarama e região</span>
+            </div>
+
+            <h1 className="text-[clamp(2.125rem,4vw,3.25rem)] font-bold text-[#FFFFFF] tracking-[-0.03em] leading-[1.08] text-balance">
+              Box de Vidro sob Medida para o seu Banheiro
+            </h1>
+
+            <p className="text-base sm:text-[18px] sm:leading-[28px] text-[#F5F8FA]/90 max-w-xl">
+              Vidro temperado certificado de{' '}
+              <strong className="text-[#45B8E8] font-semibold">8mm e 10mm</strong>,
+              perfis em alumínio anodizado ou roldanas em Aço Inox 304, e medida conferida
+              no local por Diego e Jonathan.
+            </p>
+
+            {/* CTAs (100% internos na página — abrem o Bot de Triagem ou exploram modelos) */}
+            <div className="flex flex-wrap items-center gap-4 pt-1 w-full sm:w-auto">
+              <button
+                type="button"
+                onClick={() => handleOpenBotWithModel('padrao')}
+                className="inline-flex items-center justify-center gap-2 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] font-bold text-[15px] px-7 py-3.5 rounded-lg transition-all shadow-[0_8px_24px_rgba(69,184,232,0.28)] w-full sm:w-auto text-center cursor-pointer whitespace-nowrap"
+              >
+                <Bot className="w-5 h-5 text-[#123B60]" />
+                <span>Simular Meu Box Agora*</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => scrollToSection('modelos')}
+                className="inline-flex items-center justify-center gap-2 bg-[#123B60]/65 hover:bg-[#45B8E8]/15 text-[#FFFFFF] border border-[#45B8E8]/60 font-semibold text-[15px] px-6 py-3.5 rounded-lg transition-all w-full sm:w-auto text-center cursor-pointer whitespace-nowrap"
+              >
+                <span>Explorar os 7 Modelos</span>
+                <ArrowDown className="w-4 h-4 text-[#45B8E8]" />
+              </button>
+            </div>
+
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5 w-full text-xs text-[#ADB8C2]">
+              <span className="inline-flex items-center gap-1.5 text-[#F5F8FA]/90 font-medium">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#45B8E8] shrink-0" />
+                <span>
+                  Medição Técnica Gratuita no Local · Instalação própria em Umuarama***
+                </span>
+              </span>
+              <span className="text-[11px] text-[#ADB8C2]/80">
+                {boxMedia.illustrativeCaption}
+              </span>
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Barra Única de Indicadores */}
-          <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4 bg-[#FFFFFF] p-5 sm:p-6 rounded-2xl border border-[#ADB8C2]/60">
+      {/* Barra Única de Indicadores */}
+      <div className="w-full bg-[#F5F8FA] border-b border-[#ADB8C2]/40 py-6">
+        <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 bg-[#FFFFFF] p-5 sm:p-6 rounded-2xl border border-[#ADB8C2]/60">
             <div className="flex flex-col">
               <span className="text-xl sm:text-2xl font-bold text-[#45B8E8] tabular-nums">
                 +3.500
@@ -396,11 +413,12 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* 2. BLOCO DE CONFIANÇA & SEGURANÇA (Carrossel de Roldanas + Raio-X Fluido) */}
       <section
         id="seguranca-abnt"
+        data-st-section
         className="w-full bg-[#FFFFFF] py-16 lg:py-20 border-y border-[#ADB8C2]/40"
       >
         <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-8">
@@ -452,7 +470,7 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
       </section>
 
       {/* 3. CATÁLOGO DOS 7 MODELOS DE BOX (Desenho Técnico SVG + Simulação Individual 3D/Planta) */}
-      <section id="modelos" className="w-full bg-[#F5F8FA] py-16 lg:py-24">
+      <section id="modelos" data-st-section className="w-full bg-[#F5F8FA] py-16 lg:py-24">
         <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div className="max-w-xl">
@@ -508,13 +526,14 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
           </div>
 
           {/* Grid Uniforme dos 7 Modelos */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div data-st-group className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {filteredModels.map((model) => {
               const isSimulatingThisCard = cardSimulatingId === model.id;
 
               return (
                 <div
                   key={model.id}
+                  data-st-card
                   className="bg-[#FFFFFF] rounded-2xl overflow-hidden shadow-[0_4px_20px_-2px_rgba(18,59,96,0.05)] hover:shadow-[0_16px_40px_-6px_rgba(18,59,96,0.12)] border border-[#ADB8C2]/60 transition-all flex flex-col group"
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F5F8FA]">
@@ -585,6 +604,7 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
       {/* 4. OS MAIS PROCURADOS EM UMUARAMA (Navy Oficial #123B60) */}
       <section
         id="mais-procurados"
+        data-st-section
         className="w-full bg-[#123B60] text-[#FFFFFF] py-16 lg:py-24 relative overflow-hidden"
       >
         <div
@@ -606,10 +626,11 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+          <div data-st-group className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
             {MOST_WANTED_UMUARAMA.map((card) => (
               <div
                 key={card.id}
+                data-st-card
                 className="bg-[#FFFFFF]/8 backdrop-blur-md p-6 rounded-2xl border border-[#ADB8C2]/25 flex flex-col justify-between hover:bg-[#FFFFFF]/12 transition-all"
               >
                 <div>
@@ -662,14 +683,13 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
             </div>
 
             <div className="flex flex-col gap-3 shrink-0 w-full lg:w-auto lg:max-w-md">
-              <TechnicalDirectiveNotice variant="dark" compact />
               <button
                 type="button"
                 onClick={() => scrollToSection('bot-triagem-box')}
                 className="w-full inline-flex items-center justify-center gap-2.5 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] font-bold text-base px-8 py-4 rounded-xl shadow-[0_8px_30px_rgba(69,184,232,0.3)] transition-all text-center cursor-pointer whitespace-nowrap"
               >
                 <Bot className="w-5 h-5" />
-                <span>Iniciar Filtro de Orçamento</span>
+                <span>Iniciar Filtro de Orçamento*</span>
               </button>
             </div>
           </div>
@@ -678,7 +698,7 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
           <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-center pt-10 text-xs font-semibold text-[#ADB8C2]">
             <span className="flex items-center gap-1.5">
               <MapPin className="w-4 h-4 text-[#45B8E8]" />
-              {COMPANY_INFO.address.street} · Umuarama - PR (41 Cidades)
+              {COMPANY_INFO.address.street} · Umuarama - PR e Região
             </span>
             <span className="flex items-center gap-1.5">
               <Phone className="w-4 h-4 text-[#45B8E8]" />
@@ -689,6 +709,12 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
               Seg a Sex 08h às 18h · Sáb 08h às 12h
             </span>
           </div>
+
+          <TechnicalDirectiveNotice
+            variant="dark"
+            specialtySlug="box-para-banheiro"
+            className="pt-6 text-center max-w-4xl mx-auto"
+          />
         </div>
       </section>
 
@@ -701,6 +727,7 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
       {/* 6. PERGUNTAS FREQUENTES (FAQ) SOBRE BOX PARA BANHEIRO */}
       <section
         id="duvidas-frequentes"
+        data-st-section
         className="py-16 lg:py-20 max-w-5xl mx-auto px-6 lg:px-8 space-y-8"
       >
         <div className="text-center max-w-2xl mx-auto">
@@ -755,7 +782,7 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
       </section>
 
       {/* 7. EXPLORE OUTRAS ESPECIALIDADES (Destaque Comercial para Revestimento em ACM + Muro de Vidro) */}
-      <section className="w-full bg-[#FFFFFF] border-t border-[#ADB8C2]/50 py-14">
+      <section data-st-section className="w-full bg-[#FFFFFF] border-t border-[#ADB8C2]/50 py-14">
         <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
@@ -793,12 +820,25 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
                 >
                   <div>
                     <div className="aspect-[16/10] w-full overflow-hidden bg-[#123B60]">
-                      <img
-                        src={itemMedia.imageUrl}
-                        alt={itemMedia.alt}
-                        loading="lazy"
-                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                      />
+                      {failedCrossNavImages[item.slug] ? (
+                        <ArchitecturalIllustration
+                          sceneType={item.sceneType}
+                          alt={itemMedia.alt}
+                          interactiveOpening={false}
+                          className="w-full h-full"
+                        />
+                      ) : (
+                        <img
+                          src={itemMedia.imageUrl}
+                          alt={itemMedia.alt}
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                          onError={() =>
+                            setFailedCrossNavImages((prev) => ({ ...prev, [item.slug]: true }))
+                          }
+                          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                        />
+                      )}
                     </div>
                     <div className="p-4 space-y-1.5">
                       <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-[0.06em]">
@@ -806,7 +846,7 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
                           {item.indexNumber} · {isAcm ? 'Carro-Chefe' : 'Sob Medida'}
                         </span>
                         <span className="text-[#343D46] font-normal normal-case tracking-normal text-[10px]">
-                          IA ilustrativa
+                          {itemMedia.provenanceLabel}**
                         </span>
                       </div>
                       <h3 className="text-base font-bold text-[#123B60] group-hover:text-[#45B8E8] transition-colors">

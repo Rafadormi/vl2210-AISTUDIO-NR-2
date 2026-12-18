@@ -1,4 +1,23 @@
 import { ServiceSlug } from './types';
+// Etapa 1 — 6 especialidades prioritárias
+import heroVidroTemperadoImg from '../assets/images/hero_vidro_temperado_1797549243312.jpg';
+import heroGuardaCorpoImg from '../assets/images/hero_guarda_corpo_1797549243927.jpg';
+import heroPortasVidroImg from '../assets/images/hero_portas_vidro_1797549243941.jpg';
+import heroJanelasImg from '../assets/images/hero_janelas_1797549244035.jpg';
+import heroEsquadriasImg from '../assets/images/hero_esquadrias_1797549246675.jpg';
+import heroCoberturaImg from '../assets/images/hero_cobertura_1797549245031.jpg';
+// Etapa 2 — Home + 5 especialidades prioritárias
+import heroHomeImg from '../assets/images/hero_home_1797554004831.jpg';
+import heroAcmImg from '../assets/images/hero_acm_1797554004292.jpg';
+import heroBoxBanheiroImg from '../assets/images/hero_box_banheiro_1797554003788.jpg';
+import heroSacadaImg from '../assets/images/hero_sacada_1797554005798.jpg';
+import heroFachadasImg from '../assets/images/hero_fachadas_1797554007459.jpg';
+import heroMurosImg from '../assets/images/hero_muros_1797554007103.jpg';
+// Etapa 3 (Final) — 4 especialidades finais (16/16 concluídas)
+import heroEspelhosImg from '../assets/images/hero_espelhos_1797555243534.jpg';
+import heroDivisoriasImg from '../assets/images/hero_divisorias_1797555239311.jpg';
+import heroVitrinesImg from '../assets/images/hero_vitrines_1797555240886.jpg';
+import heroManutencaoImg from '../assets/images/hero_manutencao_1797555242608.jpg';
 
 export type MediaProvenance = 'ai-provisional' | 'real-photo';
 
@@ -6,8 +25,10 @@ export interface HomeHeroMediaRecord {
   imageUrl: string;
   provenance: MediaProvenance;
   provenanceLabel: string;
+  illustrativeCaption: string;
   alt: string;
   regionalCaption: string;
+  fallbackToSvgSimulator: boolean;
 }
 
 export interface SpecialtyMediaRecord {
@@ -17,181 +38,239 @@ export interface SpecialtyMediaRecord {
   heroImageUrl: string;
   provenance: MediaProvenance;
   provenanceLabel: string;
+  illustrativeCaption: string;
   alt: string;
   regionalCaption: string;
+  fallbackToSvgSimulator: boolean;
   isFlagship?: boolean;
 }
 
 export const HOME_HERO_MEDIA: HomeHeroMediaRecord = {
-  imageUrl: '/assets/images/heroes/hero_home_umuarama.jpg',
+  imageUrl: heroHomeImg,
   provenance: 'ai-provisional',
-  provenanceLabel: 'Imagem ilustrativa gerada por IA',
-  alt: 'Imagem ilustrativa de residência térrea contemporânea e varanda gourmet em Umuarama, Noroeste do Paraná, com grandes portas de correr em esquadrias de alumínio preto, vidro temperado transparente e jardim subtropical.',
-  regionalCaption: 'Referência residencial inspirada em Umuarama · Noroeste do Paraná',
+  provenanceLabel: 'Imagem ilustrativa',
+  illustrativeCaption: 'Imagem ilustrativa** · Referência residencial · Umuarama e região',
+  alt: 'Residência térrea contemporânea com varanda gourmet integrada em Umuarama, Paraná, equipada com amplas portas de correr em esquadrias de alumínio sob medida conforme projeto em tom grafite, vidro temperado transparente, porcelanato cinza claro, gramado e piscina discreta.',
+  regionalCaption: 'Referência residencial · Umuarama e região',
+  fallbackToSvgSimulator: true,
 };
 
 /**
  * Registro centralizado de mídia das 15 especialidades da Vidraçaria Liderança.
  *
- * `heroImageUrl`: imagens panorâmicas 16:9 em public/assets/images/heroes/ para cabeçalhos.
- * `imageUrl`: imagens de serviço em public/assets/images/services/ para cartões e catálogo.
+ * Etapa 1 concluída: Portas de Vidro, Janelas, Esquadrias de Alumínio,
+ * Cobertura de Vidro, Guarda-Corpo de Vidro e Vidro Temperado.
+ *
+ * Etapa 2 concluída: Home, Revestimento em ACM, Box para Banheiro,
+ * Fechamento de Sacada, Fachadas de Vidro e Muros de Vidro.
+ *
+ * Etapa 3 (Final) concluída: Espelhos Sob Medida, Divisórias de Vidro,
+ * Vitrines Comerciais e Manutenção de Vidros (16/16 páginas padronizadas).
  */
 export const SPECIALTY_MEDIA_REGISTRY: Record<ServiceSlug, SpecialtyMediaRecord> = {
   'box-para-banheiro': {
     slug: 'box-para-banheiro',
     indexNumber: '01',
-    imageUrl: '/assets/images/services/box_banheiro_umuarama_1795653031234.jpg',
-    heroImageUrl: '/assets/images/heroes/hero_box_banheiro.jpg',
+    imageUrl: heroBoxBanheiroImg,
+    heroImageUrl: heroBoxBanheiroImg,
     provenance: 'ai-provisional',
-    provenanceLabel: 'Imagem ilustrativa gerada por IA',
-    alt: 'Imagem ilustrativa de banheiro residencial contemporâneo inspirado na arquitetura do Noroeste do Paraná com box de vidro temperado 8mm e roldanas aparentes em aço inox escovado.',
-    regionalCaption: 'Referência residencial inspirada no Noroeste do Paraná',
+    provenanceLabel: 'Imagem ilustrativa',
+    illustrativeCaption:
+      'Imagem ilustrativa** · Box de vidro temperado com roldanas inox · Umuarama e região',
+    alt: 'Banheiro residencial moderno no Paraná com box de vidro temperado transparente, ferragens deslizantes minimalistas em aço inox escovado, roldanas superiores aparentes e porcelanato neutro claro.',
+    regionalCaption: 'Box de vidro temperado com roldanas inox · Umuarama e região',
+    fallbackToSvgSimulator: true,
   },
   'vidro-temperado': {
     slug: 'vidro-temperado',
     indexNumber: '02',
     imageUrl: '/assets/images/services/vidro_temperado_umuarama_1795653032962.jpg',
-    heroImageUrl: '/assets/images/heroes/hero_vidro_temperado.jpg',
+    heroImageUrl: heroVidroTemperadoImg,
     provenance: 'ai-provisional',
-    provenanceLabel: 'Imagem ilustrativa gerada por IA',
-    alt: 'Imagem ilustrativa de área gourmet residencial com fechamento em painéis de vidro temperado 10mm integrados a jardim com palmeiras e ipê-amarelo.',
-    regionalCaption: 'Área gourmet integrada · referência Umuarama / NW-PR',
+    provenanceLabel: 'Imagem ilustrativa',
+    illustrativeCaption:
+      'Imagem ilustrativa** · Vidro temperado autoportante · ferragens em aço inox',
+    alt: 'Painéis autoportantes em vidro temperado transparente com bordas lapidadas, conectores pontuais e pinças em aço inox em transição arquitetônica de showroom e escritório.',
+    regionalCaption: 'Vidro temperado autoportante · ferragens em aço inox',
+    fallbackToSvgSimulator: true,
   },
   'espelhos-sob-medida': {
     slug: 'espelhos-sob-medida',
     indexNumber: '03',
-    imageUrl: '/assets/images/services/espelho_led_umuarama_1795653033556.jpg',
-    heroImageUrl: '/assets/images/heroes/hero_espelhos.jpg',
+    imageUrl: heroEspelhosImg,
+    heroImageUrl: heroEspelhosImg,
     provenance: 'ai-provisional',
-    provenanceLabel: 'Imagem ilustrativa gerada por IA',
-    alt: 'Imagem ilustrativa de sala de jantar e lavabo contemporâneos com painel em espelho bronze bisotado e espelho redondo com retroiluminação LED quente.',
-    regionalCaption: 'Interiores contemporâneos · luz natural do Sul do Brasil',
+    provenanceLabel: 'Imagem ilustrativa',
+    illustrativeCaption:
+      'Imagem ilustrativa** · Espelho lapidado com LED indireto neutro · Umuarama e região',
+    alt: 'Lavabo residencial contemporâneo em Umuarama, Paraná, equipado com amplo espelho prata retangular sem moldura, bordas lapidadas e iluminação LED traseira indireta branco-neutra sobre bancada em porcelanato claro e cinza mineral.',
+    regionalCaption: 'Espelho lapidado com LED indireto neutro · Umuarama e região',
+    fallbackToSvgSimulator: true,
   },
   'fechamento-de-sacada': {
     slug: 'fechamento-de-sacada',
     indexNumber: '04',
-    imageUrl: '/assets/images/services/fechamento_sacada_umuarama_1795653034821.jpg',
-    heroImageUrl: '/assets/images/heroes/hero_fechamento_sacada.jpg',
+    imageUrl: heroSacadaImg,
+    heroImageUrl: heroSacadaImg,
     provenance: 'ai-provisional',
-    provenanceLabel: 'Imagem ilustrativa gerada por IA',
-    alt: 'Imagem ilustrativa de varanda gourmet de apartamento com cortina de vidro panorâmica retrátil sem perfis verticais e vista para área urbana arborizada inspirada em Umuarama.',
-    regionalCaption: 'Varanda gourmet panorâmica · referência urbana Umuarama',
+    provenanceLabel: 'Imagem ilustrativa',
+    illustrativeCaption:
+      'Imagem ilustrativa** · Cortina de vidro panorâmica retrátil · Umuarama e região',
+    alt: 'Sacada de apartamento moderno em Umuarama, Paraná, equipada com cortina de vidro retrátil sem perfis verticais (sistema europeu) parcialmente recolhida no canto com vista aberta da cidade.',
+    regionalCaption: 'Cortina de vidro panorâmica retrátil · Umuarama e região',
+    fallbackToSvgSimulator: true,
   },
   'guarda-corpo-de-vidro': {
     slug: 'guarda-corpo-de-vidro',
     indexNumber: '05',
     imageUrl: '/assets/images/services/guarda_corpo_umuarama_1795653035585.jpg',
-    heroImageUrl: '/assets/images/heroes/hero_guarda_corpo.jpg',
+    heroImageUrl: heroGuardaCorpoImg,
     provenance: 'ai-provisional',
-    provenanceLabel: 'Imagem ilustrativa gerada por IA',
-    alt: 'Imagem ilustrativa de sobrado contemporâneo com guarda-corpo em vidro laminado, torres em aço inox 304 e jardim tropical com piscina e palmeiras.',
-    regionalCaption: 'Escada externa e piscina · arquitetura Noroeste PR',
+    provenanceLabel: 'Imagem ilustrativa',
+    illustrativeCaption:
+      'Imagem ilustrativa** · Guarda-corpo laminado embutido · corrimão em aço inox',
+    alt: 'Guarda-corpo estrutural em vidro laminado de segurança embutido em perfil U de baixa altura com corrimão em aço inox escovado em escada externa e varanda no Paraná.',
+    regionalCaption: 'Guarda-corpo laminado embutido · corrimão em aço inox',
+    fallbackToSvgSimulator: true,
   },
   'portas-de-vidro': {
     slug: 'portas-de-vidro',
     indexNumber: '06',
     imageUrl: '/assets/images/services/portas_vidro_umuarama_1795653037657.jpg',
-    heroImageUrl: '/assets/images/heroes/hero_portas_vidro.jpg',
+    heroImageUrl: heroPortasVidroImg,
     provenance: 'ai-provisional',
-    provenanceLabel: 'Imagem ilustrativa gerada por IA',
-    alt: 'Imagem ilustrativa de sala de estar integrada à varanda gourmet com portas amplas de correr em vidro temperado 10mm e perfis pretos manuais.',
-    regionalCaption: 'Integração sala e varanda gourmet · abertura manual leve',
+    provenanceLabel: 'Imagem ilustrativa',
+    illustrativeCaption:
+      'Imagem ilustrativa** · Integração sala e área gourmet · portas pivotante e de correr',
+    alt: 'Integração entre sala de estar e área gourmet externa por meio de grande porta pivotante em vidro com perfis grafite e divisória deslizante contínua ao nível do piso.',
+    regionalCaption: 'Integração sala e área gourmet · portas pivotante e de correr',
+    fallbackToSvgSimulator: true,
   },
   'janelas-e-troca-de-vidro': {
     slug: 'janelas-e-troca-de-vidro',
     indexNumber: '07',
     imageUrl: '/assets/images/services/janelas_vidro_umuarama_1795653038212.jpg',
-    heroImageUrl: '/assets/images/heroes/hero_janelas.jpg',
+    heroImageUrl: heroJanelasImg,
     provenance: 'ai-provisional',
-    provenanceLabel: 'Imagem ilustrativa gerada por IA',
-    alt: 'Imagem ilustrativa de residência moderna com janelas maxim-ar e janelas panorâmicas de correr em alumínio preto e vidro de controle solar.',
-    regionalCaption: 'Janelas maxim-ar e correr · residência contemporânea PR',
+    provenanceLabel: 'Imagem ilustrativa',
+    illustrativeCaption:
+      'Imagem ilustrativa** · Janelas amplas 4 folhas · ventilação e luminosidade natural',
+    alt: 'Sala contemporânea com amplas janelas de correr de 4 folhas em esquadrias de alumínio sob medida conforme projeto em tom grafite e vidro transparente voltadas para jardim brasileiro.',
+    regionalCaption: 'Janelas amplas 4 folhas · ventilação e luminosidade natural',
+    fallbackToSvgSimulator: true,
   },
   'esquadrias-de-aluminio': {
     slug: 'esquadrias-de-aluminio',
     indexNumber: '08',
     imageUrl: '/assets/images/services/esquadrias_aluminio_umuarama_1795653039739.jpg',
-    heroImageUrl: '/assets/images/heroes/hero_esquadrias.jpg',
+    heroImageUrl: heroEsquadriasImg,
     provenance: 'ai-provisional',
-    provenanceLabel: 'Imagem ilustrativa gerada por IA',
-    alt: 'Imagem ilustrativa de residência de alto padrão com esquadrias Linha Gold em alumínio preto, ripado amadeirado e paisagismo do Noroeste do Paraná.',
-    regionalCaption: 'Linha Gold & ripados · condomínio residencial NW-PR',
+    provenanceLabel: 'Imagem ilustrativa',
+    illustrativeCaption:
+      'Imagem ilustrativa** · Esquadrias de alumínio sob medida conforme projeto',
+    alt: 'Fachada residencial contemporânea equipada com esquadrias de alumínio sob medida conforme projeto em grafite escuro, portas multi-folhas deslizantes e geometria limpa.',
+    regionalCaption: 'Esquadrias de alumínio sob medida conforme projeto',
+    fallbackToSvgSimulator: true,
   },
   'cobertura-de-vidro': {
     slug: 'cobertura-de-vidro',
     indexNumber: '09',
     imageUrl: '/assets/images/services/cobertura_vidro_umuarama_1795653039448.jpg',
-    heroImageUrl: '/assets/images/heroes/hero_cobertura.jpg',
+    heroImageUrl: heroCoberturaImg,
     provenance: 'ai-provisional',
-    provenanceLabel: 'Imagem ilustrativa gerada por IA',
-    alt: 'Imagem ilustrativa de pergolado em madeira e alumínio preto coberto com vidro laminado de controle solar sobre área gourmet cercada por vegetação subtropical.',
-    regionalCaption: 'Pergolado com controle solar · clima subtropical PR',
+    provenanceLabel: 'Imagem ilustrativa',
+    illustrativeCaption:
+      'Imagem ilustrativa** · Cobertura em vidro laminado · pergolado e áreas externas',
+    alt: 'Pergolado residencial com cobertura em vidro laminado de segurança sobre estrutura escura em alumínio sob medida, drenagem inclinada e iluminação natural sobre piso em porcelanato.',
+    regionalCaption: 'Cobertura em vidro laminado · pergolado e áreas externas',
+    fallbackToSvgSimulator: true,
   },
   'divisorias-de-vidro': {
     slug: 'divisorias-de-vidro',
     indexNumber: '10',
-    imageUrl: '/assets/images/services/divisorias_vidro_umuarama_1795653041281.jpg',
-    heroImageUrl: '/assets/images/heroes/hero_divisorias.jpg',
+    imageUrl: heroDivisoriasImg,
+    heroImageUrl: heroDivisoriasImg,
     provenance: 'ai-provisional',
-    provenanceLabel: 'Imagem ilustrativa gerada por IA',
-    alt: 'Imagem ilustrativa de clínica e escritório contemporâneo com divisória de vidro piso-teto estilo industrial com perfis pretos e isolamento acústico.',
-    regionalCaption: 'Ambientes corporativos e clínicas · Umuarama / NW-PR',
+    provenanceLabel: 'Imagem ilustrativa',
+    illustrativeCaption:
+      'Imagem ilustrativa** · Divisórias piso-teto em vidro temperado · ambientes corporativos',
+    alt: 'Sala de reuniões corporativa e clínica contemporânea em Umuarama, Paraná, com divisórias de vidro temperado incolor piso-teto, perfis finos de alumínio grafite fosco e porta de giro em vidro integrada.',
+    regionalCaption: 'Divisórias piso-teto em vidro temperado · ambientes corporativos',
+    fallbackToSvgSimulator: true,
   },
   'fachadas-de-vidro': {
     slug: 'fachadas-de-vidro',
     indexNumber: '11',
-    imageUrl: '/assets/images/services/fachada_vidro_umuarama_1795653043701.jpg',
-    heroImageUrl: '/assets/images/heroes/hero_fachadas.jpg',
+    imageUrl: heroFachadasImg,
+    heroImageUrl: heroFachadasImg,
     provenance: 'ai-provisional',
-    provenanceLabel: 'Imagem ilustrativa gerada por IA',
-    alt: 'Imagem ilustrativa de edifício comercial em avenida arborizada inspirada em Umuarama com fachada em Pele de Vidro refletiva, brises e controle solar.',
-    regionalCaption: 'Pele de Vidro comercial · avenida arborizada NW-PR',
+    provenanceLabel: 'Imagem ilustrativa',
+    illustrativeCaption: 'Imagem ilustrativa** · Pele de Vidro corporativa · Umuarama e região',
+    alt: 'Edifício comercial corporativo de três pavimentos em Umuarama, Paraná, com fachada contínua em pele de vidro azul-acinzentado com colagem estrutural e perfis em alumínio grafite escuro.',
+    regionalCaption: 'Pele de Vidro corporativa · Umuarama e região',
+    fallbackToSvgSimulator: true,
   },
   'vitrines-comerciais': {
     slug: 'vitrines-comerciais',
     indexNumber: '12',
-    imageUrl: '/assets/images/services/vitrine_comercial_umuarama_1795653044558.jpg',
-    heroImageUrl: '/assets/images/heroes/hero_vitrines.jpg',
+    imageUrl: heroVitrinesImg,
+    heroImageUrl: heroVitrinesImg,
     provenance: 'ai-provisional',
-    provenanceLabel: 'Imagem ilustrativa gerada por IA',
-    alt: 'Imagem ilustrativa de vitrine comercial de rua em vidro Extra Clear piso-teto com junta seca e iluminação interior acolhedora em avenida arborizada.',
-    regionalCaption: 'Vitrine Extra Clear junta seca · comércio de rua PR',
+    provenanceLabel: 'Imagem ilustrativa',
+    illustrativeCaption:
+      'Imagem ilustrativa** · Vitrine panorâmica Extra Clear e porta dupla inox · comércio de rua',
+    alt: 'Vitrine comercial térrea contemporânea em Umuarama, Paraná, com amplos painéis panorâmicos em vidro Extra Clear e porta dupla de giro integrada com puxadores em aço inox escovado.',
+    regionalCaption: 'Vitrine panorâmica Extra Clear e porta dupla inox · comércio de rua',
+    fallbackToSvgSimulator: true,
   },
   'manutencao-de-vidros': {
     slug: 'manutencao-de-vidros',
     indexNumber: '13',
-    imageUrl: '/assets/images/services/manutencao_vidros_umuarama_1795653044582.jpg',
-    heroImageUrl: '/assets/images/heroes/hero_manutencao.jpg',
+    imageUrl: heroManutencaoImg,
+    heroImageUrl: heroManutencaoImg,
     provenance: 'ai-provisional',
-    provenanceLabel: 'Imagem ilustrativa gerada por IA',
-    alt: 'Imagem ilustrativa de técnico realizando alinhamento de trilho e regulagem de roldanas em porta de vidro temperado com nível de precisão.',
-    regionalCaption: 'Regulagem técnica de roldanas, molas e vedação',
+    provenanceLabel: 'Imagem ilustrativa',
+    illustrativeCaption:
+      'Imagem ilustrativa** · Regulagem de roldanas em inox e alinhamento de trilhos',
+    alt: 'Detalhe arquitetônico de porta de correr em vidro e perfil de alumínio grafite fosco em residência moderna em Umuarama, Paraná, destacando roldanas em aço inox escovado precisamente alinhadas sobre trilho superior limpo.',
+    regionalCaption: 'Regulagem de roldanas em inox e alinhamento de trilhos',
+    fallbackToSvgSimulator: true,
   },
   'revestimento-acm': {
     slug: 'revestimento-acm',
     indexNumber: '14',
-    imageUrl: '/assets/images/services/revestimento_acm_umuarama_1795653079530.jpg',
-    heroImageUrl: '/assets/images/heroes/hero_revestimento_acm.jpg',
+    imageUrl: heroAcmImg,
+    heroImageUrl: heroAcmImg,
     provenance: 'ai-provisional',
-    provenanceLabel: 'Imagem ilustrativa gerada por IA',
-    alt: 'Imagem ilustrativa de fachada comercial contemporânea com revestimento em ACM grafite e champanhe em primeiro plano, juntas moduladas, vidro complementar e calçada arborizada.',
+    provenanceLabel: 'Imagem ilustrativa',
+    illustrativeCaption:
+      'Imagem ilustrativa** · Carro-chefe comercial · fachada em ACM modulado',
+    alt: 'Fachada comercial moderna em Umuarama, Paraná, revestida em painéis arquitetônicos de ACM grafite escuro e metálico com juntas precisas, geometria limpa e portas de entrada em vidro transparente integradas.',
     regionalCaption: 'Carro-chefe comercial · fachada em ACM modulado',
+    fallbackToSvgSimulator: true,
     isFlagship: true,
   },
   'muro-de-vidro': {
     slug: 'muro-de-vidro',
     indexNumber: '15',
-    imageUrl: '/assets/images/services/muro_vidro_umuarama_1795653080332.jpg',
-    heroImageUrl: '/assets/images/heroes/hero_muro_vidro.jpg',
+    imageUrl: heroMurosImg,
+    heroImageUrl: heroMurosImg,
     provenance: 'ai-provisional',
-    provenanceLabel: 'Imagem ilustrativa gerada por IA',
-    alt: 'Imagem ilustrativa de fachada frontal de residência contemporânea com muro de vidro laminado em colunas pretas revelando jardim com palmeiras-imperiais.',
-    regionalCaption: 'Fechamento perimetral frontal · residência NW-PR',
+    provenanceLabel: 'Imagem ilustrativa',
+    illustrativeCaption:
+      'Imagem ilustrativa** · Muro de vidro temperado com portão integrado · Umuarama e região',
+    alt: 'Perímetro frontal de residência térrea contemporânea em Umuarama, Paraná, com muro de vidro temperado transparente montado sobre mureta branca com prolongadores em aço inox escovado e portão social de vidro integrado.',
+    regionalCaption: 'Muro de vidro temperado com portão integrado · Umuarama e região',
+    fallbackToSvgSimulator: true,
   },
 };
 
+export function getSpecialtyMedia(slug: ServiceSlug): SpecialtyMediaRecord {
+  return SPECIALTY_MEDIA_REGISTRY[slug];
+}
+
 /**
- * Ordem editorial recomendada para vitrines e home blackout:
+ * Ordem editorial recomendada para vitrines e home:
  * coloca Revestimento em ACM (14 — carro-chefe) em posição de destaque logo no início,
  * preservando os identificadores numéricos originais (01 a 15) de cada especialidade.
  */

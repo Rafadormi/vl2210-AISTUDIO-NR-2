@@ -34,18 +34,30 @@ const AppRouter: React.FC = () => {
   const [currentRoute, setCurrentRoute] = useState<string>(() => {
     if (typeof window !== 'undefined') {
       const path = window.location.pathname;
-      if (path && path !== '/') {
+      if (path && path !== '/' && path !== '/inicio') {
         return path;
       }
     }
-    return '/servicos/box-para-banheiro';
+    return '/';
   });
 
   const { setActiveServiceSlug } = useQuoteCart();
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    }
+  }, []);
+
+  useEffect(() => {
     const onPopState = () => {
-      setCurrentRoute(window.location.pathname || '/servicos/box-para-banheiro');
+      const path = window.location.pathname;
+      setCurrentRoute(!path || path === '/inicio' ? '/' : path);
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -55,8 +67,8 @@ const AppRouter: React.FC = () => {
     if (route.startsWith('/#') || route.startsWith('/inicio#')) {
       const hashId = route.replace('/inicio#', '').replace('/#', '');
       if (currentRoute !== '/' && currentRoute !== '/inicio') {
-        window.history.pushState({}, '', '/inicio');
-        setCurrentRoute('/inicio');
+        window.history.pushState({}, '', '/');
+        setCurrentRoute('/');
         setTimeout(() => {
           const el = document.getElementById(hashId);
           if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -68,10 +80,10 @@ const AppRouter: React.FC = () => {
       return;
     }
 
-    const normalizedRoute = route === '/' ? '/inicio' : route;
+    const normalizedRoute = route === '/inicio' ? '/' : route;
     window.history.pushState({}, '', normalizedRoute);
     setCurrentRoute(normalizedRoute);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
   };
 
   const handleOpenQuoteSection = (preselectSlug?: ServiceSlug) => {
@@ -155,6 +167,7 @@ const AppRouter: React.FC = () => {
         <AnimatePresence mode="wait">{renderPage()}</AnimatePresence>
       </main>
       <Footer
+        currentRoute={currentRoute}
         onNavigate={handleNavigate}
         onOpenQuoteSection={handleOpenQuoteSection}
       />

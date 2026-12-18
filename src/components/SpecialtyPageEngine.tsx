@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Shield,
@@ -15,7 +15,7 @@ import {
   Layers,
 } from 'lucide-react';
 import { getServiceBySlug, SERVICES_CATALOG } from '../domain/catalogData';
-import { COMPANY_INFO } from '../domain/companyData';
+import { COMPANY_INFO, SPECIALTY_EXTRA_FOOTNOTES } from '../domain/companyData';
 import { SPECIALTY_MEDIA_REGISTRY } from '../domain/specialtyMedia';
 import { SPECIALTY_PAGE_CONFIGS } from '../domain/specialtyConfigs';
 import { ServiceSlug } from '../domain/types';
@@ -28,6 +28,8 @@ import {
 } from './SpecialtyVisualizers';
 import { TechnicalDirectiveNotice } from './TechnicalDirectiveNotice';
 import { ModelTechnicalPreviewSvg, ModelTechnicalCode } from './ModelTechnicalPreviewSvg';
+import { ArchitecturalIllustration } from './ArchitecturalIllustration';
+import { useServiceScrollTrigger } from '../hooks/useMobileScrollTrigger';
 
 interface SpecialtyPageEngineProps {
   slug: Exclude<ServiceSlug, 'box-para-banheiro'>;
@@ -73,6 +75,11 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
   const [cardSimulatingId, setCardSimulatingId] = useState<string | null>(null);
   const [botVariant, setBotVariant] = useState<string>(config.defaultVariant);
   const [heroImgFailed, setHeroImgFailed] = useState(false);
+  const [cardPhotoFailed, setCardPhotoFailed] = useState(false);
+  const [failedCrossNavImages, setFailedCrossNavImages] = useState<Record<string, boolean>>({});
+  const pageRef = useRef<HTMLDivElement>(null);
+
+  useServiceScrollTrigger(pageRef, [slug, activeFilter]);
 
   useEffect(() => {
     setActiveFilter('todos');
@@ -80,6 +87,7 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
     setCardSimulatingId(null);
     setBotVariant(config.defaultVariant);
     setHeroImgFailed(false);
+    setCardPhotoFailed(false);
 
     applyPageSeo({
       title: service.seoTitle,
@@ -121,6 +129,7 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
 
   return (
     <motion.div
+      ref={pageRef}
       key={slug}
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
@@ -181,99 +190,98 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
         </div>
       </div>
 
-      {/* 1. HERO SECTION (Dual-Column Editorial + Imagem Hero 16:9 + Diretriz VL) */}
-      <section className="w-full bg-[#F5F8FA] py-10 lg:py-16 overflow-hidden relative">
-        <div
-          aria-hidden="true"
-          className="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-[#45B8E8]/12 blur-3xl pointer-events-none"
-        />
-        <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-            {/* Left Column */}
-            <div className="lg:col-span-6 flex flex-col justify-center items-start gap-5 z-10">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-bold tracking-[0.04em] text-[#123B60]">
-                <span className="text-[#45B8E8]">●</span>
-                <span>{config.eyebrow}</span>
-                <span aria-hidden="true">·</span>
-                <span className="text-[#343D46]">Umuarama e 41 Cidades</span>
-              </div>
-
-              <h1 className="text-[34px] sm:text-[44px] lg:text-[52px] font-bold text-[#123B60] tracking-[-0.03em] leading-[1.1] text-balance">
-                {config.heroTitle}
-              </h1>
-
-              <p className="text-base sm:text-[18px] sm:leading-[28px] text-[#343D46] max-w-xl">
-                {config.heroLead}
-              </p>
-
-              {/* Nota Técnica Obrigatória imediatamente antes do CTA de Orçamento/Simulação */}
-              <TechnicalDirectiveNotice compact className="w-full max-w-xl" />
-
-              <div className="flex flex-wrap items-center gap-4 pt-1 w-full sm:w-auto">
-                <button
-                  type="button"
-                  onClick={() => handleOpenBotWithVariant(config.defaultVariant)}
-                  className="inline-flex items-center justify-center gap-2 bg-[#123B60] hover:bg-[#343D46] text-[#FFFFFF] font-semibold text-[15px] px-7 py-3.5 rounded-lg transition-all shadow-[0_8px_24px_rgba(18,59,96,0.22)] w-full sm:w-auto text-center cursor-pointer whitespace-nowrap"
-                >
-                  <Bot className="w-5 h-5 text-[#45B8E8]" />
-                  <span>{config.heroCtaLabel}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('modelos')}
-                  className="inline-flex items-center justify-center gap-2 bg-[#FFFFFF] hover:bg-[#F5F8FA] text-[#123B60] border border-[#ADB8C2] font-semibold text-[15px] px-6 py-3.5 rounded-lg shadow-xs transition-all w-full sm:w-auto text-center cursor-pointer whitespace-nowrap"
-                >
-                  <span>Explorar os Modelos</span>
-                  <ArrowDown className="w-4 h-4 text-[#123B60]" />
-                </button>
+      {/* 1. HERO SECTION PANORÂMICA 16:9 (Foco à direita + Scrim Navy à esquerda + Diretriz VL) */}
+      <section className="relative bg-[#123B60] text-[#FFFFFF] overflow-hidden min-h-[460px] md:min-h-[520px] flex items-center border-t-2 border-[#45B8E8]">
+        {/* Background Fotográfico 16:9 com fallback para Simulador Interativo */}
+        <div className="absolute inset-0 z-0">
+          {!heroImgFailed ? (
+            <img
+              src={media.heroImageUrl}
+              alt={media.alt}
+              referrerPolicy="no-referrer"
+              onError={() => setHeroImgFailed(true)}
+              className="w-full h-full object-cover object-[72%_center] md:object-right"
+            />
+          ) : (
+            <div className="w-full h-full opacity-35 flex items-center justify-end pr-6 sm:pr-12">
+              <div className="w-full max-w-2xl aspect-[16/9]">
+                <SpecialtyKinematicSimulator
+                  family={config.simulatorFamily}
+                  variant={config.defaultVariant}
+                  finishId={config.finishOptions[0]?.id || 'incolor'}
+                  secondaryId={config.secondaryOptions[0]?.id || 'preto'}
+                  controlPercent={55}
+                  compact
+                />
               </div>
             </div>
+          )}
 
-            {/* Right Visual Column (Hero 16:9 Regional com Indicação de Procedência) */}
-            <div className="lg:col-span-6 relative flex flex-col justify-center">
-              <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden shadow-[0_16px_40px_-6px_rgba(18,59,96,0.16)] bg-[#123B60] border border-[#ADB8C2]/40">
-                {!heroImgFailed ? (
-                  <img
-                    src={media.heroImageUrl}
-                    alt={media.alt}
-                    onError={() => setHeroImgFailed(true)}
-                    className="w-full h-full object-cover object-right"
-                  />
-                ) : (
-                  <SpecialtyKinematicSimulator
-                    family={config.simulatorFamily}
-                    variant={config.defaultVariant}
-                    finishId={config.finishOptions[0]?.id || 'incolor'}
-                    secondaryId={config.secondaryOptions[0]?.id || 'preto'}
-                    controlPercent={55}
-                    compact
-                  />
-                )}
+          {/* Scrim Direcional Responsivo: Vertical no Mobile / Lateral à Esquerda no Desktop */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,59,96,0.90)_0%,rgba(18,59,96,0.75)_55%,rgba(18,59,96,0.94)_100%)] md:bg-[linear-gradient(90deg,rgba(18,59,96,0.96)_0%,rgba(18,59,96,0.72)_45%,rgba(18,59,96,0.15)_100%)]"
+          />
+        </div>
 
-                <div className="absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-md bg-[#FFFFFF]/95 backdrop-blur-md p-3.5 rounded-xl shadow-lg border border-[#ADB8C2]/60 flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-[#45B8E8]/18 flex items-center justify-center text-[#123B60] shrink-0">
-                    <CheckCircle2 className="w-5 h-5 text-[#123B60]" />
-                  </div>
-                  <div className="flex flex-col min-w-0">
-                    <span className="text-sm font-bold text-[#123B60] truncate">
-                      {config.heroTrustTitle}
-                    </span>
-                    <span className="text-[11px] text-[#343D46] truncate">{config.heroTrustSubtitle}</span>
-                  </div>
-                </div>
-              </div>
+        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 lg:px-8 py-12 md:py-16">
+          <div className="max-w-2xl flex flex-col justify-center items-start gap-5">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-bold tracking-[0.04em] text-[#45B8E8]">
+              <span>{config.eyebrow}</span>
+              <span aria-hidden="true" className="text-[#ADB8C2]">
+                ·
+              </span>
+              <span className="text-[#F5F8FA]">Umuarama e região</span>
+            </div>
 
-              {/* Indicação discreta de procedência da imagem ilustrativa provisória */}
-              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-[#343D46]">
-                <span>{media.provenanceLabel}</span>
-                <span>{media.regionalCaption}</span>
-              </div>
+            <h1 className="text-[clamp(2.125rem,4vw,3.25rem)] font-bold text-[#FFFFFF] tracking-[-0.03em] leading-[1.08] text-balance">
+              {config.heroTitle}
+            </h1>
+
+            <p className="text-base sm:text-[18px] sm:leading-[28px] text-[#F5F8FA]/90 max-w-xl">
+              {config.heroLead}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-4 pt-1 w-full sm:w-auto">
+              <button
+                type="button"
+                onClick={() => handleOpenBotWithVariant(config.defaultVariant)}
+                className="inline-flex items-center justify-center gap-2 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] font-bold text-[15px] px-7 py-3.5 rounded-lg transition-all shadow-[0_8px_24px_rgba(69,184,232,0.28)] w-full sm:w-auto text-center cursor-pointer whitespace-nowrap"
+              >
+                <Bot className="w-5 h-5 text-[#123B60]" />
+                <span>{config.heroCtaLabel}*</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => scrollToSection('modelos')}
+                className="inline-flex items-center justify-center gap-2 bg-[#123B60]/65 hover:bg-[#45B8E8]/15 text-[#FFFFFF] border border-[#45B8E8]/60 font-semibold text-[15px] px-6 py-3.5 rounded-lg transition-all w-full sm:w-auto text-center cursor-pointer whitespace-nowrap"
+              >
+                <span>Explorar os Modelos</span>
+                <ArrowDown className="w-4 h-4 text-[#45B8E8]" />
+              </button>
+            </div>
+
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5 w-full text-xs text-[#ADB8C2]">
+              <span className="inline-flex items-center gap-1.5 text-[#F5F8FA]/90 font-medium">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#45B8E8] shrink-0" />
+                <span>
+                  {config.heroTrustTitle} · {config.heroTrustSubtitle}
+                  {SPECIALTY_EXTRA_FOOTNOTES[slug] ? '***' : ''}
+                </span>
+              </span>
+              <span className="text-[11px] text-[#ADB8C2]/80">
+                {media.illustrativeCaption}
+              </span>
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Faixa Única de 4 Indicadores */}
-          <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4 bg-[#FFFFFF] p-5 sm:p-6 rounded-2xl border border-[#ADB8C2]/60">
+      {/* Faixa Única de 4 Indicadores */}
+      <div className="w-full bg-[#F5F8FA] border-b border-[#ADB8C2]/40 py-6">
+        <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 bg-[#FFFFFF] p-5 sm:p-6 rounded-2xl border border-[#ADB8C2]/60">
             {config.kpis.map((kpi, idx) => (
               <div key={idx} className="flex flex-col">
                 <span
@@ -288,11 +296,12 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
             ))}
           </div>
         </div>
-      </section>
+      </div>
 
       {/* 2. BLOCO DE CONFIANÇA, ENGENHARIA & FERRAGENS */}
       <section
         id="engenharia-vl"
+        data-st-section
         className="w-full bg-[#FFFFFF] py-16 lg:py-20 border-y border-[#ADB8C2]/40"
       >
         <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-8">
@@ -330,7 +339,7 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
       </section>
 
       {/* 3. CATÁLOGO FILTRÁVEL DE MODELOS COM DESENHO TÉCNICO / PLANTA & 3D / REFERÊNCIA IA */}
-      <section id="modelos" className="w-full bg-[#F5F8FA] py-16 lg:py-24">
+      <section id="modelos" data-st-section className="w-full bg-[#F5F8FA] py-16 lg:py-24">
         <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div className="max-w-xl">
@@ -370,7 +379,7 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div data-st-group className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {filteredModels.map((model, idx) => {
               const showPhotoMode = cardSimulatingId === model.id;
               const techCode = resolveModelTechnicalCode(slug, model.simVariant);
@@ -378,18 +387,21 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
               return (
                 <div
                   key={model.id}
+                  data-st-card
                   className="bg-[#FFFFFF] rounded-2xl overflow-hidden shadow-[0_4px_20px_-2px_rgba(18,59,96,0.05)] hover:shadow-[0_16px_40px_-6px_rgba(18,59,96,0.12)] border border-[#ADB8C2]/60 transition-all flex flex-col group"
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#123B60]">
-                    {showPhotoMode && !heroImgFailed ? (
+                    {showPhotoMode && !cardPhotoFailed ? (
                       <>
                         <img
                           src={media.imageUrl}
-                          alt={`${model.title} — ${media.provenanceLabel}`}
+                          alt={`${model.title} — ${media.alt}`}
+                          referrerPolicy="no-referrer"
+                          onError={() => setCardPhotoFailed(true)}
                           className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                         />
                         <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-[#123B60]/85 text-[10px] text-[#F5F8FA]">
-                          {media.provenanceLabel}
+                          {media.provenanceLabel}**
                         </span>
                       </>
                     ) : techCode ? (
@@ -459,6 +471,7 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
       {/* 4. OS MAIS PROCURADOS EM UMUARAMA (Navy Oficial #123B60) */}
       <section
         id="mais-procurados"
+        data-st-section
         className="w-full bg-[#123B60] text-[#FFFFFF] py-16 lg:py-24 relative overflow-hidden"
       >
         <div
@@ -478,10 +491,11 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+          <div data-st-group className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
             {config.mostWanted.map((card, idx) => (
               <div
                 key={card.id}
+                data-st-card
                 className="bg-[#FFFFFF]/8 backdrop-blur-md p-6 rounded-2xl border border-[#ADB8C2]/25 flex flex-col justify-between hover:bg-[#FFFFFF]/12 transition-all"
               >
                 <div>
@@ -538,14 +552,13 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
             </div>
 
             <div className="shrink-0 w-full lg:w-auto lg:max-w-md flex flex-col gap-3">
-              <TechnicalDirectiveNotice variant="dark" compact />
               <button
                 type="button"
                 onClick={() => scrollToSection(`bot-triagem-${config.slug}`)}
                 className="w-full inline-flex items-center justify-center gap-2.5 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] font-bold text-base px-8 py-4 rounded-xl shadow-[0_8px_30px_rgba(69,184,232,0.3)] transition-all text-center cursor-pointer whitespace-nowrap"
               >
                 <Bot className="w-5 h-5" />
-                <span>{config.actionBannerCta}</span>
+                <span>{config.actionBannerCta}*</span>
               </button>
             </div>
           </div>
@@ -553,7 +566,7 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
           <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-center pt-10 text-xs font-semibold text-[#ADB8C2]">
             <span className="flex items-center gap-1.5">
               <MapPin className="w-4 h-4 text-[#45B8E8]" />
-              {COMPANY_INFO.address.street} · Umuarama - PR (41 Cidades)
+              {COMPANY_INFO.address.street} · Umuarama - PR e Região
             </span>
             <span className="flex items-center gap-1.5">
               <Phone className="w-4 h-4 text-[#45B8E8]" />
@@ -564,6 +577,12 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
               Seg a Sex 08h às 18h · Sáb 08h às 12h
             </span>
           </div>
+
+          <TechnicalDirectiveNotice
+            variant="dark"
+            specialtySlug={slug}
+            className="pt-6 text-center max-w-4xl mx-auto"
+          />
         </div>
       </section>
 
@@ -577,6 +596,7 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
       {/* 6. FAQ TÉCNICO */}
       <section
         id="duvidas-frequentes"
+        data-st-section
         className="py-16 lg:py-20 max-w-5xl mx-auto px-6 lg:px-8 space-y-8"
       >
         <div className="text-center max-w-2xl mx-auto">
@@ -626,7 +646,7 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
       </section>
 
       {/* 7. OUTRAS ESPECIALIDADES (DESTAQUE COMERCIAL PARA REVESTIMENTO EM ACM) */}
-      <section className="py-14 bg-[#FFFFFF] border-t border-[#ADB8C2]/50">
+      <section data-st-section className="py-14 bg-[#FFFFFF] border-t border-[#ADB8C2]/50">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-8 space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -661,14 +681,27 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
                   }`}
                 >
                   <div className="relative aspect-[16/10] w-full bg-[#123B60] overflow-hidden">
-                    <img
-                      src={itemMedia.imageUrl}
-                      alt={itemMedia.alt}
-                      loading="lazy"
-                      className="w-full h-full object-cover"
-                    />
+                    {failedCrossNavImages[item.slug] ? (
+                      <ArchitecturalIllustration
+                        sceneType={item.sceneType}
+                        alt={itemMedia.alt}
+                        interactiveOpening={false}
+                        className="w-full h-full"
+                      />
+                    ) : (
+                      <img
+                        src={itemMedia.imageUrl}
+                        alt={itemMedia.alt}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        onError={() =>
+                          setFailedCrossNavImages((prev) => ({ ...prev, [item.slug]: true }))
+                        }
+                        className="w-full h-full object-cover"
+                      />
+                    )}
                     <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-[#123B60]/85 text-[10px] text-[#F5F8FA]">
-                      {itemMedia.provenanceLabel}
+                      {itemMedia.provenanceLabel}**
                     </span>
                   </div>
                   <div className="p-4 flex-1 flex flex-col justify-between gap-2">

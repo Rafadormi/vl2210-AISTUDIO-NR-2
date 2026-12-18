@@ -51,6 +51,16 @@ export interface GalleryItem {
     | 'muro-de-vidro';
 }
 
+export interface ServiceMediaMetadata {
+  imageUrl: string;
+  heroImageUrl: string;
+  alt: string;
+  provenanceLabel: string;
+  illustrativeCaption: string;
+  regionalCaption: string;
+  fallbackToSvgSimulator: boolean;
+}
+
 export interface ServiceDefinition {
   slug: ServiceSlug;
   indexNumber: string;
@@ -77,6 +87,7 @@ export interface ServiceDefinition {
   faqs: FAQItem[];
   baseRatePerSqm: number;
   sceneType: GalleryItem['sceneType'];
+  media: ServiceMediaMetadata;
 }
 
 export interface QuoteConfiguratorInput {

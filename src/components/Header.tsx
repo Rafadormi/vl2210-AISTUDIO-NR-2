@@ -78,7 +78,10 @@ export const Header: React.FC<HeaderProps> = ({
         >
           <button
             type="button"
-            onClick={() => handleLinkClick('/inicio')}
+            onClick={() => {
+              handleLinkClick('/');
+              window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+            }}
             className={`py-2 transition-colors whitespace-nowrap shrink-0 hover:text-[#123B60] cursor-pointer ${
               currentRoute === '/' || currentRoute === '/inicio'
                 ? 'text-[#123B60] font-bold underline underline-offset-8 decoration-2 decoration-[#45B8E8]'
