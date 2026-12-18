@@ -1,0 +1,1067 @@
+{
+  "meta": {
+    "empresa": "Vidraçaria Liderança",
+    "cidade": "Umuarama - PR",
+    "versao": "Edição Final (11/12/2026)",
+    "total_especialidades": 15,
+    "total_codigos_planilha": 120,
+    "regras_aplicadas": [
+      "06.17 desativado conforme decisão de 23/10 (portas automáticas fora do site).",
+      "12.02 teve a menção a 'Automática' removida da exibição pública e sinalizada como pendente.",
+      "07.17, 09.03 e 13.04 sinalizados com pendência de confirmação sobre motorização."
+    ]
+  },
+  "especialidades": [
+    {
+      "codigo": "01",
+      "slug": "box",
+      "grupo_menu": "Banheiro e Interiores",
+      "titulo": "Box para banheiro",
+      "grupos_filtro": [
+        "Todos",
+        "Correr",
+        "Canto e U",
+        "Abrir e Articulados",
+        "Especiais"
+      ],
+      "itens": [
+        {
+          "id": "01.01",
+          "grupo": "Correr",
+          "nome": "Correr Convencional F1 (1F + 1M ou 2M paralelas)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "01.02",
+          "grupo": "Correr",
+          "nome": "Correr Convencional F2 — 3 Folhas (2F + 1M central)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "01.03",
+          "grupo": "Correr",
+          "nome": "Correr Convencional F3 — 4 Folhas (2F + 2M centrais)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "01.04",
+          "grupo": "Correr",
+          "nome": "Correr Telescópico / Multi-Trilho (1F + 2M ou multi-folha)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "01.05",
+          "grupo": "Correr",
+          "nome": "Correr com Roldana Aparente (1F+1M, 2F+1M, 1F+2M, 2F+2M)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "01.06",
+          "grupo": "Canto e U",
+          "nome": "Canto em L 90 graus Convencional (2F + 2M ou 2F + 1M)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "01.07",
+          "grupo": "Canto e U",
+          "nome": "Canto em L 90 graus com Roldana Aparente (2F + 2M ou 2F + 1M)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "01.08",
+          "grupo": "Canto e U",
+          "nome": "Box em U — 3 Faces (3F + 1M ou 4F + 2M)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "01.09",
+          "grupo": "Abrir e Articulados",
+          "nome": "Abrir / Giro 90 graus Parede-Vidro (0F + 1M ou 0F + 2M)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "01.10",
+          "grupo": "Abrir e Articulados",
+          "nome": "Abrir / Giro 90 graus com Visor Fixo Lateral (1F + 1M ou 2F + 1M)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "01.11",
+          "grupo": "Abrir e Articulados",
+          "nome": "Vai-e-Vem / Pivotante 180 graus (0F + 1M ou 1F + 1M)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "01.12",
+          "grupo": "Abrir e Articulados",
+          "nome": "Articulado / Camarão / Sanfonado (2M, 1F+2M, 3M, 4M ou em L)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "01.13",
+          "grupo": "Especiais",
+          "nome": "Pentagonal / Chanfrado 135 graus (2F + 1M)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "01.14",
+          "grupo": "Especiais",
+          "nome": "Meia-Lua / Curvo (1F + 1M curvo)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "01.15",
+          "grupo": "Especiais",
+          "nome": "Walk-In Fixo (1F) e Walk-In com Defletor Móvel (1F + 1M)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "01.16",
+          "grupo": "Especiais",
+          "nome": "Box sobre Banheira (Fixo 1F, 180 graus, com Aba ou Correr)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "01.17",
+          "grupo": "Especiais",
+          "nome": "Box Piso-Teto Integral ou Bipartido",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "01.18",
+          "grupo": "Especiais",
+          "nome": "Cabines Sanitárias Elevadas (Referência Cruzada Banheiros Coletivos)",
+          "ativo": true,
+          "status": "ativo"
+        }
+      ]
+    },
+    {
+      "codigo": "02",
+      "slug": "vidro-temperado",
+      "grupo_menu": "Banheiro e Interiores",
+      "titulo": "Vidro temperado",
+      "grupos_filtro": [
+        "Todos",
+        "Fechamentos",
+        "Peças Avulsas",
+        "Guia Técnico"
+      ],
+      "itens": [
+        {
+          "id": "02.01",
+          "grupo": "Fechamentos",
+          "nome": "Painéis Fixos Autoportantes sem Caixilho",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "02.02",
+          "grupo": "Fechamentos",
+          "nome": "Portas e Janelas Autoportantes com Ferragens (Correr, Giro 90 graus, Pivotante, Vai-e-Vem 180 graus)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "02.03",
+          "grupo": "Fechamentos",
+          "nome": "Sistemas Deslizantes Suspensos e Retráteis Pré-Furados",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "02.04",
+          "grupo": "Peças Avulsas",
+          "nome": "Portinhas de Giro sob Bancada, Tampos, Prateleiras e Aparadores",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "02.05",
+          "grupo": "Guia Técnico",
+          "nome": "Guia Comparativo de Vidros (Temperado, Laminado, Multilaminado, Duplo, Controle Solar e Fosco)",
+          "ativo": true,
+          "status": "ativo"
+        }
+      ]
+    },
+    {
+      "codigo": "03",
+      "slug": "espelhos",
+      "grupo_menu": "Banheiro e Interiores",
+      "titulo": "Espelhos",
+      "grupos_filtro": [
+        "Todos",
+        "Parede",
+        "Iluminados e Molduras",
+        "Móveis e Especiais"
+      ],
+      "itens": [
+        {
+          "id": "03.01",
+          "grupo": "Parede",
+          "nome": "Fixo Colado Oculto na Parede (Prata, Fumê ou Bronze)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "03.02",
+          "grupo": "Parede",
+          "nome": "Parede Inteira e Painéis de Academia (Juntas Visíveis)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "03.03",
+          "grupo": "Iluminados e Molduras",
+          "nome": "Fixo com Botões Inox, Moldura ou Iluminação LED Traseira",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "03.04",
+          "grupo": "Móveis e Especiais",
+          "nome": "Revestimento em Portas Móveis de Guarda-Roupa e Marcenaria",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "03.05",
+          "grupo": "Móveis e Especiais",
+          "nome": "Espelho Basculante / Articulado de Parede e Mosaico Geométrico",
+          "ativo": true,
+          "status": "ativo"
+        }
+      ]
+    },
+    {
+      "codigo": "04",
+      "slug": "sacadas",
+      "grupo_menu": "Fachada e Área Externa",
+      "titulo": "Sacadas",
+      "grupos_filtro": [
+        "Todos",
+        "Cortina Europeia",
+        "Deslizante Paralelo",
+        "Projetos Especiais"
+      ],
+      "itens": [
+        {
+          "id": "04.01",
+          "grupo": "Cortina Europeia",
+          "nome": "Cortina Europeia Unilateral — Puxa, Vira 90 graus e Empilha (3 a 15+ painéis)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "04.02",
+          "grupo": "Cortina Europeia",
+          "nome": "Cortina Europeia Bilateral — Abertura Central em 2 Cantos (4 a 15+ painéis)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "04.03",
+          "grupo": "Cortina Europeia",
+          "nome": "Cortina de Vidro em L, U ou Curva",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "04.04",
+          "grupo": "Deslizante Paralelo",
+          "nome": "Deslizante Paralelo Multi-Trilhos — Sem Giro 90 graus (2 a 6+ painéis)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "04.05",
+          "grupo": "Deslizante Paralelo",
+          "nome": "Sistemas com Roldanas Aparentes vs. Trilho Embutido",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "04.06",
+          "grupo": "Projetos Especiais",
+          "nome": "Sacadas Especiais / Pé-Direito Duplo",
+          "ativo": true,
+          "status": "ativo"
+        }
+      ]
+    },
+    {
+      "codigo": "05",
+      "slug": "guarda-corpos",
+      "grupo_menu": "Fachada e Área Externa",
+      "titulo": "Guarda-corpos",
+      "grupos_filtro": [
+        "Todos",
+        "Autoportante",
+        "Botões e Torres",
+        "Encaixilhado e Acessórios"
+      ],
+      "itens": [
+        {
+          "id": "05.01",
+          "grupo": "Autoportante",
+          "nome": "Autoportante com Perfil U Embutido no Piso",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "05.02",
+          "grupo": "Autoportante",
+          "nome": "Autoportante com Perfil U Aparente Sobreposto",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "05.03",
+          "grupo": "Botões e Torres",
+          "nome": "Fixação Pontual por Botões / Spigots na Base",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "05.04",
+          "grupo": "Botões e Torres",
+          "nome": "Fixação Lateral ou Frontal por Torres / Pinças (Standoff)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "05.05",
+          "grupo": "Encaixilhado e Acessórios",
+          "nome": "Encaixilhado (Gradil / Montantes + Corrimão), Inox ou Alumínio sem Vidro",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "05.06",
+          "grupo": "Encaixilhado e Acessórios",
+          "nome": "Portinhola Móvel Integrada (Giro 90 graus com Mola e Trava)",
+          "ativo": true,
+          "status": "ativo"
+        }
+      ]
+    },
+    {
+      "codigo": "06",
+      "slug": "portas",
+      "grupo_menu": "Portas, Janelas e Esquadrias",
+      "titulo": "Portas",
+      "grupos_filtro": [
+        "Todos",
+        "De Correr",
+        "De Abrir e Pivotante",
+        "Recolhíveis e Especiais"
+      ],
+      "itens": [
+        {
+          "id": "06.01",
+          "grupo": "De Correr",
+          "nome": "Correr Convencional 2 Folhas (1F + 1M ou 2M paralelas)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "06.02",
+          "grupo": "De Correr",
+          "nome": "Correr Convencional 3 Folhas (2F + 1M central)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "06.03",
+          "grupo": "De Correr",
+          "nome": "Correr Convencional 4 Folhas (2F + 2M abertura central)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "06.04",
+          "grupo": "De Correr",
+          "nome": "Correr 6 Folhas para Grandes Vãos (4F + 2M ou 3F + 3M)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "06.05",
+          "grupo": "De Correr",
+          "nome": "Correr Telescópica / Multi-Trilhos (3F 1F+2M, 6F 2F+4M até 10–12+ painéis)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "06.06",
+          "grupo": "De Correr",
+          "nome": "Correr sobre Parede sem Fixo de Vidro (0F + 1M ou 0F + 2M)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "06.07",
+          "grupo": "De Correr",
+          "nome": "Correr com Roldana Aparente (Roll Door — 0F+1M, 1F+1M, 2F+1M, 2F+2M)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "06.08",
+          "grupo": "Recolhíveis e Especiais",
+          "nome": "Deslizante-Giratória 90 graus / Parede Móvel Suspensa (HSW — 3 a 15+ painéis)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "06.09",
+          "grupo": "De Abrir e Pivotante",
+          "nome": "Abrir / Giro 90 graus (1 folha 0F+1M ou 2 folhas 0F+2M)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "06.10",
+          "grupo": "De Abrir e Pivotante",
+          "nome": "Abrir / Giro 90 graus com Visor Fixo Lateral (1F + 1M)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "06.11",
+          "grupo": "De Abrir e Pivotante",
+          "nome": "Pivotante (1 ou 2 folhas em eixo vertical deslocado ou central)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "06.12",
+          "grupo": "De Abrir e Pivotante",
+          "nome": "Vai-e-Vem / Giro Bidirecional 180 graus (1 ou 2 folhas)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "06.13",
+          "grupo": "De Abrir e Pivotante",
+          "nome": "Portinhas de Giro sob Bancada / Balcão (0F+1M ou 0F+2M)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "06.14",
+          "grupo": "Recolhíveis e Especiais",
+          "nome": "Articulada / Camarão / Sanfonada (de 2 até 6 ou 8+ folhas)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "06.15",
+          "grupo": "Recolhíveis e Especiais",
+          "nome": "Osciloparalela (1F + 1M)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "06.16",
+          "grupo": "Recolhíveis e Especiais",
+          "nome": "Porta em ACM com Visor de Vidro e Porta com Persiana Integrada",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "06.17",
+          "grupo": "Recolhíveis e Especiais",
+          "nome": "Portas Automáticas Deslizantes e Giratórias",
+          "ativo": false,
+          "status": "excluido_decisao_23_10",
+          "observacao": "Fora do site por decisão de 23/10."
+        }
+      ]
+    },
+    {
+      "codigo": "07",
+      "slug": "janelas",
+      "grupo_menu": "Portas, Janelas e Esquadrias",
+      "titulo": "Janelas",
+      "grupos_filtro": [
+        "Todos",
+        "Fixas",
+        "De Correr",
+        "Ventilação e Oscilantes",
+        "Especiais e Acústicas"
+      ],
+      "itens": [
+        {
+          "id": "07.01",
+          "grupo": "Fixas",
+          "nome": "Fixa Retangular (1F) e Bandeira Fixa Superior",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "07.02",
+          "grupo": "Fixas",
+          "nome": "Fixa Especial / Geométrica (Arco, Triangular, Trapezoidal, Óculo)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "07.03",
+          "grupo": "De Correr",
+          "nome": "Correr 2 Folhas (1F + 1M ou 2M paralelas)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "07.04",
+          "grupo": "De Correr",
+          "nome": "Correr 3 Folhas (2F + 1M ou 1F + 2M telescópica)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "07.05",
+          "grupo": "De Correr",
+          "nome": "Correr 4 Folhas (2F + 2M ou 4M)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "07.06",
+          "grupo": "De Correr",
+          "nome": "Correr 6 Folhas (4F + 2M, 3F + 3M ou 2F + 4M telescópica)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "07.07",
+          "grupo": "Ventilação e Oscilantes",
+          "nome": "Abrir / Giro Vertical (1 ou 2 folhas, para dentro ou para fora)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "07.08",
+          "grupo": "Ventilação e Oscilantes",
+          "nome": "Maxim-ar (Projetante Deslizante)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "07.09",
+          "grupo": "Ventilação e Oscilantes",
+          "nome": "Projetante de Topo",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "07.10",
+          "grupo": "Ventilação e Oscilantes",
+          "nome": "De Tombar (Tombamento Interno)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "07.11",
+          "grupo": "Ventilação e Oscilantes",
+          "nome": "Basculante (1 folha ou múltiplos módulos acoplados)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "07.12",
+          "grupo": "Ventilação e Oscilantes",
+          "nome": "Pivotante Vertical e Reversível",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "07.13",
+          "grupo": "Ventilação e Oscilantes",
+          "nome": "Oscilobatente (1 ou 2 folhas)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "07.14",
+          "grupo": "Ventilação e Oscilantes",
+          "nome": "Osciloparalela (1F + 1M)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "07.15",
+          "grupo": "Especiais e Acústicas",
+          "nome": "Articulada / Camarão / Sanfonada (2M, 3M ou 4M)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "07.16",
+          "grupo": "Especiais e Acústicas",
+          "nome": "Guilhotina Vertical (2M ou 3M telescópica)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "07.17",
+          "grupo": "Especiais e Acústicas",
+          "nome": "Com Veneziana de Correr (3 ou 6 folhas) e com Persiana Integrada",
+          "ativo": true,
+          "status": "pendente_confirmacao_motor",
+          "observacao": "Confirmar com a equipe se abrange persiana motorizada antes de detalhar acionamento."
+        },
+        {
+          "id": "07.18",
+          "grupo": "Especiais e Acústicas",
+          "nome": "Panorâmica, Piso-Teto e Janela Acústica",
+          "ativo": true,
+          "status": "ativo"
+        }
+      ]
+    },
+    {
+      "codigo": "08",
+      "slug": "esquadrias",
+      "grupo_menu": "Portas, Janelas e Esquadrias",
+      "titulo": "Esquadrias de alumínio",
+      "grupos_filtro": [
+        "Todos",
+        "Aberturas",
+        "Complementos"
+      ],
+      "itens": [
+        {
+          "id": "08.01",
+          "grupo": "Aberturas",
+          "nome": "Correr Multi-Trilhos Reforçada (2 a 6+ folhas)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "08.02",
+          "grupo": "Aberturas",
+          "nome": "Giro, Oscilobatente e Osciloparalela Multiponto",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "08.03",
+          "grupo": "Aberturas",
+          "nome": "Articulada / Camarão Guiada de Grande Porte (2 a 8+ folhas)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "08.04",
+          "grupo": "Complementos",
+          "nome": "Sistemas com Persiana Integrada, Veneziana e Tela Mosquiteira",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "08.05",
+          "grupo": "Complementos",
+          "nome": "Contramarcos, Painéis Fixos Minimalistas, Bandeiras e Ripados",
+          "ativo": true,
+          "status": "ativo"
+        }
+      ]
+    },
+    {
+      "codigo": "09",
+      "slug": "coberturas",
+      "grupo_menu": "Fachada e Área Externa",
+      "titulo": "Coberturas",
+      "grupos_filtro": [
+        "Todos",
+        "Fixas",
+        "Móveis",
+        "Vidros Especiais"
+      ],
+      "itens": [
+        {
+          "id": "09.01",
+          "grupo": "Fixas",
+          "nome": "Cobertura Fixa Plana Inclinada / Sobre Pergolado",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "09.02",
+          "grupo": "Móveis",
+          "nome": "Cobertura Retrátil Manual de Correr (2 a 4+ módulos)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "09.03",
+          "grupo": "Móveis",
+          "nome": "Cobertura Retrátil Motorizada de Correr",
+          "ativo": false,
+          "status": "pendente_confirmacao_motor",
+          "observacao": "Oculto até confirmar se a equipe executa a instalação do motor."
+        },
+        {
+          "id": "09.04",
+          "grupo": "Móveis",
+          "nome": "Cobertura Telescópica de Múltiplos Planos (3 a 6+ módulos)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "09.05",
+          "grupo": "Fixas",
+          "nome": "Claraboia / Zenital Fixa ou Basculante / Maxim-ar",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "09.06",
+          "grupo": "Vidros Especiais",
+          "nome": "Configurações Especiais (Controle Solar, Acústico, Autolimpante e Insulado)",
+          "ativo": true,
+          "status": "ativo"
+        }
+      ]
+    },
+    {
+      "codigo": "10",
+      "slug": "divisorias",
+      "grupo_menu": "Banheiro e Interiores",
+      "titulo": "Divisórias",
+      "grupos_filtro": [
+        "Todos",
+        "Fixas e com Porta",
+        "Móveis e Recolhíveis",
+        "Técnicas e Industriais"
+      ],
+      "itens": [
+        {
+          "id": "10.01",
+          "grupo": "Fixas e com Porta",
+          "nome": "Fixa Piso-Teto Contínua",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "10.02",
+          "grupo": "Fixas e com Porta",
+          "nome": "Piso-Teto com Porta de Abrir (Giro 90 graus, com Visor Fixo Lateral ou Pivotante)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "10.03",
+          "grupo": "Fixas e com Porta",
+          "nome": "Piso-Teto com Vai-e-Vem 180 graus ou Portinhola de Recepção",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "10.04",
+          "grupo": "Móveis e Recolhíveis",
+          "nome": "Piso-Teto com Correr Convencional, Telescópica ou Roldana Aparente (Roll Door)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "10.05",
+          "grupo": "Móveis e Recolhíveis",
+          "nome": "Móvel Recolhível em 90 graus sem Trilho no Piso (HSW — 3 a 15+ painéis)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "10.06",
+          "grupo": "Técnicas e Industriais",
+          "nome": "Estilo Industrial / Quadriculada (Fixa, Correr ou Camarão)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "10.07",
+          "grupo": "Técnicas e Industriais",
+          "nome": "Acústica, Controle de Privacidade e Cabines Sanitárias Coletivas",
+          "ativo": true,
+          "status": "ativo"
+        }
+      ]
+    },
+    {
+      "codigo": "11",
+      "slug": "fachadas",
+      "grupo_menu": "Fachada e Área Externa",
+      "titulo": "Fachadas de vidro",
+      "grupos_filtro": [
+        "Todos",
+        "Sistemas Estruturais",
+        "Configurações Especiais"
+      ],
+      "itens": [
+        {
+          "id": "11.01",
+          "grupo": "Sistemas Estruturais",
+          "nome": "Pele de Vidro Sistema Stick e Sistema Unitizado",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "11.02",
+          "grupo": "Sistemas Estruturais",
+          "nome": "Structural Glazing (SSG) e Fachada Grid",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "11.03",
+          "grupo": "Sistemas Estruturais",
+          "nome": "Spider Glass e Vidro Estrutural Portante",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "11.04",
+          "grupo": "Configurações Especiais",
+          "nome": "Fachada Inclinada (acima de 15 graus) e Fachada Ventilada",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "11.05",
+          "grupo": "Configurações Especiais",
+          "nome": "Aberturas Integradas (Maxim-ar Oculta) e Brises Fixos ou Móveis",
+          "ativo": true,
+          "status": "ativo"
+        }
+      ]
+    },
+    {
+      "codigo": "12",
+      "slug": "vitrines",
+      "grupo_menu": "Fachada e Área Externa",
+      "titulo": "Vitrines",
+      "grupos_filtro": [
+        "Todos",
+        "Fixas e com Porta",
+        "Abertura Ampla",
+        "Atendimento"
+      ],
+      "itens": [
+        {
+          "id": "12.01",
+          "grupo": "Fixas e com Porta",
+          "nome": "Vitrine Fixa Panorâmica Térrea ou de Galeria",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "12.02",
+          "grupo": "Fixas e com Porta",
+          "nome": "Vitrine com Porta Integrada (Giro 90 graus, com Fixo Lateral, Pivotante ou Vai-e-Vem 180 graus)",
+          "nome_original_planilha": "Vitrine com Porta Integrada (Giro 90 graus, com Fixo Lateral, Pivotante, Vai-e-Vem 180 graus ou Automática)",
+          "ativo": true,
+          "status": "filtrado_decisao_23_10",
+          "observacao": "Opção 'Automática' removida do texto público conforme decisão de 23/10."
+        },
+        {
+          "id": "12.03",
+          "grupo": "Abertura Ampla",
+          "nome": "Vitrine com Correr Convencional, Telescópica ou Roldana Aparente (Roll Door)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "12.04",
+          "grupo": "Abertura Ampla",
+          "nome": "Vitrine Totalmente Recolhível em 90 graus (HSW — 4 a 15+ painéis)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "12.05",
+          "grupo": "Abertura Ampla",
+          "nome": "Vitrine Articulada / Camarão para Frentes de Lojas e Cafés",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "12.06",
+          "grupo": "Atendimento",
+          "nome": "Guichês, Passa-Volumes, Balcões Envidraçados e Portinholas",
+          "ativo": true,
+          "status": "ativo"
+        }
+      ]
+    },
+    {
+      "codigo": "13",
+      "slug": "manutencao",
+      "grupo_menu": "Manutenção e Reparos",
+      "titulo": "Manutenção",
+      "grupos_filtro": [
+        "Todos"
+      ],
+      "itens": [
+        {
+          "id": "13.01",
+          "grupo": "Todos",
+          "nome": "Manutenção de Sistemas de Correr, Telescópicos e Roldana Aparente",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "13.02",
+          "grupo": "Todos",
+          "nome": "Manutenção de Cortinas de Sacada (Europeia e Roldanas)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "13.03",
+          "grupo": "Todos",
+          "nome": "Manutenção de Portas de Giro, Pivotantes e Vai-e-Vem",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "13.04",
+          "grupo": "Todos",
+          "nome": "Manutenção de Janelas Projetantes, Basculantes, Coberturas e Troca de Vidro",
+          "ativo": true,
+          "status": "pendente_confirmacao_motor",
+          "observacao": "Confirmar com a equipe se inclui revisão de motores."
+        }
+      ]
+    },
+    {
+      "codigo": "14",
+      "slug": "muro-de-vidro",
+      "grupo_menu": "Fachada e Área Externa",
+      "titulo": "Muro de vidro",
+      "grupos_filtro": [
+        "Todos",
+        "Muros Fixos",
+        "Portões Integrados"
+      ],
+      "itens": [
+        {
+          "id": "14.01",
+          "grupo": "Muros Fixos",
+          "nome": "Muro Fixo com Perfil U Embutido no Baldrame / Mureta",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "14.02",
+          "grupo": "Muros Fixos",
+          "nome": "Muro Fixo com Botões / Spigots de Aço Inox",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "14.03",
+          "grupo": "Muros Fixos",
+          "nome": "Muro Fixo com Montantes / Pilares Verticais",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "14.04",
+          "grupo": "Portões Integrados",
+          "nome": "Portão Social Integrado (Giro 90 graus, Pivotante ou Portinhola Baixa)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "14.05",
+          "grupo": "Portões Integrados",
+          "nome": "Portão Veicular Integrado em Vidro (Correr, Basculante ou Articulado)",
+          "ativo": true,
+          "status": "ativo"
+        }
+      ]
+    },
+    {
+      "codigo": "15",
+      "slug": "acm",
+      "grupo_menu": "Fachada e Área Externa",
+      "titulo": "ACM",
+      "grupos_filtro": [
+        "Todos",
+        "Fachadas e Revestimentos",
+        "Portas, Janelas e Portões"
+      ],
+      "itens": [
+        {
+          "id": "15.01",
+          "grupo": "Fachadas e Revestimentos",
+          "nome": "Fachada em ACM Sistema Bandeja / Cassete Parafusada",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "15.02",
+          "grupo": "Fachadas e Revestimentos",
+          "nome": "Revestimento em ACM com Fixação por Fita Estrutural VHB",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "15.03",
+          "grupo": "Fachadas e Revestimentos",
+          "nome": "Encamisamento de Platibandas, Marquises, Testeiras e Pilares",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "15.04",
+          "grupo": "Fachadas e Revestimentos",
+          "nome": "Fachada Ventilada em ACM e Núcleos Retardantes ao Fogo (FR / Minerais)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "15.05",
+          "grupo": "Portas, Janelas e Portões",
+          "nome": "Porta Social em ACM (Pivotante ou Giro 90–180 graus)",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "15.06",
+          "grupo": "Portas, Janelas e Portões",
+          "nome": "Janela com Acabamento / Emolduramento em ACM",
+          "ativo": true,
+          "status": "ativo"
+        },
+        {
+          "id": "15.07",
+          "grupo": "Portas, Janelas e Portões",
+          "nome": "Portão Veicular e Social em ACM (Correr ou Basculante)",
+          "ativo": true,
+          "status": "ativo"
+        }
+      ]
+    }
+  ]
+}

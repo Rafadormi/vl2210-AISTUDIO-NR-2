@@ -5,6 +5,7 @@ import {
   ArrowDown,
   ChevronDown,
   ChevronUp,
+  Images,
   SlidersHorizontal,
 } from 'lucide-react';
 import { getServiceBySlug } from '../../../domain/catalogData';
@@ -15,6 +16,11 @@ import {
   SpecialtyKinematicSimulator,
   SpecialtyTriageBot,
 } from '../../../components/SpecialtyVisualizers';
+import {
+  ModelVariationCarouselModal,
+  type CarouselModelItem,
+  type ModelVariationSlide,
+} from '../../../components/ModelVariationCarouselModal';
 import { useServiceScrollTrigger } from '../../../hooks/useMobileScrollTrigger';
 
 // Imagens dedicadas (4:3) para os 6 cards empilhados horizontais (04.01 a 04.06)
@@ -24,6 +30,14 @@ import sacadaEmLImg from '../../../assets/images/sacada_03_em_l_1797556501214.jp
 import sacadaMultitrilhosImg from '../../../assets/images/sacada_04_multitrilhos_1797556500962.jpg';
 import sacadaRoldanasImg from '../../../assets/images/sacada_05_roldanas_1797556501928.jpg';
 import sacadaPeDireitoImg from '../../../assets/images/sacada_06_pe_direito_1797556502193.jpg';
+
+// 6 novas variações arquitetônicas (4:3) geradas para o carrossel ampliado dos modelos piloto
+import sacada01RecolhimentoImg from '../../../assets/images/sacada_01_recolhimento_1797566947091.jpg';
+import sacada01VentilacaoImg from '../../../assets/images/sacada_01_ventilacao_1797566947907.jpg';
+import sacada02VarandaGourmetImg from '../../../assets/images/sacada_02_varanda_gourmet_1797566948608.jpg';
+import sacada02EmpilhamentoDuploImg from '../../../assets/images/sacada_02_empilhamento_duplo_1797566951009.jpg';
+import sacada04AreaGourmetImg from '../../../assets/images/sacada_04_area_gourmet_1797566948521.jpg';
+import sacada04DetalheTrilhoImg from '../../../assets/images/sacada_04_detalhe_trilho_1797566951438.jpg';
 
 interface PageProps {
   onNavigate: (route: string) => void;
@@ -45,6 +59,7 @@ interface StackedSacadaModel {
     clearance: string;
     application: string;
   };
+  variations: ModelVariationSlide[];
 }
 
 const SACADA_STACKED_MODELS: StackedSacadaModel[] = [
@@ -67,6 +82,41 @@ const SACADA_STACKED_MODELS: StackedSacadaModel[] = [
       clearance: 'Recolhimento total em 90° em um único canto · limpeza interna segura das duas faces',
       application: 'Apartamentos residenciais e varandas gourmet lineares',
     },
+    variations: [
+      {
+        id: 'sac-04-01-v1',
+        shortLabel: 'Vista Panorâmica',
+        title: 'Cortina Europeia Unilateral — Visão Geral do Sistema',
+        caption:
+          'Fechamento panorâmico sem esquadrias verticais entre folhas, preservando a vista e protegendo contra vento e chuva.',
+        kind: 'image',
+        imageUrl: sacadaUnilateralImg,
+        imageAlt:
+          'Sacada de apartamento moderno com cortina de vidro europeia unilateral recolhida em 90 graus em um único canto.',
+      },
+      {
+        id: 'sac-04-01-v2',
+        shortLabel: 'Recolhimento 90°',
+        title: 'Recolhimento Total 90° Empilhado no Canto',
+        caption:
+          'Todas as folhas deslizam até o estacionamento lateral e giram 90° para dentro, liberando quase 100% do vão da sacada.',
+        kind: 'image',
+        imageUrl: sacada01RecolhimentoImg,
+        imageAlt:
+          'Varanda gourmet contemporânea com todos os painéis da cortina europeia unilateral empilhados em 90 graus no canto esquerdo, liberando o vão panorâmico.',
+      },
+      {
+        id: 'sac-04-01-v3',
+        shortLabel: 'Abertura Parcial',
+        title: 'Ventilação Controlada & Perfis Preto Fosco',
+        caption:
+          'Permite abrir apenas os primeiros painéis para circulação controlada de ar enquanto o restante permanece vedado.',
+        kind: 'image',
+        imageUrl: sacada01VentilacaoImg,
+        imageAlt:
+          'Detalhe de varanda com os primeiros painéis da cortina de vidro abertos em 90 graus para ventilação e trilhos em alumínio preto fosco.',
+      },
+    ],
   },
   {
     id: 'sac-04-02',
@@ -87,6 +137,41 @@ const SACADA_STACKED_MODELS: StackedSacadaModel[] = [
       clearance: 'Reduz em até 50% o volume de empilhamento por lado em vãos extensos',
       application: 'Varandas extensas, sacadas gourmet integradas e coberturas',
     },
+    variations: [
+      {
+        id: 'sac-04-02-v1',
+        shortLabel: 'Abertura Central',
+        title: 'Cortina Europeia Bilateral — Abertura a Partir do Centro',
+        caption:
+          'Distribuição equilibrada de folhas para esquerda e direita em varandas extensas, com fecho central de alta precisão.',
+        kind: 'image',
+        imageUrl: sacadaBilateralImg,
+        imageAlt:
+          'Varanda gourmet ampla com cortina de vidro europeia bilateral aberta a partir do centro e empilhada nos dois cantos.',
+      },
+      {
+        id: 'sac-04-02-v2',
+        shortLabel: 'Varanda Gourmet',
+        title: 'Fechamento Contínuo em Varanda Gourmet Ampla',
+        caption:
+          'Quando fechada, oferece transparência contínua, conforto acústico e proteção climática para receber amigos em qualquer estação.',
+        kind: 'image',
+        imageUrl: sacada02VarandaGourmetImg,
+        imageAlt:
+          'Varanda gourmet de alto padrão totalmente envidraçada com cortina de vidro bilateral ao pôr do sol e mesa de jantar integrada.',
+      },
+      {
+        id: 'sac-04-02-v3',
+        shortLabel: 'Duplo Canto',
+        title: 'Empilhamento Duplo Lateral (Esquerda e Direita)',
+        caption:
+          'Reduz em até 50% o espaço ocupado pelos vidros recolhidos em cada extremidade, maximizando a passagem e a vista central.',
+        kind: 'image',
+        imageUrl: sacada02EmpilhamentoDuploImg,
+        imageAlt:
+          'Sacada panorâmica totalmente aberta no centro com folhas de vidro empilhadas simetricamente nas laterais esquerda e direita.',
+      },
+    ],
   },
   {
     id: 'sac-04-03',
@@ -107,6 +192,64 @@ const SACADA_STACKED_MODELS: StackedSacadaModel[] = [
       clearance: 'Estacionamento integrado sem colunas estruturais bloqueando a esquina',
       application: 'Sacadas de esquina em L, varandas em U e fachadas facetadas ou curvas',
     },
+    variations: [
+      {
+        id: 'sac-04-03-v1',
+        shortLabel: 'Quina Panorâmica',
+        title: 'Continuidade Contornando Ângulos em L, U ou Curva',
+        caption:
+          'As folhas contornam o ângulo da sacada pelo trilho usinado sem montantes metálicos bloqueando o campo visual da esquina.',
+        kind: 'image',
+        imageUrl: sacadaEmLImg,
+        imageAlt:
+          'Sacada em formato L com cortina de vidro panorâmica contínua contornando o ângulo de 90 graus sem montantes verticais.',
+      },
+      {
+        id: 'sac-04-03-v2',
+        shortLabel: 'Dinâmica 90°',
+        title: 'Simulador Cinemático de Passagem e Estacionamento',
+        caption:
+          'Movimente o controle abaixo para observar o deslizamento contínuo e o recolhimento integrado das folhas.',
+        kind: 'kinematic',
+        kinematic: {
+          family: 'sacada',
+          variant: 'sem-roldana',
+          finishId: 'incolor',
+          secondaryId: 'preto',
+          initialPercent: 55,
+        },
+      },
+      {
+        id: 'sac-04-03-v3',
+        shortLabel: 'Ficha de Quinas',
+        title: 'Engenharia de Cantos e Conformidade NBR 16259',
+        caption:
+          'Especificações técnicas para projetos de sacadas em L, U ou poligonais medidas in loco em Umuarama e região.',
+        kind: 'technical',
+        technical: {
+          eyebrow: '04.03 · Engenharia de Cantos Contínuos',
+          headline: 'Precisão de Trilho Usinado em Ângulos de 90° e Curvas',
+          highlights: [
+            {
+              label: 'Folga Técnica de Canto',
+              value: '15 mm calibrados em norma ABNT NBR 16259 para passagem suave sem atrito.',
+            },
+            {
+              label: 'Vedação Translúcida UV',
+              value: 'Perfis veda-frestas de canto que minimizam infiltração de chuva e vento.',
+            },
+            {
+              label: 'Estacionamento Único ou Duplo',
+              value: 'Definido na medição técnica para não interferir em móveis e áreas de passagem.',
+            },
+            {
+              label: 'Vidro de Segurança',
+              value: 'Temperado ou laminado 8 mm / 10 mm com bordas lapidadas de precisão.',
+            },
+          ],
+        },
+      },
+    ],
   },
   {
     id: 'sac-04-04',
@@ -127,6 +270,41 @@ const SACADA_STACKED_MODELS: StackedSacadaModel[] = [
       clearance: 'Zero invasão do espaço interno — compatível com cortinas, sofás e bancadas encostadas',
       application: 'Varandas com churrasqueira próxima ao parapeito e áreas gourmet térreas',
     },
+    variations: [
+      {
+        id: 'sac-04-04-v1',
+        shortLabel: 'Trilhos Paralelos',
+        title: 'Deslizamento Linear sem Invasão do Ambiente Interno',
+        caption:
+          'Os painéis correm em trilhos paralelos independentes, permitindo posicionar sofás, cortinas ou bancadas rente ao vidro.',
+        kind: 'image',
+        imageUrl: sacadaMultitrilhosImg,
+        imageAlt:
+          'Fechamento de varanda gourmet com sistema deslizante paralelo em múltiplos trilhos atrás de bancada e poltrona, sem giro interno.',
+      },
+      {
+        id: 'sac-04-04-v2',
+        shortLabel: 'Área Gourmet',
+        title: 'Folhas Sobrepostas em Área Gourmet Integrada',
+        caption:
+          'Abertura ampla em cascata sobreposta lateralmente, preservando 100% da circulação ao redor da bancada e churrasqueira.',
+        kind: 'image',
+        imageUrl: sacada04AreaGourmetImg,
+        imageAlt:
+          'Varanda gourmet contemporânea com quatro folhas de vidro temperado sobrepostas lateralmente em trilho multi-pistas preto fosco ao lado da bancada.',
+      },
+      {
+        id: 'sac-04-04-v3',
+        shortLabel: 'Detalhe de Trilho',
+        title: 'Acabamento em Alumínio Anodizado & Vidro Incolor',
+        caption:
+          'Detalhe das pistas paralelas, puxadores minimalistas em inox escovado e encaixe suave das folhas temperadas de 10 mm.',
+        kind: 'image',
+        imageUrl: sacada04DetalheTrilhoImg,
+        imageAlt:
+          'Close técnico do trilho paralelo em alumínio anodizado com folhas de vidro temperado incolor sobrepostas e puxadores em aço inox.',
+      },
+    ],
   },
   {
     id: 'sac-04-05',
@@ -147,6 +325,70 @@ const SACADA_STACKED_MODELS: StackedSacadaModel[] = [
       clearance: 'Configuração de trilho sobreposto ou embutido definida na conferência técnica in loco',
       application: 'Sacadas sujeitas a chuva de vento e projetos com exigência rigorosa de estanqueidade',
     },
+    variations: [
+      {
+        id: 'sac-04-05-v1',
+        shortLabel: 'Detalhe de Trilho',
+        title: 'Roldanas em Inox AISI 304/316 & Câmara de Drenagem',
+        caption:
+          'Conjunto de rolamento blindado, escovas de alta densidade e escoamento pluvial projetado para durabilidade sob intempéries.',
+        kind: 'image',
+        imageUrl: sacadaRoldanasImg,
+        imageAlt:
+          'Detalhe técnico dos trilhos em alumínio grafite com roldanas duplas em aço inox AISI 304, escova de vedação e canal de drenagem integrado.',
+      },
+      {
+        id: 'sac-04-05-v2',
+        shortLabel: 'Comparativo',
+        title: 'Roldanas Aparentes vs. Trilho Embutido',
+        caption:
+          'Compare as duas arquiteturas de rolamento e vedação antes da vistoria técnica presencial em sua obra.',
+        kind: 'technical',
+        technical: {
+          eyebrow: '04.05 · Comparativo de Engenharia',
+          headline: 'Qual arquitetura de trilho se encaixa melhor no seu projeto?',
+          comparison: {
+            leftTitle: 'Roldanas Aparentes (Inox)',
+            leftPoints: [
+              'Inspeção visual imediata e manutenção preventiva simplificada.',
+              'Visual técnico contemporâneo com ferragens em aço inox 304/316.',
+              'Ideal para vãos de alto uso diário e acesso rápido a ajustes.',
+            ],
+            rightTitle: 'Trilho Embutido / Oculto',
+            rightPoints: [
+              'Estética minimalista com componentes mecânicos protegidos no perfil.',
+              'Piso nivelado ou degrau reduzido conforme preparo prévio de alvenaria.',
+              'Barreira reforçada contra poeira, vento e chuva dirigida.',
+            ],
+          },
+          highlights: [
+            {
+              label: 'Vedação Estrutural',
+              value: 'Escovas com barreira central + polímero/silicone neutro resistente a UV.',
+            },
+            {
+              label: 'Definição Final',
+              value: 'Validada na medição técnica in loco conforme nível de piso e guarda-corpo.*',
+            },
+          ],
+        },
+      },
+      {
+        id: 'sac-04-05-v3',
+        shortLabel: 'Simulador',
+        title: 'Dinâmica de Deslizamento e Estanqueidade',
+        caption:
+          'Simule o percurso dos painéis sobre o trilho superior e inferior com dreno integrado.',
+        kind: 'kinematic',
+        kinematic: {
+          family: 'sacada',
+          variant: 'cortina-90',
+          finishId: 'incolor',
+          secondaryId: 'preto',
+          initialPercent: 72,
+        },
+      },
+    ],
   },
   {
     id: 'sac-04-06',
@@ -167,6 +409,64 @@ const SACADA_STACKED_MODELS: StackedSacadaModel[] = [
       clearance: 'Exige autorização do condomínio e avaliação estrutural (ART/RRT) própria da obra***',
       application: 'Coberturas, duplex, terraços de alto padrão e fachadas com pé-direito duplo',
     },
+    variations: [
+      {
+        id: 'sac-04-06-v1',
+        shortLabel: 'Pé-Direito Duplo',
+        title: 'Envidraçamento Monumental em Grandes Vãos',
+        caption:
+          'Perfis estruturais reforçados e painéis de vidro de segurança dimensionados à altura do pavimento e pressão de vento.',
+        kind: 'image',
+        imageUrl: sacadaPeDireitoImg,
+        imageAlt:
+          'Sacada monumental com pé-direito duplo envidraçada em grande vão com painéis altos de vidro de segurança e perfis grafite.',
+      },
+      {
+        id: 'sac-04-06-v2',
+        shortLabel: 'Controle Solar',
+        title: 'Simulador de Abertura e Proteção Térmica',
+        caption:
+          'Avalie a abertura dos painéis em grandes alturas com opção de vidro de controle solar para redução de calor.',
+        kind: 'kinematic',
+        kinematic: {
+          family: 'sacada',
+          variant: 'solar-sacada',
+          finishId: 'fume',
+          secondaryId: 'preto',
+          initialPercent: 48,
+        },
+      },
+      {
+        id: 'sac-04-06-v3',
+        shortLabel: 'Normas & Vento',
+        title: 'Dimensionamento NBR 6123 e Governança Estrutural',
+        caption:
+          'Critérios técnicos essenciais para aprovação de projetos especiais de grande porte em condomínios e coberturas.',
+        kind: 'technical',
+        technical: {
+          eyebrow: '04.06 · Engenharia de Grandes Vãos',
+          headline: 'Segurança Estrutural e Carga de Vento (NBR 6123)',
+          highlights: [
+            {
+              label: 'Espessura & Segurança',
+              value: 'Vidro temperado 10/12 mm ou laminado temperado dimensionado ao vão e pavimento.',
+            },
+            {
+              label: 'Conforto Térmico',
+              value: 'Compatível com vidros de controle solar (Habitat / refletivos) contra incidência direta.',
+            },
+            {
+              label: 'Ancoragem Reforçada',
+              value: 'Perfis estruturais de maior inércia e fixação especificada após conferência in loco.*',
+            },
+            {
+              label: 'Documentação da Obra',
+              value: 'Requer autorização do condomínio e laudo/ART ou RRT estrutural próprio do imóvel.***',
+            },
+          ],
+        },
+      },
+    ],
   },
 ];
 
@@ -197,6 +497,7 @@ export const FechamentoDeSacadaPage: React.FC<PageProps> = ({ onNavigate }) => {
   const [bannerImgFailed, setBannerImgFailed] = useState(false);
   const [failedCardImages, setFailedCardImages] = useState<Record<string, boolean>>({});
   const [expandedSpecId, setExpandedSpecId] = useState<string | null>(null);
+  const [activeCarouselModel, setActiveCarouselModel] = useState<CarouselModelItem | null>(null);
   const [botVariant, setBotVariant] = useState<string>(config.defaultVariant);
   const pageRef = useRef<HTMLDivElement>(null);
 
@@ -221,6 +522,17 @@ export const FechamentoDeSacadaPage: React.FC<PageProps> = ({ onNavigate }) => {
   const handleSimulateModel = (variant: string) => {
     setBotVariant(variant);
     scrollToSection('bot-triagem-fechamento-de-sacada');
+  };
+
+  const openCarouselForModel = (card: StackedSacadaModel) => {
+    setActiveCarouselModel({
+      id: card.id,
+      codeTag: card.tag,
+      title: card.title,
+      subtitle: card.specs.application,
+      simVariant: card.simVariant,
+      slides: card.variations,
+    });
   };
 
   return (
@@ -357,7 +669,8 @@ export const FechamentoDeSacadaPage: React.FC<PageProps> = ({ onNavigate }) => {
             Sistemas de Abertura e Modelos de Sacada
           </h2>
           <p className="text-sm sm:text-base text-[#343D46]">
-            Soluções de engenharia sob medida em cortinas de vidro para sacadas e varandas.**
+            Soluções de engenharia sob medida em cortinas de vidro para sacadas e varandas. Clique em
+            qualquer modelo para ampliar as 3 variações em carrossel automático.**
           </p>
         </div>
 
@@ -370,10 +683,22 @@ export const FechamentoDeSacadaPage: React.FC<PageProps> = ({ onNavigate }) => {
               <article
                 key={card.id}
                 data-st-card
-                className="bg-[#FFFFFF] border border-[#ADB8C2]/40 rounded-lg overflow-hidden mb-6 hover:shadow-md hover:border-[#45B8E8]/60 transition-all"
+                className="group bg-[#FFFFFF] border border-[#ADB8C2]/40 rounded-lg overflow-hidden mb-6 hover:shadow-md hover:border-[#45B8E8] transition-all"
               >
-                <div className="flex flex-col md:flex-row">
-                  {/* Esquerda (md:w-[38%]): Fotografia arquitetônica sem selo "Imagem ilustrativa" */}
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => openCarouselForModel(card)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      openCarouselForModel(card);
+                    }
+                  }}
+                  aria-label={`Ampliar 3 variações de ${card.tag} — ${card.title}`}
+                  className="flex flex-col md:flex-row cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#45B8E8] focus-visible:ring-inset"
+                >
+                  {/* Esquerda (md:w-[38%]): Fotografia arquitetônica limpa (sem selo "Imagem ilustrativa") */}
                   <div className="md:w-[38%] shrink-0 aspect-[4/3] md:aspect-auto md:min-h-[225px] bg-[#123B60] overflow-hidden">
                     {imgFailed ? (
                       <div className="w-full h-full flex items-center justify-center p-2">
@@ -395,7 +720,7 @@ export const FechamentoDeSacadaPage: React.FC<PageProps> = ({ onNavigate }) => {
                         onError={() =>
                           setFailedCardImages((prev) => ({ ...prev, [card.id]: true }))
                         }
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                       />
                     )}
                   </div>
@@ -407,7 +732,7 @@ export const FechamentoDeSacadaPage: React.FC<PageProps> = ({ onNavigate }) => {
                         {card.tag}
                       </span>
 
-                      <h3 className="text-lg sm:text-[19px] font-bold text-[#123B60] leading-snug mb-3">
+                      <h3 className="text-lg sm:text-[19px] font-bold text-[#123B60] group-hover:text-[#123B60] leading-snug mb-3">
                         {card.title}
                       </h3>
 
@@ -417,10 +742,13 @@ export const FechamentoDeSacadaPage: React.FC<PageProps> = ({ onNavigate }) => {
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-4 pt-1">
+                    <div className="flex flex-wrap items-center gap-3.5 sm:gap-4 pt-1">
                       <button
                         type="button"
-                        onClick={() => handleSimulateModel(card.simVariant)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleSimulateModel(card.simVariant);
+                        }}
                         className="px-4 py-2 bg-[#123B60] hover:bg-[#45B8E8] text-[#FFFFFF] hover:text-[#123B60] text-xs font-bold rounded-sm transition-colors cursor-pointer whitespace-nowrap"
                       >
                         Simular e Orçar*
@@ -428,7 +756,22 @@ export const FechamentoDeSacadaPage: React.FC<PageProps> = ({ onNavigate }) => {
 
                       <button
                         type="button"
-                        onClick={() => setExpandedSpecId(isExpanded ? null : card.id)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          openCarouselForModel(card);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-[#45B8E8]/70 bg-[#F5F8FA] hover:bg-[#45B8E8] text-[#123B60] text-xs font-semibold rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+                      >
+                        <Images className="w-3.5 h-3.5 text-[#45B8E8] group-hover:text-[#123B60] transition-colors" />
+                        <span>Ver 3 variações</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setExpandedSpecId(isExpanded ? null : card.id);
+                        }}
                         aria-expanded={isExpanded}
                         className="inline-flex items-center gap-1 text-xs font-semibold text-[#123B60] hover:text-[#45B8E8] underline underline-offset-4 transition-colors cursor-pointer"
                       >
@@ -613,6 +956,13 @@ export const FechamentoDeSacadaPage: React.FC<PageProps> = ({ onNavigate }) => {
           </p>
         </div>
       </div>
+
+      {/* Modal Reutilizável: Carrossel Automático (4s) com Barra de Progresso #45B8E8 */}
+      <ModelVariationCarouselModal
+        model={activeCarouselModel}
+        onClose={() => setActiveCarouselModel(null)}
+        onRequestQuote={(selected) => handleSimulateModel(selected.simVariant)}
+      />
     </motion.div>
   );
 };
