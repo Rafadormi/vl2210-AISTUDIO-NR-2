@@ -31,13 +31,19 @@ import sacadaMultitrilhosImg from '../../../assets/images/sacada_04_multitrilhos
 import sacadaRoldanasImg from '../../../assets/images/sacada_05_roldanas_1797556501928.jpg';
 import sacadaPeDireitoImg from '../../../assets/images/sacada_06_pe_direito_1797556502193.jpg';
 
-// 6 novas variações arquitetônicas (4:3) geradas para o carrossel ampliado dos modelos piloto
+// Variações arquitetônicas (4:3) geradas para o carrossel ampliado de todos os 6 modelos piloto
 import sacada01RecolhimentoImg from '../../../assets/images/sacada_01_recolhimento_1797566947091.jpg';
 import sacada01VentilacaoImg from '../../../assets/images/sacada_01_ventilacao_1797566947907.jpg';
 import sacada02VarandaGourmetImg from '../../../assets/images/sacada_02_varanda_gourmet_1797566948608.jpg';
 import sacada02EmpilhamentoDuploImg from '../../../assets/images/sacada_02_empilhamento_duplo_1797566951009.jpg';
+import sacada03CurvaUImg from '../../../assets/images/sacada_03_curva_u_1797567669730.jpg';
+import sacada03QuinaAbertaImg from '../../../assets/images/sacada_03_quina_aberta_1797567670614.jpg';
 import sacada04AreaGourmetImg from '../../../assets/images/sacada_04_area_gourmet_1797566948521.jpg';
 import sacada04DetalheTrilhoImg from '../../../assets/images/sacada_04_detalhe_trilho_1797566951438.jpg';
+import sacada05RoldanaAparenteImg from '../../../assets/images/sacada_05_roldana_aparente_1797567672584.jpg';
+import sacada05TrilhoEmbutidoImg from '../../../assets/images/sacada_05_trilho_embutido_1797567672561.jpg';
+import sacada06ControleSolarImg from '../../../assets/images/sacada_06_controle_solar_1797567673665.jpg';
+import sacada06CoberturaAmplaImg from '../../../assets/images/sacada_06_cobertura_ampla_1797567675712.jpg';
 
 interface PageProps {
   onNavigate: (route: string) => void;
@@ -206,48 +212,25 @@ const SACADA_STACKED_MODELS: StackedSacadaModel[] = [
       },
       {
         id: 'sac-04-03-v2',
-        shortLabel: 'Dinâmica 90°',
-        title: 'Simulador Cinemático de Passagem e Estacionamento',
+        shortLabel: 'Varanda em U / Curva',
+        title: 'Envidraçamento Contínuo em Varanda em U ou Curva',
         caption:
-          'Movimente o controle abaixo para observar o deslizamento contínuo e o recolhimento integrado das folhas.',
-        kind: 'kinematic',
-        kinematic: {
-          family: 'sacada',
-          variant: 'sem-roldana',
-          finishId: 'incolor',
-          secondaryId: 'preto',
-          initialPercent: 55,
-        },
+          'Trilho superior e inferior usinados acompanhando o desenho arquitetônico da fachada, mantendo transparência ininterrupta.',
+        kind: 'image',
+        imageUrl: sacada03CurvaUImg,
+        imageAlt:
+          'Varanda contemporânea em formato curvo e em U fechada com cortina de vidro incolor contínua acompanhando o traçado sem colunas verticais.',
       },
       {
         id: 'sac-04-03-v3',
-        shortLabel: 'Ficha de Quinas',
-        title: 'Engenharia de Cantos e Conformidade NBR 16259',
+        shortLabel: 'Quina 90° Aberta',
+        title: 'Recolhimento Total Liberando a Esquina em 90°',
         caption:
-          'Especificações técnicas para projetos de sacadas em L, U ou poligonais medidas in loco em Umuarama e região.',
-        kind: 'technical',
-        technical: {
-          eyebrow: '04.03 · Engenharia de Cantos Contínuos',
-          headline: 'Precisão de Trilho Usinado em Ângulos de 90° e Curvas',
-          highlights: [
-            {
-              label: 'Folga Técnica de Canto',
-              value: '15 mm calibrados em norma ABNT NBR 16259 para passagem suave sem atrito.',
-            },
-            {
-              label: 'Vedação Translúcida UV',
-              value: 'Perfis veda-frestas de canto que minimizam infiltração de chuva e vento.',
-            },
-            {
-              label: 'Estacionamento Único ou Duplo',
-              value: 'Definido na medição técnica para não interferir em móveis e áreas de passagem.',
-            },
-            {
-              label: 'Vidro de Segurança',
-              value: 'Temperado ou laminado 8 mm / 10 mm com bordas lapidadas de precisão.',
-            },
-          ],
-        },
+          'Todas as folhas percorrem a curva e estacionam juntas em uma parede lateral, deixando a quina 100% livre sem pilares.',
+        kind: 'image',
+        imageUrl: sacada03QuinaAbertaImg,
+        imageAlt:
+          'Sacada de esquina em formato L com todas as folhas da cortina de vidro empilhadas na lateral esquerda, liberando totalmente o ângulo de 90 graus.',
       },
     ],
   },
@@ -339,54 +322,25 @@ const SACADA_STACKED_MODELS: StackedSacadaModel[] = [
       },
       {
         id: 'sac-04-05-v2',
-        shortLabel: 'Comparativo',
-        title: 'Roldanas Aparentes vs. Trilho Embutido',
+        shortLabel: 'Roldana Aparente',
+        title: 'Roldanas Aparentes em Aço Inox AISI 304/316',
         caption:
-          'Compare as duas arquiteturas de rolamento e vedação antes da vistoria técnica presencial em sua obra.',
-        kind: 'technical',
-        technical: {
-          eyebrow: '04.05 · Comparativo de Engenharia',
-          headline: 'Qual arquitetura de trilho se encaixa melhor no seu projeto?',
-          comparison: {
-            leftTitle: 'Roldanas Aparentes (Inox)',
-            leftPoints: [
-              'Inspeção visual imediata e manutenção preventiva simplificada.',
-              'Visual técnico contemporâneo com ferragens em aço inox 304/316.',
-              'Ideal para vãos de alto uso diário e acesso rápido a ajustes.',
-            ],
-            rightTitle: 'Trilho Embutido / Oculto',
-            rightPoints: [
-              'Estética minimalista com componentes mecânicos protegidos no perfil.',
-              'Piso nivelado ou degrau reduzido conforme preparo prévio de alvenaria.',
-              'Barreira reforçada contra poeira, vento e chuva dirigida.',
-            ],
-          },
-          highlights: [
-            {
-              label: 'Vedação Estrutural',
-              value: 'Escovas com barreira central + polímero/silicone neutro resistente a UV.',
-            },
-            {
-              label: 'Definição Final',
-              value: 'Validada na medição técnica in loco conforme nível de piso e guarda-corpo.*',
-            },
-          ],
-        },
+          'Rolamentos duplos blindados em aço inox escovado com fácil inspeção preventiva e deslizamento suave em vãos de uso intenso.',
+        kind: 'image',
+        imageUrl: sacada05RoldanaAparenteImg,
+        imageAlt:
+          'Close técnico de roldanas duplas aparentes em aço inox AISI 304 deslizando no trilho superior grafite de fechamento de sacada.',
       },
       {
         id: 'sac-04-05-v3',
-        shortLabel: 'Simulador',
-        title: 'Dinâmica de Deslizamento e Estanqueidade',
+        shortLabel: 'Trilho Embutido',
+        title: 'Trilho Inferior Embutido Nivelado ao Piso',
         caption:
-          'Simule o percurso dos painéis sobre o trilho superior e inferior com dreno integrado.',
-        kind: 'kinematic',
-        kinematic: {
-          family: 'sacada',
-          variant: 'cortina-90',
-          finishId: 'incolor',
-          secondaryId: 'preto',
-          initialPercent: 72,
-        },
+          'Integração minimalista sem degraus entre sala e varanda gourmet, com canal de drenagem oculto e escovas de vedação.',
+        kind: 'image',
+        imageUrl: sacada05TrilhoEmbutidoImg,
+        imageAlt:
+          'Vista baixa de varanda gourmet com trilho inferior totalmente embutido e nivelado ao piso de porcelanato com painéis de vidro incolor.',
       },
     ],
   },
@@ -424,47 +378,24 @@ const SACADA_STACKED_MODELS: StackedSacadaModel[] = [
       {
         id: 'sac-04-06-v2',
         shortLabel: 'Controle Solar',
-        title: 'Simulador de Abertura e Proteção Térmica',
+        title: 'Pé-Direito Duplo com Vidro de Controle Solar',
         caption:
-          'Avalie a abertura dos painéis em grandes alturas com opção de vidro de controle solar para redução de calor.',
-        kind: 'kinematic',
-        kinematic: {
-          family: 'sacada',
-          variant: 'solar-sacada',
-          finishId: 'fume',
-          secondaryId: 'preto',
-          initialPercent: 48,
-        },
+          'Painéis altos em vidro de segurança 10/12 mm com redução térmica e proteção UV para duplex e terraços ensolarados.',
+        kind: 'image',
+        imageUrl: sacada06ControleSolarImg,
+        imageAlt:
+          'Terraço duplex de pé-direito duplo envidraçado com grandes painéis de vidro de controle solar e perfis estruturais em grafite fosco.',
       },
       {
         id: 'sac-04-06-v3',
-        shortLabel: 'Normas & Vento',
-        title: 'Dimensionamento NBR 6123 e Governança Estrutural',
+        shortLabel: 'Cobertura Duplex',
+        title: 'Cobertura de Grande Porte — Carga de Vento NBR 6123',
         caption:
-          'Critérios técnicos essenciais para aprovação de projetos especiais de grande porte em condomínios e coberturas.',
-        kind: 'technical',
-        technical: {
-          eyebrow: '04.06 · Engenharia de Grandes Vãos',
-          headline: 'Segurança Estrutural e Carga de Vento (NBR 6123)',
-          highlights: [
-            {
-              label: 'Espessura & Segurança',
-              value: 'Vidro temperado 10/12 mm ou laminado temperado dimensionado ao vão e pavimento.',
-            },
-            {
-              label: 'Conforto Térmico',
-              value: 'Compatível com vidros de controle solar (Habitat / refletivos) contra incidência direta.',
-            },
-            {
-              label: 'Ancoragem Reforçada',
-              value: 'Perfis estruturais de maior inércia e fixação especificada após conferência in loco.*',
-            },
-            {
-              label: 'Documentação da Obra',
-              value: 'Requer autorização do condomínio e laudo/ART ou RRT estrutural próprio do imóvel.***',
-            },
-          ],
-        },
+          'Perfis de alta inércia e ancoragem dimensionada para vãos monumentais em coberturas com vista panorâmica integrada.***',
+        kind: 'image',
+        imageUrl: sacada06CoberturaAmplaImg,
+        imageAlt:
+          'Cobertura duplex ampla de pé-direito duplo com fechamento panorâmico em vidro de segurança, área gourmet e deck de madeira ao pôr do sol.',
       },
     ],
   },
