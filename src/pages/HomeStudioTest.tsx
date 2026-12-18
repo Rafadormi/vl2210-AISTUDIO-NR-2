@@ -21,26 +21,26 @@ interface HomeStudioTestProps {
 
 const COVERAGE_TIERS = [
   {
-    code: '01 · IMEDIATO',
+    code: '01 · SEDE',
     title: 'Umuarama + 6 Distritos',
-    rate: 'Medição sem taxa de deslocamento',
-    leadTime: 'Atendimento técnico em 24h',
+    rate: 'Medição e instalação sob agendamento',
+    leadTime: 'Atendimento local prioritário',
     places: 'Umuarama · Serra dos Dourados · Lovat · Roberto Silveira · Santa Eliza · Vila Nova União',
     accent: '#45B8E8',
   },
   {
-    code: '02 · DIRETO',
+    code: '02 · REGIONAL',
     title: '24 Municípios AMERIOS / RMU',
     rate: 'Deslocamento programado por rota',
-    leadTime: 'Agendamento em 48–72h',
+    leadTime: 'Agendamento conforme rota regional',
     places: 'Cruzeiro do Oeste · Altônia · Tapejara · Maria Helena · Douradina · Pérola · Iporã · Cianorte',
     accent: '#45B8E8',
   },
   {
-    code: '03 · REGULAR',
+    code: '03 · VERANEIO',
     title: '7 Portos & Veraneio Rio Paraná',
     rate: 'Roteiro técnico de obra e lazer',
-    leadTime: 'Medição em 3–5 dias úteis',
+    leadTime: 'Medição programada em rota',
     places: 'Porto Camargo · Porto Figueira · Vila Yara · Porto Brasílio · Ilha Grande · Porto São José',
     accent: '#ADB8C2',
   },
@@ -280,7 +280,7 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
               onClick={() => navigate('/servicos/revestimento-acm')}
               className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] font-mono text-[11px] sm:text-xs font-bold tracking-[0.08em] uppercase rounded-[3px] transition-colors whitespace-nowrap cursor-pointer"
             >
-              <span>Iniciar Triagem</span>
+              <span>Solicitar Orçamento*</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
 
@@ -463,9 +463,9 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
 
         {/* Rodapé do Hero com Metadados Limpos */}
         <div className="relative z-10 max-w-[1440px] w-full mx-auto pt-12 mt-12 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-6 font-mono text-[11px] uppercase tracking-[0.12em] text-[#ADB8C2]/75">
-          <span>7–12 Dias Úteis · Prazo Médio</span>
+          <span>Medição &amp; Instalação Sob Medida</span>
           <span>Umuarama e Região · Noroeste PR</span>
-          <span>Simulador &amp; Triagem Interna VL</span>
+          <span>Catálogo · Simulador · Orçamento</span>
           <button
             type="button"
             onClick={() => navigate('/inicio')}
@@ -526,7 +526,7 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
                 <ArrowRight className="w-4 h-4" />
               </button>
               <span className="font-mono text-[11px] text-[#ADB8C2]/75">
-                Planta · Corte de Junta · Bot Interno
+                Planta · Corte de Junta · Orçamento Sob Medida
               </span>
             </div>
           </div>
@@ -579,7 +579,7 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
               Catálogo Interativo · 15 Especialidades Sob Medida
             </p>
             <h2 className="font-display text-2xl sm:text-4xl font-light text-white tracking-[-0.025em] mt-1">
-              Cada especialidade com simulador próprio e triagem técnica
+              Cada especialidade com ficha técnica ABNT, simulador e orçamento
             </h2>
           </div>
 
@@ -674,7 +674,7 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
 
                 <div className="px-6 sm:px-7 py-4 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono uppercase tracking-[0.1em]">
                   <span className="text-[#EAEAEA]/85 group-hover:text-[#45B8E8] transition-colors">
-                    Abrir Simulador &amp; Triagem
+                    Ver Modelos &amp; Orçamento
                   </span>
                   <ArrowUpRight className="w-4 h-4 text-[#45B8E8] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </div>
@@ -809,7 +809,7 @@ export const HomeStudioTest: React.FC<HomeStudioTestProps> = ({ onNavigate }) =>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-white/10">
             <div className="space-y-4 max-w-xl">
               <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#45B8E8]">
-                Triagem Técnica Interna · Sem Redirecionamento Externo
+                Atendimento Sob Medida · Umuarama e Região
               </p>
               <h2 className="font-display text-3xl sm:text-5xl font-light text-white tracking-[-0.03em]">
                 Pronto para especificar sua obra?

@@ -210,7 +210,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     catalogEyebrow: 'ESPECIALIDADE 15 · 7 SISTEMAS',
     catalogTitle: 'Aplicações em ACM para Comércio e Arquitetura',
     catalogSubtitle:
-      'Alterne entre a imagem de referência e o configurador visual de modulação para escolher o acabamento ideal para sua fachada ou obra.',
+      'Abra qualquer aplicação para consultar especificações técnicas de chapas, fixação, núcleo FR e enviar ao orçamento.',
     filters: [
       { id: 'todos', label: 'Todas as Aplicações (7)' },
       { id: 'comercial', label: 'Fachadas e Revestimentos' },
@@ -227,6 +227,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Modulação sob medida de painéis em bandejas usinadas com juntas alinhadas integradas às esquadrias, vitrines e acessos de vidro.',
         specs: 'ACM 4mm PVDF · Subestrutura Alumínio · Junta Estrutural',
+        abntRef: 'Normas ABNT e regulatórias aplicáveis · NBR 6123',
+        glassSpec: 'Chapa composta ACM 4mm com pintura PVDF para uso externo (opção núcleo mineral FR quando exigido pelo projeto/Corpo de Bombeiros)',
+        hardwareSpec: 'Subestrutura metálica em alumínio nivelada, cantoneiras de fixação mecânica oculta, cordão de polietileno e silicone estrutural neutro',
+        restrictions: 'A estrutura de suporte da fachada, cálculo de carga de vento e requisitos de reação ao fogo (FR) devem constar no projeto arquitetônico/estrutural da obra (ART/RRT).',
+        technicalDescription: 'Painéis usinados em CNC e dobrados em formato bandeja/cassete com fixação mecânica oculta e juntas técnicas de dilatação de 10–15 mm para acabamento plano e durável.',
       },
       {
         id: 'acm-15-02',
@@ -237,7 +242,12 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         title: 'Revestimento em ACM com Fixação por Fita Estrutural VHB',
         description:
           'Montagem seca e rápida sobre substrato nivelado para modernização de lojas térreas e salas comerciais sem quebra-quebra.',
-        specs: 'Montagem Seca · Fita Estrutural VHB · Prazo Ágil',
+        specs: 'Montagem Seca · Fita Estrutural VHB · Acabamento Limpo',
+        abntRef: 'Normas ABNT e regulatórias aplicáveis',
+        glassSpec: 'Painéis de ACM 3mm ou 4mm conforme exposição solar, altura de instalação e requisito normativo do imóvel',
+        hardwareSpec: 'Subestrutura em alumínio, primer técnico de aderência, fita estrutural dupla-face VHB e selante neutro nas juntas',
+        restrictions: 'Fixação por fita estrutural depende de avaliação técnica prévia do substrato, altura de fachada e carga de vento; em áreas elevadas recomenda-se sistema mecânico em bandeja com ART/RRT.',
+        technicalDescription: 'Sistema de montagem seca de alta limpeza visual, indicado para retrofit de lojas térreas e frentes comerciais sobre subestrutura nivelada.',
       },
       {
         id: 'acm-15-03',
@@ -249,6 +259,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Revestimento geométrico de balanços, forros externos de marquises, testeiras e pilares com dobras contínuas em CNC.',
         specs: 'Dobras CNC · Forro Integrado · Pingadeira Oculta',
+        abntRef: 'Normas ABNT e regulatórias aplicáveis · NBR 6123',
+        glassSpec: 'Chapas ACM 3mm ou 4mm PVDF com dobra usinada para arestas contínuas e pingadeiras ocultas',
+        hardwareSpec: 'Subestrutura em alumínio fixada à estrutura existente, parafusos inox/alumínio e selagem perimetral contra infiltrações',
+        restrictions: 'A estrutura de concreto ou metálica de marquises, balanços e platibandas deve estar íntegra e dimensionada por responsável técnico (ART/RRT); impermeabilização civil é de responsabilidade da obra.',
+        technicalDescription: 'Revestimento contínuo de elementos arquitetônicos externos que protege a alvenaria das intempéries e alinha visualmente marquises, testeiras e pilares.',
       },
       {
         id: 'acm-15-04',
@@ -260,6 +275,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Sistema com câmara ventilada e opção de núcleo mineral retardante ao fogo para projetos comerciais exigentes.',
         specs: 'Fachada Ventilada · Núcleo Mineral FR · Conforto Térmico',
+        abntRef: 'Normas ABNT, NBR 6123 e exigências de segurança contra incêndio',
+        glassSpec: 'ACM com núcleo mineral retardante ao fogo (FR / A2 conforme especificação do projeto e normas do Corpo de Bombeiros)',
+        hardwareSpec: 'Subestrutura ventilada em alumínio com afastamento térmico, fixação mecânica em bandeja e juntas técnicas abertas ou seladas',
+        restrictions: 'A especificação da classe de reação ao fogo (FR/mineral) e o dimensionamento da fachada ventilada devem seguir o projeto preventivo de incêndio e estrutural do cliente (ART/RRT).',
+        technicalDescription: 'Envoltória arquitetônica com câmara de ar entre o revestimento e a parede, contribuindo para redução térmica e atendendo requisitos elevados de segurança contra propagação de chamas.',
       },
       {
         id: 'acm-15-05',
@@ -271,6 +291,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Portas de entrada residencial ou corporativa em ACM preto fosco, corten ou amadeirado que não empenam no sol e na chuva.',
         specs: 'Estrutura Interna Alumínio · Puxador Inox · Zero Empenamento',
+        abntRef: 'ABNT NBR 10821 · Diretriz Técnica VL',
+        glassSpec: 'Revestimento dupla face em ACM PVDF (cores lisas ou amadeiradas) sobre estrutura tubular de alumínio sob medida',
+        hardwareSpec: 'Pivôs reforçados de alta carga ou dobradiças de giro, fechadura multiponto/rolete, puxador tubular em inox e vedação perimetral',
+        restrictions: 'Vãos de grande altura ou largura exigem verificação de piso, verga superior e peso do conjunto na medição in loco antes da fabricação.',
+        technicalDescription: 'Folha social estruturada internamente em alumínio e revestida em ACM de alta resistência climática, imune a empenamento e umidade em fachadas expostas.',
       },
       {
         id: 'acm-15-06',
@@ -282,6 +307,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Requadro arquitetônico em bandejas de ACM integrado diretamente ao marco das esquadrias de alumínio e vidro.',
         specs: 'Requadro Integrado · Vedação Perimetral · Acabamento Fino',
+        abntRef: 'ABNT NBR 10821 · Normas aplicáveis',
+        glassSpec: 'Bandejas usinadas em ACM 3mm/4mm integradas a esquadrias de alumínio sob medida conforme projeto',
+        hardwareSpec: 'Perfis de arremate, pingadeiras dobradas, gaxetas e selante neutro UV de estanqueidade perimetral',
+        restrictions: 'O emolduramento exige alinhamento prévio dos contramarcos e verificação de drenagem das pingadeiras na medição técnica.',
+        technicalDescription: 'Moldura arquitetônica externa em ACM que cria volume e profundidade em torno das janelas, eliminando emendas visíveis entre alvenaria e esquadria.',
       },
       {
         id: 'acm-15-07',
@@ -293,6 +323,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Folhas leves de altíssima rigidez revestidas em ACM com proteção UV e visual uniforme alinhado à fachada da residência.',
         specs: 'Estrutura Leve em Alumínio · Correr ou Basculante · Sob Medida',
+        abntRef: 'Normas ABNT e segurança mecânica aplicáveis',
+        glassSpec: 'Revestimento externo em ACM PVDF com estrutura tubular leve em alumínio ou aço tratado sob medida',
+        hardwareSpec: 'Trilhos, roldanas de carga ou braços basculantes dimensionados ao vão (instalação estrutural e serralheria sob avaliação técnica)',
+        restrictions: 'Infraestrutura civil (pilares, viga, caixa de contrapeso ou trilho embutido no piso) e eventual automação externa devem ser alinhadas previamente na avaliação técnica da obra (ART/RRT quando aplicável).',
+        technicalDescription: 'Portões sociais e veiculares com face contínua em ACM que harmonizam o fechamento frontal com o restante da fachada, reduzindo o peso total sobre ferragens e guias.',
       },
     ],
     mostWantedSubtitle:
@@ -329,7 +364,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     actionBannerEyebrow: 'Simulador de Fachadas em ACM',
     actionBannerTitle: 'Vai revestir ou modernizar sua fachada em ACM?',
     actionBannerDesc:
-      'Teste cores e modulação de painéis no configurador abaixo e leve sua seleção direto para o orçamento sob medida.',
+      'Explore cores e modulações de painéis no simulador e leve sua seleção direto para avaliação técnica e orçamento sob medida.',
     actionBannerCta: 'Abrir Configurador de ACM',
     simulatorFamily: 'acm',
     defaultVariant: 'fachada-modulada',
@@ -459,7 +494,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     catalogEyebrow: 'ESPECIALIDADE 14 · 5 SISTEMAS',
     catalogTitle: 'Modelos de Muro de Vidro para Residências e Empresas',
     catalogSubtitle:
-      'Teste no diagrama interativo a altura dos painéis, o tipo de coluna e o nível de transparência do vidro para a frente do seu imóvel.',
+      'Abra qualquer modelo para consultar fixação na mureta, requisitos ABNT de carga de vento e solicitar orçamento.',
     filters: [
       { id: 'todos', label: 'Todos os Modelos (5)' },
       { id: 'colunas', label: 'Muros Fixos' },
@@ -476,6 +511,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Painéis fixados diretamente na base estrutural sobre a mureta de concreto, entregando máxima transparência sem divisão vertical.',
         specs: 'Laminado ou Temperado 10/12mm · Perfil U Embutido · Visual Contínuo',
+        abntRef: 'ABNT NBR 7199:2025 · NBR 6123',
+        glassSpec: 'Vidro laminado de segurança ou temperado 10mm/12mm (incolor, fumê, verde ou refletivo) dimensionado conforme altura e vento',
+        hardwareSpec: 'Perfil U estrutural em alumínio ancorado/embutido na mureta, calços de neoprene, cunhas de travamento e selagem neutra UV',
+        restrictions: 'Baldrame e mureta de concreto armado devem possuir resistência estrutural, nível e impermeabilização executados pela obra com responsável técnico (ART/RRT).',
+        technicalDescription: 'Fixação linear pela base que elimina colunas verticais intermediárias, destacando o paisagismo com engastamento calculado para carga de vento.',
       },
       {
         id: 'muro-14-02',
@@ -487,6 +527,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Pinças ou botões em aço inox 304 fixados na mureta mantendo respiro inferior para escoamento de chuva e limpeza rápida.',
         specs: 'Torres / Spigots Inox 304 · Vão de Escoamento · Área Externa',
+        abntRef: 'ABNT NBR 7199:2025 · NBR 6123',
+        glassSpec: 'Vidro temperado 10/12mm ou laminado temperado (obrigatório quando houver desnível acentuado ou função de guarda-corpo)',
+        hardwareSpec: 'Torres/spigots ou prolongadores maciços em aço inox 304 com chumbadores químicos/mecânicos e juntas de proteção EPDM',
+        restrictions: 'Exige mureta de concreto maciço (não indicado para alvenaria oca sem cinta armada) sob responsabilidade técnica da obra (ART/RRT).',
+        technicalDescription: 'Ancoragem pontual que eleva discretamente os painéis sobre a mureta, facilitando a drenagem de água pluvial e a conservação do jardim.',
       },
       {
         id: 'muro-14-03',
@@ -498,6 +543,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Montantes estruturais em alumínio preto fosco, branco ou grafite sobre mureta baixa, ideal para frentes amplas e terrenos de esquina.',
         specs: 'Vidro 10mm · Colunas Estruturais · Borracha EPDM',
+        abntRef: 'ABNT NBR 7199:2025 · NBR 6123',
+        glassSpec: 'Vidro temperado 10mm ou laminado de segurança (incolor, fumê, verde ou refletivo conforme privacidade desejada)',
+        hardwareSpec: 'Colunas verticais em alumínio estrutural sob medida, sapatas/chumbadores de base, borrachas EPDM e pintura eletrostática UV',
+        restrictions: 'Mureta, fundação e eventuais pilares de alvenaria de extremidade devem ser dimensionados e executados pela obra com ART/RRT.',
+        technicalDescription: 'Modulação estruturada por montantes verticais que absorvem esforços laterais de vento em frentes extensas e lotes de esquina sem contato metal-vidro.',
       },
       {
         id: 'muro-14-04',
@@ -509,6 +559,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Acesso de pedestres integrado ao mesmo plano visual do muro em vidro temperado com fechadura e puxador tubular.',
         specs: 'Giro 90° ou Pivotante · Mesma Linha do Muro · Ferragem Inox/Alumínio',
+        abntRef: 'ABNT NBR 7199:2025',
+        glassSpec: 'Vidro de segurança temperado 10mm ou laminado temperado alinhado à tonalidade dos painéis fixos do muro',
+        hardwareSpec: 'Dobradiças ou pivôs externos em aço inox/alumínio, fechadura externa, batedor e puxador tubular resistente a intempéries',
+        restrictions: 'Exige pilar rígido (alvenaria armada ou coluna metálica dimensionada) para sustentar o peso da folha móvel de giro ou pivotante.',
+        technicalDescription: 'Acesso de pedestres em vidro de segurança alinhado ao plano do muro perimetral, preservando a leveza visual da fachada residencial.',
       },
       {
         id: 'muro-14-05',
@@ -520,6 +575,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Estrutura metálica reforçada com painéis de vidro incolor, fumê ou refletivo mantendo segurança e harmonia estética da fachada.',
         specs: 'Correr, Basculante ou Articulado · Quadro Reforçado · Vidro Segurança',
+        abntRef: 'ABNT NBR 7199:2025 · NBR 6123',
+        glassSpec: 'Vidro de segurança laminado ou temperado encaixilhado em quadro perimetral rígido com gaxetas antivibração',
+        hardwareSpec: 'Quadro estrutural reforçado em alumínio/aço tratado sob medida, gaxetas EPDM, roldanas de carga ou braços articulados',
+        restrictions: 'Infraestrutura civil de trilho, pilares, contrapesos e eventual automação de portão veicular devem ser avaliados e executados com responsável técnico da obra (ART/RRT).',
+        technicalDescription: 'Portão veicular em estrutura perimetral fechada com vidros de segurança modulados, mantendo uniformidade estética com o muro de vidro frontal.',
       },
     ],
     mostWantedSubtitle:
@@ -556,7 +616,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     actionBannerEyebrow: 'Simulador Perimetral · Vidraçaria Liderança',
     actionBannerTitle: 'Quer projetar o Muro de Vidro da sua casa?',
     actionBannerDesc:
-      'Simule o sistema de fixação e a cor do vidro logo abaixo e informe a metragem aproximada para incluir no orçamento.',
+      'Compare o sistema de fixação e a cor do vidro no simulador e informe a metragem aproximada para avaliação técnica.',
     actionBannerCta: 'Iniciar Simulação de Muro',
     simulatorFamily: 'muro-vidro',
     defaultVariant: 'colunas-preto',
@@ -686,7 +746,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     catalogEyebrow: 'ESPECIALIDADE 02 · 5 SISTEMAS',
     catalogTitle: 'Soluções em Vidro Temperado e Especiais',
     catalogSubtitle:
-      'Escolha a aplicação desejada para visualizar o esquema técnico e enviar as medidas no filtro interno.',
+      'Compare painéis fixos, fechamentos móveis, sistemas suspensos, peças sob medida e o guia de vidros de segurança NBR 7199:2025.',
     filters: [
       { id: 'todos', label: 'Todas as Soluções (5)' },
       { id: 'residencial', label: 'Fechamentos' },
@@ -701,8 +761,14 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         kicker: '02.01 · Fechamentos',
         title: 'Painéis Fixos Autoportantes sem Caixilho',
         description:
-          'Folhas fixas em vidro temperado 8mm ou 10mm montadas com perfil U discreto ou botões inox para áreas internas e fachadas limpas.',
-        specs: 'Temperado 8/10mm · Sem Caixilho Pesado · Silicone Neutro',
+          'Folhas fixas em vidro temperado 8 mm ou 10 mm montadas com perfil U discreto ou botões inox para áreas internas e vãos iluminados.',
+        technicalDescription:
+          'Fechamento fixo autoportante em vidro temperado lapidado, valorizando luz natural e continuidade visual em halls, escadas, áreas gourmet e divisões internas.',
+        specs: 'Temperado 8/10 mm · Perfil U ou Botões Inox · Silicone Neutro',
+        abntRef: 'ABNT NBR 7199:2025 · NBR 14698 (Vidro Temperado)',
+        glassSpec: 'Vidro temperado 8 mm ou 10 mm (incolor, fumê, verde, bronze ou acidato)',
+        hardwareSpec: 'Perfil U discreto em alumínio sob medida ou botões/prolongadores em aço inox 304',
+        restrictions: 'Após têmpera industrial a 650°C o vidro não pode ser cortado ou furado; medidas conferidas in loco.*',
       },
       {
         id: 'vt-02-02',
@@ -712,8 +778,14 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         kicker: '02.02 · Fechamentos',
         title: 'Portas e Janelas Autoportantes com Ferragens (Correr, Giro 90°, Pivotante, Vai-e-Vem 180°)',
         description:
-          'Conjuntos completos em vidro temperado 8mm ou 10mm com ferragens de precisão para áreas gourmet, cozinhas e salas integradas.',
-        specs: 'Temperado 8/10mm · Ferragens Inox/Alumínio · NBR 14698',
+          'Conjuntos completos em vidro temperado 8 mm ou 10 mm com ferragens de precisão para áreas gourmet, cozinhas e salas integradas.',
+        technicalDescription:
+          'Sistemas móveis em vidro temperado com furação técnica prévia para fechaduras, puxadores, molas e roldanas, integrando ambientes internos e externos com vedação limpa.',
+        specs: 'Temperado 8/10 mm · Ferragens Inox/Alumínio · NBR 7199:2025',
+        abntRef: 'ABNT NBR 7199:2025 · NBR 14698 · NBR 10821 (quando aplicável)',
+        glassSpec: 'Vidro temperado 8 mm ou 10 mm de segurança com lapidação reta polida',
+        hardwareSpec: 'Kits de ferragens em alumínio anodizado/pintado, latão ou aço inox sob medida',
+        restrictions: 'Folgas, prumo e esquadro conferidos in loco antes do envio para têmpera industrial.*',
       },
       {
         id: 'vt-02-03',
@@ -724,7 +796,13 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         title: 'Sistemas Deslizantes Suspensos e Retráteis Pré-Furados',
         description:
           'Divisões internas e lavanderias com trilho superior leve e roldanas de deslize suave sem barreira no piso.',
-        specs: 'Temperado 8mm · Furação CNC · Piso Livre',
+        technicalDescription:
+          'Painéis suspensos pré-furados em CNC correndo por trilho superior aparente ou embutido, mantendo o piso totalmente livre de degraus entre cozinha, lavanderia e sala.',
+        specs: 'Temperado 8/10 mm · Furação CNC · Piso Livre',
+        abntRef: 'ABNT NBR 7199:2025 · NBR 14698',
+        glassSpec: 'Vidro temperado 8 mm ou 10 mm (incolor, acidato fosco, canelado ou fumê)',
+        hardwareSpec: 'Trilho superior reforçado em alumínio ou tubo inox com roldanas blindadas e guia inferior discreta',
+        restrictions: 'Exige viga, verga ou estrutura superior resistente para suportar o peso suspenso das folhas.*',
       },
       {
         id: 'vt-02-04',
@@ -735,7 +813,13 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         title: 'Portinhas de Giro sob Bancada, Tampos, Prateleiras e Aparadores',
         description:
           'Peças sob medida com lapidação diamantada segura, furação técnica e montagem limpa em móveis, lousas e balcões.',
-        specs: 'Temperado 6/8/10mm · Lapidação Reta · Sob Medida',
+        technicalDescription:
+          'Corte sob medida e lapidação reta ou bisotê para tampos de mesa, aparadores, prateleiras, lousas corporativas e portinhas sob pia com acabamento preciso.',
+        specs: 'Temperado 6/8/10 mm · Lapidação Diamantada · Sob Medida',
+        abntRef: 'ABNT NBR 7199:2025 · NBR 14698',
+        glassSpec: 'Vidro temperado 6 mm, 8 mm ou 10 mm (incolor, extra clear, pintado branco ou fumê)',
+        hardwareSpec: 'Dobradiças compactas, suportes fenda, prolongadores inox ou apoios em silicone transparente',
+        restrictions: 'Recortes para cubas, tomadas ou cantos arredondados definidos por gabarito na medição presencial.*',
       },
       {
         id: 'vt-02-05',
@@ -746,7 +830,13 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         title: 'Guia Comparativo de Vidros (Temperado, Laminado, Multilaminado, Duplo, Controle Solar e Fosco)',
         description:
           'Orientação técnica para escolher o vidro ideal conforme impacto mecânico, segurança em altura, acústica ou proteção solar.',
-        specs: 'Proteção UV · Acústica & Segurança · Especificação VL',
+        technicalDescription:
+          'Cada aplicação exige a composição correta: temperado para resistência mecânica em portas e boxes, laminado para desníveis e coberturas, controle solar para insolação intensa e fosco para privacidade.',
+        specs: 'NBR 7199:2025 · Segurança, Controle Solar & Acústica · Especificação VL',
+        abntRef: 'ABNT NBR 7199:2025 (Aplicação de Vidros na Construção Civil)',
+        glassSpec: 'Temperado, Laminado (PVB), Temperado-Laminado, Multilaminado, Duplo/Insulado, Controle Solar e Acidato',
+        hardwareSpec: 'Compatibilização de espessura e ferragens definida na avaliação técnica de cada vão',
+        restrictions: 'Atenção normativa: vidro aramado não é classificado como vidro de segurança pela ABNT NBR 7199:2025.***',
       },
     ],
     mostWantedSubtitle: 'Os pedidos mais frequentes em vidro temperado nas residências e empresas de Umuarama.',
@@ -782,7 +872,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     actionBannerEyebrow: 'Simulador & Orçamento Direto',
     actionBannerTitle: 'Precisa de vidro temperado sob medida?',
     actionBannerDesc:
-      'Simule o fechamento abaixo, informe a largura e altura aproximadas do vão e envie direto para o orçamento com nossa equipe.',
+      'Vidro temperado e vidros especiais sob medida com medição presencial e instalação pela Vidraçaria Liderança em Umuarama e região.',
     actionBannerCta: 'Abrir Simulador de Vidro',
     simulatorFamily: 'vidro-temperado',
     defaultVariant: 'gourmet-4folhas',
@@ -912,7 +1002,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     catalogEyebrow: 'ESPECIALIDADE 03 · 5 SISTEMAS',
     catalogTitle: 'Espelhos para Banheiros, Salas, Closets e Comércio',
     catalogSubtitle:
-      'Use o simulador para testar a cor da luz LED (quente, neutra ou fria) e o tom do espelho (Prata, Bronze ou Fumê).',
+      'Compare espelhos colados com adesivo neutro, painéis de parede inteira, modelos com LED, revestimento em marcenaria e cortes especiais conforme NBR 15198.',
     filters: [
       { id: 'todos', label: 'Todos os Modelos (5)' },
       { id: 'led', label: 'Parede & Iluminados' },
@@ -927,8 +1017,14 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         kicker: '03.01 · Parede',
         title: 'Fixo Colado Oculto na Parede (Prata, Fumê ou Bronze)',
         description:
-          'Colagem técnica com adesivo neutro próprio para espelhos em bancadas, lavabos e salas sem ferragens aparentes.',
-        specs: 'Espelho 4/5mm · Cola Neutra Anti-Manchas · Prata, Fumê ou Bronze',
+          'Colagem técnica com adesivo de cura neutra próprio para espelhos em bancadas, lavabos e salas sem ferragens aparentes.',
+        technicalDescription:
+          'Aplicação limpa em cordões verticais com cola neutra anti-manchas, evitando retenção de umidade atrás da peça e preservando a camada refletiva em banheiros e lavabos.',
+        specs: 'Espelho 4/5 mm · Cola Neutra NBR 15198 · Prata, Fumê ou Bronze',
+        abntRef: 'ABNT NBR 15198 (Espelhos de Prata — Beneficiamento e Instalação)',
+        glassSpec: 'Espelho cristal livre de cobre (copper-free) 4 mm ou 5 mm em Prata, Bronze ou Fumê',
+        hardwareSpec: 'Adesivo/silicone exclusivamente de cura neutra + fita dupla-face técnica de apoio',
+        restrictions: 'Proibido uso de silicone ácido; requer parede nivelada, seca e isenta de infiltração.***',
       },
       {
         id: 'esp-03-02',
@@ -939,7 +1035,13 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         title: 'Parede Inteira e Painéis de Academia (Juntas Visíveis)',
         description:
           'Grandes panos modulados com lapidação precisa para academias, estúdios, salões de beleza e salas de jantar.',
-        specs: 'Espelho 5/6mm · Reflexo Sem Distorção · Fixação Segura',
+        technicalDescription:
+          'Modulação sob medida com bordas lapidadas e juntas alinhadas para cobrir paredes amplas sem distorção óptica, com opção de película protetora traseira.',
+        specs: 'Espelho 5/6 mm · Reflexo Sem Distorção · Fixação Neutra Segura',
+        abntRef: 'ABNT NBR 15198 · NBR 7199:2025',
+        glassSpec: 'Espelho cristal 5 mm ou 6 mm lapidado com opção de película de segurança traseira',
+        hardwareSpec: 'Adesivo de cura neutra em cordões verticais + perfil de apoio inferior quando aplicável',
+        restrictions: 'Dimensionamento dos módulos respeita acesso de transporte e planicidade da parede conferida in loco.***',
       },
       {
         id: 'esp-03-03',
@@ -950,7 +1052,13 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         title: 'Fixo com Botões Inox, Moldura ou Iluminação LED Traseira',
         description:
           'Retroiluminação LED 3000K/4000K/6000K com efeito flutuante, botões em aço inox ou moldura slim sob medida.',
-        specs: 'Espelho 4mm · LED Bivolt · Efeito Flutuante',
+        technicalDescription:
+          'Chassi traseiro em alumínio com fita LED de alta densidade e fonte blindada, proporcionando luz indireta uniforme sem pontos aparentes em lavabos e suítes.',
+        specs: 'Espelho 4/5 mm · LED 3000K/4000K/6000K · Efeito Flutuante',
+        abntRef: 'ABNT NBR 15198',
+        glassSpec: 'Espelho cristal 4 mm ou 5 mm lapidado ou bisotado (Prata, Bronze ou Fumê)',
+        hardwareSpec: 'Chassi traseiro em alumínio, fita LED + fonte bivolt, botões inox ou moldura slim',
+        restrictions: 'Requer ponto elétrico previsto na parede pelo eletricista da obra antes da instalação.***',
       },
       {
         id: 'esp-03-04',
@@ -961,7 +1069,13 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         title: 'Revestimento em Portas Móveis de Guarda-Roupa e Marcenaria',
         description:
           'Corte sob medida com adesivação neutra segura e opção de película protetora traseira para portas deslizantes e de giro.',
-        specs: 'Corte Milimétrico · Película Traseira Opcional · Marcenaria',
+        technicalDescription:
+          'Recorte milimétrico acompanhando puxadores e perfis de marcenaria com adesivo neutro compatível e proteção traseira contra estilhaçamento em portas móveis.',
+        specs: 'Espelho 4 mm · Película Traseira Opcional · Marcenaria Sob Medida',
+        abntRef: 'ABNT NBR 15198 · NBR 7199:2025',
+        glassSpec: 'Espelho 4 mm (Prata, Bronze ou Fumê) com película de segurança no verso recomendada',
+        hardwareSpec: 'Adesivo de cura neutra + fita estrutural compatível com MDF/madeira',
+        restrictions: 'A estrutura e as roldanas/dobradiças do móvel devem suportar o peso adicional do espelho.***',
       },
       {
         id: 'esp-03-05',
@@ -972,7 +1086,13 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         title: 'Espelho Basculante / Articulado de Parede e Mosaico Geométrico',
         description:
           'Peças inclináveis para acessibilidade/penteadeiras e composições geométricas bisotadas ou orgânicas em corte CNC.',
-        specs: 'Suporte Articulado ou CNC · Borda Polida · Sob Medida',
+        technicalDescription:
+          'Espelhos articulados com suporte regulável para acessibilidade (NBR 9050) e composições decorativas orgânicas, em arco ou mosaicos bisotados sob medida.',
+        specs: 'Suporte Articulado ou CNC · Borda Polida/Bisotê · Sob Medida',
+        abntRef: 'ABNT NBR 15198 · NBR 9050 (quando aplicável a acessibilidade)',
+        glassSpec: 'Espelho 4 mm ou 5 mm em corte CNC reto, arco, orgânico ou mosaico bisotado',
+        hardwareSpec: 'Suportes basculantes em aço inox/alumínio ou colagem neutra em mosaicos',
+        restrictions: 'Gabaritos de recortes orgânicos, arandelas e tomadas conferidos na medição presencial.***',
       },
     ],
     mostWantedSubtitle: 'Os modelos de espelhos sob medida mais solicitados em obras e reformas de Umuarama.',
@@ -1006,9 +1126,9 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
       },
     ],
     actionBannerEyebrow: 'Simulador de Espelhos',
-    actionBannerTitle: 'Quer simular o espelho ideal para sua bancada ou parede?',
+    actionBannerTitle: 'Quer um espelho sob medida com acabamento impecável?',
     actionBannerDesc:
-      'Teste a cor do LED e o tom do espelho abaixo, informe largura e altura aproximadas e envie direto para o orçamento.',
+      'Espelhos lapidados, bisotados ou com iluminação LED instalados exclusivamente com fixação neutra NBR 15198 em Umuarama e região.',
     actionBannerCta: 'Simular Espelho Agora',
     simulatorFamily: 'espelho',
     defaultVariant: 'led-redondo',
@@ -1138,7 +1258,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     catalogEyebrow: 'ESPECIALIDADE 04 · 6 SISTEMAS',
     catalogTitle: 'Modelos de Fechamento de Sacada e Varanda',
     catalogSubtitle:
-      'Clique em "Ver Planta & 3D" para observar na planta baixa como as folhas recolhem no canto ou correm paralelamente.',
+      'Abra qualquer sistema para conferir recolhimento em 90°, requisitos ABNT NBR 16259 e solicitar orçamento.',
     filters: [
       { id: 'todos', label: 'Todos os Sistemas (6)' },
       { id: 'retratil', label: 'Cortina Europeia' },
@@ -1245,7 +1365,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     actionBannerEyebrow: 'Simulador de Sacadas',
     actionBannerTitle: 'Quer fechar sua sacada seguindo o padrão do condomínio?',
     actionBannerDesc:
-      'Teste o recolhimento das folhas no simulador abaixo e informe as dimensões aproximadas para montar seu orçamento.',
+      'Teste o recolhimento das folhas no simulador e informe as dimensões aproximadas para avaliação técnica e orçamento.',
     actionBannerCta: 'Simular Minha Sacada',
     simulatorFamily: 'sacada',
     defaultVariant: 'cortina-90',
@@ -1482,7 +1602,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     actionBannerEyebrow: 'Simulador de Guarda-Corpo',
     actionBannerTitle: 'Proteja sua escada, sacada ou piscina com segurança real',
     actionBannerDesc:
-      'Compare os sistemas de fixação no simulador abaixo, informe o comprimento linear e leve para o orçamento.',
+      'Compare os sistemas de fixação no simulador, informe o comprimento linear e leve para avaliação técnica e orçamento.',
     actionBannerCta: 'Simular Guarda-Corpo',
     simulatorFamily: 'guarda-corpo',
     defaultVariant: 'botoes',
@@ -2105,7 +2225,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     catalogEyebrow: 'ESPECIALIDADE 07 · 18 SISTEMAS',
     catalogTitle: 'Escolha o Tipo de Abertura para Cada Ambiente',
     catalogSubtitle:
-      'Veja a animação do movimento maxim-ar, basculante ou de correr clicando em "Ver Planta & 3D" em cada card.',
+      'Compare os 18 sistemas de janelas (fixas, de correr, maxim-ar, basculante, oscilobatente, venezianas e acústicas) conforme NBR 10821 e NBR 7199:2025.',
     filters: [
       { id: 'todos', label: 'Todos os Modelos (18)' },
       { id: 'novas', label: 'Fixas & De Correr' },
@@ -2122,6 +2242,10 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Vão iluminado fixo em vidro temperado ou laminado com perfil perimetral slim para salas, escadas e fachadas.',
         specs: 'Temperado/Laminado · Vedação EPDM · Sob Medida',
+        abntRef: 'ABNT NBR 10821 · NBR 7199:2025 · NBR 6123',
+        glassSpec: 'Vidro temperado 8 mm ou laminado de segurança (incolor, fumê, verde ou controle solar)',
+        hardwareSpec: 'Esquadria de alumínio sob medida com guarnições EPDM e vedação neutra UV',
+        restrictions: 'Vãos elevados ou de grande área têm espessura dimensionada conforme pressão de vento (NBR 6123).*',
       },
       {
         id: 'jan-07-02',
@@ -2132,7 +2256,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         title: 'Fixa Especial / Geométrica (Arco, Triangular, Trapezoidal, Óculo)',
         description:
           'Envidraçamento sob medida acompanhando inclinações de telhado, empenas triangulares, arcos ou vãos circulares.',
-        specs: 'Recorte Geométrico · Medição Laser · Esquadria Sob Medida',
+        specs: 'Recorte Geométrico · Medição Presencial · Esquadria Sob Medida',
+        abntRef: 'ABNT NBR 10821 · NBR 7199:2025 · NBR 6123',
+        glassSpec: 'Vidro temperado ou laminado cortado por gabarito/CNC no formato do vão',
+        hardwareSpec: 'Perfis de alumínio sob medida com calandramento ou corte em ângulo',
+        restrictions: 'Exige conferência de gabarito físico no vão pronto antes da fabricação do vidro.*',
       },
       {
         id: 'jan-07-03',
@@ -2142,8 +2270,12 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         kicker: '07.03 · De Correr',
         title: 'Correr 2 Folhas (1F + 1M ou 2M paralelas)',
         description:
-          'Sistema versátil em vidro temperado 8mm ou esquadria de alumínio para quartos, escritórios e cozinhas.',
+          'Sistema versátil em vidro temperado 8 mm ou esquadria de alumínio sob medida para quartos, escritórios e cozinhas.',
         specs: '1F+1M ou 2M Paralelas · Trilho Drenado · Fecho Seguro',
+        abntRef: 'ABNT NBR 10821 · NBR 7199:2025 · NBR 6123',
+        glassSpec: 'Vidro temperado 8 mm ou laminado conforme especificação do projeto',
+        hardwareSpec: 'Trilho duplo drenado em alumínio sob medida, roldanas duplas e fecho bate-fecha',
+        restrictions: 'Vão livre de ventilação de ~50% da largura total; drenagem inferior protegida contra infiltrações.*',
       },
       {
         id: 'jan-07-04',
@@ -2153,8 +2285,12 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         kicker: '07.04 · De Correr',
         title: 'Correr 3 Folhas (2F + 1M ou 1F + 2M telescópica)',
         description:
-          'Proporciona abertura ampla sem invadir o ambiente com opção telescópica para maior ventilação no vão.',
-        specs: '2F+1M ou Telescópica · Deslize Suave · Ventilação Ampla',
+          'Proporciona abertura ampla sem invadir o ambiente com opção telescópica em pistas paralelas para maior ventilação.',
+        specs: '2F+1M ou 1F+2M Telescópica · Deslize Suave · Ventilação Ampla',
+        abntRef: 'ABNT NBR 10821 · NBR 7199:2025 · NBR 6123',
+        glassSpec: 'Vidro temperado 8 mm ou laminado sob medida',
+        hardwareSpec: 'Trilho triplo ou duplo em alumínio sob medida com roldanas blindadas e escovas',
+        restrictions: 'Na versão 1F+2M telescópica amplia a área ventilada para ~66% do vão sem invadir cortinas.*',
       },
       {
         id: 'jan-07-05',
@@ -2165,7 +2301,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         title: 'Correr 4 Folhas (2F + 2M ou 4M)',
         description:
           'Abertura central simétrica clássica para salas e dormitórios com trilhos de alumínio de alta estanqueidade.',
-        specs: 'Temperado 8mm · 2F+2M ou 4M · Drenagem Integrada',
+        specs: 'Temperado 8 mm · 2F+2M ou 4M · Drenagem Integrada',
+        abntRef: 'ABNT NBR 10821 · NBR 7199:2025 · NBR 6123',
+        glassSpec: 'Vidro temperado 8 mm ou laminado (incolor, verde, fumê ou controle solar)',
+        hardwareSpec: 'Trilhos drenados com fecho central e escovas perimetrais de vedação',
+        restrictions: 'Dimensões máximas por folha respeitam limites de carga das roldanas e ação do vento.*',
       },
       {
         id: 'jan-07-06',
@@ -2177,6 +2317,10 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Solução para grandes vãos panorâmicos em salas e áreas gourmet mantendo roldanas equilibradas e trilho multi-pistas.',
         specs: 'Grandes Vãos · Multi-Trilhos · Esquadria Reforçada',
+        abntRef: 'ABNT NBR 10821 · NBR 7199:2025 · NBR 6123',
+        glassSpec: 'Vidro temperado 8/10 mm ou laminado de controle solar',
+        hardwareSpec: 'Esquadria de alumínio sob medida com trilho reforçado e roldanas de alta carga',
+        restrictions: 'Requer peitoril nivelado e largura suficiente de verga para acomodar pistas paralelas.*',
       },
       {
         id: 'jan-07-07',
@@ -2186,8 +2330,12 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         kicker: '07.07 · Ventilação e Oscilantes',
         title: 'Abrir / Giro Vertical (1 ou 2 folhas, para dentro ou para fora)',
         description:
-          'Permite abertura completa de até 100% da área útil do vão com vedação perimetral por pressão.',
+          'Permite abertura completa de até 100% da área útil do vão com vedação perimetral por compressão.',
         specs: '1 ou 2 Folhas · Vedação EPDM · Ventilação Máxima',
+        abntRef: 'ABNT NBR 10821 · NBR 7199:2025',
+        glassSpec: 'Vidro temperado ou laminado conforme especificação do ambiente',
+        hardwareSpec: 'Dobradiças reforçadas em alumínio/inox e cremone de fechamento por pressão',
+        restrictions: 'Considerar espaço livre de giro interno ou externo sem colisão com móveis ou cortinas.*',
       },
       {
         id: 'jan-07-08',
@@ -2197,8 +2345,12 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         kicker: '07.08 · Ventilação e Oscilantes',
         title: 'Maxim-ar (Projetante Deslizante)',
         description:
-          'Projeção externa sobre braços em aço inox, liberando o espaço interno para cortinas e permitindo ventilar mesmo com garoa leve.',
-        specs: 'Braços Inox · Vedação por Compressão · Até 90°',
+          'Projeção externa sobre braços articulados em aço inox, liberando o espaço interno para cortinas e bancadas.',
+        specs: 'Braços Inox · Vedação por Compressão · Limitador 250 mm em Altura',
+        abntRef: 'ABNT NBR 10821 · NBR 7199:2025',
+        glassSpec: 'Vidro temperado 6/8 mm ou laminado (incolor, mini-boreal, acidato ou fumê)',
+        hardwareSpec: 'Braços articulados em aço inox 304, alavanca de comando e gaxetas EPDM',
+        restrictions: 'Em pavimentos elevados, aplicar limitador de abertura de até 250 mm conforme critérios de segurança da NBR 10821.***',
       },
       {
         id: 'jan-07-09',
@@ -2209,7 +2361,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         title: 'Projetante de Topo',
         description:
           'Articulação fixa na parte superior abrindo a base para fora, indicada para banheiros, escadas e claraboias laterais.',
-        specs: 'Articulação Superior · Proteção de Chuva · Aço Inox',
+        specs: 'Articulação Superior · Aço Inox · Limitador 250 mm em Altura',
+        abntRef: 'ABNT NBR 10821 · NBR 7199:2025',
+        glassSpec: 'Vidro temperado ou laminado sob medida',
+        hardwareSpec: 'Dobradiças superiores e braços limitadores em aço inox com fecho de pressão',
+        restrictions: 'Em pavimentos superiores ou áreas sobre circulação, deve respeitar limitador de até 250 mm (NBR 10821).***',
       },
       {
         id: 'jan-07-10',
@@ -2221,6 +2377,10 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'A folha inclina o topo suavemente para o interior garantindo ventilação constante sem projeção na fachada externa.',
         specs: 'Tombamento Interno · Limite de Segurança · Fachada Limpa',
+        abntRef: 'ABNT NBR 10821 · NBR 7199:2025',
+        glassSpec: 'Vidro temperado ou laminado sob medida',
+        hardwareSpec: 'Dobradiças inferiores, limitador de abertura interno e fecho superior',
+        restrictions: 'Sem projeção externa na calçada ou divisa; verificar recuo de cortinas internas.*',
       },
       {
         id: 'jan-07-11',
@@ -2231,7 +2391,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         title: 'Basculante (1 folha ou múltiplos módulos acoplados)',
         description:
           'Acionamento leve por alavanca lateral ou haste para vãos altos em áreas de serviço, banheiros e depósitos.',
-        specs: '1 ou Múltiplos Módulos · Temperado 8mm · Sob Medida',
+        specs: '1 ou Múltiplos Módulos · Temperado 8 mm · Limitador 250 mm em Altura',
+        abntRef: 'ABNT NBR 10821 · NBR 7199:2025',
+        glassSpec: 'Vidro temperado 6/8 mm (incolor, mini-boreal, acidato ou fumê)',
+        hardwareSpec: 'Pivôs laterais, haste de comando em alumínio/inox e vedação perimetral',
+        restrictions: 'Em pavimentos elevados, observar limitador de abertura de até 250 mm conforme critérios da NBR 10821.***',
       },
       {
         id: 'jan-07-12',
@@ -2243,6 +2407,10 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Gira em torno de eixo vertical central facilitando a limpeza das duas faces do vidro pelo interior do ambiente.',
         specs: 'Eixo Vertical · Fácil Limpeza Externa · Vãos Verticais',
+        abntRef: 'ABNT NBR 10821 · NBR 7199:2025',
+        glassSpec: 'Vidro temperado ou laminado sob medida',
+        hardwareSpec: 'Pivôs verticais de fricção/trava em aço inox e guarnições perimetrais',
+        restrictions: 'Indicado para vãos verticais com trava de limitação de giro em pavimentos elevados.*',
       },
       {
         id: 'jan-07-13',
@@ -2254,6 +2422,10 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Duplo comando na maçaneta: tomba o topo para ventilar com segurança ou abre totalmente em giro 90° com vedação multiponto.',
         specs: 'Duplo Comando · Vedação Multiponto · Conforto Acústico',
+        abntRef: 'ABNT NBR 10821 · NBR 7199:2025',
+        glassSpec: 'Vidro laminado acústico, insulado/duplo ou temperado conforme projeto',
+        hardwareSpec: 'Kit oscilobatente multiponto com vedação EPDM contínua em esquadria sob medida',
+        restrictions: 'Giro interno total requer área livre de móveis e persianas junto ao vão.*',
       },
       {
         id: 'jan-07-14',
@@ -2263,8 +2435,12 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         kicker: '07.14 · Ventilação e Oscilantes',
         title: 'Osciloparalela (1F + 1M)',
         description:
-          'Inclina a folha para ventilação e desloca paralelamente sobre o vidro fixo oferecendo estanqueidade superior ao correr simples.',
-        specs: '1F+1M · Vedação Hermética · Deslize Paralelo',
+          'Inclina a folha para ventilação controlada e desloca paralelamente sobre o vidro fixo oferecendo estanqueidade superior.',
+        specs: '1F+1M · Vedação por Compressão · Deslize Paralelo',
+        abntRef: 'ABNT NBR 10821 · NBR 7199:2025',
+        glassSpec: 'Vidro laminado acústico ou duplo/insulado conforme especificação técnica',
+        hardwareSpec: 'Ferragem osciloparalela com travamento perimetral e gaxetas EPDM',
+        restrictions: 'Proporção entre folha fixa e folha móvel validada na medição presencial.*',
       },
       {
         id: 'jan-07-15',
@@ -2276,6 +2452,10 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Folhas dobráveis em zigue-zague para liberar bancadas passa-pratos e vãos entre cozinha e varanda gourmet.',
         specs: '2M, 3M ou 4M · Passa-Pratos & Gourmet · Abertura Ampla',
+        abntRef: 'ABNT NBR 10821 · NBR 7199:2025',
+        glassSpec: 'Vidro temperado 8 mm ou esquadria de alumínio sob medida com vidro laminado',
+        hardwareSpec: 'Dobradiças articuladas, carrinho guia superior e fechos de travamento',
+        restrictions: 'Reservar recuo lateral proporcional à espessura do pacote de folhas dobradas.*',
       },
       {
         id: 'jan-07-16',
@@ -2287,6 +2467,10 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Deslizamento vertical contrabalançado sem projetar folhas para dentro ou fora da calçada ou varanda.',
         specs: 'Vertical 2M/3M · Zero Projeção · Contrapeso Calibrado',
+        abntRef: 'ABNT NBR 10821 · NBR 7199:2025',
+        glassSpec: 'Vidro temperado ou laminado dimensionado ao peso do contrapeso',
+        hardwareSpec: 'Guias verticais em alumínio sob medida, travas laterais e sistema contrabalançado',
+        restrictions: 'Altura útil de abertura limitada a ~50% (2M) ou ~66% (3M) do vão vertical.*',
       },
       {
         id: 'jan-07-17',
@@ -2298,6 +2482,10 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Escurecimento completo e controle de ventilação em dormitórios com palhetas em alumínio ou caixa integrada de acionamento manual.',
         specs: '3 ou 6 Folhas / Persiana · Blackout · Acionamento Manual',
+        abntRef: 'ABNT NBR 10821 · NBR 7199:2025',
+        glassSpec: 'Vidro temperado ou laminado acoplado a folhas de veneziana ou persiana manual',
+        hardwareSpec: 'Esquadria de alumínio sob medida com recolhedor manual por fita e vedação escova',
+        restrictions: 'Fornecida em acionamento manual; verificar altura da verga para caixa superior da persiana.*',
       },
       {
         id: 'jan-07-18',
@@ -2309,6 +2497,10 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Atenuação sonora com vidro laminado ou insulado e substituição ágil de vidros trincados mantendo a estética original.',
         specs: 'Laminado Acústico / Duplo · Troca de Vidros · Medição Local',
+        abntRef: 'ABNT NBR 10821 · NBR 7199:2025 · NBR 6123',
+        glassSpec: 'Vidro laminado acústico (PVB acústico), duplo/insulado ou reposição sob medida',
+        hardwareSpec: 'Esquadria reforçada com vedação multiponto EPDM ou reposição na estrutura existente',
+        restrictions: 'A atenuação sonora varia conforme espessura do vidro, vedação e condições da alvenaria do vão.*',
       },
     ],
     mostWantedSubtitle: 'Os modelos de janelas e serviços de reposição mais solicitados em Umuarama.',
@@ -2344,7 +2536,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     actionBannerEyebrow: 'Simulador de Janelas Sob Medida',
     actionBannerTitle: 'Precisa de janelas novas ou trocar um vidro quebrado?',
     actionBannerDesc:
-      'Simule o tipo de abertura abaixo, informe a medida aproximada do vão e leve sua seleção para o orçamento.',
+      'Janelas sob medida e reposição de vidros com medição presencial e instalação pela Vidraçaria Liderança em Umuarama e região.',
     actionBannerCta: 'Abrir Simulador de Janelas',
     simulatorFamily: 'janela',
     defaultVariant: 'maxim-ar',
@@ -2474,7 +2666,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     catalogEyebrow: 'ESPECIALIDADE 08 · 5 SISTEMAS',
     catalogTitle: 'Sistemas em Alumínio para Toda a Residência ou Obra',
     catalogSubtitle:
-      'Compare os perfis sob medida (25mm, estrutural 32–42mm), Persiana Integrada e Ripados no diagrama técnico abaixo.',
+      'Compare esquadrias de alumínio sob medida conforme projeto (perfis 25 mm e estruturais 32–42 mm), persiana integrada manual e ripados conforme NBR 10821 e NBR 6123.',
     filters: [
       { id: 'todos', label: 'Todas as Opções (5)' },
       { id: 'perfis', label: 'Aberturas' },
@@ -2489,8 +2681,12 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         kicker: '08.01 · Aberturas',
         title: 'Correr Multi-Trilhos Reforçada (2 a 6+ folhas)',
         description:
-          'Perfis estruturais robustos de 32 a 42mm para portas amplas com roldanas de alta carga, deslize leve e vedação de alto padrão.',
-        specs: 'Perfis 32–42mm · 2 a 6+ Folhas · Grandes Vãos',
+          'Esquadrias de alumínio sob medida conforme projeto em perfis estruturais de 32 a 42 mm para grandes vãos com roldanas de alta carga.',
+        specs: 'Perfis 32–42 mm · 2 a 6+ Folhas · Grandes Vãos',
+        abntRef: 'ABNT NBR 10821 · NBR 6123',
+        glassSpec: 'Vidro temperado 8/10 mm, laminado ou controle solar dimensionado ao vão',
+        hardwareSpec: 'Esquadrias de alumínio sob medida conforme projeto com roldanas blindadas, drenagem inferior e fechos concha',
+        restrictions: 'Perfis, travessas e reforços dimensionados conforme altura do vão e exposição ao vento (NBR 6123).***',
       },
       {
         id: 'esq-08-02',
@@ -2500,8 +2696,12 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         kicker: '08.02 · Aberturas',
         title: 'Giro, Oscilobatente e Osciloparalela Multiponto',
         description:
-          'Sistemas residenciais em perfis 25mm ou linhas especiais com fechos multiponto e guarnições EPDM contra vento e chuva.',
-        specs: 'Vedação Multiponto · Perfil 25/32mm · Alta Estanqueidade',
+          'Esquadrias de alumínio sob medida conforme projeto em perfis 25 mm ou 32 mm com travamento multiponto e guarnições EPDM contra vento e chuva.',
+        specs: 'Vedação Multiponto · Perfil 25/32 mm · Alta Estanqueidade',
+        abntRef: 'ABNT NBR 10821 · NBR 6123',
+        glassSpec: 'Vidro laminado acústico, duplo/insulado ou temperado conforme ambiente',
+        hardwareSpec: 'Fechos multiponto, dobradiças reforçadas e borrachas EPDM perimetrais',
+        restrictions: 'Drenagem e vedação ajustadas à face de incidência de chuva na medição presencial.***',
       },
       {
         id: 'esq-08-03',
@@ -2511,8 +2711,12 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         kicker: '08.03 · Aberturas',
         title: 'Articulada / Camarão Guiada de Grande Porte (2 a 8+ folhas)',
         description:
-          'Esquadrias dobráveis em alumínio sob medida com trilho guia superior reforçado para integrar sala e varanda gourmet.',
+          'Esquadrias de alumínio sob medida dobráveis com trilho guia superior reforçado para integrar sala e varanda gourmet.',
         specs: '2 a 8+ Folhas · Guiada de Grande Porte · Pintura Eletrostática',
+        abntRef: 'ABNT NBR 10821 · NBR 6123',
+        glassSpec: 'Vidro temperado ou laminado de segurança compatível com o peso das folhas',
+        hardwareSpec: 'Trilho superior reforçado, carrinhos guiados, dobradiças pesadas e vedação EPDM',
+        restrictions: 'Exige verga estrutural capaz de sustentar o conjunto guiado e espaço lateral de estacionamento.*',
       },
       {
         id: 'esq-08-04',
@@ -2522,8 +2726,12 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         kicker: '08.04 · Complementos',
         title: 'Sistemas com Persiana Integrada, Veneziana e Tela Mosquiteira',
         description:
-          'Escurecimento blackout com acionamento manual em dormitórios, palhetas ventiladas ou proteção contra insetos no mesmo marco.',
+          'Escurecimento blackout com acionamento manual em dormitórios, palhetas ventiladas ou tela mosquiteira acoplada ao mesmo marco.',
         specs: 'Persiana Manual Blackout · Veneziana · Tela Mosquiteira',
+        abntRef: 'ABNT NBR 10821 · NBR 6123',
+        glassSpec: 'Vidro temperado ou laminado combinado a palhetas de alumínio com preenchimento térmico',
+        hardwareSpec: 'Caixa superior integrada, recolhedor manual e folha independente de tela mosquiteira',
+        restrictions: 'Verificar espaço de verga para a caixa superior da persiana antes do reboco/acabamento.*',
       },
       {
         id: 'esq-08-05',
@@ -2535,6 +2743,10 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Preparação precisa de vãos em obra, painéis fixos de perfil fino e ripados em alumínio amadeirado ou preto sem manutenção.',
         specs: 'Contramarcos · Minimalista · Ripado Amadeirado/Preto',
+        abntRef: 'ABNT NBR 10821 · NBR 6123',
+        glassSpec: 'Vidro temperado/laminado nos panos fixos e perfis tubulares sublimados nos ripados',
+        hardwareSpec: 'Contramarcos em alumínio chumbados na alvenaria e perfis ripados com pintura eletrostática/sublimada',
+        restrictions: 'Instalação de contramarcos acompanha o cronograma de alvenaria e reboco da obra.*',
       },
     ],
     mostWantedSubtitle: 'Os pacotes de esquadrias mais executados em construções novas de Umuarama.',
@@ -2570,7 +2782,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     actionBannerEyebrow: 'Orçamento de Obra & Esquadrias',
     actionBannerTitle: 'Está construindo ou reformando em Umuarama e região?',
     actionBannerDesc:
-      'Simule a linha de esquadria abaixo e envie as medidas iniciais para nosso orçador para agendar conferência da planta.',
+      'Esquadrias de alumínio sob medida conforme projeto com fabricação própria, medição presencial e instalação pela Vidraçaria Liderança.',
     actionBannerCta: 'Simular Esquadrias',
     simulatorFamily: 'esquadria',
     defaultVariant: 'linha-gold',
@@ -2700,7 +2912,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     catalogEyebrow: 'ESPECIALIDADE 09 · 5 SISTEMAS ATIVOS',
     catalogTitle: 'Soluções para Pergolados, Corredores e Áreas Gourmet',
     catalogSubtitle:
-      'Use o simulador interativo para comparar a cobertura fixa, o módulo retrátil manual e a proteção solar.',
+      'Abra qualquer modelo para consultar ficha técnica ABNT, simulações visuais e enviar diretamente ao orçamento.',
     filters: [
       { id: 'todos', label: 'Todos os Modelos (5)' },
       { id: 'fixa', label: 'Fixas & Claraboias' },
@@ -2717,6 +2929,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Instalação de vidros laminados sobre estrutura de madeira, aço ou alumínio com caimento pluvial e rufos de vedação.',
         specs: 'Laminado 8/10mm · Gaxeta EPDM · Caimento >= 5%',
+        abntRef: 'ABNT NBR 7199:2025 · NBR 6123',
+        glassSpec: 'Vidro laminado de segurança obrigatório (8mm ou 10mm, ou laminado de temperados conforme vão e carga de vento)',
+        hardwareSpec: 'Perfis de alumínio sob medida, gaxetas EPDM, fitas estruturais, rufos e silicone cura neutra UV',
+        restrictions: 'Caimento mínimo >= 5% direcionado para calha/escoamento. Pergolado ou estrutura portante deve estar dimensionada com responsável técnico (ART/RRT).',
+        technicalDescription: 'Aplicação obrigatória de vidro laminado em planos horizontais ou inclinados para retenção dos fragmentos no PVB em caso de quebra acidental, mantendo vedação elástica contra dilatação térmica e chuvas intensas.',
       },
       {
         id: 'cob-09-02',
@@ -2728,6 +2945,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Módulos deslizantes com acionamento manual leve para dissipar calor da churrasqueira e fechar ao sinal de chuva.',
         specs: 'Acionamento Manual · 2 a 4+ Módulos · Calha Integrada',
+        abntRef: 'ABNT NBR 7199:2025 · NBR 6123',
+        glassSpec: 'Vidro laminado de segurança obrigatório (face inferior laminada conforme vão dos módulos)',
+        hardwareSpec: 'Trilhos de alumínio com escoamento integrado, roldanas blindadas, batentes e acionamento exclusivamente manual',
+        restrictions: 'Sistema de acionamento manual (não motorizado). Exige caimento mínimo >= 5% e estrutura portante nivelada com apoio técnico (ART/RRT) conforme projeto.',
+        technicalDescription: 'Conjunto modular deslizante (M) sobre trilhos paralelos que permite abertura parcial do teto para exaustão térmica em áreas gourmet, com vedação perimetral por escovas e calha frontal.',
       },
       {
         id: 'cob-09-04',
@@ -2739,6 +2961,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Múltiplas folhas em níveis sobrepostos manualmente que liberam abertura ampla sobre áreas gourmet e jardins internos.',
         specs: '3 a 6+ Planos · Abertura Ampla · Laminado Segurança',
+        abntRef: 'ABNT NBR 7199:2025 · NBR 6123',
+        glassSpec: 'Vidro laminado de segurança obrigatório em todos os planos móveis e fixos',
+        hardwareSpec: 'Perfis multi-trilho em alumínio sob medida, roldanas de carga e vedação entre níveis com acionamento manual',
+        restrictions: 'Acionamento manual sujeito à viabilidade de peso, vão e altura de operação. Requer caimento >= 5% e estrutura de apoio validada por responsável técnico (ART/RRT).',
+        technicalDescription: 'Distribuição escalonada em 3 a 6+ planos móveis que se recolhem uns sobre os outros, ampliando a taxa de abertura livre do vão sem comprometer o escoamento das águas pluviais.',
       },
       {
         id: 'cob-09-05',
@@ -2750,6 +2977,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Iluminação e ventilação pelo teto em lavabos, corredores e escadas com estrutura estanque de alumínio.',
         specs: 'Zenital Estanque · Opção Ventilada · Rufo Sob Medida',
+        abntRef: 'ABNT NBR 7199:2025 · NBR 6123',
+        glassSpec: 'Vidro laminado de segurança obrigatório (8mm ou 10mm) ou laminado de controle solar',
+        hardwareSpec: 'Quadro em alumínio estrutural sob medida, rufos metálicos, vedação EPDM/silicone neutro UV e braços inox (na opção ventilada)',
+        restrictions: 'Obrigatório caimento mínimo >= 5% e mureta/platibanda impermeabilizada no entorno do vão zenital. Estrutura de laje e impermeabilização civil são de responsabilidade da obra (ART/RRT).',
+        technicalDescription: 'Fechamento zenital estanque que aproveita a luz natural superior em ambientes internos, com opção de folha basculante/maxim-ar manual para renovação de ar.',
       },
       {
         id: 'cob-09-06',
@@ -2761,6 +2993,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Vidros laminados de alta performance térmica, redução de ruído de chuva e menor aderência de sujeira.',
         specs: 'Controle Solar UV 99% · Acústico / Insulado · Sob Medida',
+        abntRef: 'ABNT NBR 7199:2025 · NBR 6123',
+        glassSpec: 'Laminado de controle solar, laminado acústico (PVB acústico), autolimpante laminado ou vidro insulado com face inferior obrigatoriamente laminada',
+        hardwareSpec: 'Perfis de alumínio compatíveis com a espessura total do vidro composto, gaxetas EPDM e silicone estrutural neutro',
+        restrictions: 'Em vidros insulados (duplos) aplicados em cobertura, a chapa inferior deve ser obrigatoriamente laminada. Desempenho térmico e acústico varia conforme orientação solar, ventilação do ambiente e especificação final.',
+        technicalDescription: 'Composição vidreira voltada a maior conforto térmico e atenuação do ruído de chuva sobre decks e áreas gourmet, preservando a exigência normativa de segurança contra queda de fragmentos.',
       },
     ],
     mostWantedSubtitle: 'As coberturas de vidro mais instaladas em residências e jardins de Umuarama.',
@@ -2796,7 +3033,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     actionBannerEyebrow: 'Simulador de Coberturas Sob Medida',
     actionBannerTitle: 'Quer cobrir seu pergolado ou área externa sem passar calor?',
     actionBannerDesc:
-      'Teste a abertura retrátil manual e o filtro solar no simulador abaixo e envie a metragem aproximada para o orçamento.',
+      'Compare a abertura retrátil manual e o vidro de controle solar no simulador e envie sua metragem aproximada para avaliação técnica.',
     actionBannerCta: 'Simular Cobertura Agora',
     simulatorFamily: 'cobertura',
     defaultVariant: 'pergolado-fixo',
@@ -2926,7 +3163,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     catalogEyebrow: 'ESPECIALIDADE 10 · 7 SISTEMAS',
     catalogTitle: 'Soluções para Escritórios, Clínicas e Residências',
     catalogSubtitle:
-      'Teste no simulador a divisória industrial, a acústica e os sistemas piso-teto para sua planta.',
+      'Clique em qualquer modelo para consultar ficha técnica ABNT, mecânica de abertura e enviar para orçamento.',
     filters: [
       { id: 'todos', label: 'Todos os Modelos (7)' },
       { id: 'corporativo', label: 'Fixas, Móveis & HSW' },
@@ -2943,6 +3180,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Painéis contínuos do piso ao teto em junta seca ou perfil slim para integrar salas mantendo luz natural e amplitude.',
         specs: 'Temperado 10mm · Perfis Discretos · Montagem Limpa',
+        abntRef: 'ABNT NBR 7199:2025',
+        glassSpec: 'Vidro de segurança temperado 8mm/10mm ou laminado conforme pé-direito e tráfego do ambiente',
+        hardwareSpec: 'Perfis U slim de alumínio em piso, teto e parede, gaxetas EPDM e vedação em silicone neutro transparente em junta seca',
+        restrictions: 'Fixação superior em forro de gesso exige reforço estrutural prévio na laje ou perfil auxiliar; recomendada faixa de sinalização visual em painéis transparentes.',
+        technicalDescription: 'Modulação fixa contínua (F) de piso a teto que preserva a continuidade luminosa entre ambientes corporativos ou residenciais com montagem limpa sobre piso acabado.',
       },
       {
         id: 'div-10-02',
@@ -2954,6 +3196,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Divisória corporativa com porta de giro ou pivotante embutida no mesmo plano para consultórios, advocacia e diretoria.',
         specs: 'Porta Integrada · Vedação Perimetral · Ferragens Inox',
+        abntRef: 'ABNT NBR 7199:2025',
+        glassSpec: 'Vidro temperado 8mm/10mm ou laminado de segurança (obrigatório em portas e painéis até 600mm do piso)',
+        hardwareSpec: 'Dobradiças ou pivôs de precisão, batentes de alumínio com borracha de vedação, puxador tubular e fechadura',
+        restrictions: 'Requer verificação de nível do piso e espaço livre para o raio de giro da folha móvel (M). Em forro de gesso, verificar estrutura de ancoragem superior.',
+        technicalDescription: 'Combinação de painéis fixos (F) e porta de giro ou pivotante (M) alinhados no mesmo plano arquitetônico, indicada para salas individuais que exigem fechamento definido.',
       },
       {
         id: 'div-10-03',
@@ -2965,6 +3212,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Acesso bidirecional prático ou abertura de atendimento integrada em clínicas, portarias e escritórios.',
         specs: 'Giro 180° ou Guichê · Mola de Piso · Sob Medida',
+        abntRef: 'ABNT NBR 7199:2025',
+        glassSpec: 'Vidro temperado 10mm ou laminado de segurança compatível com ferragens de mola de piso',
+        hardwareSpec: 'Mola hidráulica de piso com controle de velocidade (no vai-e-vem 180°) ou dobradiças/trincos para portinhola de atendimento',
+        restrictions: 'A instalação de mola de piso exige recorte no contrapiso/porcelanato com profundidade técnica livre de tubulações elétricas ou hidráulicas.',
+        technicalDescription: 'Divisória funcional com folha bidirecional (M) para corredores de alto fluxo ou módulo de guichê/portinhola sob medida para recepções e portarias.',
       },
       {
         id: 'div-10-04',
@@ -2976,6 +3228,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Portas de correr suspensas ou em trilho otimizando o giro interno em salas compactas e home offices.',
         specs: 'Correr ou Roll Door · Piso Livre · Deslize Leve',
+        abntRef: 'ABNT NBR 7199:2025',
+        glassSpec: 'Vidro temperado 8mm ou 10mm conforme largura e altura da folha móvel',
+        hardwareSpec: 'Trilho superior estrutural ou tubo em aço inox (Roll Door), roldanas blindadas, guia inferior pontual e batedores',
+        restrictions: 'O vão superior deve suportar o peso suspenso das folhas móveis (M); portas deslizantes possuem folgas funcionais que não promovem vedação acústica hermética.',
+        technicalDescription: 'Sistema deslizante (F+M ou 0F+M) que dispensa área de giro da porta, mantendo o piso livre de trilho contínuo e otimizando o layout mobiliário interno.',
       },
       {
         id: 'div-10-05',
@@ -2987,6 +3244,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Parede móvel suspensa apenas no teto que libera 100% do piso entre salas de treinamento, auditórios e livings.',
         specs: '3 a 15+ Painéis HSW · Giro 90° · Sem Trilho no Piso',
+        abntRef: 'ABNT NBR 7199:2025',
+        glassSpec: 'Vidro temperado 10mm ou laminado temperado especificado conforme altura do pé-direito',
+        hardwareSpec: 'Trilho superior estrutural HSW, carros de roldanas articuladas de carga, estacionamento lateral 90° e travas de piso pontuais',
+        restrictions: 'Exige obrigatoriamente viga ou laje superior estrutural dimensionada para sustentar a carga concentrada dos painéis recolhidos (responsabilidade técnica ART/RRT da obra).',
+        technicalDescription: 'Sistema de painéis móveis independentes suspensos no trilho superior que deslizam e estacionam em 90° no canto, integrando totalmente dois ambientes sem degraus ou trilhos no piso.',
       },
       {
         id: 'div-10-06',
@@ -2998,6 +3260,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Perfis finos em alumínio preto fosco formando quadros simétricos para cozinhas, lofts, clínicas e estúdios.',
         specs: 'Perfis Pretos Slim · Vidro Incolor ou Canelado · Sob Medida',
+        abntRef: 'ABNT NBR 7199:2025',
+        glassSpec: 'Vidro temperado ou laminado (incolor, fumê, jateado ou canelado conforme disponibilidade e segurança do vão)',
+        hardwareSpec: 'Esquadrias de alumínio sob medida conforme projeto com travessas slim, pintura eletrostática e ferragens combinadas',
+        restrictions: 'A modulação dos quadros (divisões) e a espessura do vidro são definidas após medição técnica para respeitar rigidez estrutural e peso das folhas móveis.',
+        technicalDescription: 'Divisória arquitetônica em alumínio slim com ritmo geométrico personalizável, aplicável em versões fixa (F), correr (M) ou articulada/camarão.',
       },
       {
         id: 'div-10-07',
@@ -3009,6 +3276,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Vidro laminado acústico, película jateada, persiana interna manual ou cabines sanitárias para ambientes corporativos.',
         specs: 'Atenuação Sonora · Jateado / Persiana · Cabines Coletivas',
+        abntRef: 'ABNT NBR 7199:2025',
+        glassSpec: 'Vidro laminado acústico (PVB acústico), vidro duplo com persiana interna manual, jateado/película ou polarizado (sob consulta)',
+        hardwareSpec: 'Perfis perimetrais com gaxetas de vedação, veda-porta inferior retrátil ou ferragens específicas de cabines sanitárias em inox/alumínio',
+        restrictions: 'Sistemas acústicos proporcionam atenuação sonora — não há garantia de isolamento acústico de 100%, pois o resultado final depende também de forro, piso, paredes e frestas. Vidro polarizado exige ponto elétrico preparado pelo cliente.',
+        technicalDescription: 'Linha técnica dedicada a maior conforto sonoro e controle de privacidade visual em consultórios, salas de reunião e sanitários coletivos corporativos.',
       },
     ],
     mostWantedSubtitle: 'As divisórias de vidro mais procuradas por clínicas, escritórios e residências em Umuarama.',
@@ -3028,8 +3300,8 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         tag: 'Clínicas & Advocacia',
         title: 'Divisória Piso-Teto Laminado Acústico',
         description:
-          'Garante silêncio e sofisticação em salas de atendimento e reuniões confidenciais.',
-        footerMeta: 'Isolamento Sonoro',
+          'Auxilia na atenuação sonora e traz sofisticação para salas de atendimento e reuniões.',
+        footerMeta: 'Atenuação Sonora',
       },
       {
         id: 'mw-div-3',
@@ -3044,7 +3316,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     actionBannerEyebrow: 'Simulador de Divisórias Sob Medida',
     actionBannerTitle: 'Quer dividir seu espaço com leveza e acabamento limpo?',
     actionBannerDesc:
-      'Experimente o estilo industrial ou o modo polarizado no simulador abaixo e leve para o orçamento em segundos.',
+      'Explore os sistemas industrial, acústico ou piso-teto no simulador e envie sua seleção para avaliação técnica.',
     actionBannerCta: 'Simular Divisória Agora',
     simulatorFamily: 'divisoria',
     defaultVariant: 'industrial',
@@ -3174,7 +3446,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     catalogEyebrow: 'ESPECIALIDADE 11 · 5 SISTEMAS',
     catalogTitle: 'Modelos de Fachadas de Vidro Comerciais e Residenciais',
     catalogSubtitle:
-      'Visualize o sistema Pele de Vidro, Spider Glass e Pé-Direito Duplo no simulador técnico de fachada.',
+      'Abra qualquer sistema para consultar requisitos ABNT de carga de vento, composição de vidro e encaminhar ao orçamento.',
     filters: [
       { id: 'todos', label: 'Todos os Sistemas (5)' },
       { id: 'comercial', label: 'Sistemas Estruturais' },
@@ -3191,6 +3463,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Montagem em coluna e travessa no local (Stick) ou módulos pré-montados para fechamento contínuo de clínicas e sobrados.',
         specs: 'Sistema Stick / Unitizado · Laminado Solar · NBR 10821',
+        abntRef: 'ABNT NBR 7199:2025 · NBR 6123 · NBR 10821',
+        glassSpec: 'Vidro laminado de controle solar (refletivo ou neutro seletivo) dimensionado conforme altura, vão e carga de vento',
+        hardwareSpec: 'Colunas e travessas de alumínio estrutural sob medida, ancoragens metálicas, gaxetas EPDM e vedações climáticas',
+        restrictions: 'Exige projeto arquitetônico e estrutural executivo com cálculo de carga de vento (NBR 6123) e responsável técnico da obra (ART/RRT).',
+        technicalDescription: 'Sistema cortina estruturado em colunas e travessas (Stick) ou módulos industrializados para envoltória contínua com alta estanqueidade à água e ao vento.',
       },
       {
         id: 'fac-11-02',
@@ -3202,6 +3479,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Colagem estrutural em silicone neutro sem perfil externo visível (SSG) ou grelha aparente com tampas arquitetônicas.',
         specs: 'Structural Glazing SSG · Fachada Grid · Estanqueidade',
+        abntRef: 'ABNT NBR 7199:2025 · NBR 6123 · NBR 10821',
+        glassSpec: 'Vidro laminado de segurança ou insulado de controle solar compatível com colagem estrutural',
+        hardwareSpec: 'Quadros de alumínio sob medida, fita estrutural dupla-face, silicone estrutural neutro homologado ou tampas externas (Grid)',
+        restrictions: 'Colagem estrutural exige controle rigoroso de cura, compatibilidade química dos selantes e projeto estrutural com ART/RRT do contratante.',
+        technicalDescription: 'Envoltória limpa onde o vidro fica colado estruturalmente aos quadros ocultos (SSG) ou emoldurado por tampas lineares (Grid), com excelente desempenho térmico e visual contínuo.',
       },
       {
         id: 'fac-11-03',
@@ -3213,6 +3495,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Fixação pontual por conectores em aço inox 304 em átrios, recepções térreas e lojas de até dois pavimentos.',
         specs: 'Conectores Inox 304 · Laminado Temperado · Transparência',
+        abntRef: 'ABNT NBR 7199:2025 · NBR 6123',
+        glassSpec: 'Vidro laminado de temperados com furações usinadas de precisão para fixação pontual',
+        hardwareSpec: 'Aranhas (spiders) e rotulas articuladas em aço inox 304/316 ancoradas em subestrutura metálica ou aletas de vidro',
+        restrictions: 'Obrigatório cálculo estrutural específico para cargas de vento e peso próprio, com projeto executivo e ART/RRT sob responsabilidade da engenharia da obra.',
+        technicalDescription: 'Fixação pontual com ferragens em aço inox que elimina caixilhos perimetrais convencionais, entregando máxima transparência em halls e acessos monumentais.',
       },
       {
         id: 'fac-11-04',
@@ -3224,6 +3511,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Planos inclinados envidraçados ou pele dupla com câmara de circulação de ar para conforto térmico no sol do Paraná.',
         specs: 'Inclinação > 15° · Fachada Ventilada · Laminado Segurança',
+        abntRef: 'ABNT NBR 7199:2025 · NBR 6123',
+        glassSpec: 'Vidro laminado obrigatório em planos inclinados acima de 15° em relação à vertical (ou insulado com chapa interna laminada)',
+        hardwareSpec: 'Subestrutura de alumínio dimensionada para inclinação e drenagem, perfis tampa, gaxetas EPDM e silicone estrutural neutro',
+        restrictions: 'Fachadas inclinadas acima de 15° seguem critérios rigorosos de segurança contra queda de fragmentos (vidro laminado obrigatório) e exigem projeto estrutural com ART/RRT.',
+        technicalDescription: 'Configuração especial para geometrias inclinadas ou fachadas com câmara de ventilação térmica, reduzindo ganho de calor direto nos pavimentos.',
       },
       {
         id: 'fac-11-05',
@@ -3235,6 +3527,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Folhas maxim-ar camufladas na modulação da fachada associadas a brises em alumínio amadeirado ou preto.',
         specs: 'Maxim-Ar Oculta · Brises Solares · Alinhamento VL',
+        abntRef: 'ABNT NBR 7199:2025 · NBR 10821 · NBR 6123',
+        glassSpec: 'Vidro laminado de controle solar na mesma tonalidade dos painéis fixos da fachada',
+        hardwareSpec: 'Braços projetantes inox com limitador de abertura, fechos ocultos e lâminas de brise em alumínio eletrostático ou amadeirado',
+        restrictions: 'Em pavimentos elevados, folhas maxim-ar devem observar limitadores de segurança e carga de vento conforme NBR 10821/6123 e projeto da edificação (ART/RRT).',
+        technicalDescription: 'Integra ventilação discreta (folha maxim-ar oculta no plano do glazing) e sombreamento arquitetônico por brises fixos ou móveis alinhados à modulação da fachada.',
       },
     ],
     mostWantedSubtitle: 'Os projetos de fachada mais executados em clínicas, comércios e condomínios de Umuarama.',
@@ -3270,7 +3567,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     actionBannerEyebrow: 'Simulador de Fachadas Sob Medida',
     actionBannerTitle: 'Quer projetar a fachada de vidro do seu imóvel ou empresa?',
     actionBannerDesc:
-      'Simule o sistema e a tonalidade do vidro abaixo e envie sua seleção para agendar medição técnica no local.',
+      'Compare os sistemas e tonalidades de vidro de controle solar no simulador e envie sua seleção para avaliação técnica.',
     actionBannerCta: 'Simular Fachada Agora',
     simulatorFamily: 'fachada',
     defaultVariant: 'pele-vidro',
@@ -3400,7 +3697,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     catalogEyebrow: 'ESPECIALIDADE 12 · 6 SISTEMAS',
     catalogTitle: 'Vitrines Sob Medida para Lojas de Rua, Galerias e Showrooms',
     catalogSubtitle:
-      'Compare no simulador a diferença entre vidro Extra Clear, junta seca e vitrine de canto sem coluna.',
+      'Abra qualquer modelo para consultar especificação ABNT de vidro de segurança, opções de acesso e solicitar orçamento.',
     filters: [
       { id: 'todos', label: 'Todos os Modelos (6)' },
       { id: 'rua', label: 'Fixas & com Porta' },
@@ -3417,6 +3714,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Grandes painéis contínuos sem montantes metálicos verticais em junta seca para máxima visibilidade da loja.',
         specs: 'Vidro 10/12mm · Junta Seca · Extra Clear ou Laminado',
+        abntRef: 'ABNT NBR 7199:2025',
+        glassSpec: 'Vidro de segurança obrigatório (temperado 10/12mm ou laminado 10/12mm; opção Extra Clear) em painéis situados até 600mm do piso',
+        hardwareSpec: 'Perfis U reforçados em alumínio no piso e teto, calços de apoio e selante estrutural transparente em junta seca',
+        restrictions: 'Painéis de grande altura exigem verificação de carga de vento (lojas de rua) e espessura compatível; recomendada sinalização visual em vidros transparentes contínuos.',
+        technicalDescription: 'Modulação panorâmica fixa (F) sem colunas metálicas intermediárias, maximizando a exposição interna da loja com proteção normativa ao nível do pedestre.',
       },
       {
         id: 'vit-12-02',
@@ -3428,6 +3730,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Acesso comercial em vidro temperado ou laminado alinhado no mesmo plano da vitrine com ferragens de precisão.',
         specs: 'Giro 90°, Pivotante ou Vai-e-Vem · Mola de Piso · Puxador Inox',
+        abntRef: 'ABNT NBR 7199:2025',
+        glassSpec: 'Vidro de segurança obrigatório (temperado 10mm ou laminado temperado) na porta e em todos os painéis até 600mm do piso',
+        hardwareSpec: 'Ferragens de acesso manual em latão/inox, mola hidráulica de piso regulável (pivotante/vai-e-vem), fechadura comercial e puxador tubular',
+        restrictions: 'Acesso exclusivamente manual com mola hidráulica ou dobradiças (sem sistema automatizado). Instalação de mola de piso exige caixa embutida livre de tubulações.',
+        technicalDescription: 'Conjunto comercial com painéis fixos (F) e porta manual integrada (M) no mesmo plano visual, calibrado para fluxo constante de clientes.',
       },
       {
         id: 'vit-12-03',
@@ -3439,6 +3746,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Abertura deslizante para ampliar o acesso da fachada sem ocupar área de circulação interna com folhas de giro.',
         specs: 'Correr / Telescópica / Roll Door · Laminado UV 99% · Segurança',
+        abntRef: 'ABNT NBR 7199:2025',
+        glassSpec: 'Vidro de segurança temperado 10mm ou laminado de segurança (opcional com filtro UV 99% para proteção de mercadorias)',
+        hardwareSpec: 'Trilhos estruturais de alumínio ou tubo inox (Roll Door), roldanas blindadas de alta carga, fechadura de bico de papagaio e batedores',
+        restrictions: 'Requer verga ou viga superior rígida para suportar o peso das folhas móveis deslizantes (M) e prumo adequado nas paredes laterais.',
+        technicalDescription: 'Sistema deslizante (F+M) ideal para lojas e galerias com circulação próxima à entrada, preservando a área útil de exposição.',
       },
       {
         id: 'vit-12-04',
@@ -3450,6 +3762,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Sistema suspenso sem trilho no chão que recolhe toda a frente da loja para o canto em galerias e cafés.',
         specs: '4 a 15+ Painéis HSW · Sem Trilho no Piso · Vão Aberto',
+        abntRef: 'ABNT NBR 7199:2025',
+        glassSpec: 'Vidro de segurança temperado 10mm ou laminado temperado conforme altura do pé-direito comercial',
+        hardwareSpec: 'Trilho superior estrutural HSW, carros de roldanas articuladas de carga, estacionamento lateral 90° e fechaduras de piso',
+        restrictions: 'Exige viga estrutural superior dimensionada para suportar o peso total concentrado no estacionamento dos painéis (ART/RRT sob responsabilidade da obra).',
+        technicalDescription: 'Frente de loja modular sem trilho inferior, permitindo abertura total do vão durante o expediente e fechamento seguro alinhado ao fim do dia.',
       },
       {
         id: 'vit-12-05',
@@ -3461,6 +3778,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Folhas dobráveis em zigue-zague que integram o salão comercial diretamente à calçada ou área coberta.',
         specs: 'Dobradiças Reforçadas · Abertura Ampla · Lojas & Cafés',
+        abntRef: 'ABNT NBR 7199:2025',
+        glassSpec: 'Vidro de segurança temperado 8/10mm ou laminado conforme dimensões das folhas articuladas',
+        hardwareSpec: 'Trilho guia, dobradiças articuladas reforçadas, pivôs, trincos de travamento e puxadores comerciais',
+        restrictions: 'Necessário prever área de recuo lateral livre para o pacote de folhas dobradas quando a frente da loja estiver aberta.',
+        technicalDescription: 'Sistema articulado em folhas interligadas que dobram em zigue-zague para as laterais, maximizando a integração do comércio com galerias e varandas.',
       },
       {
         id: 'vit-12-06',
@@ -3472,6 +3794,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Módulos de atendimento para portarias, farmácias, lotéricas e balcões com abertura segura e comunicação clara.',
         specs: 'Vidro Segurança · Furos / Passa-Documentos · Sob Medida',
+        abntRef: 'ABNT NBR 7199:2025',
+        glassSpec: 'Vidro temperado 8/10mm ou laminado de segurança com recortes e furos acústicos usinados antes da têmpera',
+        hardwareSpec: 'Perfis de alumínio sob medida, ferragens de portinhola/correr, bandeja passa-volumes ou furos de comunicação',
+        restrictions: 'Todo recorte, furo de voz ou abertura passa-documentos deve ser definido na medição antes do envio à têmpera industrial.',
+        technicalDescription: 'Fechamento de balcões e guichês sob medida com ergonomia de atendimento, bordas lapidadas e proteção física para portarias e comércios.',
       },
     ],
     mostWantedSubtitle: 'As configurações de vitrine mais escolhidas por lojistas de Umuarama e região.',
@@ -3507,7 +3834,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     actionBannerEyebrow: 'Simulador Comercial Sob Medida',
     actionBannerTitle: 'Montando ou reformando sua loja em Umuarama?',
     actionBannerDesc:
-      'Simule o layout da sua vitrine abaixo, informe a frente da loja e envie os dados para agilizar a medição.',
+      'Compare os layouts de vitrine no simulador, informe a frente da loja e envie os dados para agilizar a avaliação técnica.',
     actionBannerCta: 'Simular Vitrine Comercial',
     simulatorFamily: 'vitrine',
     defaultVariant: 'junta-seca',
@@ -3636,7 +3963,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     catalogEyebrow: 'ESPECIALIDADE 13 · 4 SERVIÇOS',
     catalogTitle: 'Selecione o Problema que Precisa Resolver',
     catalogSubtitle:
-      'Clique em "Ver Planta & 3D" para visualizar o ponto exato de desgaste e ajuste técnico de cada serviço.',
+      'Abra qualquer serviço para conferir os pontos de revisão preventiva, critérios ABNT e solicitar avaliação técnica.',
     filters: [
       { id: 'todos', label: 'Todos os Reparos (4)' },
       { id: 'box-portas', label: 'Box, Portas & Molas' },
@@ -3653,6 +3980,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Troca do kit de roldanas blindadas, batedores, guia inferior e regulagem de prumo em boxes e portas de correr.',
         specs: 'Roldanas Blindadas · Regulagem de Prumo · Silicone Neutro',
+        abntRef: 'ABNT PR 1010 · NBR 14207 · NBR 7199:2025',
+        glassSpec: 'Inspeção visual de bordas, folgas e integridade de vidros temperados/laminados existentes',
+        hardwareSpec: 'Substituição de roldanas blindadas, batedores, guia inferior, limpeza de trilhos, alinhamento de prumo e renovação de silicone neutro',
+        restrictions: 'Diagnóstico definitivo, compatibilidade de ferragens de terceiros e viabilidade de reaproveitamento do vidro dependem de vistoria presencial in loco.',
+        technicalDescription: 'Revisão preventiva recomendada anualmente para eliminar atrito do vidro contra perfis ou piso, prevenindo travamentos e quebras súbitas por desalinhamento.',
       },
       {
         id: 'man-13-02',
@@ -3664,6 +3996,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Alinhamento das folhas, substituição de roldanas desgastadas, troca de veda-frestas amarelados e lubrificação técnica.',
         specs: 'Alinhamento de Folhas · Veda-Frestas Novos · Deslize Leve',
+        abntRef: 'ABNT NBR 16259 · ABNT PR 1010',
+        glassSpec: 'Conferência de colagem estrutural dos perfis, esquadro das lâminas e integridade dos vidros temperados/laminados da sacada',
+        hardwareSpec: 'Troca de roldanas compatíveis, escovas de vedação, veda-frestas transparentes, ajuste de travas de estacionamento e lubrificação técnica',
+        restrictions: 'Sistemas antigos ou fora de padrão podem exigir avaliação de compatibilidade de peças in loco antes da confirmação do reparo.',
+        technicalDescription: 'Revisão completa de envidraçamento de sacada para restaurar o deslizamento suave, a vedação contra chuva/vento e a segurança na abertura em 90°.',
       },
       {
         id: 'man-13-03',
@@ -3675,6 +4012,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Troca e regulagem de molas hidráulicas de piso, dobradiças, pivôs e alinhamento de fechaduras para evitar batidas secas.',
         specs: 'Mola Hidráulica Nova · Ajuste de Velocidade · Alinhamento',
+        abntRef: 'ABNT PR 1010 · NBR 7199:2025',
+        glassSpec: 'Verificação de folgas perimetrais e aperto controlado nas ferragens fixadas em vidro temperado/laminado',
+        hardwareSpec: 'Substituição ou calibração de mola hidráulica de piso, pivôs, dobradiças, fechaduras e batentes amortecedores',
+        restrictions: 'Molas com vazamento de óleo interno exigem substituição do corpo hidráulico; disponibilidade de encaixe na caixa existente é confirmada na vistoria técnica.',
+        technicalDescription: 'Ajuste fino das duas velocidades de fechamento e realinhamento do eixo pivotante/giro para proteger clientes e evitar impacto seco nas bordas do vidro.',
       },
       {
         id: 'man-13-04',
@@ -3686,6 +4028,11 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Troca de braços maxim-ar, renovação de vedação UV contra goteiras em coberturas e reposição sob medida de vidros trincados.',
         specs: 'Braços Inox · Silicone UV Neutro · Troca de Vidros',
+        abntRef: 'ABNT PR 1010 · NBR 7199:2025 · NBR 10821',
+        glassSpec: 'Reposição de vidros trincados ou quebrados sempre conforme norma de segurança da aplicação (laminado obrigatório em coberturas)',
+        hardwareSpec: 'Braços projetantes/articulados em inox, fechos manuais, gaxetas EPDM e renovação de silicone estrutural cura neutra UV',
+        restrictions: 'Atendimento focado em mecanismos manuais, vedação e substituição de vidros (não inclui revisão ou reparo de motores elétricos/automatizadores). Diagnóstico e orçamento definidos após vistoria técnica in loco.',
+        technicalDescription: 'Correção de infiltrações por remoção integral do selante ressecado, substituição de ferragens manuais desgastadas e troca segura de vidros danificados.',
       },
     ],
     mostWantedSubtitle: 'Os chamados de manutenção mais rápidos e solicitados em Umuarama.',
@@ -3718,10 +4065,10 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         footerMeta: 'Conforto Renovado',
       },
     ],
-    actionBannerEyebrow: 'Diagnóstico de Manutenção Rápida',
+    actionBannerEyebrow: 'Manutenção Preventiva & Corretiva',
     actionBannerTitle: 'Box enroscando, porta batendo ou cobertura vazando?',
     actionBannerDesc:
-      'Selecione o sintoma no diagnóstico abaixo e envie o pedido pelo orçador para agendar nossa equipe técnica.',
+      'Escolha o serviço correspondente no catálogo e envie sua solicitação para agendar vistoria e regulagem com nossa equipe técnica.',
     actionBannerCta: 'Abrir Diagnóstico Técnico',
     simulatorFamily: 'manutencao',
     defaultVariant: 'revisao-box',
