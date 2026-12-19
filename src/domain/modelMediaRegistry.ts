@@ -20,7 +20,7 @@ import espelho0303LedRef from '../assets/images/espelho_led_umuarama_17956530335
 import espelho0304Capa from '../assets/images/espelho_0304_capa_1797642070704.jpg';
 import espelho0305Capa from '../assets/images/espelho_0305_capa_1797642071310.jpg';
 
-// Fase 5 — 07 · Janelas e Troca de Vidro (em andamento: 07.01 a 07.04 + trios de 07.03 e 07.04)
+// Fase 5 — 07 · Janelas e Troca de Vidro (em andamento: 07.01–07.12 + 07.14 capa)
 import jan0701Capa from '../assets/images/jan_0701_capa.jpg';
 import jan0702Capa from '../assets/images/jan_0702_capa.jpg';
 import jan0703Capa from '../assets/images/jan_0703_capa.jpg';
@@ -29,6 +29,17 @@ import jan0703Var3 from '../assets/images/jan_0703_var3.jpg';
 import jan0704Capa from '../assets/images/jan_0704_capa.jpg';
 import jan0704Var2 from '../assets/images/jan_0704_var2.jpg';
 import jan0704Var3 from '../assets/images/jan_0704_var3.jpg';
+import jan0705Capa from '../assets/images/jan_0705_capa.jpg';
+import jan0706Capa from '../assets/images/jan_0706_capa.jpg';
+import jan0707Capa from '../assets/images/jan_0707_capa.jpg';
+import jan0707Var2 from '../assets/images/jan_0707_var2.jpg';
+import jan0707Var3 from '../assets/images/jan_0707_var3.jpg';
+import jan0708Capa from '../assets/images/jan_0708_capa.jpg';
+import jan0709Capa from '../assets/images/jan_0709_capa.jpg';
+import jan0710Capa from '../assets/images/jan_0710_capa.jpg';
+import jan0711Capa from '../assets/images/jan_0711_capa.jpg';
+import jan0712Capa from '../assets/images/jan_0712_capa.jpg';
+import jan0714Capa from '../assets/images/jan_0714_capa.jpg';
 
 // Fase 6 — 08 · Esquadrias de Alumínio (em andamento: 08.01)
 import esq0801Capa from '../assets/images/esq_0801_capa.jpg';
@@ -163,6 +174,71 @@ export const MODEL_MEDIA_REGISTRY: Record<string, ModelMediaBundle> = {
           'Detalhe aproximado do trilho inferior triplo em alumínio grafite fosco mostrando três pistas paralelas, escovas de vedação e folhas de vidro alinhadas.',
       },
     ],
+  },
+  '07.05': {
+    coverUrl: jan0705Capa,
+    coverAlt:
+      'Janela de correr 4 folhas (2F + 2M) em alumínio preto fosco com abertura central simétrica sobre peitoril em sala residencial voltada para jardim.',
+  },
+  '07.06': {
+    coverUrl: jan0706Capa,
+    coverAlt:
+      'Janela panorâmica de correr 6 folhas em alumínio grafite fosco multi-trilhos com recolhimento telescópico lateral instalada sobre peitoril em sala ampla.',
+  },
+  '07.07': {
+    coverUrl: jan0707Capa,
+    coverAlt:
+      'Janela de abrir / giro vertical 2 folhas em alumínio preto fosco com abertura interna de 100% do vão, dobradiças laterais e cremone central voltada para jardim.',
+    extraSlides: [
+      {
+        shortLabel: '1 Folha Prata',
+        title: 'Giro Vertical 1 Folha em Alumínio Anodizado Prata',
+        caption:
+          'Folha única com abertura externa, vedação perimetral por compressão em EPDM e maçaneta ergonômica em alumínio.',
+        imageUrl: jan0707Var2,
+        imageAlt:
+          'Janela de giro vertical 1 folha em alumínio anodizado prata fosco aberta para fora em corredor residencial com jardim.',
+      },
+      {
+        shortLabel: 'Dobradiça & EPDM',
+        title: 'Detalhe Técnico da Dobradiça Inox e Vedação EPDM',
+        caption:
+          'Dobradiça reforçada em aço inox escovado, borracha perimetral contínua de vedação e fecho cremone em alumínio preto fosco.',
+        imageUrl: jan0707Var3,
+        imageAlt:
+          'Detalhe aproximado de janela de abrir em alumínio preto fosco mostrando dobradiça em aço inox, guarnição EPDM e fecho cremone.',
+      },
+    ],
+  },
+  '07.08': {
+    coverUrl: jan0708Capa,
+    coverAlt:
+      'Janela maxim-ar projetante deslizante em alumínio preto fosco com vidro acidato fosco, braços articulados em aço inox e alavanca central sobre bancada.',
+  },
+  '07.09': {
+    coverUrl: jan0709Capa,
+    coverAlt:
+      'Janela projetante de topo em alumínio grafite fosco articulada na borda superior com braços limitadores em aço inox instalada acima de patamar de escada.',
+  },
+  '07.10': {
+    coverUrl: jan0710Capa,
+    coverAlt:
+      'Janela de tombar com tombamento interno em alumínio branco eletrostático com limitadores em aço inox mantendo a fachada externa nivelada.',
+  },
+  '07.11': {
+    coverUrl: jan0711Capa,
+    coverAlt:
+      'Janela basculante de 4 módulos acoplados em alumínio anodizado prata fosco com acionamento por alavanca lateral e vidro texturizado em lavanderia.',
+  },
+  '07.12': {
+    coverUrl: jan0712Capa,
+    coverAlt:
+      'Janela pivotante vertical em alumínio preto fosco girando sobre eixo vertical central para ventilação e limpeza prática das faces do vidro.',
+  },
+  '07.14': {
+    coverUrl: jan0714Capa,
+    coverAlt:
+      'Janela osciloparalela (1F + 1M) em alumínio grafite fosco com tombamento superior para ventilação segura e ferragem multiponto de alta estanqueidade.',
   },
 
   // 08 · Esquadrias de Alumínio
