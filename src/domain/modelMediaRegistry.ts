@@ -20,7 +20,7 @@ import espelho0303LedRef from '../assets/images/espelho_led_umuarama_17956530335
 import espelho0304Capa from '../assets/images/espelho_0304_capa_1797642070704.jpg';
 import espelho0305Capa from '../assets/images/espelho_0305_capa_1797642071310.jpg';
 
-// Fase 5 — 07 · Janelas e Troca de Vidro (em andamento: 07.01–07.12 + 07.14 capa)
+// Fase 5 — 07 · Janelas e Troca de Vidro (18/18 capas concluídas + variações principais)
 import jan0701Capa from '../assets/images/jan_0701_capa.jpg';
 import jan0702Capa from '../assets/images/jan_0702_capa.jpg';
 import jan0703Capa from '../assets/images/jan_0703_capa.jpg';
@@ -39,10 +39,16 @@ import jan0709Capa from '../assets/images/jan_0709_capa.jpg';
 import jan0710Capa from '../assets/images/jan_0710_capa.jpg';
 import jan0711Capa from '../assets/images/jan_0711_capa.jpg';
 import jan0712Capa from '../assets/images/jan_0712_capa.jpg';
+import jan0713Capa from '../assets/images/jan_0713_capa_1797721042482.jpg';
 import jan0714Capa from '../assets/images/jan_0714_capa.jpg';
+import jan0715Capa from '../assets/images/jan_0715_capa_1797721042823.jpg';
+import jan0716Capa from '../assets/images/jan_0716_capa_1797721045054.jpg';
+import jan0717Capa from '../assets/images/jan_0717_capa_1797721045889.jpg';
+import jan0718Capa from '../assets/images/jan_0718_capa_1797721047659.jpg';
 
-// Fase 6 — 08 · Esquadrias de Alumínio (em andamento: 08.01)
+// Fase 6 — 08 · Esquadrias de Alumínio (em andamento: 08.01 e 08.02)
 import esq0801Capa from '../assets/images/esq_0801_capa.jpg';
+import esq0802Capa from '../assets/images/esq_0802_capa_1797721047395.jpg';
 
 export interface ModelExtraPhotoSlide {
   shortLabel: string;
@@ -235,10 +241,35 @@ export const MODEL_MEDIA_REGISTRY: Record<string, ModelMediaBundle> = {
     coverAlt:
       'Janela pivotante vertical em alumínio preto fosco girando sobre eixo vertical central para ventilação e limpeza prática das faces do vidro.',
   },
+  '07.13': {
+    coverUrl: jan0713Capa,
+    coverAlt:
+      'Janela oscilobatente 2 folhas em alumínio grafite fosco com folha esquerda tombada no topo para ventilação segura, maçaneta multiponto e guarnições EPDM em dormitório residencial.',
+  },
   '07.14': {
     coverUrl: jan0714Capa,
     coverAlt:
       'Janela osciloparalela (1F + 1M) em alumínio grafite fosco com tombamento superior para ventilação segura e ferragem multiponto de alta estanqueidade.',
+  },
+  '07.15': {
+    coverUrl: jan0715Capa,
+    coverAlt:
+      'Janela articulada camarão sanfonada de 4 folhas em alumínio preto fosco e vidro temperado 8 mm recolhida em zigue-zague sobre bancada passa-pratos entre cozinha e varanda gourmet.',
+  },
+  '07.16': {
+    coverUrl: jan0716Capa,
+    coverAlt:
+      'Janela guilhotina vertical de 2 folhas contrabalançadas em alumínio preto fosco com abertura deslizante vertical sem projeção externa sobre peitoril em escritório residencial.',
+  },
+  '07.17': {
+    coverUrl: jan0717Capa,
+    coverAlt:
+      'Janela em alumínio branco eletrostático com folhas de veneziana de correr, vidro incolor e caixa superior integrada de persiana com recolhedor manual por fita em dormitório.',
+  },
+  '07.18': {
+    coverUrl: jan0718Capa,
+    coverAlt:
+      'Janela panorâmica piso-teto acústica em vidro laminado espesso e perfis estruturais de alumínio grafite fosco com vedação perimetral EPDM em sala residencial voltada para jardim.',
   },
 
   // 08 · Esquadrias de Alumínio
@@ -246,6 +277,11 @@ export const MODEL_MEDIA_REGISTRY: Record<string, ModelMediaBundle> = {
     coverUrl: esq0801Capa,
     coverAlt:
       'Esquadria de correr multi-trilhos reforçada de 6 folhas em alumínio grafite fosco piso-teto integrando sala de estar e área gourmet ao jardim residencial sob medida.',
+  },
+  '08.02': {
+    coverUrl: esq0802Capa,
+    coverAlt:
+      'Esquadria de alumínio sob medida em perfil 32 mm preto fosco de giro e oscilobatente com travamento multiponto, dobradiças em aço inox e guarnições EPDM perimetrais.',
   },
 };
 

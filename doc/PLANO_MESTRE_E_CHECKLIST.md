@@ -24,8 +24,8 @@
 | ✅ | `04` Fechamento de Sacada | `/servicos/fechamento-de-sacada` | **6 / 6** | **18 / 18** completo |
 | ✅ | `05` Guarda-Corpo de Vidro | `/servicos/guarda-corpo-de-vidro` | **6 / 6** | **18 / 18** completo (Referência-Ouro) |
 | ✅ | `06` Portas de Vidro | `/servicos/portas-de-vidro` | **16 / 16** | Completo nos modelos principais |
-| ⏳ | `07` Janelas e Troca de Vidro | `/servicos/janelas-e-troca-de-vidro` | **13 / 18** | Em andamento (`07.01`–`07.12` + `07.14` capa; faltam `07.13`, `07.14_var2`/`var3`, `07.15`–`07.18`) |
-| ⏳ | `08` Esquadrias de Alumínio | `/servicos/esquadrias-de-aluminio` | **1 / 5** | Em andamento (`08.01` capa concluída; faltam `var2`/`var3` e `08.02`–`08.05`) |
+| ✅ | `07` Janelas e Troca de Vidro | `/servicos/janelas-e-troca-de-vidro` | **18 / 18** | 18/18 capas + 6 variações (`07.03`, `07.04`, `07.07`); opcional: +2 variações (`07.14`) |
+| ⏳ | `08` Esquadrias de Alumínio | `/servicos/esquadrias-de-aluminio` | **2 / 5** | Em andamento (`08.01` e `08.02` capas concluídas; faltam `08.03`–`08.05` + variações `08.01`/`08.03`) |
 | ⏳ | `09` Cobertura de Vidro | `/servicos/cobertura-de-vidro` | **0 / 5** | Pendente (5 capas + 4 variações em `09.01`, `09.04`) |
 | ⏳ | `10` Divisórias de Vidro | `/servicos/divisorias-de-vidro` | **0 / 7** | Pendente (7 capas + 4 variações em `10.02`, `10.05`) |
 | ⏳ | `11` Fachadas de Vidro | `/servicos/fachadas-de-vidro` | **0 / 5** | Pendente (5 capas + 4 variações em `11.01`, `11.02`) |
@@ -34,7 +34,7 @@
 | ⏳ | `14` Muro de Vidro | `/servicos/muro-de-vidro` | **0 / 5** | Pendente (5 capas + 4 variações em `14.01`, `14.04`) |
 | ⏳ | `15` Revestimento em ACM | `/servicos/revestimento-acm` | **0 / 7** | Pendente (7 capas + 4 variações em `15.01`, `15.05`) |
 
-> **Total atual:** **70 / 118 capas `4:3` concluídas** · **48 capas `4:3` pendentes** nas especialidades `07` a `15` (+ variações `var2`/`var3` nos modelos `⭐`).
+> **Total atual:** **76 / 118 capas `4:3` concluídas** · **42 capas `4:3` pendentes** nas especialidades `08` a `15` (+ variações `var2`/`var3` nos modelos `⭐`).
 
 ---
 
@@ -103,7 +103,7 @@ import jan0703Var3 from '../assets/images/jan_0703_var3.webp';
 
 ## 4. Checklist Completo de Execução (Fases 5 a 13 — Fotografia `4:3`)
 
-### Fase 5 — `07 · Janelas e Troca de Vidro` (18 capas + 8 variações — **13 capas + 6 variações integradas**)
+### Fase 5 — `07 · Janelas e Troca de Vidro` (18/18 capas concluídas + 6 variações integradas)
 - [x] `07.01` — Fixa Retangular (1F) e Bandeira Fixa Superior (`jan_0701_capa.jpg`)
 - [x] `07.02` — Fixa Especial / Geométrica — Arco, Triangular, Trapezoidal, Óculo (`jan_0702_capa.jpg`)
 - [x] `07.03` ⭐ — Correr 2 Folhas — 1F + 1M ou 2M paralelas (`jan_0703_capa.jpg` + `var2` + `var3`)
@@ -116,16 +116,16 @@ import jan0703Var3 from '../assets/images/jan_0703_var3.webp';
 - [x] `07.10` — De Tombar / Tombamento Interno (`jan_0710_capa.jpg`)
 - [x] `07.11` — Basculante — 1 folha ou módulos acoplados (`jan_0711_capa.jpg`)
 - [x] `07.12` — Pivotante Vertical e Reversível (`jan_0712_capa.jpg`)
-- [ ] `07.13` — Oscilobatente — 1 ou 2 folhas (`jan_0713_capa`)
-- [ ] `07.14` ⭐ — Osciloparalela — 1F + 1M (`jan_0714_capa.jpg` integrada; faltam `var2` + `var3`)
-- [ ] `07.15` — Articulada / Camarão / Sanfonada — 2M, 3M ou 4M (`jan_0715_capa`)
-- [ ] `07.16` — Guilhotina Vertical — 2M ou 3M telescópica (`jan_0716_capa`)
-- [ ] `07.17` — Com Veneziana de Correr e Persiana Integrada Manual (`jan_0717_capa`)
-- [ ] `07.18` — Panorâmica, Piso-Teto e Janela Acústica (`jan_0718_capa`)
+- [x] `07.13` — Oscilobatente — 1 ou 2 folhas (`jan_0713_capa_1797721042482.jpg`)
+- [ ] `07.14` ⭐ — Osciloparalela — 1F + 1M (`jan_0714_capa.jpg` integrada; opcionais: `var2` + `var3`)
+- [x] `07.15` — Articulada / Camarão / Sanfonada — 2M, 3M ou 4M (`jan_0715_capa_1797721042823.jpg`)
+- [x] `07.16` — Guilhotina Vertical — 2M ou 3M telescópica (`jan_0716_capa_1797721045054.jpg`)
+- [x] `07.17` — Com Veneziana de Correr e Persiana Integrada Manual (`jan_0717_capa_1797721045889.jpg`)
+- [x] `07.18` — Panorâmica, Piso-Teto e Janela Acústica (`jan_0718_capa_1797721047659.jpg`)
 
-### Fase 6 — `08 · Esquadrias de Alumínio` (5 capas + 4 variações — **1 capa integrada**)
+### Fase 6 — `08 · Esquadrias de Alumínio` (5 capas + 4 variações — **2 capas integradas**)
 - [ ] `08.01` ⭐ — Correr Multi-Trilhos Reforçada — 2 a 6+ folhas (`esq_0801_capa.jpg` integrada; faltam `var2` + `var3`)
-- [ ] `08.02` — Giro, Oscilobatente e Osciloparalela Multiponto (`esq_0802_capa`)
+- [x] `08.02` — Giro, Oscilobatente e Osciloparalela Multiponto (`esq_0802_capa_1797721047395.jpg`)
 - [ ] `08.03` ⭐ — Articulada / Camarão Guiada de Grande Porte — 2 a 8+ folhas (`esq_0803_capa` + `var2` + `var3`)
 - [ ] `08.04` — Sistemas com Persiana Integrada, Veneziana e Tela Mosquiteira (`esq_0804_capa`)
 - [ ] `08.05` — Contramarcos, Painéis Fixos Minimalistas, Bandeiras e Ripados (`esq_0805_capa`)
@@ -208,5 +208,5 @@ import jan0703Var3 from '../assets/images/jan_0703_var3.webp';
 ```text
 Leia primeiro `doc/PLANO_MESTRE_E_CHECKLIST.md`, `doc/diretriz-observacoes-vl.md` e `src/domain/modelMediaRegistry.ts`.
 Toda a arquitetura, textos ABNT e auditoria global (Fases 1–14) já estão prontos.
-Quero que você continue a partir da Fase 5 (`07 · Janelas e Troca de Vidro`) seguindo exatamente as regras de direção de arte regionalizada (Umuarama-PR), proporção 4:3, salvando as fotos em `src/assets/images/`, registrando cada código em `src/domain/modelMediaRegistry.ts`, atualizando os `[x]` no checklist de `doc/PLANO_MESTRE_E_CHECKLIST.md` e rodando `npx tsc --noEmit && bun run build` ao final de cada especialidade concluída.
+Quero que você continue a partir dos itens pendentes da Fase 6 (`08.03`–`08.05` + variações de `08.01`/`08.03`, e opcionais `07.14_var2`/`var3`) e Fase 7 (`09 · Cobertura de Vidro`, preservando `09.03` oculto) em diante, seguindo exatamente as regras de direção de arte regionalizada (Umuarama-PR), proporção 4:3, salvando as fotos em `src/assets/images/`, registrando cada código em `src/domain/modelMediaRegistry.ts`, atualizando os `[x]` em `doc/PLANO_MESTRE_E_CHECKLIST.md` e a tabela de status em `README.md`, e rodando `npx tsc --noEmit && bun run build` ao final de cada especialidade concluída.
 ```
