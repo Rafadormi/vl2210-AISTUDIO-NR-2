@@ -24,8 +24,8 @@
 | ✅ | `04` Fechamento de Sacada | `/servicos/fechamento-de-sacada` | **6 / 6** | **18 / 18** completo |
 | ✅ | `05` Guarda-Corpo de Vidro | `/servicos/guarda-corpo-de-vidro` | **6 / 6** | **18 / 18** completo (Referência-Ouro) |
 | ✅ | `06` Portas de Vidro | `/servicos/portas-de-vidro` | **16 / 16** | Completo nos modelos principais |
-| ⏳ | `07` Janelas e Troca de Vidro | `/servicos/janelas-e-troca-de-vidro` | **0 / 18** | Pendente (18 capas + 8 variações nos 4 principais) |
-| ⏳ | `08` Esquadrias de Alumínio | `/servicos/esquadrias-de-aluminio` | **0 / 5** | Pendente (5 capas + 4 variações em `08.01`, `08.03`) |
+| ⏳ | `07` Janelas e Troca de Vidro | `/servicos/janelas-e-troca-de-vidro` | **13 / 18** | Em andamento (`07.01`–`07.12` + `07.14` capa; faltam `07.13`, `07.14_var2`/`var3`, `07.15`–`07.18`) |
+| ⏳ | `08` Esquadrias de Alumínio | `/servicos/esquadrias-de-aluminio` | **1 / 5** | Em andamento (`08.01` capa concluída; faltam `var2`/`var3` e `08.02`–`08.05`) |
 | ⏳ | `09` Cobertura de Vidro | `/servicos/cobertura-de-vidro` | **0 / 5** | Pendente (5 capas + 4 variações em `09.01`, `09.04`) |
 | ⏳ | `10` Divisórias de Vidro | `/servicos/divisorias-de-vidro` | **0 / 7** | Pendente (7 capas + 4 variações em `10.02`, `10.05`) |
 | ⏳ | `11` Fachadas de Vidro | `/servicos/fachadas-de-vidro` | **0 / 5** | Pendente (5 capas + 4 variações em `11.01`, `11.02`) |
@@ -34,7 +34,7 @@
 | ⏳ | `14` Muro de Vidro | `/servicos/muro-de-vidro` | **0 / 5** | Pendente (5 capas + 4 variações em `14.01`, `14.04`) |
 | ⏳ | `15` Revestimento em ACM | `/servicos/revestimento-acm` | **0 / 7** | Pendente (7 capas + 4 variações em `15.01`, `15.05`) |
 
-> **Total atual:** **56 / 118 capas `4:3` concluídas** · **62 capas `4:3` pendentes** nas especialidades `07` a `15` (+ variações opcionais nos modelos principais).
+> **Total atual:** **70 / 118 capas `4:3` concluídas** · **48 capas `4:3` pendentes** nas especialidades `07` a `15` (+ variações `var2`/`var3` nos modelos `⭐`).
 
 ---
 
@@ -103,28 +103,28 @@ import jan0703Var3 from '../assets/images/jan_0703_var3.webp';
 
 ## 4. Checklist Completo de Execução (Fases 5 a 13 — Fotografia `4:3`)
 
-### Fase 5 — `07 · Janelas e Troca de Vidro` (18 capas + 8 variações opcionais)
-- [ ] `07.01` — Fixa Retangular (1F) e Bandeira Fixa Superior (`jan_0701_capa`)
-- [ ] `07.02` — Fixa Especial / Geométrica — Arco, Triangular, Trapezoidal, Óculo (`jan_0702_capa`)
-- [ ] `07.03` ⭐ — Correr 2 Folhas — 1F + 1M ou 2M paralelas (`jan_0703_capa` + `var2` + `var3`)
-- [ ] `07.04` ⭐ — Correr 3 Folhas — 2F + 1M ou 1F + 2M telescópica (`jan_0704_capa` + `var2` + `var3`)
-- [ ] `07.05` — Correr 4 Folhas — 2F + 2M ou 4M (`jan_0705_capa`)
-- [ ] `07.06` — Correr 6 Folhas — 4F + 2M, 3F + 3M ou 2F + 4M telescópica (`jan_0706_capa`)
-- [ ] `07.07` ⭐ — Abrir / Giro Vertical — 1 ou 2 folhas (`jan_0707_capa` + `var2` + `var3`)
-- [ ] `07.08` — Maxim-ar / Projetante Deslizante (`jan_0708_capa`)
-- [ ] `07.09` — Projetante de Topo (`jan_0709_capa`)
-- [ ] `07.10` — De Tombar / Tombamento Interno (`jan_0710_capa`)
-- [ ] `07.11` — Basculante — 1 folha ou módulos acoplados (`jan_0711_capa`)
-- [ ] `07.12` — Pivotante Vertical e Reversível (`jan_0712_capa`)
+### Fase 5 — `07 · Janelas e Troca de Vidro` (18 capas + 8 variações — **13 capas + 6 variações integradas**)
+- [x] `07.01` — Fixa Retangular (1F) e Bandeira Fixa Superior (`jan_0701_capa.jpg`)
+- [x] `07.02` — Fixa Especial / Geométrica — Arco, Triangular, Trapezoidal, Óculo (`jan_0702_capa.jpg`)
+- [x] `07.03` ⭐ — Correr 2 Folhas — 1F + 1M ou 2M paralelas (`jan_0703_capa.jpg` + `var2` + `var3`)
+- [x] `07.04` ⭐ — Correr 3 Folhas — 2F + 1M ou 1F + 2M telescópica (`jan_0704_capa.jpg` + `var2` + `var3`)
+- [x] `07.05` — Correr 4 Folhas — 2F + 2M ou 4M (`jan_0705_capa.jpg`)
+- [x] `07.06` — Correr 6 Folhas — 4F + 2M, 3F + 3M ou 2F + 4M telescópica (`jan_0706_capa.jpg`)
+- [x] `07.07` ⭐ — Abrir / Giro Vertical — 1 ou 2 folhas (`jan_0707_capa.jpg` + `var2` + `var3`)
+- [x] `07.08` — Maxim-ar / Projetante Deslizante (`jan_0708_capa.jpg`)
+- [x] `07.09` — Projetante de Topo (`jan_0709_capa.jpg`)
+- [x] `07.10` — De Tombar / Tombamento Interno (`jan_0710_capa.jpg`)
+- [x] `07.11` — Basculante — 1 folha ou módulos acoplados (`jan_0711_capa.jpg`)
+- [x] `07.12` — Pivotante Vertical e Reversível (`jan_0712_capa.jpg`)
 - [ ] `07.13` — Oscilobatente — 1 ou 2 folhas (`jan_0713_capa`)
-- [ ] `07.14` ⭐ — Osciloparalela — 1F + 1M (`jan_0714_capa` + `var2` + `var3`)
+- [ ] `07.14` ⭐ — Osciloparalela — 1F + 1M (`jan_0714_capa.jpg` integrada; faltam `var2` + `var3`)
 - [ ] `07.15` — Articulada / Camarão / Sanfonada — 2M, 3M ou 4M (`jan_0715_capa`)
 - [ ] `07.16` — Guilhotina Vertical — 2M ou 3M telescópica (`jan_0716_capa`)
 - [ ] `07.17` — Com Veneziana de Correr e Persiana Integrada Manual (`jan_0717_capa`)
 - [ ] `07.18` — Panorâmica, Piso-Teto e Janela Acústica (`jan_0718_capa`)
 
-### Fase 6 — `08 · Esquadrias de Alumínio` (5 capas + 4 variações opcionais)
-- [ ] `08.01` ⭐ — Correr Multi-Trilhos Reforçada — 2 a 6+ folhas (`esq_0801_capa` + `var2` + `var3`)
+### Fase 6 — `08 · Esquadrias de Alumínio` (5 capas + 4 variações — **1 capa integrada**)
+- [ ] `08.01` ⭐ — Correr Multi-Trilhos Reforçada — 2 a 6+ folhas (`esq_0801_capa.jpg` integrada; faltam `var2` + `var3`)
 - [ ] `08.02` — Giro, Oscilobatente e Osciloparalela Multiponto (`esq_0802_capa`)
 - [ ] `08.03` ⭐ — Articulada / Camarão Guiada de Grande Porte — 2 a 8+ folhas (`esq_0803_capa` + `var2` + `var3`)
 - [ ] `08.04` — Sistemas com Persiana Integrada, Veneziana e Tela Mosquiteira (`esq_0804_capa`)
