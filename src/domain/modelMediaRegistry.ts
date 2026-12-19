@@ -20,6 +20,19 @@ import espelho0303LedRef from '../assets/images/espelho_led_umuarama_17956530335
 import espelho0304Capa from '../assets/images/espelho_0304_capa_1797642070704.jpg';
 import espelho0305Capa from '../assets/images/espelho_0305_capa_1797642071310.jpg';
 
+// Fase 5 — 07 · Janelas e Troca de Vidro (em andamento: 07.01 a 07.04 + trios de 07.03 e 07.04)
+import jan0701Capa from '../assets/images/jan_0701_capa.jpg';
+import jan0702Capa from '../assets/images/jan_0702_capa.jpg';
+import jan0703Capa from '../assets/images/jan_0703_capa.jpg';
+import jan0703Var2 from '../assets/images/jan_0703_var2.jpg';
+import jan0703Var3 from '../assets/images/jan_0703_var3.jpg';
+import jan0704Capa from '../assets/images/jan_0704_capa.jpg';
+import jan0704Var2 from '../assets/images/jan_0704_var2.jpg';
+import jan0704Var3 from '../assets/images/jan_0704_var3.jpg';
+
+// Fase 6 — 08 · Esquadrias de Alumínio (em andamento: 08.01)
+import esq0801Capa from '../assets/images/esq_0801_capa.jpg';
+
 export interface ModelExtraPhotoSlide {
   shortLabel: string;
   title: string;
@@ -88,6 +101,75 @@ export const MODEL_MEDIA_REGISTRY: Record<string, ModelMediaBundle> = {
     coverUrl: espelho0305Capa,
     coverAlt:
       'Espelho orgânico em corte CNC com bordas polidas aplicado sobre painel ripado em hall de entrada contemporâneo com composição geométrica lateral.',
+  },
+
+  // 07 · Janelas e Troca de Vidro
+  '07.01': {
+    coverUrl: jan0701Capa,
+    coverAlt:
+      'Janela fixa retangular em vidro temperado incolor 8 mm com bandeira fixa superior em perfis slim de alumínio preto fosco com guarnições EPDM voltada para jardim residencial.',
+  },
+  '07.02': {
+    coverUrl: jan0702Capa,
+    coverAlt:
+      'Janela fixa geométrica sob medida acompanhando a inclinação da cobertura em madeira freijó com perfis de alumínio grafite fosco e vidro temperado incolor em sala ampla.',
+  },
+  '07.03': {
+    coverUrl: jan0703Capa,
+    coverAlt:
+      'Janela de correr 2 folhas (1F + 1M) em esquadria de alumínio preto fosco com trilho duplo drenado e vidro temperado incolor 8 mm parcialmente aberta para jardim residencial.',
+    extraSlides: [
+      {
+        shortLabel: 'Acabamento Branco',
+        title: 'Correr 2 Folhas em Alumínio Branco Eletrostático',
+        caption:
+          'Aplicação sobre bancada com duas folhas deslizantes paralelas, vedação perimetral e deslize leve sem invadir o ambiente interno.',
+        imageUrl: jan0703Var2,
+        imageAlt:
+          'Janela de correr 2 folhas em alumínio branco eletrostático com vidro temperado incolor instalada sobre bancada clara voltada para jardim lateral.',
+      },
+      {
+        shortLabel: 'Trilho & Fecho',
+        title: 'Detalhe Técnico do Trilho Drenado e Fecho Bate-Fecha',
+        caption:
+          'Trilho inferior em alumínio grafite fosco com furos de drenagem pluvial, escovas de vedação e fecho vertical de alta firmeza.',
+        imageUrl: jan0703Var3,
+        imageAlt:
+          'Detalhe aproximado de janela de correr em alumínio grafite fosco destacando trilho duplo drenado, escovas de vedação, vidro temperado 8 mm e fecho vertical.',
+      },
+    ],
+  },
+  '07.04': {
+    coverUrl: jan0704Capa,
+    coverAlt:
+      'Janela de correr 3 folhas telescópica (1F + 2M) em alumínio grafite fosco com duas folhas móveis recolhidas sobre a folha fixa liberando cerca de dois terços do vão para ventilação.',
+    extraSlides: [
+      {
+        shortLabel: 'Acabamento Preto',
+        title: 'Correr 3 Folhas em Alumínio Preto Fosco (Home Office)',
+        caption:
+          'Configuração versátil com folha móvel recolhida atrás da folha fixa mantendo iluminação natural e circulação de ar acima da bancada.',
+        imageUrl: jan0704Var2,
+        imageAlt:
+          'Janela de correr 3 folhas em alumínio preto fosco instalada acima de bancada de madeira clara em escritório residencial voltado para jardim.',
+      },
+      {
+        shortLabel: 'Trilho Triplo',
+        title: 'Detalhe Técnico das 3 Pistas Paralelas Telescópicas',
+        caption:
+          'Trilho triplo em alumínio grafite fosco com guias paralelas independentes e escovas de vedação para empilhamento suave das folhas.',
+        imageUrl: jan0704Var3,
+        imageAlt:
+          'Detalhe aproximado do trilho inferior triplo em alumínio grafite fosco mostrando três pistas paralelas, escovas de vedação e folhas de vidro alinhadas.',
+      },
+    ],
+  },
+
+  // 08 · Esquadrias de Alumínio
+  '08.01': {
+    coverUrl: esq0801Capa,
+    coverAlt:
+      'Esquadria de correr multi-trilhos reforçada de 6 folhas em alumínio grafite fosco piso-teto integrando sala de estar e área gourmet ao jardim residencial sob medida.',
   },
 };
 
