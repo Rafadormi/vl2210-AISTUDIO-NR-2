@@ -13,6 +13,13 @@ import vt0203Capa from '../assets/images/vt_0203_capa_1797622484762.jpg';
 import vt0204Capa from '../assets/images/vt_0204_capa_1797622484712.jpg';
 import vt0205Ref from '../assets/images/vidro_temperado_umuarama_1795653032962.jpg';
 
+// Fase 4 — 03 · Espelhos Sob Medida (03.01 a 03.05)
+import espelho0301Capa from '../assets/images/espelho_0301_capa_1797642067039.jpg';
+import espelho0302Capa from '../assets/images/espelho_0302_capa_1797642068101.jpg';
+import espelho0303LedRef from '../assets/images/espelho_led_umuarama_1795653033556.jpg';
+import espelho0304Capa from '../assets/images/espelho_0304_capa_1797642070704.jpg';
+import espelho0305Capa from '../assets/images/espelho_0305_capa_1797642071310.jpg';
+
 export interface ModelExtraPhotoSlide {
   shortLabel: string;
   title: string;
@@ -54,6 +61,33 @@ export const MODEL_MEDIA_REGISTRY: Record<string, ModelMediaBundle> = {
     coverUrl: vt0205Ref,
     coverAlt:
       'Aplicações comparativas de vidros temperados, laminados e especiais com bordas lapidadas e ferragens em aço inox conforme ABNT NBR 7199:2025.',
+  },
+
+  // 03 · Espelhos Sob Medida
+  '03.01': {
+    coverUrl: espelho0301Capa,
+    coverAlt:
+      'Espelho prata cristal 4/5 mm lapidado fixado de forma oculta com adesivo de cura neutra sobre parede em porcelanato claro acima da bancada do banheiro conforme ABNT NBR 15198.',
+  },
+  '03.02': {
+    coverUrl: espelho0302Capa,
+    coverAlt:
+      'Painel de espelho cristal de parede inteira modulado do piso ao teto com juntas verticais alinhadas e reflexo fiel sem distorção em sala ampla.',
+  },
+  '03.03': {
+    coverUrl: espelho0303LedRef,
+    coverAlt:
+      'Espelho sob medida com retroiluminação LED indireta uniforme e efeito flutuante instalado em banheiro contemporâneo com fixação neutra.',
+  },
+  '03.04': {
+    coverUrl: espelho0304Capa,
+    coverAlt:
+      'Portas deslizantes de guarda-roupa planejado revestidas sob medida com espelho cristal bronze lapidado e perfis puxadores slim em alumínio.',
+  },
+  '03.05': {
+    coverUrl: espelho0305Capa,
+    coverAlt:
+      'Espelho orgânico em corte CNC com bordas polidas aplicado sobre painel ripado em hall de entrada contemporâneo com composição geométrica lateral.',
   },
 };
 
