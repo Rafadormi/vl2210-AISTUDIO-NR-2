@@ -30,11 +30,11 @@
 | ✅ | `10` Divisórias de Vidro | `/servicos/divisorias-de-vidro` | **7 / 7** | **7/7 capas + 4 variações (`10.02`, `10.05`) — Fase 8 concluída** |
 | ✅ | `11` Fachadas de Vidro | `/servicos/fachadas-de-vidro` | **5 / 5** | **5/5 capas + 4 variações (`11.01`, `11.02`) — Fase 9 concluída** |
 | ✅ | `12` Vitrines Comerciais | `/servicos/vitrines-comerciais` | **6 / 6** | **6/6 capas + 4 variações (`12.01`, `12.02`) — Fase 10 concluída** |
-| ⏳ | `13` Manutenção de Vidros | `/servicos/manutencao-de-vidros` | **0 / 4** | Pendente (4 capas + 4 variações em `13.01`, `13.02`) |
-| ⏳ | `14` Muro de Vidro | `/servicos/muro-de-vidro` | **0 / 5** | Pendente (5 capas + 4 variações em `14.01`, `14.04`) |
+| ✅ | `13` Manutenção de Vidros | `/servicos/manutencao-de-vidros` | **4 / 4** | **4/4 capas + 4 variações (`13.01`, `13.02`) — Fase 11 concluída** |
+| ✅ | `14` Muro de Vidro | `/servicos/muro-de-vidro` | **5 / 5** | **5/5 capas + 4 variações (`14.01`, `14.04`) — Fase 12 concluída** |
 | ⏳ | `15` Revestimento em ACM | `/servicos/revestimento-acm` | **0 / 7** | Pendente (7 capas + 4 variações em `15.01`, `15.05`) |
 
-> **Total atual:** **102 / 118 capas `4:3` concluídas** · **16 capas `4:3` pendentes** nas especialidades `13` a `15` (+ variações `var2`/`var3` nos modelos `⭐`).
+> **Total atual:** **111 / 118 capas `4:3` concluídas** · **7 capas `4:3` pendentes** apenas na especialidade `15` (+ variações `var2`/`var3` nos modelos `⭐`).
 
 ---
 
@@ -161,18 +161,18 @@ import jan0703Var3 from '../assets/images/jan_0703_var3.webp';
 - [x] `12.05` — Vitrine Articulada / Camarão para Frentes de Lojas e Cafés (`vit_1205_capa_1797733352976.jpg`)
 - [x] `12.06` — Guichês, Passa-Volumes, Balcões Envidraçados e Portinholas (`vit_1206_capa_1797733354243.jpg`)
 
-### Fase 11 — `13 · Manutenção de Vidros` (4 capas + 4 variações opcionais)
-- [ ] `13.01` ⭐ — Manutenção de Sistemas de Correr, Telescópicos e Roldana Aparente (`man_1301_capa` + `var2` + `var3`)
-- [ ] `13.02` ⭐ — Manutenção de Cortinas de Sacada — Europeia e Roldanas (`man_1302_capa` + `var2` + `var3`)
-- [ ] `13.03` — Manutenção de Portas de Giro, Pivotantes e Vai-e-Vem (`man_1303_capa`)
-- [ ] `13.04` — Manutenção de Janelas Projetantes, Basculantes, Coberturas e Troca de Vidro (`man_1304_capa`)
+### Fase 11 — `13 · Manutenção de Vidros` (**4/4 capas + 4 variações concluídas — 100%**)
+- [x] `13.01` ⭐ — Manutenção de Sistemas de Correr, Telescópicos e Roldana Aparente (`man_1301_capa_1797735025975.jpg` + `var2` + `var3`)
+- [x] `13.02` ⭐ — Manutenção de Cortinas de Sacada — Europeia e Roldanas (`man_1302_capa_1797735029139.jpg` + `var2` + `var3`)
+- [x] `13.03` — Manutenção de Portas de Giro, Pivotantes e Vai-e-Vem (`man_1303_capa_1797735028269.jpg`)
+- [x] `13.04` — Manutenção de Janelas Projetantes, Basculantes, Coberturas e Troca de Vidro (`man_1304_capa_1797735028622.jpg`)
 
-### Fase 12 — `14 · Muro de Vidro` (5 capas + 4 variações opcionais)
-- [ ] `14.01` ⭐ — Muro Fixo com Perfil U Embutido no Baldrame / Mureta (`muro_1401_capa` + `var2` + `var3`)
-- [ ] `14.02` — Muro Fixo com Botões / Spigots de Aço Inox (`muro_1402_capa`)
-- [ ] `14.03` — Muro Fixo com Montantes / Pilares Verticais (`muro_1403_capa`)
-- [ ] `14.04` ⭐ — Portão Social Integrado — Giro 90° / Pivotante (`muro_1404_capa` + `var2` + `var3`)
-- [ ] `14.05` — Portão Veicular Integrado em Vidro (`muro_1405_capa`)
+### Fase 12 — `14 · Muro de Vidro` (**5/5 capas + 4 variações concluídas — 100%**)
+- [x] `14.01` ⭐ — Muro Fixo com Perfil U Embutido no Baldrame / Mureta (`muro_1401_capa_1797735687124.jpg` + `var2` + `var3`)
+- [x] `14.02` — Muro Fixo com Botões / Spigots de Aço Inox (`muro_1402_capa_1797735689880.jpg`)
+- [x] `14.03` — Muro Fixo com Montantes / Pilares Verticais (`muro_vidro_umuarama_1795653080332.jpg`)
+- [x] `14.04` ⭐ — Portão Social Integrado — Giro 90° / Pivotante (`muro_1404_capa_1797735690458.jpg` + `var2` + `var3`)
+- [x] `14.05` — Portão Veicular Integrado em Vidro (`muro_1405_capa_1797735692188.jpg`)
 
 ### Fase 13 — `15 · Revestimento em ACM` (7 capas + 4 variações opcionais)
 - [ ] `15.01` ⭐ — Fachada em ACM Sistema Bandeja / Cassete Parafusada (`acm_1501_capa` + `var2` + `var3`)
@@ -208,5 +208,5 @@ import jan0703Var3 from '../assets/images/jan_0703_var3.webp';
 ```text
 Leia primeiro `doc/PLANO_MESTRE_E_CHECKLIST.md`, `doc/diretriz-observacoes-vl.md` e `src/domain/modelMediaRegistry.ts`.
 Toda a arquitetura, textos ABNT e auditoria global (Fases 1–14) já estão prontos.
-Quero que você continue a partir da Fase 11 (`13 · Manutenção de Vidros` — foco em ferragens, roldanas, mola hidráulica e silicone limpo, sem vidro quebrado e sem motores elétricos) até a Fase 13 (`15 · Revestimento em ACM`), seguindo exatamente as regras de direção de arte regionalizada (Umuarama-PR), proporção 4:3, salvando as fotos em `src/assets/images/`, registrando cada código em `src/domain/modelMediaRegistry.ts`, atualizando os `[x]` em `doc/PLANO_MESTRE_E_CHECKLIST.md` e a tabela de status em `README.md`, e rodando `npx tsc --noEmit && bun run build` ao final de cada especialidade concluída.
+Quero que você conclua a última especialidade pendente — Fase 13 (`15 · Revestimento em ACM` — fachadas térreas ou até 2 pavimentos, juntas alinhadas, zero textos/logotipos distorcidos), seguindo exatamente as regras de direção de arte regionalizada (Umuarama-PR), proporção 4:3, salvando as fotos em `src/assets/images/`, registrando cada código em `src/domain/modelMediaRegistry.ts`, atualizando os `[x]` em `doc/PLANO_MESTRE_E_CHECKLIST.md` e a tabela de status em `README.md`, e rodando `npx tsc --noEmit && bun run build` ao final.
 ```

@@ -102,6 +102,27 @@ import vit1204Capa from '../assets/images/vit_1204_capa_1797733352677.jpg';
 import vit1205Capa from '../assets/images/vit_1205_capa_1797733352976.jpg';
 import vit1206Capa from '../assets/images/vit_1206_capa_1797733354243.jpg';
 
+// Fase 11 — 13 · Manutenção de Vidros (4/4 capas concluídas + 4 variações principais)
+import man1301Capa from '../assets/images/man_1301_capa_1797735025975.jpg';
+import man1301Var2 from '../assets/images/man_1301_var2_1797735025852.jpg';
+import man1301Var3 from '../assets/images/man_1301_var3_1797735026795.jpg';
+import man1302Capa from '../assets/images/man_1302_capa_1797735029139.jpg';
+import man1302Var2 from '../assets/images/man_1302_var2_1797735341964.jpg';
+import man1302Var3 from '../assets/images/man_1302_var3_1797735342542.jpg';
+import man1303Capa from '../assets/images/man_1303_capa_1797735028269.jpg';
+import man1304Capa from '../assets/images/man_1304_capa_1797735028622.jpg';
+
+// Fase 12 — 14 · Muro de Vidro (5/5 capas concluídas + 4 variações principais)
+import muro1401Capa from '../assets/images/muro_1401_capa_1797735687124.jpg';
+import muro1401Var2 from '../assets/images/muro_1401_var2_1797735687533.jpg';
+import muro1401Var3 from '../assets/images/muro_1401_var3_1797735688365.jpg';
+import muro1402Capa from '../assets/images/muro_1402_capa_1797735689880.jpg';
+import muro1403Ref from '../assets/images/muro_vidro_umuarama_1795653080332.jpg';
+import muro1404Capa from '../assets/images/muro_1404_capa_1797735690458.jpg';
+import muro1404Var2 from '../assets/images/muro_1404_var2_1797736347007.jpg';
+import muro1404Var3 from '../assets/images/muro_1404_var3_1797736346059.jpg';
+import muro1405Capa from '../assets/images/muro_1405_capa_1797735692188.jpg';
+
 export interface ModelExtraPhotoSlide {
   shortLabel: string;
   title: string;
@@ -652,6 +673,135 @@ export const MODEL_MEDIA_REGISTRY: Record<string, ModelMediaBundle> = {
     coverUrl: vit1206Capa,
     coverAlt:
       'Guichê de atendimento em vidro temperado 10 mm emoldurado em alumínio grafite fosco sobre balcão de quartzo e madeira com passa-volumes inferior, furos acústicos e portinhola lateral.',
+  },
+
+  // 13 · Manutenção de Vidros
+  '13.01': {
+    coverUrl: man1301Capa,
+    coverAlt:
+      'Roldana blindada nova em aço inox escovado com rolamento selado instalada sobre trilho tubular de box em vidro temperado 8 mm perfeitamente alinhado.',
+    extraSlides: [
+      {
+        shortLabel: 'Guia & Vedação',
+        title: 'Troca de Guia Inferior, Batedores e Renovação de Silicone Neutro',
+        caption:
+          'Substituição do guia antidesencaixe, batedor amortecedor e vedação perimetral em silicone cura neutra sobre trilho limpo.',
+        imageUrl: man1301Var2,
+        imageAlt:
+          'Detalhe aproximado do trilho inferior em alumínio prata de box revisado com guia antidesencaixe novo, batedor de silicone e vedação neutra renovada.',
+      },
+      {
+        shortLabel: 'Portas de Correr',
+        title: 'Alinhamento de Prumo e Revisão de Trilho em Portas de Correr',
+        caption:
+          'Calibração de prumo das folhas, limpeza do trilho multi-pistas e renovação de escovas para deslize leve sem atrito.',
+        imageUrl: man1301Var3,
+        imageAlt:
+          'Porta de correr piso-teto em vidro temperado 10 mm e alumínio preto fosco revisada e alinhada sobre trilho multi-pistas limpo voltada para jardim.',
+      },
+    ],
+  },
+  '13.02': {
+    coverUrl: man1302Capa,
+    coverAlt:
+      'Cortina de vidro de sacada revisada com painéis alinhados, roldanas lubrificadas, veda-frestas transparentes novos sem amarelamento e recolhimento suave em 90 graus.',
+    extraSlides: [
+      {
+        shortLabel: 'Veda-Frestas Novos',
+        title: 'Substituição de Veda-Frestas Transparentes entre Lâminas',
+        caption:
+          'Troca completa das vedações verticais ressecadas por perfis flexíveis cristalinos, eliminando assobios de vento e entrada de água.',
+        imageUrl: man1302Var2,
+        imageAlt:
+          'Detalhe aproximado das bordas de duas folhas de cortina de sacada com veda-frestas transparentes novos sem amarelamento alinhados sobre trilho limpo.',
+      },
+      {
+        shortLabel: 'Roldana & Trilho',
+        title: 'Revisão de Roldanas Articuladas, Escovas e Curva 90°',
+        caption:
+          'Troca de roldanas desgastadas, renovação de escovas de vedação no trilho e calibração da saída de estacionamento das lâminas.',
+        imageUrl: man1302Var3,
+        imageAlt:
+          'Detalhe técnico do trilho de cortina de sacada em alumínio branco com escovas novas, roldana articulada dupla em aço inox e mecanismo de curva em 90 graus.',
+      },
+    ],
+  },
+  '13.03': {
+    coverUrl: man1303Capa,
+    coverAlt:
+      'Mola hidráulica de piso em aço inox escovado revisada e calibrada com ferragem pivotante alinhada sob porta de vidro temperado 10 mm e ferramentas técnicas ao lado.',
+  },
+  '13.04': {
+    coverUrl: man1304Capa,
+    coverAlt:
+      'Janela maxim-ar em alumínio grafite fosco revisada com braços projetantes novos em aço inox, guarnições EPDM renovadas e vedação perimetral em silicone neutro UV.',
+  },
+
+  // 14 · Muro de Vidro
+  '14.01': {
+    coverUrl: muro1401Capa,
+    coverAlt:
+      'Muro de vidro residencial contínuo em vidro laminado incolor 12 mm engastado em perfil U preto fosco sobre mureta baixa de concreto aparente diante de casa térrea e calçada cinza.',
+    extraSlides: [
+      {
+        shortLabel: 'Vidro Fumê',
+        title: 'Muro Fixo em Perfil U Embutido com Vidro Laminado Fumê',
+        caption:
+          'Privacidade diurna para frentes residenciais sem colunas intermediárias, com perfil U grafite embutido na mureta baixa.',
+        imageUrl: muro1401Var2,
+        imageAlt:
+          'Muro de vidro residencial contínuo em vidro laminado fumê 12 mm engastado em perfil U grafite sobre mureta baixa diante de sobrado contemporâneo e calçada cinza.',
+      },
+      {
+        shortLabel: 'Perfil U & Base',
+        title: 'Detalhe Técnico do Perfil U Estrutural na Mureta e Vedação UV',
+        caption:
+          'Engastamento linear de vidro laminado 12 mm em perfil U estrutural de alumínio com borracha EPDM, chumbador e selagem neutra UV.',
+        imageUrl: muro1401Var3,
+        imageAlt:
+          'Detalhe técnico aproximado da base do muro de vidro mostrando vidro laminado 12 mm encaixado em perfil U estrutural preto fosco com guarnição EPDM sobre mureta de concreto.',
+      },
+    ],
+  },
+  '14.02': {
+    coverUrl: muro1402Capa,
+    coverAlt:
+      'Muro de vidro residencial em vidro temperado incolor 12 mm fixado por torres spigots em aço inox 304 sobre mureta baixa de concreto com vão inferior de drenagem pluvial.',
+  },
+  '14.03': {
+    coverUrl: muro1403Ref,
+    coverAlt:
+      'Muro de vidro residencial de esquina em vidro de segurança incolor apoiado por montantes verticais estruturais em alumínio preto fosco sobre mureta baixa e calçada cinza.',
+  },
+  '14.04': {
+    coverUrl: muro1404Capa,
+    coverAlt:
+      'Portão social de giro 90 graus em vidro temperado 10 mm com dobradiças externas pretas e puxador tubular em aço inox alinhado ao muro de vidro frontal da residência.',
+    extraSlides: [
+      {
+        shortLabel: 'Pivotante Fumê',
+        title: 'Portão Social Pivotante em Vidro Fumê com Pórtico de Concreto',
+        caption:
+          'Folha pivotante em vidro temperado fumê 10 mm alinhada ao muro frontal com ferragens pretas, puxador inox e privacidade diurna.',
+        imageUrl: muro1404Var2,
+        imageAlt:
+          'Portão social pivotante em vidro temperado fumê 10 mm instalado em pórtico de concreto com ferragens pretas e puxador inox alinhado ao muro de vidro de sobrado.',
+      },
+      {
+        shortLabel: 'Fechadura & Inox',
+        title: 'Detalhe Técnico da Fechadura Externa e Puxador Tubular Inox 304',
+        caption:
+          'Fechadura externa dedicada para vidro temperado com batente alinhado e puxador tubular em aço inox 304 resistente a sol e chuva.',
+        imageUrl: muro1404Var3,
+        imageAlt:
+          'Detalhe aproximado da fechadura externa preta fosca e do puxador tubular em aço inox 304 instalados em portão social de vidro temperado 10 mm voltado para jardim.',
+      },
+    ],
+  },
+  '14.05': {
+    coverUrl: muro1405Capa,
+    coverAlt:
+      'Portão veicular de correr em estrutura perimetral reforçada de alumínio preto fosco com painéis de vidro laminado fumê integrado ao muro de vidro de sobrado residencial.',
   },
 };
 
