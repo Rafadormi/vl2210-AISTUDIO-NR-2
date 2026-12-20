@@ -25,8 +25,8 @@
 | ✅ | `05` Guarda-Corpo de Vidro | `/servicos/guarda-corpo-de-vidro` | **6 / 6** | **18 / 18** completo (Referência-Ouro) |
 | ✅ | `06` Portas de Vidro | `/servicos/portas-de-vidro` | **16 / 16** | Completo nos modelos principais |
 | ✅ | `07` Janelas e Troca de Vidro | `/servicos/janelas-e-troca-de-vidro` | **18 / 18** | 18/18 capas + 6 variações (`07.03`, `07.04`, `07.07`); opcional: +2 variações (`07.14`) |
-| ⏳ | `08` Esquadrias de Alumínio | `/servicos/esquadrias-de-aluminio` | **2 / 5** | Em andamento (`08.01` e `08.02` capas concluídas; faltam `08.03`–`08.05` + variações `08.01`/`08.03`) |
-| ⏳ | `09` Cobertura de Vidro | `/servicos/cobertura-de-vidro` | **0 / 5** | Pendente (5 capas + 4 variações em `09.01`, `09.04`) |
+| ✅ | `08` Esquadrias de Alumínio | `/servicos/esquadrias-de-aluminio` | **5 / 5** | **5/5 capas + 4 variações (`08.01`, `08.03`) — Fase 6 concluída** |
+| ✅ | `09` Cobertura de Vidro | `/servicos/cobertura-de-vidro` | **5 / 5** | **5/5 capas ativas + 2 variações (`09.01`)**; opcional: +2 variações (`09.04`) · `09.03` oculto |
 | ⏳ | `10` Divisórias de Vidro | `/servicos/divisorias-de-vidro` | **0 / 7** | Pendente (7 capas + 4 variações em `10.02`, `10.05`) |
 | ⏳ | `11` Fachadas de Vidro | `/servicos/fachadas-de-vidro` | **0 / 5** | Pendente (5 capas + 4 variações em `11.01`, `11.02`) |
 | ⏳ | `12` Vitrines Comerciais | `/servicos/vitrines-comerciais` | **0 / 6** | Pendente (6 capas + 4 variações em `12.01`, `12.02`) |
@@ -34,7 +34,7 @@
 | ⏳ | `14` Muro de Vidro | `/servicos/muro-de-vidro` | **0 / 5** | Pendente (5 capas + 4 variações em `14.01`, `14.04`) |
 | ⏳ | `15` Revestimento em ACM | `/servicos/revestimento-acm` | **0 / 7** | Pendente (7 capas + 4 variações em `15.01`, `15.05`) |
 
-> **Total atual:** **76 / 118 capas `4:3` concluídas** · **42 capas `4:3` pendentes** nas especialidades `08` a `15` (+ variações `var2`/`var3` nos modelos `⭐`).
+> **Total atual:** **84 / 118 capas `4:3` concluídas** · **34 capas `4:3` pendentes** nas especialidades `10` a `15` (+ variações `var2`/`var3` nos modelos `⭐`).
 
 ---
 
@@ -123,19 +123,19 @@ import jan0703Var3 from '../assets/images/jan_0703_var3.webp';
 - [x] `07.17` — Com Veneziana de Correr e Persiana Integrada Manual (`jan_0717_capa_1797721045889.jpg`)
 - [x] `07.18` — Panorâmica, Piso-Teto e Janela Acústica (`jan_0718_capa_1797721047659.jpg`)
 
-### Fase 6 — `08 · Esquadrias de Alumínio` (5 capas + 4 variações — **2 capas integradas**)
-- [ ] `08.01` ⭐ — Correr Multi-Trilhos Reforçada — 2 a 6+ folhas (`esq_0801_capa.jpg` integrada; faltam `var2` + `var3`)
+### Fase 6 — `08 · Esquadrias de Alumínio` (**5/5 capas + 4 variações concluídas — 100%**)
+- [x] `08.01` ⭐ — Correr Multi-Trilhos Reforçada — 2 a 6+ folhas (`esq_0801_capa.jpg` + `var2` + `var3`)
 - [x] `08.02` — Giro, Oscilobatente e Osciloparalela Multiponto (`esq_0802_capa_1797721047395.jpg`)
-- [ ] `08.03` ⭐ — Articulada / Camarão Guiada de Grande Porte — 2 a 8+ folhas (`esq_0803_capa` + `var2` + `var3`)
-- [ ] `08.04` — Sistemas com Persiana Integrada, Veneziana e Tela Mosquiteira (`esq_0804_capa`)
-- [ ] `08.05` — Contramarcos, Painéis Fixos Minimalistas, Bandeiras e Ripados (`esq_0805_capa`)
+- [x] `08.03` ⭐ — Articulada / Camarão Guiada de Grande Porte — 2 a 8+ folhas (`esq_0803_capa_1797726797641.jpg` + `var2` + `var3`)
+- [x] `08.04` — Sistemas com Persiana Integrada, Veneziana e Tela Mosquiteira (`esq_0804_capa_1797726802206.jpg`)
+- [x] `08.05` — Contramarcos, Painéis Fixos Minimalistas, Bandeiras e Ripados (`esquadrias_aluminio_umuarama_1795653039739.jpg`)
 
-### Fase 7 — `09 · Cobertura de Vidro` (5 capas + 4 variações opcionais · **`09.03` OCULTO**)
-- [ ] `09.01` ⭐ — Cobertura Fixa Plana Inclinada / Sobre Pergolado (`cob_0901_capa` + `var2` + `var3`)
-- [ ] `09.02` — Cobertura Retrátil Manual de Correr — 2 a 4+ módulos (`cob_0902_capa`)
-- [ ] `09.04` ⭐ — Cobertura Telescópica de Múltiplos Planos Manual — 3 a 6+ módulos (`cob_0904_capa` + `var2` + `var3`)
-- [ ] `09.05` — Claraboia / Zenital Fixa ou Basculante / Maxim-ar (`cob_0905_capa`)
-- [ ] `09.06` — Configurações Especiais — Controle Solar, Acústico, Autolimpante e Insulado (`cob_0906_capa`)
+### Fase 7 — `09 · Cobertura de Vidro` (**5/5 capas ativas + 2 variações concluídas** · **`09.03` OCULTO**)
+- [x] `09.01` ⭐ — Cobertura Fixa Plana Inclinada / Sobre Pergolado (`cobertura_vidro_umuarama_1795653039448.jpg` + `var2` + `var3`)
+- [x] `09.02` — Cobertura Retrátil Manual de Correr — 2 a 4+ módulos (`cob_0902_capa_1797729980510.jpg`)
+- [x] `09.04` ⭐ — Cobertura Telescópica de Múltiplos Planos Manual — 3 a 6+ módulos (`cob_0904_capa_1797729983230.jpg`; opcionais: `var2` + `var3`)
+- [x] `09.05` — Claraboia / Zenital Fixa ou Basculante / Maxim-ar (`cob_0905_capa_1797729985320.jpg`)
+- [x] `09.06` — Configurações Especiais — Controle Solar, Acústico, Autolimpante e Insulado (`cob_0906_capa_1797729986555.jpg`)
 
 ### Fase 8 — `10 · Divisórias de Vidro` (7 capas + 4 variações opcionais)
 - [ ] `10.01` — Fixa Piso-Teto Contínua (`div_1001_capa`)
@@ -208,5 +208,5 @@ import jan0703Var3 from '../assets/images/jan_0703_var3.webp';
 ```text
 Leia primeiro `doc/PLANO_MESTRE_E_CHECKLIST.md`, `doc/diretriz-observacoes-vl.md` e `src/domain/modelMediaRegistry.ts`.
 Toda a arquitetura, textos ABNT e auditoria global (Fases 1–14) já estão prontos.
-Quero que você continue a partir dos itens pendentes da Fase 6 (`08.03`–`08.05` + variações de `08.01`/`08.03`, e opcionais `07.14_var2`/`var3`) e Fase 7 (`09 · Cobertura de Vidro`, preservando `09.03` oculto) em diante, seguindo exatamente as regras de direção de arte regionalizada (Umuarama-PR), proporção 4:3, salvando as fotos em `src/assets/images/`, registrando cada código em `src/domain/modelMediaRegistry.ts`, atualizando os `[x]` em `doc/PLANO_MESTRE_E_CHECKLIST.md` e a tabela de status em `README.md`, e rodando `npx tsc --noEmit && bun run build` ao final de cada especialidade concluída.
+Quero que você continue a partir da Fase 8 (`10 · Divisórias de Vidro`) até a Fase 13 (`15 · Revestimento em ACM`), seguindo exatamente as regras de direção de arte regionalizada (Umuarama-PR), proporção 4:3, salvando as fotos em `src/assets/images/`, registrando cada código em `src/domain/modelMediaRegistry.ts`, atualizando os `[x]` em `doc/PLANO_MESTRE_E_CHECKLIST.md` e a tabela de status em `README.md`, e rodando `npx tsc --noEmit && bun run build` ao final de cada especialidade concluída.
 ```

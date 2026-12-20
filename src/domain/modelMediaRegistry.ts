@@ -46,9 +46,25 @@ import jan0716Capa from '../assets/images/jan_0716_capa_1797721045054.jpg';
 import jan0717Capa from '../assets/images/jan_0717_capa_1797721045889.jpg';
 import jan0718Capa from '../assets/images/jan_0718_capa_1797721047659.jpg';
 
-// Fase 6 — 08 · Esquadrias de Alumínio (em andamento: 08.01 e 08.02)
+// Fase 6 — 08 · Esquadrias de Alumínio (5/5 capas concluídas + 4 variações principais)
 import esq0801Capa from '../assets/images/esq_0801_capa.jpg';
+import esq0801Var2 from '../assets/images/esq_0801_var2_1797726795769.jpg';
+import esq0801Var3 from '../assets/images/esq_0801_var3_1797726796789.jpg';
 import esq0802Capa from '../assets/images/esq_0802_capa_1797721047395.jpg';
+import esq0803Capa from '../assets/images/esq_0803_capa_1797726797641.jpg';
+import esq0803Var2 from '../assets/images/esq_0803_var2_1797726799403.jpg';
+import esq0803Var3 from '../assets/images/esq_0803_var3_1797726799766.jpg';
+import esq0804Capa from '../assets/images/esq_0804_capa_1797726802206.jpg';
+import esq0805Ref from '../assets/images/esquadrias_aluminio_umuarama_1795653039739.jpg';
+
+// Fase 7 — 09 · Cobertura de Vidro (5/5 capas ativas concluídas + variações 09.01; 09.03 oculto)
+import cob0901Ref from '../assets/images/cobertura_vidro_umuarama_1795653039448.jpg';
+import cob0901Var2 from '../assets/images/cob_0901_var2_1797729978983.jpg';
+import cob0901Var3 from '../assets/images/cob_0901_var3_1797729979968.jpg';
+import cob0902Capa from '../assets/images/cob_0902_capa_1797729980510.jpg';
+import cob0904Capa from '../assets/images/cob_0904_capa_1797729983230.jpg';
+import cob0905Capa from '../assets/images/cob_0905_capa_1797729985320.jpg';
+import cob0906Capa from '../assets/images/cob_0906_capa_1797729986555.jpg';
 
 export interface ModelExtraPhotoSlide {
   shortLabel: string;
@@ -277,11 +293,113 @@ export const MODEL_MEDIA_REGISTRY: Record<string, ModelMediaBundle> = {
     coverUrl: esq0801Capa,
     coverAlt:
       'Esquadria de correr multi-trilhos reforçada de 6 folhas em alumínio grafite fosco piso-teto integrando sala de estar e área gourmet ao jardim residencial sob medida.',
+    extraSlides: [
+      {
+        shortLabel: 'Acabamento Preto',
+        title: 'Multi-Trilhos 4 Folhas Preto Fosco para Área Gourmet',
+        caption:
+          'Folhas piso-teto empilhadas lateralmente sobre trilho embutido nivelado, conectando sala e varanda com vão amplo.',
+        imageUrl: esq0801Var2,
+        imageAlt:
+          'Esquadria de correr multi-trilhos reforçada em alumínio preto fosco com 4 folhas piso-teto recolhidas integrando sala de estar e varanda gourmet.',
+      },
+      {
+        shortLabel: 'Trilho & Roldana',
+        title: 'Detalhe Técnico do Trilho Multi-Pistas Drenado e Roldana Blindada',
+        caption:
+          'Perfil estrutural de 32 a 42 mm com roldanas de alta carga, escovas perimetrais densas, drenagem pluvial e fecho concha embutido.',
+        imageUrl: esq0801Var3,
+        imageAlt:
+          'Detalhe aproximado do trilho inferior multi-pistas em alumínio grafite fosco destacando drenagem pluvial, escovas de vedação, roldana blindada e fecho concha.',
+      },
+    ],
   },
   '08.02': {
     coverUrl: esq0802Capa,
     coverAlt:
       'Esquadria de alumínio sob medida em perfil 32 mm preto fosco de giro e oscilobatente com travamento multiponto, dobradiças em aço inox e guarnições EPDM perimetrais.',
+  },
+  '08.03': {
+    coverUrl: esq0803Capa,
+    coverAlt:
+      'Esquadria articulada camarão guiada de grande porte com 6 folhas piso-teto em alumínio preto fosco recolhidas em zigue-zague integrando sala e varanda gourmet.',
+    extraSlides: [
+      {
+        shortLabel: 'Vista Externa',
+        title: 'Articulada Guiada 4 Folhas em Alumínio Grafite Fosco',
+        caption:
+          'Abertura panorâmica em ângulo camarão conectando área gourmet e sala de estar com vidros laminados e perfis sob medida.',
+        imageUrl: esq0803Var2,
+        imageAlt:
+          'Esquadria articulada camarão de 4 folhas piso-teto em alumínio grafite fosco semiaberta vista a partir da varanda gourmet residencial.',
+      },
+      {
+        shortLabel: 'Guia Superior',
+        title: 'Detalhe Técnico do Carrinho Guia Superior e Dobradiças Inox',
+        caption:
+          'Trilho superior estrutural com carrinho guiado rolamentado em aço inox, dobradiças pesadas articuladas e vedação EPDM contínua.',
+        imageUrl: esq0803Var3,
+        imageAlt:
+          'Detalhe técnico do trilho guia superior reforçado em alumínio preto fosco com carrinho rolamentado em aço inox, dobradiça articulada e guarnições EPDM.',
+      },
+    ],
+  },
+  '08.04': {
+    coverUrl: esq0804Capa,
+    coverAlt:
+      'Esquadria em alumínio preto fosco para dormitório com caixa superior de persiana integrada de acionamento manual por fita, folhas de vidro e folha independente de tela mosquiteira.',
+  },
+  '08.05': {
+    coverUrl: esq0805Ref,
+    coverAlt:
+      'Conjunto arquitetônico residencial com painéis fixos minimalistas de vidro, bandeiras, contramarcos precisos e painéis ripados em alumínio amadeirado e preto sob medida.',
+  },
+
+  // 09 · Cobertura de Vidro (09.03 mantido oculto)
+  '09.01': {
+    coverUrl: cob0901Ref,
+    coverAlt:
+      'Cobertura fixa inclinada em vidro laminado de segurança instalada sobre pergolado estrutural de madeira e aço com caimento pluvial em área gourmet residencial.',
+    extraSlides: [
+      {
+        shortLabel: 'Corredor & Calha',
+        title: 'Cobertura Fixa Inclinada em Alumínio Preto com Calha Frontal',
+        caption:
+          'Estrutura em alumínio preto fosco com inclinação superior a 5%, rufo metálico junto à alvenaria e calha pluvial integrada protegendo circulação lateral.',
+        imageUrl: cob0901Var2,
+        imageAlt:
+          'Cobertura fixa inclinada de vidro laminado sobre vigas em alumínio preto fosco com calha frontal integrada e rufo de vedação ao longo de corredor residencial.',
+      },
+      {
+        shortLabel: 'Rufo & Vedação',
+        title: 'Detalhe Técnico do Vidro Laminado, Gaxetas EPDM e Rufo Metálico',
+        caption:
+          'Apoio sobre gaxetas EPDM, dupla chapa laminada de segurança conforme ABNT NBR 7199:2025, silicone cura neutra UV e rufo estanque na parede.',
+        imageUrl: cob0901Var3,
+        imageAlt:
+          'Detalhe aproximado da borda superior de cobertura em vidro laminado mostrando dupla lâmina de segurança, gaxetas EPDM, silicone neutro e rufo metálico preto.',
+      },
+    ],
+  },
+  '09.02': {
+    coverUrl: cob0902Capa,
+    coverAlt:
+      'Cobertura retrátil manual de correr com 3 módulos em vidro laminado sobre trilhos paralelos de alumínio preto fosco e inclinação pluvial sobre área gourmet residencial.',
+  },
+  '09.04': {
+    coverUrl: cob0904Capa,
+    coverAlt:
+      'Cobertura telescópica manual de múltiplos planos com 4 módulos escalonados em vidro laminado recolhidos lateralmente sobre trilhos em alumínio grafite fosco em pátio gourmet.',
+  },
+  '09.05': {
+    coverUrl: cob0905Capa,
+    coverAlt:
+      'Claraboia zenital inclinada em vidro laminado com estrutura em alumínio preto fosco, rufo perimetral estanque e folha maxim-ar manual com braços em aço inox sobre escada.',
+  },
+  '09.06': {
+    coverUrl: cob0906Capa,
+    coverAlt:
+      'Cobertura fixa inclinada em vidro laminado refletivo de controle solar com perfis em alumínio grafite fosco e calha frontal reduzindo calor solar sobre deck gourmet.',
   },
 };
 
