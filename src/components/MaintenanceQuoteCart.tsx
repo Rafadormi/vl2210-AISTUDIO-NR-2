@@ -11,7 +11,7 @@ import {
   FileText,
 } from 'lucide-react';
 import { getServiceBySlug } from '../domain/catalogData';
-import { QuoteEnvironmentOption } from '../domain/types';
+import { QuoteEnvironmentOption, QuoteWorkLocationOption } from '../domain/types';
 import { useQuoteCart } from '../context/QuoteCartContext';
 import { buildWhatsappUrl } from '../utils/whatsappPayload';
 import { TechnicalDirectiveNotice } from './TechnicalDirectiveNotice';
@@ -26,6 +26,7 @@ interface MaintenanceRequestItem {
   id: string;
   attendType: MaintenanceAttendType;
   serviceOption: string;
+  workLocation?: QuoteWorkLocationOption;
   roomOrLocation: string;
   environment: QuoteEnvironmentOption;
   urgency: MaintenanceUrgency;
@@ -64,6 +65,7 @@ function buildMaintenanceWhatsappPayload(
     const details: string[] = [
       `Tipo: ${item.attendType}`,
       `Serviço: ${item.serviceOption}`,
+      `Local da obra: ${item.workLocation || 'Umuarama - PR'}`,
       `Ambiente: ${item.environment}`,
       `Situação: ${item.urgency}`,
     ];
@@ -88,7 +90,7 @@ function buildMaintenanceWhatsappPayload(
 
   return [
     `PRÉ-ORÇAMENTO ESTIMATIVO — MANUTENÇÃO / REFORMA (sujeito à confirmação após avaliação técnica in loco)`,
-    `Olá equipe Vidraçaria Liderança! Sou de Umuarama/Região e gostaria de solicitar avaliação para manutenção/reforma:`,
+    `Olá equipe Vidraçaria Liderança! Gostaria de solicitar avaliação para manutenção/reforma:`,
     clientHeader,
     ...itemLines,
     `Aguardo o retorno da equipe para avaliação técnica e agendamento no local (ABNT NBR 7199:2025).`,
@@ -119,6 +121,7 @@ export const MaintenanceQuoteCart: React.FC<MaintenanceQuoteCartProps> = ({
 
   const [attendType, setAttendType] = useState<MaintenanceAttendType>('Manutenção / Reparo');
   const [serviceOption, setServiceOption] = useState<string>(serviceOptions[0]);
+  const [workLocation, setWorkLocation] = useState<QuoteWorkLocationOption>('Umuarama - PR');
   const [roomOrLocation, setRoomOrLocation] = useState<string>('');
   const [environment, setEnvironment] = useState<QuoteEnvironmentOption>('Interno');
   const [urgency, setUrgency] = useState<MaintenanceUrgency>('Agendamento normal');
@@ -148,6 +151,7 @@ export const MaintenanceQuoteCart: React.FC<MaintenanceQuoteCartProps> = ({
     id: `maint-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     attendType,
     serviceOption,
+    workLocation,
     roomOrLocation: roomOrLocation.trim(),
     environment,
     urgency,
@@ -347,6 +351,28 @@ export const MaintenanceQuoteCart: React.FC<MaintenanceQuoteCartProps> = ({
                       );
                     })}
                   </div>
+                </div>
+
+                {/* Cidade / Local da Obra */}
+                <div>
+                  <label
+                    htmlFor="maint-work-location"
+                    className="block text-xs font-semibold text-[#123B60] mb-1.5"
+                  >
+                    Cidade / Local da Obra
+                  </label>
+                  <select
+                    id="maint-work-location"
+                    value={workLocation}
+                    onChange={(e) => setWorkLocation(e.target.value as QuoteWorkLocationOption)}
+                    className="w-full border border-[#ADB8C2] rounded-sm px-2.5 py-2 text-xs text-[#123B60] font-medium focus:outline-none focus:border-[#45B8E8] bg-white"
+                  >
+                    <option value="Umuarama - PR">Umuarama - PR</option>
+                    <option value="Porto Camargo (Icaraíma - PR / Rio Paraná)">
+                      Porto Camargo (Icaraíma - PR / Rio Paraná)
+                    </option>
+                    <option value="Outra cidade da região">Outra cidade da região</option>
+                  </select>
                 </div>
 
                 {/* Ambiente & Situação */}
@@ -580,14 +606,25 @@ export const MaintenanceQuoteCart: React.FC<MaintenanceQuoteCartProps> = ({
                             <div className="text-xs sm:text-sm text-[#343D46] font-medium">
                               {item.serviceOption}
                             </div>
-                            <div className="text-[11px] text-[#343D46]/90">
-                              {item.roomOrLocation ? (
-                                <>
-                                  Local: <strong className="text-[#123B60]">{item.roomOrLocation}</strong> ·{' '}
-                                </>
-                              ) : null}
-                              Ambiente: <strong className="text-[#123B60]">{item.environment}</strong> ·{' '}
-                              Situação: <strong className="text-[#123B60]">{item.urgency}</strong>
+                            <div className="text-[11px] text-[#343D46]/90 space-y-0.5">
+                              <div>
+                                Local da obra:{' '}
+                                <strong className="text-[#123B60]">
+                                  {item.workLocation || 'Umuarama - PR'}
+                                </strong>
+                              </div>
+                              <div>
+                                {item.roomOrLocation ? (
+                                  <>
+                                    Cômodo:{' '}
+                                    <strong className="text-[#123B60]">{item.roomOrLocation}</strong> ·{' '}
+                                  </>
+                                ) : null}
+                                Ambiente:{' '}
+                                <strong className="text-[#123B60]">{item.environment}</strong> ·{' '}
+                                Situação:{' '}
+                                <strong className="text-[#123B60]">{item.urgency}</strong>
+                              </div>
                             </div>
                             {item.observation && (
                               <p className="text-xs text-[#343D46] bg-white border border-[#ADB8C2]/50 rounded-sm p-2.5 mt-1.5 leading-relaxed break-words">
@@ -625,7 +662,7 @@ export const MaintenanceQuoteCart: React.FC<MaintenanceQuoteCartProps> = ({
                   />
                   <input
                     type="text"
-                    placeholder="Bairro / Condomínio em Umuarama"
+                    placeholder="Bairro / Condomínio (ou Porto Camargo)"
                     value={customerNeighborhood}
                     onChange={(e) => setCustomerNeighborhood(e.target.value)}
                     className="w-full h-10 px-3 rounded-sm bg-white border border-[#ADB8C2] text-xs sm:text-sm text-[#123B60] focus:outline-none focus:border-[#45B8E8]"

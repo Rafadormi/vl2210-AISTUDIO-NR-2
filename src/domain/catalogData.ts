@@ -417,12 +417,12 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     h1Title: 'Fechamento de Sacada em Umuarama | Vidraçaria Liderança',
     seoTitle: 'Envidraçamento e Fechamento de Sacada em Umuarama | Cortina de Vidro',
     seoDescription:
-      'Fechamento de sacada e cortina de vidro em Umuarama - PR: sistemas retráteis com ou sem roldanas e Roll Door para varandas gourmet.',
+      'Fechamento de sacada e cortina de vidro em Umuarama e Porto Camargo (Icaraíma - PR): sistemas retráteis com opção de vidro de controle solar (ABNT NBR 16259 / NBR 16023 / NBR 7199:2025).',
     heroSubtitle:
-      'Aproveite sua varanda o ano inteiro com sistemas de Cortina de Vidro que abrem totalmente, ajudam a proteger contra chuva, vento e ruídos externos e valorizam seu imóvel.',
+      'Aproveite sua varanda o ano inteiro com sistemas de Cortina de Vidro que abrem totalmente, ajudam a proteger contra chuva, vento e ruídos externos e valorizam imóveis em Umuarama e casas de veraneio em Porto Camargo.',
     fullDescription: [
-      'O Fechamento de Sacada (Cortina de Vidro) integra sua varanda gourmet à sala de estar, ajudando a proteger contra chuva, vento, poeira e ruídos externos sem perder a vista panorâmica.',
-      'Na Vidraçaria Liderança, cada sacada em Umuarama é fornecida e instalada sob medida com perfis reforçados, roldanas em aço inox de deslize leve e vedação eficiente conforme ABNT NBR 16259, permitindo recolher todas as folhas no canto quando você quiser a varanda aberta.',
+      'O Fechamento de Sacada (Cortina de Vidro) integra sua varanda gourmet à sala de estar ou área de lazer panorâmica, ajudando a proteger contra chuva, vento, poeira e ruídos externos sem perder a vista.',
+      'Na Vidraçaria Liderança, cada sacada em Umuarama, Porto Camargo (distrito de Icaraíma — PR, Rio Paraná) e região é fornecida e instalada sob medida com perfis reforçados, opção de vidros de controle solar (ABNT NBR 16023) e conformidade com ABNT NBR 16259 e NBR 7199:2025.',
     ],
     abntNormCode: 'ABNT NBR 16259 · Sacadas Panorâmicas',
     abntNormSummary:
@@ -438,7 +438,7 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     glassTypes: [
       'Vidro Laminado de Segurança (8mm / 10mm)',
       'Vidro Temperado com Película de Segurança',
-      'Vidro de Controle Solar / Refletivo (Padrão Condomínio)',
+      'Vidro de Controle Solar / Refletivo (ABNT NBR 16023 · Padrão Condomínio)',
     ],
     thicknessOptions: ['8mm', '10mm (Mais Indicado para Apartamentos)', '12mm (Grandes Alturas)'],
     glassColors: ['Incolor', 'Verde', 'Fumê', 'Bronze', 'Refletivo Prata / Champanhe'],
@@ -450,7 +450,7 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     ],
     applications: [
       'Sacadas e varandas gourmet de apartamentos em Umuarama',
-      'Varandas térreas integradas à piscina ou jardim (Sistema Roll Door)',
+      'Varandas panorâmicas e áreas de lazer em casas de veraneio em Porto Camargo (Icaraíma — Rio Paraná)',
       'Coberturas e sacadas com pé-direito duplo',
       'Terraços de restaurantes e espaços comerciais',
     ],
@@ -1040,18 +1040,18 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     indexNumber: '08',
     shortName: 'Esquadrias de Alumínio',
     h1Title: 'Esquadrias de Alumínio e Vidro em Umuarama | Vidraçaria Liderança',
-    seoTitle: 'Esquadrias de Alumínio em Umuarama | Sob Medida Conforme Projeto',
+    seoTitle: 'Esquadrias de Alumínio em Umuarama e Porto Camargo | Corte e Montagem Própria',
     seoDescription:
-      'Esquadrias de alumínio sob medida conforme projeto em Umuarama - PR: perfis residenciais 25mm, estruturais 32–42mm, minimalistas, persianas integradas, portas em ACM e ripados.',
+      'Corte e montagem própria de esquadrias de alumínio sob medida em Umuarama, Porto Camargo (Icaraíma - PR) e região: perfis industriais até 12 m (25 mm e 32–42 mm), persianas integradas e ripados.',
     heroSubtitle:
-      'Esquadrias de alumínio sob medida conforme projeto: perfis para pequenos e grandes vãos, linhas minimalistas, persianas integradas, portas em ACM e ripados de alumínio.',
+      'Corte e montagem própria sob medida em Umuarama: perfis industriais de até 12 metros (pequenos e grandes vãos 25 mm e 32–42 mm), persianas integradas e painéis ripados.',
     fullDescription: [
-      'As Esquadrias de Alumínio da Vidraçaria Liderança são fornecidas e instaladas sob medida para obras residenciais e comerciais em Umuarama que buscam vedação sob medida, durabilidade e acabamento refinado.',
-      'Trabalhamos com esquadrias de alumínio sob medida conforme projeto — de perfis versáteis de 25mm a estruturas robustas de 32mm a 42mm para grandes vãos, design minimalista, persianas integradas com acionamento manual, portas em ACM e ripados.',
+      'Corte e montagem própria sob medida em Umuarama: trabalhamos com perfis industriais de até 12 metros, cortados e montados exclusivamente para o vão específico de cada projeto (pequenos e grandes vãos 25 mm e 32–42 mm, persianas integradas e painéis ripados).',
+      'Atendemos residências, obras comerciais e casas de veraneio em Umuarama, Porto Camargo (distrito de Icaraíma — PR, Rio Paraná) e região, com opções em vidro de controle solar (ABNT NBR 16023 / NBR 7199:2025) e estanqueidade sob medida.',
     ],
-    abntNormCode: 'Padrão VL · Esquadrias Premium',
+    abntNormCode: 'ABNT NBR 10821 · NBR 6123 · NBR 7199:2025',
     abntNormSummary:
-      'Perfis estruturais com pintura eletrostática, cortes de precisão em 45° e vedação superior contra chuva e vento.',
+      'Corte e montagem própria de perfis industriais de até 12 metros com pintura eletrostática, cortes de precisão em 45° e vedação contra chuva e vento.',
     models: [
       '08.01 · Correr Multi-Trilhos Reforçada (2 a 6+ folhas)',
       '08.02 · Giro, Oscilobatente e Osciloparalela Multiponto',
@@ -1063,10 +1063,10 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
       'Vidro Temperado 6mm / 8mm / 10mm',
       'Vidro Laminado de Segurança',
       'Vidro Duplo / Acústico',
-      'Vidro de Controle Solar',
+      'Vidro de Controle Solar (NBR 16023)',
       'Painel em ACM / Veneziana de Alumínio',
     ],
-    thicknessOptions: ['Perfil 25mm (Residencial)', 'Perfil 32mm (Grandes Vãos)', 'Perfil 42mm (Estrutural)', 'Minimalista Slim / ACM'],
+    thicknessOptions: ['Perfil 25mm (Residencial)', 'Perfil 32mm (Grandes Vãos)', 'Perfil 42mm (Grandes Vãos)', 'Minimalista Slim / ACM'],
     glassColors: ['Incolor', 'Verde', 'Fumê', 'Bronze', 'Refletivo', 'ACM Preto / Amadeirado / Corten'],
     finishLines: [
       'Preto Fosco Eletrostático',
@@ -1171,18 +1171,18 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     indexNumber: '09',
     shortName: 'Cobertura de Vidro',
     h1Title: 'Cobertura de Vidro em Umuarama | Vidraçaria Liderança',
-    seoTitle: 'Cobertura de Vidro e Pergolados em Umuarama | Fixa e Retrátil Manual',
+    seoTitle: 'Cobertura de Vidro em Umuarama e Porto Camargo | Laminado Classe 1',
     seoDescription:
-      'Cobertura de vidro fixa, retrátil manual, telescópica e claraboias em Umuarama - PR com vidro laminado de controle solar.',
+      'Cobertura de vidro fixa, retrátil manual, telescópica e claraboias em Umuarama, Porto Camargo (Icaraíma - PR / Rio Paraná) e região com vidro laminado Classe 1 e controle solar.',
     heroSubtitle:
-      'Proteja seu pergolado, área gourmet ou jardim com vidro laminado de segurança Classe 1 conforme ABNT NBR 7199:2025, em opções fixas, retrátil manual, telescópica e controle solar.',
+      'Proteja pergolados, áreas gourmet e casas de veraneio em Umuarama e Porto Camargo com vidro laminado Classe 1 (ABNT NBR 7199:2025) e controle solar (ABNT NBR 16023).',
     fullDescription: [
-      'As Coberturas de Vidro e Pergolados da Vidraçaria Liderança transformam áreas externas, corredores, jardins de inverno e espaços gourmet em ambientes iluminados e protegidos contra a chuva, utilizando obrigatoriamente vidro laminado de segurança Classe 1 (ABNT NBR 7199:2025).',
-      'Trabalhamos com vidros laminados de segurança Classe 1 com tecnologia de Controle Solar e opções de cobertura fixa, retrátil manual deslizante, telescópica e claraboia zenital; a estrutura portante exige responsável técnico próprio da obra (ART/RRT).',
+      'As Coberturas de Vidro e Pergolados da Vidraçaria Liderança protegem áreas de lazer, varandas gourmet e residências de veraneio em Umuarama, Porto Camargo (distrito de Icaraíma — PR, Rio Paraná) e região, utilizando obrigatoriamente vidro laminado de segurança Classe 1 (ABNT NBR 7199:2025).',
+      'Trabalhamos com vidros laminados de segurança Classe 1 com controle solar (ABNT NBR 16023 / NBR 7199:2025) em opções fixa, retrátil manual deslizante, telescópica e claraboia zenital; a estrutura portante exige responsável técnico próprio da obra (ART/RRT).',
     ],
     abntNormCode: 'ABNT NBR 7199:2025 · Coberturas',
     abntNormSummary:
-      'Uso obrigatório de vidro laminado de segurança Classe 1 conforme ABNT NBR 7199:2025, controle solar e vedação sob medida.',
+      'Uso obrigatório de vidro laminado de segurança Classe 1 conforme ABNT NBR 7199:2025, controle solar (NBR 16023) e vedação sob medida.',
     models: [
       '09.01 · Cobertura Fixa Plana Inclinada / Sobre Pergolado',
       '09.02 · Cobertura Retrátil Manual de Correr (2 a 4+ módulos)',
@@ -1424,18 +1424,18 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     indexNumber: '11',
     shortName: 'Fachadas de Vidro',
     h1Title: 'Fachadas de Vidro em Umuarama | Vidraçaria Liderança',
-    seoTitle: 'Fachadas de Vidro em Umuarama | Pele de Vidro Glazing, Spider e ACM',
+    seoTitle: 'Fachadas de Vidro em Umuarama e Porto Camargo | Pele de Vidro, Spider e ACM',
     seoDescription:
-      'Fachadas de vidro comerciais e residenciais em Umuarama - PR: Pele de Vidro (Glazing), Spider Glass, Estrutural, ACM e Brise de Alumínio.',
+      'Fachadas de vidro comerciais, residenciais e casas de veraneio em Umuarama, Porto Camargo (Icaraíma - PR / Rio Paraná) e região: Pele de Vidro, controle solar (NBR 16023), Spider Glass e ACM.',
     heroSubtitle:
-      'Venda e instalação sob medida de fachadas em Pele de Vidro (Glazing), Spider Glass, ACM e Brises — soluções com colagem estrutural exigem projeto e ART/RRT próprios da obra.',
+      'Venda, montagem e instalação sob medida de fachadas em Pele de Vidro, controle solar (ABNT NBR 16023 / NBR 7199:2025) e ACM em Umuarama e Porto Camargo — soluções especiais exigem projeto e ART/RRT próprios da obra.',
     fullDescription: [
-      'A Vidraçaria Liderança atua exclusivamente na venda e instalação sob medida de Fachadas de Vidro e Alumínio em Umuarama, executando a montagem conforme projeto executivo e responsável técnico próprio (ART/RRT) contratado pela obra.',
-      'Trabalhamos com Pele de Vidro (Glazing), Fachada Spider Glass com suportes em inox, painéis residenciais de pé-direito duplo, revestimento em ACM e Brises de controle solar. Soluções com colagem estrutural e fachadas especiais exigem projeto e cálculo estrutural próprios (ART/RRT).',
+      'A Vidraçaria Liderança atua exclusivamente na venda, montagem e instalação sob medida de Fachadas de Vidro e Alumínio em Umuarama, Porto Camargo (distrito de Icaraíma — PR, Rio Paraná) e região, executando conforme projeto executivo e responsável técnico próprio (ART/RRT) contratado pela obra.',
+      'Trabalhamos com Pele de Vidro (Glazing), Spider Glass, painéis panorâmicos para casas de veraneio e obras comerciais, revestimento em ACM e vidros de controle solar (ABNT NBR 16023 / NBR 7199:2025). Soluções com colagem estrutural e fachadas especiais exigem projeto e cálculo estrutural próprios (ART/RRT).',
     ],
     abntNormCode: 'ABNT NBR 7199:2025 · Fachadas',
     abntNormSummary:
-      'Instalação sob medida de Pele de Vidro e fachadas em vidro de segurança, exigindo projeto executivo e ART/RRT próprios da obra.',
+      'Instalação sob medida de Pele de Vidro e fachadas com controle solar (NBR 16023 / NBR 7199:2025), exigindo projeto executivo e ART/RRT próprios da obra.',
     models: [
       '11.01 · Pele de Vidro Sistema Stick e Sistema Unitizado',
       '11.02 · Structural Glazing (SSG) e Fachada Grid',
@@ -1796,14 +1796,14 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     indexNumber: '14',
     shortName: 'Muro de Vidro',
     h1Title: 'Muro de Vidro Sob Medida em Umuarama | Vidraçaria Liderança',
-    seoTitle: 'Muro de Vidro em Umuarama | Frente de Residência e Segurança',
+    seoTitle: 'Muro de Vidro em Umuarama e Porto Camargo | Segurança e Vista Panorâmica',
     seoDescription:
-      'Muro de vidro temperado e laminado sob medida em Umuarama - PR: valorize o jardim e a fachada da sua casa com perfil U embutido, botões inox, montantes e portões integrados.',
+      'Muro de vidro temperado e laminado Classe 1 sob medida em Umuarama, Porto Camargo (Icaraíma - PR / Rio Paraná) e região para residências, jardins e casas de veraneio.',
     heroSubtitle:
-      'Muro de vidro de segurança sob medida (temperado ou laminado Classe 1 obrigatório quando houver desnível maior que 1,0 m entre pisos, conforme ABNT NBR 7199:2025).',
+      'Muro de vidro de segurança sob medida para residências e áreas panorâmicas em Umuarama e Porto Camargo (temperado ou laminado Classe 1 obrigatório em desnível > 1,0 m, ABNT NBR 7199:2025).',
     fullDescription: [
-      'O Muro de Vidro substitui paredes fechadas por painéis em vidro de segurança — temperado ou laminado Classe 1 obrigatório sempre que houver desnível maior que 1,0 m entre pisos, conforme ABNT NBR 7199:2025 — valorizando a fachada e o jardim da residência.',
-      'Na Vidraçaria Liderança, realizamos a venda e instalação sob medida considerando a altura da mureta, incidência de vento, tipo de fixação (perfil U embutido no baldrame, botões/spigots em inox 304 ou montantes verticais) e portões integrados, com mureta e baldrame estruturados sob responsabilidade técnica da obra.',
+      'O Muro de Vidro substitui paredes fechadas por painéis em vidro de segurança — temperado ou laminado Classe 1 obrigatório sempre que houver desnível maior que 1,0 m entre pisos, conforme ABNT NBR 7199:2025 — preservando a vista de fachadas, jardins e casas de veraneio em Umuarama, Porto Camargo (distrito de Icaraíma — PR, Rio Paraná) e região.',
+      'Na Vidraçaria Liderança, realizamos a venda, montagem e instalação sob medida considerando a altura da mureta, incidência de vento, opções com controle solar (ABNT NBR 16023) e portões integrados, com mureta e baldrame estruturados sob responsabilidade técnica da obra.',
     ],
     abntNormCode: 'ABNT NBR 7199:2025 · Muro de Vidro',
     abntNormSummary:

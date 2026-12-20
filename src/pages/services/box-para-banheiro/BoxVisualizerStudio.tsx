@@ -7,7 +7,7 @@ import {
   ArrowRight,
   Check,
 } from 'lucide-react';
-import { TechnicalDirectiveNotice } from '../../../components/TechnicalDirectiveNotice';
+import { CtaMicroLegend } from '../../../components/TechnicalDirectiveNotice';
 import { useQuoteCart } from '../../../context/QuoteCartContext';
 import { getServiceBySlug } from '../../../domain/catalogData';
 
@@ -1662,11 +1662,6 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
                 />
               </div>
 
-              <TechnicalDirectiveNotice
-                specialtySlug="box-para-banheiro"
-                className="pt-1"
-              />
-
               <button
                 type="submit"
                 className="w-full py-3.5 px-5 rounded-xl bg-[#45B8E8] hover:bg-[#123B60] text-[#123B60] hover:text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-[0_6px_20px_rgba(69,184,232,0.25)] transition-all cursor-pointer"
@@ -1683,6 +1678,7 @@ export const BoxTriageBot: React.FC<BoxTriageBotProps> = ({
                   </>
                 )}
               </button>
+              <CtaMicroLegend variant="light" />
             </form>
           </div>
         </div>

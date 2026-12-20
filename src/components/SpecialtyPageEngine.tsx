@@ -10,14 +10,15 @@ import {
   SlidersHorizontal,
 } from 'lucide-react';
 import { getServiceBySlug } from '../domain/catalogData';
-import { SPECIALTY_ABNT_NORMS, SPECIALTY_EXTRA_FOOTNOTES } from '../domain/companyData';
+import { SPECIALTY_ABNT_NORMS } from '../domain/companyData';
 import { SPECIALTY_MEDIA_REGISTRY } from '../domain/specialtyMedia';
 import { getModelMediaBundle } from '../domain/modelMediaRegistry';
 import { SPECIALTY_PAGE_CONFIGS, type SpecialtyModelCard } from '../domain/specialtyConfigs';
 import { ServiceSlug } from '../domain/types';
 import { applyPageSeo } from '../utils/seo';
 import { SpecialtyKinematicSimulator } from './SpecialtyVisualizers';
-import { TechnicalDirectiveNotice } from './TechnicalDirectiveNotice';
+import { CtaMicroLegend } from './TechnicalDirectiveNotice';
+import { RegionalConversionBanner } from './RegionalConversionBanner';
 import { ModelTechnicalPreviewSvg, ModelTechnicalCode } from './ModelTechnicalPreviewSvg';
 import {
   ModelVariationCarouselModal,
@@ -81,7 +82,6 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
   );
 
   const [heroImgFailed, setHeroImgFailed] = useState(false);
-  const [bannerImgFailed, setBannerImgFailed] = useState(false);
   const [failedCardImages, setFailedCardImages] = useState<Record<string, boolean>>({});
   const [expandedSpecId, setExpandedSpecId] = useState<string | null>(null);
   const [activeCarouselModel, setActiveCarouselModel] = useState<CarouselModelItem | null>(null);
@@ -112,7 +112,6 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
 
   useEffect(() => {
     setHeroImgFailed(false);
-    setBannerImgFailed(false);
     setFailedCardImages({});
     setExpandedSpecId(null);
     setActiveCarouselModel(null);
@@ -315,7 +314,6 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
   ];
 
   const specialtyNorm = SPECIALTY_ABNT_NORMS[slug] || config.safetyBadge;
-  const hasExtraFootnote = Boolean(SPECIALTY_EXTRA_FOOTNOTES[slug]);
 
   return (
     <motion.div
@@ -422,29 +420,32 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
 
             <p className="text-sm sm:text-[15px] text-[#F5F8FA]/90 leading-relaxed">
               {config.heroLead} Especificação sob medida em conformidade com {specialtyNorm} em
-              Umuarama e região.{hasExtraFootnote ? '***' : '*'}
+              Umuarama, Porto Camargo e região.
             </p>
 
-            <div className="pt-3 flex flex-wrap items-center gap-3.5">
-              <button
-                type="button"
-                onClick={() =>
-                  selectedModel && handleSelectModelForQuote(selectedModel, `orcador-${slug}`)
-                }
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#45B8E8] hover:bg-[#FFFFFF] text-[#123B60] font-bold text-sm rounded-sm transition-colors shadow-md cursor-pointer whitespace-nowrap"
-              >
-                <span>Solicitar orçamento*</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+            <div className="pt-3 space-y-2.5">
+              <div className="flex flex-wrap items-center gap-3.5">
+                <button
+                  type="button"
+                  onClick={() =>
+                    selectedModel && handleSelectModelForQuote(selectedModel, `orcador-${slug}`)
+                  }
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#45B8E8] hover:bg-[#FFFFFF] text-[#123B60] font-bold text-sm rounded-sm transition-colors shadow-md cursor-pointer whitespace-nowrap"
+                >
+                  <span>Solicitar orçamento*</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
 
-              <button
-                type="button"
-                onClick={() => scrollToSection('modelos')}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-white/55 bg-[#123B60]/45 hover:bg-white/10 text-[#FFFFFF] font-semibold text-sm rounded-sm transition-colors cursor-pointer whitespace-nowrap"
-              >
-                <span>Ver modelos</span>
-                <ArrowDown className="w-4 h-4 text-[#45B8E8]" />
-              </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('modelos')}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-white/55 bg-[#123B60]/45 hover:bg-white/10 text-[#FFFFFF] font-semibold text-sm rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <span>Ver modelos</span>
+                  <ArrowDown className="w-4 h-4 text-[#45B8E8]" />
+                </button>
+              </div>
+              <CtaMicroLegend variant="dark" />
             </div>
           </div>
         </div>
@@ -461,8 +462,8 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
             {config.catalogTitle}
           </h2>
           <p className="text-sm sm:text-base text-[#343D46]">
-            {config.catalogSubtitle} Clique em qualquer modelo para abrir o carrossel automático de
-            4s.**
+            Selecione um modelo abaixo para simular o funcionamento, comparar acabamentos e incluir
+            no seu pré-orçamento.
           </p>
         </div>
 
@@ -860,59 +861,14 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
         </div>
       </section>
 
-      {/* 8. BANNER FULL-BLEED DE FECHAMENTO */}
-      <section className="relative bg-[#123B60] text-[#FFFFFF] overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          {!bannerImgFailed && (
-            <img
-              src={media.heroImageUrl}
-              alt=""
-              aria-hidden="true"
-              referrerPolicy="no-referrer"
-              onError={() => setBannerImgFailed(true)}
-              className="w-full h-full object-cover object-right opacity-55"
-            />
-          )}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,59,96,0.94)_0%,rgba(18,59,96,0.88)_100%)] md:bg-[linear-gradient(90deg,rgba(18,59,96,0.98)_0%,rgba(18,59,96,0.92)_48%,rgba(18,59,96,0.20)_100%)]"
-          />
-        </div>
-
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
-          <div className="max-w-2xl space-y-4">
-            <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#FFFFFF] leading-tight">
-              {config.actionBannerTitle}
-            </h2>
-            <p className="text-sm text-[#F5F8FA]/85 leading-relaxed">
-              {config.actionBannerDesc}
-            </p>
-            <TechnicalDirectiveNotice variant="dark" specialtySlug={slug} className="pt-1" />
-            <div className="pt-1">
-              <button
-                type="button"
-                onClick={() =>
-                  selectedModel && handleSelectModelForQuote(selectedModel, `orcador-${slug}`)
-                }
-                className="inline-flex items-center gap-2 px-6 py-3 bg-[#45B8E8] hover:bg-[#FFFFFF] text-[#123B60] font-bold text-sm rounded-sm transition-colors shadow-md cursor-pointer"
-              >
-                <span>Conversar sobre meu projeto*</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 9. RODAPÉ DE NOTAS TÉCNICAS (*, **, ***) */}
-      <div className="bg-[#FFFFFF] pt-8 pb-10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <TechnicalDirectiveNotice
-            specialtySlug={slug}
-            className="border-t border-gray-200 pt-4"
-          />
-        </div>
-      </div>
+      {/* 8. FAIXA AZUL DE ALTA CONVERSÃO REGIONAL (UMUARAMA, PORTO CAMARGO E REGIÃO) */}
+      <RegionalConversionBanner
+        backgroundImageUrl={media.heroImageUrl}
+        whatsappContext={config.shortName}
+        onPreQuoteClick={() =>
+          selectedModel && handleSelectModelForQuote(selectedModel, `orcador-${slug}`)
+        }
+      />
 
       {/* 4. PAINEL DESLIZANTE DA DIREITA: CARROSSEL AUTOMÁTICO (4s) COM BARRA #45B8E8 */}
       <ModelVariationCarouselModal

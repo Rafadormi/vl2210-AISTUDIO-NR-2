@@ -19,6 +19,7 @@ import {
   QuoteDropLevelOption,
   QuoteEnvironmentOption,
   QuoteOpeningStatusOption,
+  QuoteWorkLocationOption,
   ServiceSlug,
 } from '../domain/types';
 import { useQuoteCart } from '../context/QuoteCartContext';
@@ -63,6 +64,7 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
     glassColor: currentService.glassColors[0] || '',
     finishLine: currentService.finishLines[0] || '',
     quantity: 1,
+    workLocation: 'Umuarama - PR',
     environment: 'Interno',
     openingStatus: 'Vão acabado e pronto para medição',
     hasDropOver1m: 'Não / Não se aplica',
@@ -163,6 +165,7 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
       glassColor: formState.glassColor,
       finishLine: formState.finishLine,
       quantity: Math.max(1, formState.quantity),
+      workLocation: formState.workLocation,
       environment: formState.environment,
       openingStatus: formState.openingStatus,
       hasDropOver1m: formState.hasDropOver1m,
@@ -235,7 +238,9 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
             Orçador Inteligente
           </h2>
           <p className="mt-3 text-base text-[#343D46] leading-relaxed">
-            Monte seu projeto adicionando as peças abaixo. Nossa equipe em Umuarama trabalha com rigoroso padrão de segurança e qualidade para cuidar de cada detalhe.
+            Monte seu projeto adicionando as peças abaixo. Atendemos Umuarama, Porto Camargo
+            (Icaraíma — Rio Paraná) e região com corte e montagem própria de esquadrias e vidros de
+            segurança ABNT NBR 7199:2025.
           </p>
         </motion.div>
 
@@ -445,6 +450,32 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
 
                 {/* Triagem Técnica Compacta para Pré-Orçamento */}
                 <div className="pt-1 border-t border-[#ADB8C2]/40 space-y-3">
+                  <div>
+                    <label
+                      htmlFor="quote-work-location"
+                      className="block text-xs font-semibold text-[#123B60] mb-1.5"
+                    >
+                      Cidade / Local da Obra
+                    </label>
+                    <select
+                      id="quote-work-location"
+                      value={formState.workLocation}
+                      onChange={(e) =>
+                        setFormState((p) => ({
+                          ...p,
+                          workLocation: e.target.value as QuoteWorkLocationOption,
+                        }))
+                      }
+                      className="w-full border border-[#ADB8C2] rounded-sm px-2.5 py-2 text-xs text-[#123B60] font-medium focus:outline-none focus:border-[#45B8E8] bg-white"
+                    >
+                      <option value="Umuarama - PR">Umuarama - PR</option>
+                      <option value="Porto Camargo (Icaraíma - PR / Rio Paraná)">
+                        Porto Camargo (Icaraíma - PR / Rio Paraná)
+                      </option>
+                      <option value="Outra cidade da região">Outra cidade da região</option>
+                    </select>
+                  </div>
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <span className="block text-xs font-semibold text-[#123B60] mb-1.5">
@@ -695,6 +726,12 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                             </div>
                             <div className="text-[11px] text-[#343D46]/90 mt-1 space-y-0.5">
                               <div>
+                                Local da obra:{' '}
+                                <strong className="text-[#123B60]">
+                                  {item.workLocation || 'Umuarama - PR'}
+                                </strong>
+                              </div>
+                              <div>
                                 Ambiente: <strong className="text-[#123B60]">{item.environment || 'Interno'}</strong> ·{' '}
                                 Obra: <strong className="text-[#123B60]">{item.openingStatus || 'Vão acabado e pronto para medição'}</strong>
                               </div>
@@ -736,7 +773,7 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                     />
                     <input
                       type="text"
-                      placeholder="Bairro / Condomínio em Umuarama"
+                      placeholder="Bairro / Condomínio (ou Porto Camargo)"
                       value={customerNeighborhood}
                       onChange={(e) => setCustomerNeighborhood(e.target.value)}
                       className="w-full h-10 px-3 rounded-sm bg-white border border-[#ADB8C2] text-xs sm:text-sm text-[#123B60] focus:outline-none focus:border-[#45B8E8]"

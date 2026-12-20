@@ -41,8 +41,9 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
 
             <p className="text-sm text-[#ADB8C2] leading-relaxed max-w-sm">
-              Especialistas na venda e instalação sob medida de vidros de segurança, ACM e
-              esquadrias de alumínio para residências e empresas em Umuarama-PR.
+              Especialistas no corte, montagem própria de esquadrias de alumínio e venda e
+              instalação sob medida de vidros de segurança e ACM para residências, veraneio e
+              empresas em Umuarama, Porto Camargo (Icaraíma) e região.
             </p>
 
             <div className="text-xs text-[#ADB8C2]/90 space-y-1">

@@ -37,7 +37,7 @@ export function applyPageSeo({ title, description, path = '/', serviceName, faqs
         url: baseUrl,
         image: `${baseUrl}${COMPANY_INFO.logoHorizontal}`,
         description:
-          'Venda e instalação sob medida de vidros de segurança, ACM e esquadrias de alumínio em Umuarama - PR conforme normas ABNT NBR 7199:2025.',
+          'Corte e montagem própria de esquadrias de alumínio sob medida (perfis de até 12 m) e venda e instalação de vidros de segurança e ACM em Umuarama, Porto Camargo (Icaraíma - PR / Rio Paraná) e região conforme ABNT NBR 7199:2025.',
         foundingDate: '2018',
         telephone: '+55-44-98415-2049',
         email: COMPANY_INFO.email,
@@ -49,7 +49,11 @@ export function applyPageSeo({ title, description, path = '/', serviceName, faqs
           postalCode: COMPANY_INFO.address.zipCode,
           addressCountry: 'BR',
         },
-        areaServed: 'Umuarama e região - PR',
+        areaServed: [
+          'Umuarama - PR',
+          'Porto Camargo (Icaraíma - PR / Rio Paraná)',
+          'Região Noroeste do Paraná',
+        ],
         sameAs: [COMPANY_INFO.social.instagramUrl],
       },
     ];
@@ -57,15 +61,21 @@ export function applyPageSeo({ title, description, path = '/', serviceName, faqs
     if (serviceName) {
       graph.push({
         '@type': 'Service',
-        name: `${serviceName} em Umuarama`,
+        name: `${serviceName} em Umuarama e Porto Camargo`,
         description,
         provider: {
           '@id': `${baseUrl}/#organization`,
         },
-        areaServed: {
-          '@type': 'City',
-          name: 'Umuarama - PR',
-        },
+        areaServed: [
+          {
+            '@type': 'City',
+            name: 'Umuarama - PR',
+          },
+          {
+            '@type': 'Place',
+            name: 'Porto Camargo, Icaraíma - PR (Rio Paraná)',
+          },
+        ],
         url: `${baseUrl}${path}`,
       });
     }

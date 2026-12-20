@@ -22,6 +22,7 @@ export function buildWhatsappN8nPayload(
       item.glassType,
       `Cor: ${item.glassColor}`,
       `Acabamento: ${item.finishLine}`,
+      `Local da obra: ${item.workLocation || 'Umuarama - PR'}`,
       `Ambiente: ${item.environment || 'Interno'}`,
       `Status do vão/obra: ${item.openingStatus || 'Vão acabado e pronto para medição'}`,
       `Desnível > 1,0 m: ${item.hasDropOver1m || 'Não / Não se aplica'}`,
@@ -49,7 +50,7 @@ export function buildWhatsappN8nPayload(
 
   const message = [
     `PRÉ-ORÇAMENTO ESTIMATIVO (sujeito à confirmação após medição técnica in loco)`,
-    `Olá equipe Vidraçaria Liderança! Sou de Umuarama/Região e gostaria de solicitar um pré-orçamento estimativo para os itens sob medida abaixo:`,
+    `Olá equipe Vidraçaria Liderança! Gostaria de solicitar um pré-orçamento estimativo para os itens sob medida abaixo:`,
     clientHeader,
     ...itemLines,
     `Aguardo o retorno da equipe para avaliação técnica e agendamento da medição técnica in loco (ABNT NBR 7199:2025).`,

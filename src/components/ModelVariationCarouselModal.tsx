@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { SpecialtyKinematicSimulator } from './SpecialtyVisualizers';
 import { ModelTechnicalPreviewSvg, type ModelTechnicalCode } from './ModelTechnicalPreviewSvg';
-import { TechnicalDirectiveNotice } from './TechnicalDirectiveNotice';
+import { CtaMicroLegend } from './TechnicalDirectiveNotice';
 import type { SimulatorFamily } from '../domain/specialtyConfigs';
 
 export interface TechnicalSpecItem {
@@ -636,10 +636,8 @@ export const ModelVariationCarouselModal: React.FC<ModelVariationCarouselModalPr
                   })}
                 </div>
 
-                {/* Nota Técnica Obrigatória imediatamente antes do CTA */}
-                <div className="pt-3 border-t border-[#ADB8C2]/30 space-y-3">
-                  <TechnicalDirectiveNotice />
-
+                {/* Rodapé compacto com CTA e micro-legenda */}
+                <div className="pt-3 border-t border-[#ADB8C2]/30 space-y-2.5">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="flex items-start gap-2 text-xs text-[#343D46]">
                       <Layers className="w-4 h-4 text-[#45B8E8] shrink-0 mt-0.5" />
@@ -664,6 +662,7 @@ export const ModelVariationCarouselModal: React.FC<ModelVariationCarouselModalPr
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
+                  <CtaMicroLegend variant="light" />
                 </div>
               </div>
             </div>

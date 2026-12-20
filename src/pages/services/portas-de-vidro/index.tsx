@@ -24,7 +24,8 @@ import {
   type CarouselModelItem,
   type ModelVariationSlide,
 } from '../../../components/ModelVariationCarouselModal';
-import { TechnicalDirectiveNotice } from '../../../components/TechnicalDirectiveNotice';
+import { CtaMicroLegend } from '../../../components/TechnicalDirectiveNotice';
+import { RegionalConversionBanner } from '../../../components/RegionalConversionBanner';
 import { TechnicalQuoteCart } from '../../../components/TechnicalQuoteCart';
 import { useServiceScrollTrigger } from '../../../hooks/useMobileScrollTrigger';
 
@@ -355,7 +356,6 @@ export const PortasDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
   const { preselectServiceModel } = useQuoteCart();
 
   const [heroImgFailed, setHeroImgFailed] = useState(false);
-  const [bannerImgFailed, setBannerImgFailed] = useState(false);
   const [failedCardImages, setFailedCardImages] = useState<Record<string, boolean>>({});
   const [expandedSpecId, setExpandedSpecId] = useState<string | null>(null);
   const [activeCarouselModel, setActiveCarouselModel] = useState<CarouselModelItem | null>(null);
@@ -596,27 +596,30 @@ export const PortasDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
             <p className="text-sm sm:text-[15px] text-[#F5F8FA]/90 leading-relaxed">
               Portas de correr, Roll Door, parede móvel HSW, giro 90°, pivotante, vai-e-vem,
               camarão e osciloparalela em conformidade com as normas ABNT NBR 7199:2025 e NBR 10821
-              em Umuarama e região.***
+              em Umuarama, Porto Camargo e região.
             </p>
 
-            <div className="pt-3 flex flex-wrap items-center gap-3.5">
-              <button
-                type="button"
-                onClick={() => handleSelectForQuote(selectedModel, 'orcador-portas')}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#45B8E8] hover:bg-[#FFFFFF] text-[#123B60] font-bold text-sm rounded-sm transition-colors shadow-md cursor-pointer whitespace-nowrap"
-              >
-                <span>Solicitar orçamento*</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+            <div className="pt-3 space-y-2.5">
+              <div className="flex flex-wrap items-center gap-3.5">
+                <button
+                  type="button"
+                  onClick={() => handleSelectForQuote(selectedModel, 'orcador-portas')}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#45B8E8] hover:bg-[#FFFFFF] text-[#123B60] font-bold text-sm rounded-sm transition-colors shadow-md cursor-pointer whitespace-nowrap"
+                >
+                  <span>Solicitar orçamento*</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
 
-              <button
-                type="button"
-                onClick={() => scrollToSection('modelos-portas')}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-white/55 bg-[#123B60]/45 hover:bg-white/10 text-[#FFFFFF] font-semibold text-sm rounded-sm transition-colors cursor-pointer whitespace-nowrap"
-              >
-                <span>Ver 16 modelos</span>
-                <ArrowDown className="w-4 h-4 text-[#45B8E8]" />
-              </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('modelos-portas')}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-white/55 bg-[#123B60]/45 hover:bg-white/10 text-[#FFFFFF] font-semibold text-sm rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <span>Ver 16 modelos</span>
+                  <ArrowDown className="w-4 h-4 text-[#45B8E8]" />
+                </button>
+              </div>
+              <CtaMicroLegend variant="dark" />
             </div>
           </div>
         </div>
@@ -633,8 +636,8 @@ export const PortasDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
             Sistemas de Abertura e Modelos de Portas
           </h2>
           <p className="text-sm sm:text-base text-[#343D46]">
-            Compare os 16 sistemas ativos do catálogo oficial sem filtros ocultos. Clique em
-            qualquer modelo para abrir o carrossel automático de 4s.**
+            Selecione um modelo abaixo para simular o funcionamento, comparar acabamentos e incluir
+            no seu pré-orçamento.
           </p>
         </div>
 
@@ -1002,59 +1005,12 @@ export const PortasDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* BANNER FULL-BLEED DE FECHAMENTO */}
-      <section className="relative bg-[#123B60] text-[#FFFFFF] overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          {!bannerImgFailed && (
-            <img
-              src={media.heroImageUrl}
-              alt=""
-              aria-hidden="true"
-              referrerPolicy="no-referrer"
-              onError={() => setBannerImgFailed(true)}
-              className="w-full h-full object-cover object-right opacity-55"
-            />
-          )}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,59,96,0.94)_0%,rgba(18,59,96,0.88)_100%)] md:bg-[linear-gradient(90deg,rgba(18,59,96,0.98)_0%,rgba(18,59,96,0.92)_48%,rgba(18,59,96,0.20)_100%)]"
-          />
-        </div>
-
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
-          <div className="max-w-2xl space-y-4">
-            <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#FFFFFF] leading-tight">
-              Vamos transformar seu espaço com portas de vidro?
-            </h2>
-            <p className="text-sm text-[#F5F8FA]/85 leading-relaxed">
-              Portas em vidro temperado e esquadrias sob medida com medição e instalação pela
-              Vidraçaria Liderança em Umuarama e região.
-            </p>
-            <TechnicalDirectiveNotice
-              variant="dark"
-              specialtySlug="portas-de-vidro"
-              className="pt-1"
-            />
-            <div className="pt-1">
-              <button
-                type="button"
-                onClick={() => handleSelectForQuote(selectedModel, 'orcador-portas')}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-[#45B8E8] hover:bg-[#FFFFFF] text-[#123B60] font-bold text-sm rounded-sm transition-colors shadow-md cursor-pointer"
-              >
-                <span>Conversar sobre meu projeto*</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. RODAPÉ DE NOTAS TÉCNICAS (DIRETRIZ VL · ABNT NBR 7199:2025 & NBR 10821) */}
-      <div className="bg-[#FFFFFF] pt-8 pb-10">
-        <div className="border-t border-gray-200 pt-4 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <TechnicalDirectiveNotice specialtySlug="portas-de-vidro" />
-        </div>
-      </div>
+      {/* FAIXA AZUL DE ALTA CONVERSÃO REGIONAL */}
+      <RegionalConversionBanner
+        backgroundImageUrl={media.heroImageUrl}
+        whatsappContext="Portas de Vidro"
+        onPreQuoteClick={() => handleSelectForQuote(selectedModel, 'orcador-portas')}
+      />
 
       {/* Modal Reutilizável: Carrossel Automático (4s) com Barra de Progresso #45B8E8 */}
       <ModelVariationCarouselModal

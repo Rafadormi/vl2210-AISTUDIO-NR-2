@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Play, Pause, Sparkles, ArrowRight } from 'lucide-react';
 import { ServiceSlug } from '../domain/types';
-import { TechnicalDirectiveNotice } from './TechnicalDirectiveNotice';
+import { CtaMicroLegend } from './TechnicalDirectiveNotice';
 
 interface OpeningModel {
   id: string;
@@ -20,8 +20,12 @@ const OPENING_MODELS: OpeningModel[] = [
     categoryLabel: 'Boxes, Portas e Esquadrias Sob Medida',
     serviceSlug: 'portas-de-vidro',
     description:
-      'As folhas móveis deslizam paralelamente sobre trilhos de precisão ou varão com roldanas aparentes, sem ocupar espaço de giro no ambiente.',
-    highlights: ['Deslize macio com um toque', 'Não ocupa área interna', 'Opções de 2, 3, 4 ou 6 folhas'],
+      'As folhas móveis deslizam paralelamente sobre trilhos de precisão ou varão com roldanas aparentes, com vidro de segurança obrigatório nas portas e áreas adjacentes laterais até 600 mm da borda da porta (e abaixo de 1,10 m do piso em fachadas e janelas), conforme ABNT NBR 7199:2025 e ABNT NBR 14698.',
+    highlights: [
+      'Deslize macio com um toque sem ocupar área interna',
+      'Opções de 2, 3, 4 ou 6 folhas (perfis até 12 m sob medida)',
+      'Segurança ABNT NBR 7199:2025 e ABNT NBR 14698 (faixa 600 mm / 1,10 m)',
+    ],
     mechanism: 'correr',
   },
   {
@@ -363,33 +367,30 @@ export const OpeningEffectsShowcase: React.FC<OpeningEffectsShowcaseProps> = ({
               ))}
             </ul>
 
-            <TechnicalDirectiveNotice
-              variant="dark"
-              specialtySlug={selectedModel.serviceSlug}
-              className="pt-1"
-            />
+            <div className="pt-2 space-y-2.5">
+              <div className="flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onSelectForQuote(selectedModel.serviceSlug);
+                    const el = document.getElementById('orcador-tecnico');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="px-5 py-3 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] text-xs sm:text-sm font-bold rounded-sm transition-colors inline-flex items-center gap-2 cursor-pointer"
+                >
+                  <span>Simular este Modelo no Orçador*</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
 
-            <div className="pt-1 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  onSelectForQuote(selectedModel.serviceSlug);
-                  const el = document.getElementById('orcador-tecnico');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="px-5 py-3 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] text-xs sm:text-sm font-bold rounded-sm transition-colors inline-flex items-center gap-2 cursor-pointer"
-              >
-                <span>Simular este Modelo no Orçador*</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onNavigate(`/servicos/${selectedModel.serviceSlug}`)}
-                className="px-4 py-3 border border-[#45B8E8]/50 hover:border-[#45B8E8] text-white text-xs sm:text-sm font-semibold rounded-sm transition-colors cursor-pointer"
-              >
-                Ver Página Completa
-              </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate(`/servicos/${selectedModel.serviceSlug}`)}
+                  className="px-4 py-3 border border-[#45B8E8]/50 hover:border-[#45B8E8] text-white text-xs sm:text-sm font-semibold rounded-sm transition-colors cursor-pointer"
+                >
+                  Ver Página Completa
+                </button>
+              </div>
+              <CtaMicroLegend variant="dark" />
             </div>
           </div>
         </div>

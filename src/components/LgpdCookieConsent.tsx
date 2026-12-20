@@ -92,31 +92,29 @@ export const LgpdCookieConsent: React.FC<LgpdCookieConsentProps> = ({
 
   return (
     <>
-      {/* Banner flutuante LGPD: canto inferior esquerdo no desktop e acima do botão flutuante no mobile */}
+      {/* Banner flutuante LGPD compacto: canto inferior esquerdo, sem cobrir Hero ou botão Simular/Orçar */}
       <AnimatePresence>
         {showBanner && (
           <motion.aside
             role="region"
             aria-label="Aviso de Cookies e Privacidade"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 16 }}
-            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed bottom-20 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-auto sm:w-full sm:max-w-[430px] z-50 rounded-lg bg-[#1F272E]/95 backdrop-blur-md border border-[#45B8E8]/55 shadow-[0_14px_38px_rgba(18,59,96,0.45)] p-4 sm:p-5 text-[#F5F8FA]"
+            exit={{ opacity: 0, y: 14 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed bottom-20 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-auto sm:w-full sm:max-w-[360px] z-50 rounded-md bg-[#1F272E]/95 backdrop-blur-md border border-[#45B8E8]/50 shadow-[0_12px_32px_rgba(18,59,96,0.42)] p-3.5 text-[#F5F8FA]"
           >
-            <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded-md bg-[#123B60] border border-[#45B8E8]/40 flex items-center justify-center shrink-0 mt-0.5">
-                <Cookie className="w-4 h-4 text-[#45B8E8]" />
+            <div className="flex items-start gap-2.5">
+              <div className="w-7 h-7 rounded-sm bg-[#123B60] border border-[#45B8E8]/40 flex items-center justify-center shrink-0 mt-0.5">
+                <Cookie className="w-3.5 h-3.5 text-[#45B8E8]" />
               </div>
-              <div className="space-y-3 min-w-0">
-                <div className="space-y-1.5">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#45B8E8]">
+              <div className="space-y-2.5 min-w-0">
+                <div className="space-y-1">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#45B8E8]">
                     Privacidade &amp; Cookies (LGPD)
                   </p>
-                  <p className="text-xs leading-relaxed text-[#F5F8FA]/90">
-                    Utilizamos cookies para melhorar sua experiência de navegação, lembrar suas
-                    preferências no simulador e analisar o desempenho do site. Você pode aceitar
-                    todos, rejeitar os não essenciais ou personalizar suas escolhas. Saiba mais em
+                  <p className="text-[11px] leading-snug text-[#F5F8FA]/90">
+                    Usamos cookies para melhorar sua navegação e lembrar suas preferências. Veja
                     nossa{' '}
                     <button
                       type="button"
@@ -129,27 +127,27 @@ export const LgpdCookieConsent: React.FC<LgpdCookieConsentProps> = ({
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <button
                     type="button"
                     onClick={handleAcceptAll}
-                    className="flex-1 sm:flex-none px-3.5 py-2 rounded-sm bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+                    className="flex-1 sm:flex-none px-2.5 py-1.5 rounded-sm bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap"
                   >
                     Aceitar todos
                   </button>
                   <button
                     type="button"
                     onClick={handleRejectNonEssential}
-                    className="flex-1 sm:flex-none px-3 py-2 rounded-sm bg-white/10 hover:bg-white/20 text-[#F5F8FA] border border-[#ADB8C2]/40 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                    className="flex-1 sm:flex-none px-2.5 py-1.5 rounded-sm bg-white/10 hover:bg-white/20 text-[#F5F8FA] border border-[#ADB8C2]/40 text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
                   >
                     Rejeitar não essenciais
                   </button>
                   <button
                     type="button"
                     onClick={onOpenPreferences}
-                    className="px-3 py-2 rounded-sm text-[#45B8E8] hover:text-white hover:bg-white/10 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+                    className="px-2 py-1.5 rounded-sm text-[#45B8E8] hover:text-white hover:bg-white/10 text-[11px] font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap"
                   >
-                    <SlidersHorizontal className="w-3.5 h-3.5" />
+                    <SlidersHorizontal className="w-3 h-3" />
                     <span>Configurar</span>
                   </button>
                 </div>

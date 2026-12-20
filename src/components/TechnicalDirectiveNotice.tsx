@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  CTA_MICRO_LEGEND_VL,
   OFFICIAL_TECHNICAL_NOTE_VL,
   SPECIALTY_ABNT_NORMS,
   SPECIALTY_EXTRA_FOOTNOTES,
@@ -16,7 +17,7 @@ interface TechnicalDirectiveNoticeProps {
 
 /**
  * Nota Técnica Oficial Padronizada — Diretriz VL (ABNT NBR 7199:2025 · CDC Art. 39, VIII)
- * Posicionada imediatamente antes dos CTAs de solicitação de orçamento e no rodapé.
+ * Exibida exclusivamente nos 2 pontos fixos da página: Orçador Inteligente e Rodapé institucional.
  */
 export const TechnicalDirectiveNotice: React.FC<TechnicalDirectiveNoticeProps> = ({
   variant = 'light',
@@ -39,7 +40,7 @@ export const TechnicalDirectiveNotice: React.FC<TechnicalDirectiveNoticeProps> =
     ...extraNotes.filter(Boolean),
   ];
 
-  const baseTextClass = isDark ? 'text-white/70' : 'text-[#64748B]';
+  const baseTextClass = isDark ? 'text-white/75' : 'text-[#64748B]';
 
   return (
     <div
@@ -57,5 +58,25 @@ export const TechnicalDirectiveNotice: React.FC<TechnicalDirectiveNoticeProps> =
         );
       })}
     </div>
+  );
+};
+
+interface CtaMicroLegendProps {
+  variant?: 'light' | 'dark';
+  className?: string;
+}
+
+/**
+ * Micro-legenda discreta de 1 linha para CTAs com asterisco fora do Orçador e do Rodapé.
+ */
+export const CtaMicroLegend: React.FC<CtaMicroLegendProps> = ({
+  variant = 'dark',
+  className = '',
+}) => {
+  const textClass = variant === 'dark' ? 'text-[#ADB8C2]/85' : 'text-[#64748B]';
+  return (
+    <p className={`text-[11px] leading-snug ${textClass} ${className}`}>
+      {CTA_MICRO_LEGEND_VL}
+    </p>
   );
 };

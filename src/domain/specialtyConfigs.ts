@@ -399,7 +399,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     eyebrow: 'ABNT NBR 7199:2025 · Fechamento Perimetral Sob Medida',
     heroTitle: 'Muro de Vidro de Segurança Sob Medida para Fachadas e Jardins',
     heroLead:
-      'Substitua muros fechados por painéis em vidro de segurança (temperado ou laminado Classe 1 obrigatório quando houver desnível maior que 1,0 m entre pisos, conforme ABNT NBR 7199:2025), instalados sob medida sobre mureta ou baldrame estruturado pela obra.',
+      'Substitua muros fechados por painéis em vidro de segurança (temperado ou laminado Classe 1 obrigatório quando houver desnível maior que 1,0 m entre pisos, conforme ABNT NBR 7199:2025), valorizando jardins, fachadas e casas de veraneio em Umuarama, Porto Camargo (distrito de Icaraíma — PR, Rio Paraná) e região.',
     heroCtaLabel: 'Simular Meu Muro de Vidro',
     heroTrustTitle: 'Vidro de Segurança · Temperado ou Laminado Classe 1',
     heroTrustSubtitle: 'Laminado Classe 1 obrigatório em desníveis > 1,0 m (ABNT NBR 7199:2025)',
@@ -836,7 +836,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         abntRef: 'ABNT NBR 7199:2025 (Aplicação de Vidros na Construção Civil)',
         glassSpec: 'Temperado, Laminado (PVB), Temperado-Laminado, Multilaminado, Duplo/Insulado, Controle Solar e Acidato',
         hardwareSpec: 'Compatibilização de espessura e ferragens definida na avaliação técnica de cada vão',
-        restrictions: 'Atenção normativa: vidro aramado não é classificado como vidro de segurança pela ABNT NBR 7199:2025.***',
+        restrictions: 'Atenção normativa: vidro aramado não é classificado como vidro de segurança pela ABNT NBR 7199:2025.',
       },
     ],
     mostWantedSubtitle: 'Os pedidos mais frequentes em vidro temperado nas residências e empresas de Umuarama.',
@@ -1024,7 +1024,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         abntRef: 'ABNT NBR 15198 (Espelhos de Prata — Beneficiamento e Instalação)',
         glassSpec: 'Espelho cristal livre de cobre (copper-free) 4 mm ou 5 mm em Prata, Bronze ou Fumê',
         hardwareSpec: 'Adesivo/silicone exclusivamente de cura neutra + fita dupla-face técnica de apoio',
-        restrictions: 'Proibido uso de silicone ácido; requer parede nivelada, seca e isenta de infiltração.***',
+        restrictions: 'Proibido uso de silicone ácido; requer parede nivelada, seca e isenta de infiltração.',
       },
       {
         id: 'esp-03-02',
@@ -1041,7 +1041,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         abntRef: 'ABNT NBR 15198 · NBR 7199:2025',
         glassSpec: 'Espelho cristal 5 mm ou 6 mm lapidado com opção de película de segurança traseira',
         hardwareSpec: 'Adesivo de cura neutra em cordões verticais + perfil de apoio inferior quando aplicável',
-        restrictions: 'Dimensionamento dos módulos respeita acesso de transporte e planicidade da parede conferida in loco.***',
+        restrictions: 'Dimensionamento dos módulos respeita acesso de transporte e planicidade da parede conferida in loco.',
       },
       {
         id: 'esp-03-03',
@@ -1058,7 +1058,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         abntRef: 'ABNT NBR 15198',
         glassSpec: 'Espelho cristal 4 mm ou 5 mm lapidado ou bisotado (Prata, Bronze ou Fumê)',
         hardwareSpec: 'Chassi traseiro em alumínio, fita LED + fonte bivolt, botões inox ou moldura slim',
-        restrictions: 'Requer ponto elétrico previsto na parede pelo eletricista da obra antes da instalação.***',
+        restrictions: 'Requer ponto elétrico previsto na parede pelo eletricista da obra antes da instalação.',
       },
       {
         id: 'esp-03-04',
@@ -1075,7 +1075,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         abntRef: 'ABNT NBR 15198 · NBR 7199:2025',
         glassSpec: 'Espelho 4 mm (Prata, Bronze ou Fumê) com película de segurança no verso recomendada',
         hardwareSpec: 'Adesivo de cura neutra + fita estrutural compatível com MDF/madeira',
-        restrictions: 'A estrutura e as roldanas/dobradiças do móvel devem suportar o peso adicional do espelho.***',
+        restrictions: 'A estrutura e as roldanas/dobradiças do móvel devem suportar o peso adicional do espelho.',
       },
       {
         id: 'esp-03-05',
@@ -1092,7 +1092,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         abntRef: 'ABNT NBR 15198 · NBR 9050 (quando aplicável a acessibilidade)',
         glassSpec: 'Espelho 4 mm ou 5 mm em corte CNC reto, arco, orgânico ou mosaico bisotado',
         hardwareSpec: 'Suportes basculantes em aço inox/alumínio ou colagem neutra em mosaicos',
-        restrictions: 'Gabaritos de recortes orgânicos, arandelas e tomadas conferidos na medição presencial.***',
+        restrictions: 'Gabaritos de recortes orgânicos, arandelas e tomadas conferidos na medição presencial.',
       },
     ],
     mostWantedSubtitle: 'Os modelos de espelhos sob medida mais solicitados em obras e reformas de Umuarama.',
@@ -2350,7 +2350,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         abntRef: 'ABNT NBR 10821 · NBR 7199:2025',
         glassSpec: 'Vidro temperado 6/8 mm ou laminado (incolor, mini-boreal, acidato ou fumê)',
         hardwareSpec: 'Braços articulados em aço inox 304, alavanca de comando e gaxetas EPDM',
-        restrictions: 'Em pavimentos elevados, aplicar limitador de abertura de até 250 mm conforme critérios de segurança da NBR 10821.***',
+        restrictions: 'Em pavimentos elevados, aplicar limitador de abertura de até 250 mm conforme critérios de segurança da NBR 10821.',
       },
       {
         id: 'jan-07-09',
@@ -2365,7 +2365,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         abntRef: 'ABNT NBR 10821 · NBR 7199:2025',
         glassSpec: 'Vidro temperado ou laminado sob medida',
         hardwareSpec: 'Dobradiças superiores e braços limitadores em aço inox com fecho de pressão',
-        restrictions: 'Em pavimentos superiores ou áreas sobre circulação, deve respeitar limitador de até 250 mm (NBR 10821).***',
+        restrictions: 'Em pavimentos superiores ou áreas sobre circulação, deve respeitar limitador de abertura de até 250 mm (NBR 10821).',
       },
       {
         id: 'jan-07-10',
@@ -2395,7 +2395,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         abntRef: 'ABNT NBR 10821 · NBR 7199:2025',
         glassSpec: 'Vidro temperado 6/8 mm (incolor, mini-boreal, acidato ou fumê)',
         hardwareSpec: 'Pivôs laterais, haste de comando em alumínio/inox e vedação perimetral',
-        restrictions: 'Em pavimentos elevados, observar limitador de abertura de até 250 mm conforme critérios da NBR 10821.***',
+        restrictions: 'Em pavimentos elevados, observar limitador de abertura de até 250 mm conforme critérios da NBR 10821.',
       },
       {
         id: 'jan-07-12',
@@ -2571,30 +2571,30 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     eyebrow: 'Obra Completa · Vidraçaria Liderança',
     heroTitle: 'Esquadrias de Alumínio Sob Medida Conforme Projeto',
     heroLead:
-      'Fabricação própria em Umuarama para residências e obras comerciais: esquadrias de alumínio sob medida conforme projeto para grandes vãos (32–42mm) e dormitórios (25mm), persianas integradas blackout e painéis ripados em alumínio amadeirado ou preto fosco.',
+      'Corte e montagem própria sob medida em Umuarama: trabalhamos com perfis industriais de até 12 metros, cortados e montados exclusivamente para o vão específico de cada projeto (pequenos e grandes vãos 25 mm e 32–42 mm, persianas integradas e painéis ripados). Atendemos residências, obras comerciais e casas de veraneio em Umuarama, Porto Camargo (distrito de Icaraíma — PR, Rio Paraná) e região.',
     heroCtaLabel: 'Simular Esquadrias da Obra',
-    heroTrustTitle: 'Oficina Própria em Umuarama · Barra 6m Sob Medida',
-    heroTrustSubtitle: 'Corte preciso, vedação superior e pintura eletrostática durável',
+    heroTrustTitle: 'Corte e Montagem Própria · Perfis Industriais até 12 m',
+    heroTrustSubtitle: 'Corte preciso em 45°, vedação superior e pintura eletrostática durável',
     kpis: [
-      { value: 'Sob Medida', label: 'Perfis Dimensionados para Cada Vão', accent: true },
+      { value: 'Barras até 12 m', label: 'Corte e Montagem Própria Sob Medida', accent: true },
       { value: 'Persiana Blackout', label: 'Escurecimento 100% em Dormitórios' },
       { value: 'Ripado Alumínio', label: 'Efeito Madeira Sem Empenar nem Verniz', accent: true },
-      { value: 'Oficina Própria', label: 'Montagem e Calibração em Umuarama' },
+      { value: 'NBR 7199:2025', label: 'ABNT NBR 10821 · NBR 6123 · NBR 7199:2025' },
     ],
-    safetyBadge: 'Esquadrias de Alto Desempenho · Padrão VL',
-    safetyRightLabel: 'Estanqueidade & Acústica',
+    safetyBadge: 'ABNT NBR 10821 · NBR 6123 · NBR 7199:2025',
+    safetyRightLabel: 'Corte e Montagem Própria (12 m)',
     safetyTitle: 'O Perfil Certo para Cada Vão da Sua Construção',
     safetyIntro:
-      'Combinar esquadrias de alumínio sob medida conforme projeto — perfis estruturais 32–42mm nos grandes vãos da sala/gourmet e perfis 25mm nos quartos — mantém o mesmo visual na casa inteira com o melhor equilíbrio estrutural e de investimento:',
+      'Corte e montagem própria sob medida em Umuarama: trabalhamos com perfis industriais de até 12 metros, combinando perfis de grandes vãos (32–42 mm) na sala/área gourmet e perfis 25 mm nos dormitórios, inclusive com vidros de controle solar (ABNT NBR 16023 / NBR 7199:2025) para Umuarama, Porto Camargo e região:',
     hardwareCarouselTitle: 'Comparativo dos Perfis de Alumínio',
     hardwareSlides: [
       {
         id: 'esq-gold',
-        code: '01 · PERFIS ESTRUTURAIS 32–42MM',
+        code: '01 · PERFIS GRANDES VÃOS 32–42MM',
         title: 'Esquadrias Sob Medida para Grandes Vãos',
         badge: 'Alto Padrão',
         subtitle:
-          'Estrutura de 32mm a 42mm com roldanas de alta carga que suportam folhas altas de sala e varanda gourmet com excelente vedação acústica.',
+          'Perfis de 32mm a 42mm com roldanas de alta carga que suportam folhas altas de sala, varanda gourmet e casas de veraneio com ótima vedação acústica.',
         highlights: [
           'Suporta folhas largas e pé-direito alto sem fletir',
           'Fechos embutidos tipo concha de alto acabamento',
@@ -2658,15 +2658,15 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         label: 'Montagem na Oficina',
         headline: 'Esquadro perfeito conferido antes da obra',
         detail:
-          'Cortamos barras de 6m em nossa oficina em Umuarama com conferência de prumo e nível no local antes da instalação.',
-        metric: 'Produção Local VL',
+          'Corte e montagem própria sob medida em Umuarama: trabalhamos com perfis industriais de até 12 metros, cortados e montados exclusivamente para o vão específico de cada projeto (pequenos e grandes vãos 25 mm e 32–42 mm, persianas integradas e painéis ripados).',
+        metric: 'Perfis até 12 m · VL',
         cutawayType: 'anchor',
       },
     ],
     catalogEyebrow: 'ESPECIALIDADE 08 · 5 SISTEMAS',
     catalogTitle: 'Sistemas em Alumínio para Toda a Residência ou Obra',
     catalogSubtitle:
-      'Compare esquadrias de alumínio sob medida conforme projeto (perfis 25 mm e estruturais 32–42 mm), persiana integrada manual e ripados conforme NBR 10821 e NBR 6123.',
+      'Corte e montagem própria sob medida em Umuarama com perfis industriais de até 12 metros (linhas 25 mm e grandes vãos 32–42 mm), persiana integrada manual e ripados conforme ABNT NBR 10821, NBR 6123 e NBR 7199:2025.',
     filters: [
       { id: 'todos', label: 'Todas as Opções (5)' },
       { id: 'perfis', label: 'Aberturas' },
@@ -2681,12 +2681,12 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         kicker: '08.01 · Aberturas',
         title: 'Correr Multi-Trilhos Reforçada (2 a 6+ folhas)',
         description:
-          'Esquadrias de alumínio sob medida conforme projeto em perfis estruturais de 32 a 42 mm para grandes vãos com roldanas de alta carga.',
-        specs: 'Perfis 32–42 mm · 2 a 6+ Folhas · Grandes Vãos',
-        abntRef: 'ABNT NBR 10821 · NBR 6123',
-        glassSpec: 'Vidro temperado 8/10 mm, laminado ou controle solar dimensionado ao vão',
+          'Esquadrias de alumínio sob medida com corte e montagem própria em perfis para grandes vãos de 32 a 42 mm (barras industriais até 12 m) e roldanas de alta carga.',
+        specs: 'Grandes Vãos 32–42 mm · 2 a 6+ Folhas · Perfis até 12 m',
+        abntRef: 'ABNT NBR 10821 · NBR 6123 · NBR 7199:2025',
+        glassSpec: 'Vidro temperado 8/10 mm, laminado ou controle solar (ABNT NBR 16023) dimensionado ao vão',
         hardwareSpec: 'Esquadrias de alumínio sob medida conforme projeto com roldanas blindadas, drenagem inferior e fechos concha',
-        restrictions: 'Perfis, travessas e reforços dimensionados conforme altura do vão e exposição ao vento (NBR 6123).***',
+        restrictions: 'Perfis, travessas e reforços dimensionados conforme altura do vão e exposição ao vento (NBR 6123 / NBR 10821 / NBR 7199:2025).',
       },
       {
         id: 'esq-08-02',
@@ -2698,10 +2698,10 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Esquadrias de alumínio sob medida conforme projeto em perfis 25 mm ou 32 mm com travamento multiponto e guarnições EPDM contra vento e chuva.',
         specs: 'Vedação Multiponto · Perfil 25/32 mm · Alta Estanqueidade',
-        abntRef: 'ABNT NBR 10821 · NBR 6123',
+        abntRef: 'ABNT NBR 10821 · NBR 6123 · NBR 7199:2025',
         glassSpec: 'Vidro laminado acústico, duplo/insulado ou temperado conforme ambiente',
         hardwareSpec: 'Fechos multiponto, dobradiças reforçadas e borrachas EPDM perimetrais',
-        restrictions: 'Drenagem e vedação ajustadas à face de incidência de chuva na medição presencial.***',
+        restrictions: 'Drenagem e vedação ajustadas à face de incidência de chuva na medição presencial.',
       },
       {
         id: 'esq-08-03',
@@ -2711,12 +2711,12 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         kicker: '08.03 · Aberturas',
         title: 'Articulada / Camarão Guiada de Grande Porte (2 a 8+ folhas)',
         description:
-          'Esquadrias de alumínio sob medida dobráveis com trilho guia superior reforçado para integrar sala e varanda gourmet.',
+          'Esquadrias de alumínio sob medida dobráveis com trilho guia superior reforçado para integrar sala, varanda gourmet e áreas de lazer em Umuarama e Porto Camargo.',
         specs: '2 a 8+ Folhas · Guiada de Grande Porte · Pintura Eletrostática',
-        abntRef: 'ABNT NBR 10821 · NBR 6123',
+        abntRef: 'ABNT NBR 10821 · NBR 6123 · NBR 7199:2025',
         glassSpec: 'Vidro temperado ou laminado de segurança compatível com o peso das folhas',
         hardwareSpec: 'Trilho superior reforçado, carrinhos guiados, dobradiças pesadas e vedação EPDM',
-        restrictions: 'Exige verga estrutural capaz de sustentar o conjunto guiado e espaço lateral de estacionamento.*',
+        restrictions: 'Exige verga dimensionada pelo responsável técnico da obra para sustentar o conjunto guiado e espaço lateral de estacionamento.',
       },
       {
         id: 'esq-08-04',
@@ -2726,12 +2726,12 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         kicker: '08.04 · Complementos',
         title: 'Sistemas com Persiana Integrada, Veneziana e Tela Mosquiteira',
         description:
-          'Escurecimento blackout com acionamento manual em dormitórios, palhetas ventiladas ou tela mosquiteira acoplada ao mesmo marco.',
+          'Escurecimento blackout com acionamento manual em dormitórios, palhetas ventiladas ou tela mosquiteira acoplada ao mesmo marco — muito procurada em casas de veraneio em Porto Camargo (Rio Paraná).',
         specs: 'Persiana Manual Blackout · Veneziana · Tela Mosquiteira',
-        abntRef: 'ABNT NBR 10821 · NBR 6123',
+        abntRef: 'ABNT NBR 10821 · NBR 6123 · NBR 7199:2025',
         glassSpec: 'Vidro temperado ou laminado combinado a palhetas de alumínio com preenchimento térmico',
         hardwareSpec: 'Caixa superior integrada, recolhedor manual e folha independente de tela mosquiteira',
-        restrictions: 'Verificar espaço de verga para a caixa superior da persiana antes do reboco/acabamento.*',
+        restrictions: 'Verificar espaço de verga para a caixa superior da persiana antes do reboco/acabamento.',
       },
       {
         id: 'esq-08-05',
@@ -2743,13 +2743,14 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
         description:
           'Preparação precisa de vãos em obra, painéis fixos de perfil fino e ripados em alumínio amadeirado ou preto sem manutenção.',
         specs: 'Contramarcos · Minimalista · Ripado Amadeirado/Preto',
-        abntRef: 'ABNT NBR 10821 · NBR 6123',
+        abntRef: 'ABNT NBR 10821 · NBR 6123 · NBR 7199:2025',
         glassSpec: 'Vidro temperado/laminado nos panos fixos e perfis tubulares sublimados nos ripados',
         hardwareSpec: 'Contramarcos em alumínio chumbados na alvenaria e perfis ripados com pintura eletrostática/sublimada',
-        restrictions: 'Instalação de contramarcos acompanha o cronograma de alvenaria e reboco da obra.*',
+        restrictions: 'Instalação de contramarcos acompanha o cronograma de alvenaria e reboco da obra.',
       },
     ],
-    mostWantedSubtitle: 'Os pacotes de esquadrias mais executados em construções novas de Umuarama.',
+    mostWantedSubtitle:
+      'Os pacotes de esquadrias mais executados em construções novas de Umuarama, casas de veraneio em Porto Camargo (Icaraíma) e região.',
     mostWanted: [
       {
         id: 'mw-esq-1',
@@ -2780,9 +2781,9 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
       },
     ],
     actionBannerEyebrow: 'Orçamento de Obra & Esquadrias',
-    actionBannerTitle: 'Está construindo ou reformando em Umuarama e região?',
+    actionBannerTitle: 'Construindo ou reformando em Umuarama, Porto Camargo ou região?',
     actionBannerDesc:
-      'Esquadrias de alumínio sob medida conforme projeto com fabricação própria, medição presencial e instalação pela Vidraçaria Liderança.',
+      'Corte e montagem própria de esquadrias de alumínio sob medida (perfis industriais de até 12 m), vidros de segurança e medição técnica presencial pela Vidraçaria Liderança.',
     actionBannerCta: 'Simular Esquadrias',
     simulatorFamily: 'esquadria',
     defaultVariant: 'linha-gold',
@@ -2800,14 +2801,14 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
       { id: 'bronze', label: 'Bronze / Corten', swatch: '#5C4033' },
     ],
     secondaryOptions: [
-      { id: 'gold', label: 'Estrutural 32–42mm' },
+      { id: 'gold', label: 'Grandes Vãos 32–42mm' },
       { id: 'suprema', label: 'Residencial 25mm' },
       { id: 'combo', label: 'Combo Obra Completa' },
     ],
-    secondaryOptionLabel: 'Linha Estrutural',
+    secondaryOptionLabel: 'Linha de Perfis',
     botTitle: 'Simulador de Esquadrias Sob Medida',
     botSubtitle:
-      'Visualize o perfil, cor do alumínio e persiana integrada antes de enviar sua seleção para o orçamento.',
+      'Visualize o perfil, cor do alumínio e persiana integrada (ABNT NBR 10821 · NBR 6123 · NBR 7199:2025) antes de incluir no pré-orçamento.',
   },
 
   'cobertura-de-vidro': {
@@ -2817,7 +2818,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     eyebrow: 'ABNT NBR 7199:2025 · Coberturas & Pergolados',
     heroTitle: 'Cobertura em Vidro Laminado de Segurança Classe 1 para Pergolados',
     heroLead:
-      'Proteja sua área gourmet, pergolado ou corredor lateral contra a chuva sem perder a luz natural — sempre com vidro laminado de segurança Classe 1 conforme ABNT NBR 7199:2025, controle solar e vedação sob medida.',
+      'Proteja pergolados, áreas gourmet e casas de veraneio em Umuarama, Porto Camargo (distrito de Icaraíma — PR, Rio Paraná) e região contra a chuva sem perder luz natural — sempre com vidro laminado de segurança Classe 1 (ABNT NBR 7199:2025) e controle solar (ABNT NBR 16023).',
     heroCtaLabel: 'Simular Cobertura de Vidro',
     heroTrustTitle: 'Vidro Laminado de Segurança Classe 1 (ABNT NBR 7199:2025)',
     heroTrustSubtitle: 'Instalação sob medida · Estrutura portante com ART/RRT própria da obra',
@@ -3351,7 +3352,7 @@ export const SPECIALTY_PAGE_CONFIGS: Record<
     eyebrow: 'ABNT NBR 7199:2025 · Fachadas Sob Medida (ART/RRT da Obra)',
     heroTitle: 'Fachadas em Pele de Vidro (Glazing), Spider Glass e Pé-Direito Duplo',
     heroLead:
-      'Venda e instalação sob medida de fachadas em vidro laminado de controle solar, brises e ACM em Umuarama. Soluções com colagem estrutural e fachadas especiais exigem projeto executivo e responsável técnico próprio (ART/RRT) contratado pela obra.',
+      'Venda, montagem e instalação sob medida de fachadas com vidros de controle solar (ABNT NBR 16023 / NBR 7199:2025), brises e ACM para obras comerciais, residenciais e casas de veraneio em Umuarama, Porto Camargo (distrito de Icaraíma — PR, Rio Paraná) e região. Soluções com colagem estrutural e fachadas especiais exigem projeto executivo e ART/RRT próprios contratados pela obra.',
     heroCtaLabel: 'Simular Fachada de Vidro',
     heroTrustTitle: 'Instalação Sob Medida Conforme Projeto da Obra',
     heroTrustSubtitle: 'Colagem estrutural / fachadas especiais exigem ART/RRT própria da obra',

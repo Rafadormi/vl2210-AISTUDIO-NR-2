@@ -63,28 +63,28 @@ export function validateAbntConfiguration(input: QuoteConfiguratorInput): AbntVa
 
     case 'fechamento-de-sacada': {
       mandatoryWarnings.push(
-        'Padrão Estrutural VL: Nossos fechamentos de sacada são dimensionados para suportar os ventos fortes da região de Umuarama com vedação e deslize panorâmico.'
+        'Padrão VL (ABNT NBR 16259): Nossos fechamentos de sacada são dimensionados para vento e chuva em Umuarama, Porto Camargo e região com vedação e deslize panorâmico.'
       );
       break;
     }
 
     case 'cobertura-de-vidro': {
       mandatoryWarnings.push(
-        'Conforto e Segurança VL: Utilizamos vidros laminados e de controle solar com caimento planejado (mínimo 5%) para escoamento perfeito da chuva.'
+        'Conforto e Segurança VL (ABNT NBR 7199:2025): Utilizamos vidro laminado de segurança Classe 1 e opções de controle solar (ABNT NBR 16023) com caimento planejado (mínimo 5%).'
       );
       break;
     }
 
     case 'espelhos-sob-medida': {
       mandatoryWarnings.push(
-        'Acabamento Impecável VL: Fixação realizada com adesivo neutro especial que preserva o brilho do espelho e evita manchas ao longo dos anos.'
+        'Padrão VL (ABNT NBR 15198): Fixação realizada exclusivamente com adesivo e silicone de cura neutra para preservar a camada refletiva contra manchas e oxidação.'
       );
       break;
     }
 
     default: {
       mandatoryWarnings.push(
-        'Padrão VL: Nossa equipe realiza a conferência das medidas no local em Umuarama e região para garantir acabamento perfeito.'
+        'Padrão VL: Nossa equipe realiza a conferência das medidas no local em Umuarama, Porto Camargo e região para garantir precisão, segurança normativa e ótimo acabamento.'
       );
       break;
     }

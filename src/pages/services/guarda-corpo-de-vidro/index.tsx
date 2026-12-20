@@ -20,7 +20,8 @@ import {
   type ModelVariationSlide,
 } from '../../../components/ModelVariationCarouselModal';
 import { TechnicalQuoteCart } from '../../../components/TechnicalQuoteCart';
-import { TechnicalDirectiveNotice } from '../../../components/TechnicalDirectiveNotice';
+import { CtaMicroLegend } from '../../../components/TechnicalDirectiveNotice';
+import { RegionalConversionBanner } from '../../../components/RegionalConversionBanner';
 import { useQuoteCart } from '../../../context/QuoteCartContext';
 import { useServiceScrollTrigger } from '../../../hooks/useMobileScrollTrigger';
 
@@ -450,7 +451,6 @@ export const GuardaCorpoDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
   const { preselectServiceModel } = useQuoteCart();
 
   const [heroImgFailed, setHeroImgFailed] = useState(false);
-  const [bannerImgFailed, setBannerImgFailed] = useState(false);
   const [failedCardImages, setFailedCardImages] = useState<Record<string, boolean>>({});
   const [expandedSpecId, setExpandedSpecId] = useState<string | null>(null);
   const [activeCarouselModel, setActiveCarouselModel] = useState<CarouselModelItem | null>(null);
@@ -605,28 +605,33 @@ export const GuardaCorpoDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
             </p>
 
             <p className="text-sm sm:text-[15px] text-[#F5F8FA]/90 leading-relaxed">
-              Altura mínima de 1,10 m e aplicação obrigatória de vidro laminado em desníveis em
-              conformidade com as normas ABNT NBR 14718 e NBR 7199:2025 em Umuarama e região.***
+              Altura mínima de 1,10 m e aplicação obrigatória de vidro laminado de segurança Classe
+              1 em desníveis conforme ABNT NBR 14718 e NBR 7199:2025 para residências, piscinas e
+              casas de veraneio em Umuarama, Porto Camargo (distrito de Icaraíma — PR, Rio Paraná) e
+              região.
             </p>
 
-            <div className="pt-3 flex flex-wrap items-center gap-3.5">
-              <button
-                type="button"
-                onClick={() => handleSelectModelForQuote(selectedModel, 'orcador-guarda-corpo')}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#45B8E8] hover:bg-[#FFFFFF] text-[#123B60] font-bold text-sm rounded-sm transition-colors shadow-md cursor-pointer whitespace-nowrap"
-              >
-                <span>Solicitar orçamento*</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+            <div className="pt-3 space-y-2.5">
+              <div className="flex flex-wrap items-center gap-3.5">
+                <button
+                  type="button"
+                  onClick={() => handleSelectModelForQuote(selectedModel, 'orcador-guarda-corpo')}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#45B8E8] hover:bg-[#FFFFFF] text-[#123B60] font-bold text-sm rounded-sm transition-colors shadow-md cursor-pointer whitespace-nowrap"
+                >
+                  <span>Solicitar orçamento*</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
 
-              <button
-                type="button"
-                onClick={() => scrollToSection('modelos-guarda-corpo')}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-white/55 bg-[#123B60]/45 hover:bg-white/10 text-[#FFFFFF] font-semibold text-sm rounded-sm transition-colors cursor-pointer whitespace-nowrap"
-              >
-                <span>Ver modelos</span>
-                <ArrowDown className="w-4 h-4 text-[#45B8E8]" />
-              </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('modelos-guarda-corpo')}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-white/55 bg-[#123B60]/45 hover:bg-white/10 text-[#FFFFFF] font-semibold text-sm rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <span>Ver modelos</span>
+                  <ArrowDown className="w-4 h-4 text-[#45B8E8]" />
+                </button>
+              </div>
+              <CtaMicroLegend variant="dark" />
             </div>
           </div>
         </div>
@@ -643,9 +648,8 @@ export const GuardaCorpoDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
             Sistemas de Fixação e Modelos de Guarda-Corpo
           </h2>
           <p className="text-sm sm:text-base text-[#343D46]">
-            Compare fixação embutida no piso, base sobreposta, spigots, botões laterais standoff,
-            gradil encaixilhado e portinhola integrada. Clique em qualquer modelo para abrir o
-            carrossel automático de 4s.**
+            Selecione um modelo abaixo para simular o funcionamento, comparar acabamentos e incluir
+            no seu pré-orçamento.
           </p>
         </div>
 
@@ -1014,60 +1018,12 @@ export const GuardaCorpoDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* BANNER DE FECHAMENTO */}
-      <section className="relative bg-[#123B60] text-[#FFFFFF] overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          {!bannerImgFailed && (
-            <img
-              src={media.heroImageUrl}
-              alt=""
-              aria-hidden="true"
-              referrerPolicy="no-referrer"
-              onError={() => setBannerImgFailed(true)}
-              className="w-full h-full object-cover object-right opacity-55"
-            />
-          )}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,59,96,0.94)_0%,rgba(18,59,96,0.88)_100%)] md:bg-[linear-gradient(90deg,rgba(18,59,96,0.98)_0%,rgba(18,59,96,0.92)_48%,rgba(18,59,96,0.20)_100%)]"
-          />
-        </div>
-
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
-          <div className="max-w-2xl space-y-4">
-            <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#FFFFFF] leading-tight">
-              Vamos proteger sua escada, sacada ou piscina?
-            </h2>
-            <p className="text-sm text-[#F5F8FA]/85 leading-relaxed">
-              Guarda-corpo em vidro laminado de segurança Classe 1 obrigatório (ABNT NBR 14718 · NBR
-              7199:2025) com medição e instalação sob medida pela Vidraçaria Liderança em Umuarama e
-              região.
-            </p>
-            <TechnicalDirectiveNotice
-              variant="dark"
-              specialtySlug="guarda-corpo-de-vidro"
-              className="pt-1"
-            />
-            <div className="pt-1">
-              <button
-                type="button"
-                onClick={() => handleSelectModelForQuote(selectedModel, 'orcador-guarda-corpo')}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-[#45B8E8] hover:bg-[#FFFFFF] text-[#123B60] font-bold text-sm rounded-sm transition-colors shadow-md cursor-pointer"
-              >
-                <span>Conversar sobre meu projeto*</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. RODAPÉ DE NOTAS TÉCNICAS (DIRETRIZ VL · ABNT NBR 14718 & NBR 7199:2025) */}
-      <div className="bg-[#FFFFFF] pt-8 pb-10">
-        <div className="border-t border-gray-200 pt-4 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <TechnicalDirectiveNotice specialtySlug="guarda-corpo-de-vidro" />
-        </div>
-      </div>
+      {/* FAIXA AZUL DE ALTA CONVERSÃO REGIONAL */}
+      <RegionalConversionBanner
+        backgroundImageUrl={media.heroImageUrl}
+        whatsappContext="Guarda-Corpo de Vidro Laminado Classe 1"
+        onPreQuoteClick={() => handleSelectModelForQuote(selectedModel, 'orcador-guarda-corpo')}
+      />
 
       {/* Modal Reutilizável: Painel Deslizante com Carrossel Automático (4s) e Barra #45B8E8 */}
       <ModelVariationCarouselModal

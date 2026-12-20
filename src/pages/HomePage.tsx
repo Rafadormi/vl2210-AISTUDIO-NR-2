@@ -22,7 +22,8 @@ import { applyPageSeo } from '../utils/seo';
 import { ArchitecturalIllustration } from '../components/ArchitecturalIllustration';
 import { OpeningEffectsShowcase } from '../components/OpeningEffectsShowcase';
 import { TechnicalQuoteCart } from '../components/TechnicalQuoteCart';
-import { TechnicalDirectiveNotice } from '../components/TechnicalDirectiveNotice';
+import { CtaMicroLegend } from '../components/TechnicalDirectiveNotice';
+import { RegionalConversionBanner } from '../components/RegionalConversionBanner';
 
 interface HomePageProps {
   onNavigate: (route: string) => void;
@@ -49,9 +50,10 @@ export const HomePage: React.FC<HomePageProps> = ({
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     }
     applyPageSeo({
-      title: 'Vidraçaria Liderança | Vidros e Esquadrias Sob Medida em Umuarama - PR',
+      title:
+        'Vidraçaria Liderança | Vidros e Esquadrias Sob Medida em Umuarama, Porto Camargo e Região',
       description:
-        'Box, espelhos, fachadas, portas, janelas e esquadrias de alumínio com acabamento profissional para residências e empresas em Umuarama e região. Atuando desde 2018.',
+        'Corte e montagem própria de esquadrias de alumínio (perfis até 12 m), box, espelhos, fachadas, sacadas, guarda-corpos e ACM sob medida para residências, veraneio e empresas em Umuarama, Porto Camargo (Icaraíma - PR / Rio Paraná) e região.',
       path: '/',
     });
     const timer = setTimeout(() => setHeroDoorsOpened(true), 180);
@@ -267,33 +269,38 @@ export const HomePage: React.FC<HomePageProps> = ({
             </h1>
 
             <p className="text-base sm:text-lg lg:text-xl text-[#F5F8FA]/90 leading-relaxed max-w-2xl">
-              Revestimento em ACM, box, espelhos, fachadas, muros de vidro e esquadrias com acabamento profissional para residências e empresas.
+              Corte e montagem própria de esquadrias de alumínio (perfis até 12 m), vidros de
+              segurança ABNT NBR 7199:2025, fachadas, sacadas e ACM sob medida para residências,
+              casas de veraneio em Porto Camargo (Icaraíma — Rio Paraná) e empresas.
             </p>
 
-            <div className="pt-1 flex flex-wrap items-center gap-4">
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                type="button"
-                onClick={scrollToOrcador}
-                className="px-7 py-4 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] font-bold text-sm sm:text-base rounded-sm transition-colors inline-flex items-center gap-2 whitespace-nowrap cursor-pointer shadow-lg"
-              >
-                <span>Solicitar orçamento*</span>
-                <ArrowRight className="w-4 h-4" />
-              </motion.button>
+            <div className="pt-1 space-y-2.5">
+              <div className="flex flex-wrap items-center gap-4">
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  type="button"
+                  onClick={scrollToOrcador}
+                  className="px-7 py-4 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] font-bold text-sm sm:text-base rounded-sm transition-colors inline-flex items-center gap-2 whitespace-nowrap cursor-pointer shadow-lg"
+                >
+                  <span>Solicitar orçamento*</span>
+                  <ArrowRight className="w-4 h-4" />
+                </motion.button>
 
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                type="button"
-                onClick={scrollToServices}
-                className="px-7 py-4 border border-[#45B8E8]/60 bg-[#123B60]/60 hover:bg-[#45B8E8]/15 text-[#FFFFFF] font-semibold text-sm sm:text-base rounded-sm transition-colors whitespace-nowrap cursor-pointer"
-              >
-                Conhecer serviços
-              </motion.button>
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  type="button"
+                  onClick={scrollToServices}
+                  className="px-7 py-4 border border-[#45B8E8]/60 bg-[#123B60]/60 hover:bg-[#45B8E8]/15 text-[#FFFFFF] font-semibold text-sm sm:text-base rounded-sm transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  Conhecer serviços
+                </motion.button>
+              </div>
+              <CtaMicroLegend variant="dark" />
             </div>
 
-            <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#ADB8C2]/85">
+            <div className="pt-1 flex flex-wrap items-center justify-between gap-2 text-xs text-[#ADB8C2]/85">
               <span>
                 {COMPANY_INFO.address.full} · WhatsApp {COMPANY_INFO.whatsapp.displayPhone}
               </span>
@@ -320,22 +327,22 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             <div className="pt-3 sm:pt-0 sm:px-4">
-              <p className="text-xs text-[#45B8E8]">Medição no Local</p>
+              <p className="text-xs text-[#45B8E8]">Cobertura Regional</p>
               <p className="text-base font-bold text-white mt-0.5">
                 {COMPANY_INFO.regionServed}
               </p>
               <p className="text-xs text-[#ADB8C2] mt-0.5">
-                Projetos residenciais, comerciais e corporativos
+                Residências, empresas e casas de veraneio às margens do Rio Paraná
               </p>
             </div>
 
             <div className="pt-3 sm:pt-0 sm:px-4">
-              <p className="text-xs text-[#45B8E8]">Qualidade e Rigor</p>
+              <p className="text-xs text-[#45B8E8]">Corte e Montagem Própria</p>
               <p className="text-base font-bold text-white mt-0.5">
-                Padrão VL de Segurança
+                Perfis de até 12 m · ABNT NBR 7199:2025
               </p>
               <p className="text-xs text-[#ADB8C2] mt-0.5">
-                Materiais certificados e instalação cuidadosa
+                Esquadrias 25 mm e grandes vãos 32–42 mm + vidros de segurança
               </p>
             </div>
 
@@ -345,7 +352,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 WhatsApp {COMPANY_INFO.whatsapp.displayPhone}
               </p>
               <p className="text-xs text-[#ADB8C2] mt-0.5">
-                Envio direto pelo WhatsApp para avaliação técnica
+                Pré-orçamento online e agendamento de medição técnica in loco
               </p>
             </div>
           </div>
@@ -732,7 +739,10 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* SEÇÃO SOBRE NÓS, CONTATO E LOCALIZAÇÃO EM UMUARAMA (PALETA AZUL v1.0 + NOTA TÉCNICA VL) */}
+      {/* FAIXA DE CONVERSÃO REGIONAL — UMUARAMA, PORTO CAMARGO (ICARAÍMA/PR) E REGIÃO */}
+      <RegionalConversionBanner onPreQuoteClick={scrollToOrcador} />
+
+      {/* SEÇÃO SOBRE NÓS, CONTATO E LOCALIZAÇÃO EM UMUARAMA */}
       <section id="sobre-nos" className="py-16 bg-[#F5F8FA] border-t border-[#ADB8C2] scroll-mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -747,34 +757,40 @@ export const HomePage: React.FC<HomePageProps> = ({
                 {COMPANY_INFO.historyMetric} · {COMPANY_INFO.regionServed}
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#123B60]">
-                Conte com a Vidraçaria Liderança em Umuarama
+                Conte com a Vidraçaria Liderança em Umuarama, Porto Camargo e Região
               </h2>
               <p className="text-sm sm:text-base text-[#343D46] leading-relaxed">
-                Estamos na {COMPANY_INFO.address.full}. Entre em contato pelo nosso WhatsApp para tirar dúvidas, enviar medidas, solicitar seu pré-orçamento ou agendar sua medição técnica in loco.
+                Estamos na {COMPANY_INFO.address.full}, com estrutura própria para corte e montagem
+                de esquadrias de alumínio (perfis industriais de até 12 m) e instalação sob medida
+                de vidros de segurança (ABNT NBR 7199:2025) e ACM em Umuarama, casas de veraneio em
+                Porto Camargo (distrito de Icaraíma — PR, Rio Paraná) e cidades vizinhas. Entre em
+                contato pelo WhatsApp para solicitar seu pré-orçamento ou agendar sua medição
+                técnica in loco.
               </p>
 
-              <TechnicalDirectiveNotice className="pt-1" />
+              <div className="pt-2 space-y-2.5">
+                <div className="flex flex-wrap items-center gap-4">
+                  <a
+                    href={`https://wa.me/${COMPANY_INFO.whatsapp.number}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-3 px-6 py-4 rounded-sm bg-[#123B60] hover:bg-[#343D46] text-white font-bold text-sm transition-colors shadow-md border border-[#45B8E8]/50"
+                  >
+                    <Phone className="w-4 h-4 text-[#45B8E8]" />
+                    <span>Chamar no WhatsApp {COMPANY_INFO.whatsapp.displayPhone}*</span>
+                  </a>
 
-              <div className="pt-2 flex flex-wrap items-center gap-4">
-                <a
-                  href={`https://wa.me/${COMPANY_INFO.whatsapp.number}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 px-6 py-4 rounded-sm bg-[#123B60] hover:bg-[#343D46] text-white font-bold text-sm transition-colors shadow-md border border-[#45B8E8]/50"
-                >
-                  <Phone className="w-4 h-4 text-[#45B8E8]" />
-                  <span>Chamar no WhatsApp {COMPANY_INFO.whatsapp.displayPhone}*</span>
-                </a>
-
-                <a
-                  href={COMPANY_INFO.social.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-4 rounded-sm bg-white border border-[#ADB8C2] hover:border-[#45B8E8] text-[#123B60] font-semibold text-sm transition-colors"
-                >
-                  <Instagram className="w-4 h-4 text-[#123B60]" />
-                  <span>{COMPANY_INFO.social.instagramHandle}</span>
-                </a>
+                  <a
+                    href={COMPANY_INFO.social.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-4 rounded-sm bg-white border border-[#ADB8C2] hover:border-[#45B8E8] text-[#123B60] font-semibold text-sm transition-colors"
+                  >
+                    <Instagram className="w-4 h-4 text-[#123B60]" />
+                    <span>{COMPANY_INFO.social.instagramHandle}</span>
+                  </a>
+                </div>
+                <CtaMicroLegend variant="light" />
               </div>
             </div>
 

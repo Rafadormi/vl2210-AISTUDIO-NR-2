@@ -100,6 +100,11 @@ export type QuoteDropLevelOption =
   | 'Não / Não se aplica'
   | 'Sim — acima de 1,0 m (exige vidro laminado Classe 1)';
 
+export type QuoteWorkLocationOption =
+  | 'Umuarama - PR'
+  | 'Porto Camargo (Icaraíma - PR / Rio Paraná)'
+  | 'Outra cidade da região';
+
 export interface QuoteConfiguratorInput {
   serviceSlug: ServiceSlug;
   model: string;
@@ -113,6 +118,7 @@ export interface QuoteConfiguratorInput {
   environment: QuoteEnvironmentOption;
   openingStatus: QuoteOpeningStatusOption;
   hasDropOver1m: QuoteDropLevelOption;
+  workLocation: QuoteWorkLocationOption;
   floorNumber: string;
   cep: string;
   slopePercent: string;
@@ -145,6 +151,7 @@ export interface QuoteCartItem {
   environment?: QuoteEnvironmentOption;
   openingStatus?: QuoteOpeningStatusOption;
   hasDropOver1m?: QuoteDropLevelOption;
+  workLocation?: QuoteWorkLocationOption;
   floorNumber?: string;
   cep?: string;
   slopePercent?: number;
