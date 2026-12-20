@@ -201,7 +201,7 @@ export const Header: React.FC<HeaderProps> = ({
             }}
             className="px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold text-[#FFFFFF] bg-[#123B60] hover:bg-[#343D46] border border-[#45B8E8]/50 rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
           >
-            Orçamento Rápido{items.length > 0 ? ` (${items.length})` : ''}
+            Pré-Orçamento{items.length > 0 ? ` (${items.length})` : ''}
           </button>
 
           <button

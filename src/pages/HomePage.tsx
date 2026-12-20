@@ -164,7 +164,7 @@ export const HomePage: React.FC<HomePageProps> = ({
     {
       title: 'Envidraçamento de Sacada Panorâmica (Cortina de Vidro)',
       location: 'Edifício na Zona V, Umuarama - PR',
-      specs: 'Abertura Total no Canto · Proteção contra Vento e Chuva',
+      specs: 'Abertura Total no Canto · Mais Conforto contra Vento e Chuva',
       slug: 'fechamento-de-sacada' as ServiceSlug,
       sceneType: 'sacada' as const,
     },
@@ -314,7 +314,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* FAIXA DE DIFERENCIAIS AMIGÁVEL (Navy Liderança #123B60) */}
       <section className="bg-[#123B60] text-[#FFFFFF] border-y border-[#ADB8C2]/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-14 md:pb-12">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-white/15">
             <div className="pt-3 sm:pt-0 sm:px-4 first:pl-0 first:pt-0">
               <p className="text-xs text-[#45B8E8]">Experiência Local</p>
@@ -322,7 +322,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 {COMPANY_INFO.historyMetric}
               </p>
               <p className="text-xs text-[#ADB8C2] mt-0.5">
-                Sede própria na Zona V em Umuarama - PR
+                Loja e oficina na Zona V em Umuarama - PR
               </p>
             </div>
 
@@ -760,7 +760,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 Conte com a Vidraçaria Liderança em Umuarama, Porto Camargo e Região
               </h2>
               <p className="text-sm sm:text-base text-[#343D46] leading-relaxed">
-                Estamos na {COMPANY_INFO.address.full}, com estrutura própria para corte e montagem
+                Estamos na {COMPANY_INFO.address.full}, com estrutura dedicada para corte e montagem
                 de esquadrias de alumínio (perfis industriais de até 12 m) e instalação sob medida
                 de vidros de segurança (ABNT NBR 7199:2025) e ACM em Umuarama, casas de veraneio em
                 Porto Camargo (distrito de Icaraíma — PR, Rio Paraná) e cidades vizinhas. Entre em

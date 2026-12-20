@@ -1684,7 +1684,7 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
       'Com o uso diário, é natural que roldanas, molas de piso, fechaduras e escovas de vedação precisem de regulagem ou substituição. A Vidraçaria Liderança conta com equipe própria em Umuarama para deixar seus vidros e esquadrias funcionando como novos.',
       'Atendemos manutenção de Box de Banheiro, portas comerciais e residenciais, fechamentos de sacada, janelas e renovação de vedação em coberturas de vidro.',
     ],
-    abntNormCode: 'Padrão VL · Assistência Rápida',
+    abntNormCode: 'Padrão VL · Assistência Técnica',
     abntNormSummary:
       'Troca de roldanas, regulagem de molas de piso, alinhamento de folhas e vedação contra infiltração.',
     models: [
