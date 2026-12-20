@@ -1,15 +1,21 @@
 # Vidraçaria Liderança — Catálogo Arquitetônico & Simulador Sob Medida (Umuarama-PR)
 
-Site institucional, catálogo interativo de **15 especialidades (118 modelos ativos)**, simulador cinemático sob medida e orçador multi-itens com envio direto para WhatsApp da **Vidraçaria Liderança** (Umuarama e região — Noroeste do Paraná).
+Site institucional, catálogo interativo de **15 especialidades (118 modelos ativos)**, simulador cinemático sob medida (`/simulador`) e orçador multi-itens com envio direto para WhatsApp da **Vidraçaria Liderança** (Umuarama e região — Noroeste do Paraná).
 
-Desenvolvido sob o **Manual de Identidade Visual v1.0/V1.1** (Paleta Azul Institucional `#123B60` + Azul Vidro `#45B8E8`, zero tons vermelhos), normas **ABNT** específicas por especialidade e **Diretriz Técnica VL**.
+Desenvolvido sob o **Manual de Identidade Visual v1.0 / V1.1** (Paleta Azul Institucional `#123B60` + Azul Vidro `#45B8E8`, zero tons vermelhos), normas **ABNT** específicas por especialidade e **Diretriz Técnica VL**.
 
 ---
 
-## Documentação Principal do Repositório
+## Índice da Documentação Oficial (`doc/`)
 
-- **[`doc/PLANO_MESTRE_E_CHECKLIST.md`](doc/PLANO_MESTRE_E_CHECKLIST.md)** — Estado exato do projeto (**118/118 capas `4:3` concluídas — 100% dos modelos ativos**), guia de integração em arquivo único (`src/domain/modelMediaRegistry.ts`) e checklist final de validação.
-- **[`doc/diretriz-observacoes-vl.md`](doc/diretriz-observacoes-vl.md)** — Normas ABNT por especialidade, textos oficiais de rodapé (`*`, `**`, `***`) e travas comerciais/técnicas.
+| Documento | Descrição |
+| :--- | :--- |
+| **[`doc/RELATORIO_STATUS_PROJETO.md`](doc/RELATORIO_STATUS_PROJETO.md)** | Snapshot oficial de status (**100% das 15 especialidades e 118 modelos ativos**), KPIs reais pós-saneamento, matriz de maturidade e registro dos 24 arquivos legados removidos. |
+| **[`doc/ARQUITETURA_DO_SISTEMA.md`](doc/ARQUITETURA_DO_SISTEMA.md)** | Arquitetura técnica completa em camadas, diagramas e caminho ponta a ponta (roteamento, motor unificado, mídia, simulador, validação ABNT, carrinho e WhatsApp). |
+| **[`doc/PLANO_MELHORIAS_DESIGN_UX_UI.md`](doc/PLANO_MELHORIAS_DESIGN_UX_UI.md)** | Auditoria completa de Design, UX/UI, acessibilidade e performance com matriz priorizada (**P0 · P1 · P2**) e roteiro sugerido de sprints futuras. |
+| **[`doc/MANUAL_TECNICO_E_INVENTARIO.md`](doc/MANUAL_TECNICO_E_INVENTARIO.md)** | Manual operacional do desenvolvedor, relação oficial de nomes e inventário integral por pasta, subpasta, arquivos de código e todos os **221 ativos fotográficos**. |
+| **[`doc/diretriz-observacoes-vl.md`](doc/diretriz-observacoes-vl.md)** | Fonte normativa oficial da Diretriz VL, normas ABNT por especialidade e textos obrigatórios de rodapé (`*`, `**`, `***`). |
+| **[`doc/Cat_logo_Completo_de_Servi_os_e_Produtos_de_Vidro_e_Alum_nio_-_Table_1_6e5e088f.csv`](doc/Cat_logo_Completo_de_Servi_os_e_Produtos_de_Vidro_e_Alum_nio_-_Table_1_6e5e088f.csv)** | Planilha-mãe oficial do catálogo (`120` códigos mapeados: `118` ativos + `2` ocultos). |
 
 ---
 
@@ -22,60 +28,27 @@ Desenvolvido sob o **Manual de Identidade Visual v1.0/V1.1** (Paleta Azul Instit
 
 ---
 
-## Como Rodar Localmente (VS Code / Terminal)
+## Como Rodar Localmente
 
 ```bash
 # 1. Instalar dependências
 bun install
-# (ou: npm install)
 
 # 2. Subir o servidor de desenvolvimento (http://localhost:3000)
 bun run dev
-# (ou: npm run dev)
 
 # 3. Validar tipagem TypeScript
 bun run lint
-# (ou: npx tsc --noEmit)
 
 # 4. Gerar build de produção
 bun run build
-# (ou: npm run build)
-```
-
----
-
-## Estrutura de Pastas
-
-```text
-├── doc/
-│   ├── PLANO_MESTRE_E_CHECKLIST.md   # Handoff e checklist completo das fases
-│   └── diretriz-observacoes-vl.md    # Diretrizes ABNT e notas técnicas VL
-├── public/
-│   └── assets/images/heroes/         # 16 Heroes 16:9 originais (NÃO alterar/sobrescrever)
-└── src/
-    ├── assets/images/                # Fotografias arquitetônicas 4:3 dos modelos
-    ├── components/
-    │   ├── SpecialtyPageEngine.tsx   # Motor compartilhado unificado (especialidades 02, 03 e 07–15)
-    │   ├── ModelVariationCarouselModal.tsx # Painel deslizante com carrossel 4s (#45B8E8)
-    │   ├── SpecialtyVisualizers.tsx  # Simulador cinemático compacto e tela cheia
-    │   ├── TechnicalQuoteCart.tsx    # Carrinho multi-itens → WhatsApp oficial
-    │   └── TechnicalDirectiveNotice.tsx # Rodapé 10px de notas técnicas (*, **, ***)
-    ├── domain/
-    │   ├── companyData.ts            # Dados oficiais da empresa e normas ABNT por especialidade
-    │   ├── catalogData.ts            # Mapa das 15 especialidades e rotas reais
-    │   ├── specialtyConfigs.ts       # Textos, fichas técnicas e especificações dos modelos
-    │   └── modelMediaRegistry.ts     # Registro central de fotos 4:3 (onde conectar novas capas)
-    └── pages/
-        ├── HomePage.tsx              # Página inicial institucional
-        ├── SimuladorPage.tsx         # Rota dedicada /simulador (todas as 15 especialidades)
-        └── services/                 # 15 rotas reais (/servicos/*)
 ```
 
 ---
 
 ## Mapa das 15 Especialidades & Rotas Oficiais
 
-| Cód. | Especialidade | Rota Real (Obrigatória) | Modelos Ativos | Status Fotográfico `4:3` |
+| Cód. | Especialidade | Rota Real (Obrigatória) | Modelos Ativos | Cobertura Fotográfica `4:3` |
 | :---: | :--- | :--- | :---: | :--- |
 | `01` | Box para Banheiro | `/servicos/box-para-banheiro` | 18 (`01.01`–`01.18`) | ✅ 18/18 capas + variações principais |
 | `02` | Vidro Temperado | `/servicos/vidro-temperado` | 5 (`02.01`–`02.05`) | ✅ 5/5 capas |
@@ -85,7 +58,7 @@ bun run build
 | `06` | Portas de Vidro | `/servicos/portas-de-vidro` | 16 (`06.01`–`06.16`) | ✅ 16/16 capas + variações principais |
 | `07` | Janelas e Troca de Vidro | `/servicos/janelas-e-troca-de-vidro` | 18 (`07.01`–`07.18`) | ✅ 18/18 capas + 6 variações principais |
 | `08` | Esquadrias de Alumínio | `/servicos/esquadrias-de-aluminio` | 5 (`08.01`–`08.05`) | ✅ 5/5 capas + 4 variações principais |
-| `09` | Cobertura de Vidro | `/servicos/cobertura-de-vidro` | 5 (`09.01`, `09.02`, `09.04`–`09.06`) | ✅ 5/5 capas + variações principais (`09.03` oculto) |
+| `09` | Cobertura de Vidro | `/servicos/cobertura-de-vidro` | 5 (`09.01`, `09.02`, `09.04`–`09.06`) | ✅ 5/5 capas + variações (`09.03` oculto) |
 | `10` | Divisórias de Vidro | `/servicos/divisorias-de-vidro` | 7 (`10.01`–`10.07`) | ✅ 7/7 capas + 4 variações principais |
 | `11` | Fachadas de Vidro | `/servicos/fachadas-de-vidro` | 5 (`11.01`–`11.05`) | ✅ 5/5 capas + 4 variações principais |
 | `12` | Vitrines Comerciais | `/servicos/vitrines-comerciais` | 6 (`12.01`–`12.06`) | ✅ 6/6 capas + 4 variações principais |
@@ -93,23 +66,4 @@ bun run build
 | `14` | Muro de Vidro | `/servicos/muro-de-vidro` | 5 (`14.01`–`14.05`) | ✅ 5/5 capas + 4 variações principais |
 | `15` | Revestimento em ACM | `/servicos/revestimento-acm` | 7 (`15.01`–`15.07`) | ✅ 7/7 capas + 4 variações principais |
 
-> **Códigos ocultos (`ativo: false`):** `06.17` (Portas Automáticas) e `09.03` (Cobertura Retrátil Motorizada) devem permanecer ocultos em todo o site.
-
----
-
-## Fluxo Recomendado via GitHub + VS Code
-
-```bash
-# 1. Crie uma branch dedicada para continuar as fases fotográficas
-git checkout -b fotos-fases-5-a-13
-
-# 2. Gere/adicione as fotos 4:3 em src/assets/images/ e registre em src/domain/modelMediaRegistry.ts
-# 3. Atualize os [x] em doc/PLANO_MESTRE_E_CHECKLIST.md
-# 4. Valide antes de subir
-bun run lint && bun run build
-
-# 5. Envie a branch e faça merge na main via GitHub
-git add .
-git commit -m "feat(media): adiciona capas 4:3 das especialidades 07 a 15"
-git push -u origin fotos-fases-5-a-13
-```
+> **Códigos ocultos (`ativo: false`):** `06.17` (Portas Automáticas) e `09.03` (Cobertura Retrátil Motorizada) permanecem bloqueados fora do site público.

@@ -29,7 +29,6 @@ import { ManutencaoDeVidrosPage } from './pages/services/manutencao-de-vidros';
 import { RevestimentoAcmPage } from './pages/services/revestimento-acm';
 import { MuroDeVidroPage } from './pages/services/muro-de-vidro';
 import { SimuladorPage } from './pages/SimuladorPage';
-import { HomeStudioTest } from './pages/HomeStudioTest';
 
 const AppRouter: React.FC = () => {
   const [currentRoute, setCurrentRoute] = useState<string>(() => {
@@ -100,11 +99,6 @@ const AppRouter: React.FC = () => {
     }
     handleNavigate(preselectSlug ? `/servicos/${preselectSlug}` : '/simulador');
   };
-
-  // Isolamento do layout de laboratório /test-home apenas para desenvolvimento
-  if (import.meta.env.DEV && currentRoute === '/test-home') {
-    return <HomeStudioTest key="test-home" onNavigate={handleNavigate} />;
-  }
 
   const renderPage = () => {
     switch (currentRoute) {
