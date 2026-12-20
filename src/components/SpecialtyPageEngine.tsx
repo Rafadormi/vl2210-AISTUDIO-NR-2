@@ -25,12 +25,14 @@ import {
   type ModelVariationSlide,
 } from './ModelVariationCarouselModal';
 import { TechnicalQuoteCart } from './TechnicalQuoteCart';
+import { MaintenanceQuoteCart } from './MaintenanceQuoteCart';
 import { useQuoteCart } from '../context/QuoteCartContext';
 import { useServiceScrollTrigger } from '../hooks/useMobileScrollTrigger';
 
 interface SpecialtyPageEngineProps {
   slug: Exclude<ServiceSlug, 'box-para-banheiro'>;
   onNavigate: (route: string) => void;
+  hideSimulator?: boolean;
 }
 
 const HIDDEN_MODEL_CODES = new Set(['06.17', '09.03']);
@@ -66,6 +68,7 @@ function resolveModelTechnicalCode(
 export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
   slug,
   onNavigate,
+  hideSimulator = false,
 }) => {
   const service = getServiceBySlug(slug)!;
   const config = SPECIALTY_PAGE_CONFIGS[slug];
@@ -359,7 +362,13 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
             className="hidden sm:inline-flex items-center gap-1.5 font-semibold text-[#123B60] hover:text-[#45B8E8] transition-colors cursor-pointer"
           >
             <SlidersHorizontal className="w-3.5 h-3.5 text-[#45B8E8]" />
-            <span>Simulador &amp; Orçamento</span>
+            <span>
+              {slug === 'manutencao-de-vidros'
+                ? 'Solicitar Manutenção'
+                : hideSimulator
+                  ? 'Orçador & Orçamento'
+                  : 'Simulador & Orçamento'}
+            </span>
           </button>
         </div>
       </div>
@@ -678,7 +687,7 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
       </section>
 
       {/* 5. SIMULADOR INTERATIVO COMPACTO OPCIONAL (SEM TRIAGEM VL- PÚBLICA) */}
-      {selectedModel && (
+      {!hideSimulator && selectedModel && (
         <section
           id={`simulador-${slug}`}
           className="bg-[#FFFFFF] border-t border-[#ADB8C2]/35 py-10 scroll-mt-16"
@@ -815,8 +824,12 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
         </section>
       )}
 
-      {/* 6. ORÇADOR MULTI-ITENS INTEGRADO */}
-      <TechnicalQuoteCart defaultServiceSlug={slug} sectionId={`orcador-${slug}`} />
+      {/* 6. ORÇADOR MULTI-ITENS INTEGRADO (OU FORMULÁRIO DEDICADO PARA MANUTENÇÃO/REFORMA) */}
+      {slug === 'manutencao-de-vidros' ? (
+        <MaintenanceQuoteCart sectionId={`orcador-${slug}`} />
+      ) : (
+        <TechnicalQuoteCart defaultServiceSlug={slug} sectionId={`orcador-${slug}`} />
+      )}
 
       {/* 7. FLUXO EDITORIAL EM 3 PASSOS ("Seu projeto começa com uma conversa.") */}
       <section className="bg-[#FFFFFF] border-t border-[#ADB8C2]/30 py-14 sm:py-16">

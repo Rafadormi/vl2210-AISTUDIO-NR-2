@@ -1,0 +1,676 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  CheckCircle2,
+  ClipboardCopy,
+  Check,
+  Plus,
+  Trash2,
+  Send,
+  Wrench,
+  FileText,
+} from 'lucide-react';
+import { getServiceBySlug } from '../domain/catalogData';
+import { QuoteEnvironmentOption } from '../domain/types';
+import { useQuoteCart } from '../context/QuoteCartContext';
+import { buildWhatsappUrl } from '../utils/whatsappPayload';
+import { TechnicalDirectiveNotice } from './TechnicalDirectiveNotice';
+
+type MaintenanceAttendType = 'Manutenção / Reparo' | 'Reforma / Adaptação';
+type MaintenanceUrgency =
+  | 'Agendamento normal'
+  | 'Urgente (vidro quebrado / porta travada)'
+  | 'Reforma em andamento';
+
+interface MaintenanceRequestItem {
+  id: string;
+  attendType: MaintenanceAttendType;
+  serviceOption: string;
+  roomOrLocation: string;
+  environment: QuoteEnvironmentOption;
+  urgency: MaintenanceUrgency;
+  observation: string;
+}
+
+interface MaintenanceSubmissionSummary {
+  createdAtFormatted: string;
+  itemsCount: number;
+  rawPayloadText: string;
+  whatsappUrl: string;
+}
+
+interface MaintenanceQuoteCartProps {
+  sectionId?: string;
+}
+
+const STORAGE_MAINTENANCE_KEY = 'vl_umuarama_maintenance_cart_v1';
+
+const QUICK_ROOM_SUGGESTIONS = [
+  'Banheiro',
+  'Sala',
+  'Cozinha',
+  'Sacada',
+  'Fachada / Vitrine',
+];
+
+const GENERAL_EVALUATION_OPTION = 'Outro / Avaliação geral no local';
+
+function buildMaintenanceWhatsappPayload(
+  items: MaintenanceRequestItem[],
+  customerName?: string,
+  customerNeighborhood?: string
+): string {
+  const itemLines = items.map((item, idx) => {
+    const details: string[] = [
+      `Tipo: ${item.attendType}`,
+      `Serviço: ${item.serviceOption}`,
+      `Ambiente: ${item.environment}`,
+      `Situação: ${item.urgency}`,
+    ];
+
+    if (item.roomOrLocation.trim()) {
+      details.push(`Local/Cômodo: ${item.roomOrLocation.trim()}`);
+    }
+
+    if (item.observation.trim()) {
+      details.push(`Observação: ${item.observation.trim()}`);
+    }
+
+    return `[Item ${idx + 1} · ${details.join(' | ')}]`;
+  });
+
+  const clientHeader =
+    customerName && customerName.trim()
+      ? `Cliente: ${customerName.trim()}${customerNeighborhood?.trim() ? ` (${customerNeighborhood.trim()})` : ''}`
+      : customerNeighborhood && customerNeighborhood.trim()
+        ? `Local / Bairro: ${customerNeighborhood.trim()}`
+        : null;
+
+  return [
+    `PRÉ-ORÇAMENTO ESTIMATIVO — MANUTENÇÃO / REFORMA (sujeito à confirmação após avaliação técnica in loco)`,
+    `Olá equipe Vidraçaria Liderança! Sou de Umuarama/Região e gostaria de solicitar avaliação para manutenção/reforma:`,
+    clientHeader,
+    ...itemLines,
+    `Aguardo o retorno da equipe para avaliação técnica e agendamento no local (ABNT NBR 7199:2025).`,
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+
+export const MaintenanceQuoteCart: React.FC<MaintenanceQuoteCartProps> = ({
+  sectionId = 'orcador-manutencao-de-vidros',
+}) => {
+  const service = useMemo(() => getServiceBySlug('manutencao-de-vidros')!, []);
+  const serviceOptions = useMemo(
+    () => [...service.models, GENERAL_EVALUATION_OPTION],
+    [service.models]
+  );
+
+  const { activeModelName } = useQuoteCart();
+
+  const [items, setItems] = useState<MaintenanceRequestItem[]>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_MAINTENANCE_KEY);
+      return saved ? (JSON.parse(saved) as MaintenanceRequestItem[]) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [attendType, setAttendType] = useState<MaintenanceAttendType>('Manutenção / Reparo');
+  const [serviceOption, setServiceOption] = useState<string>(serviceOptions[0]);
+  const [roomOrLocation, setRoomOrLocation] = useState<string>('');
+  const [environment, setEnvironment] = useState<QuoteEnvironmentOption>('Interno');
+  const [urgency, setUrgency] = useState<MaintenanceUrgency>('Agendamento normal');
+  const [observation, setObservation] = useState<string>('');
+
+  const [customerName, setCustomerName] = useState('');
+  const [customerNeighborhood, setCustomerNeighborhood] = useState('');
+  const [justAddedToast, setJustAddedToast] = useState<string | null>(null);
+  const [lastSubmission, setLastSubmission] = useState<MaintenanceSubmissionSummary | null>(null);
+  const [copiedPayload, setCopiedPayload] = useState(false);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_MAINTENANCE_KEY, JSON.stringify(items));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [items]);
+
+  useEffect(() => {
+    if (activeModelName && serviceOptions.includes(activeModelName)) {
+      setServiceOption(activeModelName);
+    }
+  }, [activeModelName, serviceOptions]);
+
+  const createItemFromForm = (): MaintenanceRequestItem => ({
+    id: `maint-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    attendType,
+    serviceOption,
+    roomOrLocation: roomOrLocation.trim(),
+    environment,
+    urgency,
+    observation: observation.trim(),
+  });
+
+  const handleAddItem = (e: React.FormEvent) => {
+    e.preventDefault();
+    const newItem = createItemFromForm();
+    setItems((prev) => [...prev, newItem]);
+    setJustAddedToast('Solicitação incluída no resumo!');
+    setTimeout(() => setJustAddedToast(null), 3200);
+
+    setRoomOrLocation('');
+    setObservation('');
+    if (lastSubmission) {
+      setLastSubmission(null);
+    }
+  };
+
+  const handleRemoveItem = (id: string) => {
+    setItems((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const handleClearAll = () => {
+    setItems([]);
+  };
+
+  const hasDraftInput = Boolean(roomOrLocation.trim() || observation.trim());
+  const canSubmit = items.length > 0 || hasDraftInput;
+
+  const handleFinalizeSubmission = () => {
+    const itemsToSend = items.length > 0 ? items : [createItemFromForm()];
+    const rawPayloadText = buildMaintenanceWhatsappPayload(
+      itemsToSend,
+      customerName,
+      customerNeighborhood
+    );
+    const whatsappUrl = buildWhatsappUrl('geral', rawPayloadText);
+    const createdAtFormatted = new Date().toLocaleString('pt-BR', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+
+    setLastSubmission({
+      createdAtFormatted,
+      itemsCount: itemsToSend.length,
+      rawPayloadText,
+      whatsappUrl,
+    });
+    setItems([]);
+    setRoomOrLocation('');
+    setObservation('');
+  };
+
+  const handleCopyPayload = () => {
+    if (!lastSubmission) return;
+    navigator.clipboard?.writeText(lastSubmission.rawPayloadText);
+    setCopiedPayload(true);
+    setTimeout(() => setCopiedPayload(false), 2500);
+  };
+
+  return (
+    <section
+      id={sectionId}
+      className="py-20 bg-[#F5F8FA] border-y border-[#ADB8C2]/60 scroll-mt-16"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          className="text-center mb-12 max-w-2xl mx-auto"
+        >
+          <span className="text-xs font-bold uppercase tracking-widest text-[#123B60] block mb-2">
+            Atendimento Dedicado · Manutenção &amp; Reformas
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#123B60] tracking-tight">
+            Solicitar Manutenção ou Reforma
+          </h2>
+          <p className="mt-3 text-base text-[#343D46] leading-relaxed">
+            Não precisa informar medidas técnicas. Escolha o serviço, indique o cômodo se desejar e
+            descreva livremente o que precisa no campo de observação para nossa equipe avaliar.
+          </p>
+        </motion.div>
+
+        <div className="flex flex-col lg:flex-row gap-8 items-stretch">
+          {/* Lado Esquerdo: Formulário Livre de Manutenção / Reforma */}
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.55, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+            className="w-full lg:w-1/2 bg-white p-6 sm:p-8 border border-[#ADB8C2]/80 shadow-xs rounded-sm flex flex-col justify-between"
+          >
+            <div>
+              <h3 className="text-xl font-bold text-[#123B60] mb-6 flex items-center gap-2">
+                <Wrench className="w-5 h-5 text-[#45B8E8]" />
+                <span>Descrever Serviço ou Reparo</span>
+              </h3>
+
+              <form onSubmit={handleAddItem} className="space-y-5" noValidate>
+                {/* Tipo de Atendimento */}
+                <div>
+                  <span className="block text-sm font-semibold text-[#123B60] mb-1.5">
+                    Tipo de Solicitação
+                  </span>
+                  <div
+                    className="grid grid-cols-2 gap-2"
+                    role="radiogroup"
+                    aria-label="Tipo de solicitação"
+                  >
+                    {(['Manutenção / Reparo', 'Reforma / Adaptação'] as MaintenanceAttendType[]).map(
+                      (type) => {
+                        const active = attendType === type;
+                        return (
+                          <button
+                            key={type}
+                            type="button"
+                            role="radio"
+                            aria-checked={active}
+                            onClick={() => setAttendType(type)}
+                            className={`py-2.5 px-3 text-xs sm:text-sm font-semibold rounded-sm border transition-colors cursor-pointer ${
+                              active
+                                ? 'bg-[#123B60] text-white border-[#123B60]'
+                                : 'bg-white text-[#343D46] border-[#ADB8C2] hover:border-[#45B8E8]'
+                            }`}
+                          >
+                            {type}
+                          </button>
+                        );
+                      }
+                    )}
+                  </div>
+                </div>
+
+                {/* Serviço de Manutenção */}
+                <div>
+                  <label
+                    htmlFor="maint-service-option"
+                    className="block text-sm font-semibold text-[#123B60] mb-1.5"
+                  >
+                    Serviço Relacionado
+                  </label>
+                  <select
+                    id="maint-service-option"
+                    value={serviceOption}
+                    onChange={(e) => setServiceOption(e.target.value)}
+                    className="w-full border border-[#ADB8C2] rounded-sm p-3 text-sm text-[#123B60] font-medium focus:outline-none focus:border-[#45B8E8] bg-white"
+                  >
+                    {serviceOptions.map((opt) => (
+                      <option key={opt} value={opt}>
+                        {opt}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Local / Cômodo (Opcional) + Atalhos Rápidos */}
+                <div>
+                  <label
+                    htmlFor="maint-room-location"
+                    className="block text-sm font-semibold text-[#123B60] mb-1.5"
+                  >
+                    Local / Cômodo{' '}
+                    <span className="text-xs font-normal text-[#343D46]/75">(opcional)</span>
+                  </label>
+                  <input
+                    id="maint-room-location"
+                    type="text"
+                    placeholder="Ex: Banheiro, Sala, Cozinha, Sacada... ou deixe em branco"
+                    value={roomOrLocation}
+                    onChange={(e) => setRoomOrLocation(e.target.value)}
+                    className="w-full border border-[#ADB8C2] rounded-sm p-3 text-sm text-[#123B60] focus:outline-none focus:border-[#45B8E8]"
+                  />
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {QUICK_ROOM_SUGGESTIONS.map((room) => {
+                      const selected =
+                        roomOrLocation.trim().toLowerCase() === room.toLowerCase();
+                      return (
+                        <button
+                          key={room}
+                          type="button"
+                          onClick={() => setRoomOrLocation(selected ? '' : room)}
+                          className={`px-2.5 py-1 text-[11px] font-semibold rounded-sm border transition-colors cursor-pointer ${
+                            selected
+                              ? 'bg-[#45B8E8] text-[#123B60] border-[#45B8E8]'
+                              : 'bg-[#F5F8FA] text-[#343D46] border-[#ADB8C2]/70 hover:border-[#45B8E8] hover:text-[#123B60]'
+                          }`}
+                        >
+                          {room}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Ambiente & Situação */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                  <div>
+                    <span className="block text-xs font-semibold text-[#123B60] mb-1.5">
+                      Ambiente
+                    </span>
+                    <div
+                      className="grid grid-cols-2 gap-1.5"
+                      role="radiogroup"
+                      aria-label="Ambiente da manutenção"
+                    >
+                      {(['Interno', 'Externo'] as QuoteEnvironmentOption[]).map((opt) => {
+                        const active = environment === opt;
+                        return (
+                          <button
+                            key={opt}
+                            type="button"
+                            role="radio"
+                            aria-checked={active}
+                            onClick={() => setEnvironment(opt)}
+                            className={`py-2 px-2.5 text-xs font-semibold rounded-sm border transition-colors cursor-pointer ${
+                              active
+                                ? 'bg-[#123B60] text-white border-[#123B60]'
+                                : 'bg-white text-[#343D46] border-[#ADB8C2] hover:border-[#45B8E8]'
+                            }`}
+                          >
+                            {opt}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="maint-urgency"
+                      className="block text-xs font-semibold text-[#123B60] mb-1.5"
+                    >
+                      Situação / Prioridade
+                    </label>
+                    <select
+                      id="maint-urgency"
+                      value={urgency}
+                      onChange={(e) => setUrgency(e.target.value as MaintenanceUrgency)}
+                      className="w-full border border-[#ADB8C2] rounded-sm px-2.5 py-2 text-xs text-[#123B60] focus:outline-none focus:border-[#45B8E8] bg-white"
+                    >
+                      <option value="Agendamento normal">Agendamento normal</option>
+                      <option value="Urgente (vidro quebrado / porta travada)">
+                        Urgente (vidro quebrado / porta travada)
+                      </option>
+                      <option value="Reforma em andamento">Reforma em andamento</option>
+                    </select>
+                  </div>
+                </div>
+
+                {/* Campo Livre de Observação */}
+                <div>
+                  <label
+                    htmlFor="maint-observation"
+                    className="block text-sm font-semibold text-[#123B60] mb-1.5"
+                  >
+                    Observações / Descreva o que precisa{' '}
+                    <span className="text-xs font-normal text-[#343D46]/75">(campo livre)</span>
+                  </label>
+                  <textarea
+                    id="maint-observation"
+                    rows={4}
+                    placeholder="Escreva livremente o que está acontecendo ou o que deseja ajustar na manutenção ou reforma. Ex: box travando para correr, troca de silicone mofado, porta de vidro raspando no piso, reposição de vidro trincado..."
+                    value={observation}
+                    onChange={(e) => setObservation(e.target.value)}
+                    className="w-full border border-[#ADB8C2] rounded-sm p-3 text-sm text-[#123B60] focus:outline-none focus:border-[#45B8E8] resize-y"
+                  />
+                </div>
+
+                <AnimatePresence>
+                  {justAddedToast && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      className="p-3 rounded-sm bg-[#F5F8FA] border border-[#45B8E8] text-[#123B60] text-xs sm:text-sm font-semibold"
+                    >
+                      {justAddedToast} Você pode adicionar outro reparo/cômodo ou enviar agora ao
+                      lado.
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                <motion.button
+                  whileHover={{ scale: 1.01 }}
+                  whileTap={{ scale: 0.99 }}
+                  type="submit"
+                  className="w-full bg-[#123B60] hover:bg-[#343D46] text-white font-bold py-4 rounded-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <Plus size={20} className="text-[#45B8E8]" />
+                  <span>Incluir na Solicitação</span>
+                </motion.button>
+              </form>
+            </div>
+          </motion.div>
+
+          {/* Lado Direito: Resumo da Manutenção / Reforma */}
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.55, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            className="w-full lg:w-1/2 flex flex-col"
+          >
+            <div className="bg-[#123B60] text-white p-6 rounded-t-sm border-b border-white/10 flex justify-between items-center">
+              <h3 className="text-xl font-bold flex items-center gap-2">
+                <CheckCircle2 className="text-[#45B8E8]" size={22} />
+                <span>Resumo da Manutenção</span>
+              </h3>
+              <span className="font-mono-tech text-xs font-bold text-[#ADB8C2]">
+                {items.length} {items.length === 1 ? 'Item' : 'Itens'}
+              </span>
+            </div>
+
+            <div className="bg-white border border-t-0 border-[#ADB8C2]/80 shadow-xs rounded-b-sm flex-grow flex flex-col justify-between">
+              <div className="p-6 flex-grow overflow-y-auto max-h-[460px]">
+                <AnimatePresence>
+                  {lastSubmission && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -12 }}
+                      role="status"
+                      aria-live="polite"
+                      className="p-5 rounded-sm bg-[#F5F8FA] border border-[#45B8E8] space-y-4 mb-4"
+                    >
+                      <div className="flex items-start gap-3">
+                        <CheckCircle2 className="w-6 h-6 text-[#123B60] shrink-0 mt-0.5" />
+                        <div className="space-y-1">
+                          <h4 className="text-base font-bold text-[#123B60]">
+                            Resumo de manutenção pronto para envio!
+                          </h4>
+                          <p className="text-xs sm:text-sm text-[#343D46] leading-relaxed">
+                            Clique abaixo para enviar suas observações diretamente ao WhatsApp da{' '}
+                            <strong>Vidraçaria Liderança</strong> em Umuarama.
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="p-3.5 rounded-sm bg-white border border-[#ADB8C2] flex items-center justify-between gap-3">
+                        <div>
+                          <span className="block text-[11px] font-semibold text-[#123B60]">
+                            Solicitação de Manutenção / Reforma
+                          </span>
+                          <span className="block text-[11px] text-[#343D46]/80 mt-0.5">
+                            {lastSubmission.createdAtFormatted} · {lastSubmission.itemsCount}{' '}
+                            item(ns)
+                          </span>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={handleCopyPayload}
+                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm bg-[#F5F8FA] hover:bg-[#ADB8C2]/30 text-xs font-semibold text-[#123B60] transition-colors shrink-0 cursor-pointer border border-[#ADB8C2]/60"
+                        >
+                          {copiedPayload ? (
+                            <>
+                              <Check className="w-3.5 h-3.5 text-[#123B60]" />
+                              <span>Copiado</span>
+                            </>
+                          ) : (
+                            <>
+                              <ClipboardCopy className="w-3.5 h-3.5" />
+                              <span>Copiar</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+
+                      <div className="space-y-2 pt-1">
+                        <a
+                          href={lastSubmission.whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-sm bg-[#123B60] hover:bg-[#343D46] text-white font-bold text-sm transition-colors text-center shadow-md border border-[#45B8E8]/40"
+                        >
+                          <Send className="w-4 h-4 text-[#45B8E8]" />
+                          <span>Enviar Solicitação pelo WhatsApp</span>
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => setLastSubmission(null)}
+                          className="w-full py-1.5 text-xs text-[#343D46] hover:text-[#123B60] transition-colors cursor-pointer"
+                        >
+                          Montar nova solicitação
+                        </button>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                {items.length === 0 && !lastSubmission ? (
+                  <div className="h-full flex flex-col items-center justify-center text-[#343D46]/65 py-14 text-center">
+                    <FileText size={46} className="mb-4 opacity-50" strokeWidth={1.2} />
+                    <p className="font-semibold text-[#123B60]">
+                      Nenhum reparo incluído ainda.
+                    </p>
+                    <p className="text-sm mt-1 max-w-xs">
+                      Escolha o serviço ao lado, informe o cômodo se quiser e escreva suas
+                      observações para incluir na solicitação.
+                    </p>
+                  </div>
+                ) : null}
+
+                {items.length > 0 && (
+                  <ul className="space-y-3">
+                    <AnimatePresence initial={false}>
+                      {items.map((item, idx) => (
+                        <motion.li
+                          key={item.id}
+                          initial={{ opacity: 0, y: 14 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, x: -20 }}
+                          transition={{ duration: 0.28 }}
+                          className="border border-[#ADB8C2]/80 bg-[#F5F8FA] p-4 rounded-sm flex justify-between items-start gap-3 hover:border-[#45B8E8] transition-colors"
+                        >
+                          <div className="space-y-1 min-w-0">
+                            <div className="font-bold text-[#123B60] text-sm sm:text-base">
+                              <span className="text-[#123B60] mr-2 font-mono-tech">
+                                #{idx + 1}
+                              </span>
+                              {item.attendType}
+                            </div>
+                            <div className="text-xs sm:text-sm text-[#343D46] font-medium">
+                              {item.serviceOption}
+                            </div>
+                            <div className="text-[11px] text-[#343D46]/90">
+                              {item.roomOrLocation ? (
+                                <>
+                                  Local: <strong className="text-[#123B60]">{item.roomOrLocation}</strong> ·{' '}
+                                </>
+                              ) : null}
+                              Ambiente: <strong className="text-[#123B60]">{item.environment}</strong> ·{' '}
+                              Situação: <strong className="text-[#123B60]">{item.urgency}</strong>
+                            </div>
+                            {item.observation && (
+                              <p className="text-xs text-[#343D46] bg-white border border-[#ADB8C2]/50 rounded-sm p-2.5 mt-1.5 leading-relaxed break-words">
+                                <span className="font-semibold text-[#123B60]">Observação: </span>
+                                {item.observation}
+                              </p>
+                            )}
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveItem(item.id)}
+                            className="text-[#343D46]/60 hover:text-[#123B60] p-2 transition-colors cursor-pointer shrink-0"
+                            title="Remover item"
+                            aria-label={`Remover item ${idx + 1}`}
+                          >
+                            <Trash2 size={18} />
+                          </button>
+                        </motion.li>
+                      ))}
+                    </AnimatePresence>
+                  </ul>
+                )}
+              </div>
+
+              {/* Rodapé do Resumo com Nome/Bairro + Nota Técnica VL antes do CTA */}
+              <div className="p-6 bg-[#F5F8FA] border-t border-[#ADB8C2]/80 rounded-b-sm space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input
+                    type="text"
+                    placeholder="Seu nome (opcional)"
+                    value={customerName}
+                    onChange={(e) => setCustomerName(e.target.value)}
+                    className="w-full h-10 px-3 rounded-sm bg-white border border-[#ADB8C2] text-xs sm:text-sm text-[#123B60] focus:outline-none focus:border-[#45B8E8]"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Bairro / Condomínio em Umuarama"
+                    value={customerNeighborhood}
+                    onChange={(e) => setCustomerNeighborhood(e.target.value)}
+                    className="w-full h-10 px-3 rounded-sm bg-white border border-[#ADB8C2] text-xs sm:text-sm text-[#123B60] focus:outline-none focus:border-[#45B8E8]"
+                  />
+                </div>
+
+                <TechnicalDirectiveNotice
+                  includeImageNote={false}
+                  specialtySlug="manutencao-de-vidros"
+                  className="pt-1"
+                />
+
+                <motion.button
+                  whileHover={canSubmit ? { scale: 1.01 } : undefined}
+                  whileTap={canSubmit ? { scale: 0.99 } : undefined}
+                  type="button"
+                  onClick={handleFinalizeSubmission}
+                  disabled={!canSubmit}
+                  className={`w-full py-4 rounded-sm font-bold text-base sm:text-lg flex items-center justify-center gap-2 transition-all ${
+                    canSubmit
+                      ? 'bg-[#123B60] hover:bg-[#343D46] text-white shadow-md cursor-pointer border border-[#45B8E8]/40'
+                      : 'bg-[#ADB8C2]/60 text-[#343D46] cursor-not-allowed'
+                  }`}
+                >
+                  <Send size={20} className={canSubmit ? 'text-[#45B8E8]' : ''} />
+                  <span>Enviar Solicitação para Consultor*</span>
+                </motion.button>
+
+                <div className="flex items-center justify-between text-xs text-[#343D46]">
+                  <span>Envio direto para atendimento via WhatsApp</span>
+                  {items.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={handleClearAll}
+                      className="text-[#343D46] hover:text-[#123B60] underline cursor-pointer"
+                    >
+                      Limpar tudo
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+};

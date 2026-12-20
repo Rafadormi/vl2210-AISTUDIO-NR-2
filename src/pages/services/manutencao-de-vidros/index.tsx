@@ -6,7 +6,7 @@ interface PageProps {
 }
 
 export const ManutencaoDeVidrosPage: React.FC<PageProps> = ({ onNavigate }) => {
-  return <SpecialtyPageEngine slug="manutencao-de-vidros" onNavigate={onNavigate} />;
+  return <SpecialtyPageEngine slug="manutencao-de-vidros" onNavigate={onNavigate} hideSimulator />;
 };
 
 export default ManutencaoDeVidrosPage;
