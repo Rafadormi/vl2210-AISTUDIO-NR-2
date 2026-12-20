@@ -29,12 +29,12 @@
 | ✅ | `09` Cobertura de Vidro | `/servicos/cobertura-de-vidro` | **5 / 5** | **5/5 capas ativas + 2 variações (`09.01`)**; opcional: +2 variações (`09.04`) · `09.03` oculto |
 | ✅ | `10` Divisórias de Vidro | `/servicos/divisorias-de-vidro` | **7 / 7** | **7/7 capas + 4 variações (`10.02`, `10.05`) — Fase 8 concluída** |
 | ✅ | `11` Fachadas de Vidro | `/servicos/fachadas-de-vidro` | **5 / 5** | **5/5 capas + 4 variações (`11.01`, `11.02`) — Fase 9 concluída** |
-| ⏳ | `12` Vitrines Comerciais | `/servicos/vitrines-comerciais` | **0 / 6** | Pendente (6 capas + 4 variações em `12.01`, `12.02`) |
+| ✅ | `12` Vitrines Comerciais | `/servicos/vitrines-comerciais` | **6 / 6** | **6/6 capas + 4 variações (`12.01`, `12.02`) — Fase 10 concluída** |
 | ⏳ | `13` Manutenção de Vidros | `/servicos/manutencao-de-vidros` | **0 / 4** | Pendente (4 capas + 4 variações em `13.01`, `13.02`) |
 | ⏳ | `14` Muro de Vidro | `/servicos/muro-de-vidro` | **0 / 5** | Pendente (5 capas + 4 variações em `14.01`, `14.04`) |
 | ⏳ | `15` Revestimento em ACM | `/servicos/revestimento-acm` | **0 / 7** | Pendente (7 capas + 4 variações em `15.01`, `15.05`) |
 
-> **Total atual:** **96 / 118 capas `4:3` concluídas** · **22 capas `4:3` pendentes** nas especialidades `12` a `15` (+ variações `var2`/`var3` nos modelos `⭐`).
+> **Total atual:** **102 / 118 capas `4:3` concluídas** · **16 capas `4:3` pendentes** nas especialidades `13` a `15` (+ variações `var2`/`var3` nos modelos `⭐`).
 
 ---
 
@@ -153,13 +153,13 @@ import jan0703Var3 from '../assets/images/jan_0703_var3.webp';
 - [x] `11.04` — Fachada Inclinada (> 15°) e Fachada Ventilada (`fac_1104_capa_1797731789383.jpg`)
 - [x] `11.05` — Aberturas Integradas (Maxim-ar Oculta) e Brises Fixos ou Móveis (`fac_1105_capa_1797731790450.jpg`)
 
-### Fase 10 — `12 · Vitrines Comerciais` (6 capas + 4 variações opcionais)
-- [ ] `12.01` ⭐ — Vitrine Fixa Panorâmica Térrea ou de Galeria (`vit_1201_capa` + `var2` + `var3`)
-- [ ] `12.02` ⭐ — Vitrine com Porta Integrada Manual (`vit_1202_capa` + `var2` + `var3`)
-- [ ] `12.03` — Vitrine com Correr Convencional, Telescópica ou Roll Door (`vit_1203_capa`)
-- [ ] `12.04` — Vitrine Totalmente Recolhível em 90° — HSW (`vit_1204_capa`)
-- [ ] `12.05` — Vitrine Articulada / Camarão para Frentes de Lojas e Cafés (`vit_1205_capa`)
-- [ ] `12.06` — Guichês, Passa-Volumes, Balcões Envidraçados e Portinholas (`vit_1206_capa`)
+### Fase 10 — `12 · Vitrines Comerciais` (**6/6 capas + 4 variações concluídas — 100%**)
+- [x] `12.01` ⭐ — Vitrine Fixa Panorâmica Térrea ou de Galeria (`vit_1201_capa_1797733348139.jpg` + `var2` + `var3`)
+- [x] `12.02` ⭐ — Vitrine com Porta Integrada Manual (`vit_1202_capa_1797733350204.jpg` + `var2` + `var3`)
+- [x] `12.03` — Vitrine com Correr Convencional, Telescópica ou Roll Door (`vit_1203_capa_1797733350497.jpg`)
+- [x] `12.04` — Vitrine Totalmente Recolhível em 90° — HSW (`vit_1204_capa_1797733352677.jpg`)
+- [x] `12.05` — Vitrine Articulada / Camarão para Frentes de Lojas e Cafés (`vit_1205_capa_1797733352976.jpg`)
+- [x] `12.06` — Guichês, Passa-Volumes, Balcões Envidraçados e Portinholas (`vit_1206_capa_1797733354243.jpg`)
 
 ### Fase 11 — `13 · Manutenção de Vidros` (4 capas + 4 variações opcionais)
 - [ ] `13.01` ⭐ — Manutenção de Sistemas de Correr, Telescópicos e Roldana Aparente (`man_1301_capa` + `var2` + `var3`)
@@ -208,5 +208,5 @@ import jan0703Var3 from '../assets/images/jan_0703_var3.webp';
 ```text
 Leia primeiro `doc/PLANO_MESTRE_E_CHECKLIST.md`, `doc/diretriz-observacoes-vl.md` e `src/domain/modelMediaRegistry.ts`.
 Toda a arquitetura, textos ABNT e auditoria global (Fases 1–14) já estão prontos.
-Quero que você continue a partir da Fase 10 (`12 · Vitrines Comerciais`, mantendo `12.02` estritamente manual sem porta automática) até a Fase 13 (`15 · Revestimento em ACM`), seguindo exatamente as regras de direção de arte regionalizada (Umuarama-PR), proporção 4:3, salvando as fotos em `src/assets/images/`, registrando cada código em `src/domain/modelMediaRegistry.ts`, atualizando os `[x]` em `doc/PLANO_MESTRE_E_CHECKLIST.md` e a tabela de status em `README.md`, e rodando `npx tsc --noEmit && bun run build` ao final de cada especialidade concluída.
+Quero que você continue a partir da Fase 11 (`13 · Manutenção de Vidros` — foco em ferragens, roldanas, mola hidráulica e silicone limpo, sem vidro quebrado e sem motores elétricos) até a Fase 13 (`15 · Revestimento em ACM`), seguindo exatamente as regras de direção de arte regionalizada (Umuarama-PR), proporção 4:3, salvando as fotos em `src/assets/images/`, registrando cada código em `src/domain/modelMediaRegistry.ts`, atualizando os `[x]` em `doc/PLANO_MESTRE_E_CHECKLIST.md` e a tabela de status em `README.md`, e rodando `npx tsc --noEmit && bun run build` ao final de cada especialidade concluída.
 ```

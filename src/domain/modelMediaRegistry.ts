@@ -90,6 +90,18 @@ import fac1103Capa from '../assets/images/fac_1103_capa_1797731790149.jpg';
 import fac1104Capa from '../assets/images/fac_1104_capa_1797731789383.jpg';
 import fac1105Capa from '../assets/images/fac_1105_capa_1797731790450.jpg';
 
+// Fase 10 — 12 · Vitrines Comerciais (6/6 capas concluídas + 4 variações principais)
+import vit1201Capa from '../assets/images/vit_1201_capa_1797733348139.jpg';
+import vit1201Var2 from '../assets/images/vit_1201_var2_1797733700363.jpg';
+import vit1201Var3 from '../assets/images/vit_1201_var3_1797733701962.jpg';
+import vit1202Capa from '../assets/images/vit_1202_capa_1797733350204.jpg';
+import vit1202Var2 from '../assets/images/vit_1202_var2_1797733702743.jpg';
+import vit1202Var3 from '../assets/images/vit_1202_var3_1797733703851.jpg';
+import vit1203Capa from '../assets/images/vit_1203_capa_1797733350497.jpg';
+import vit1204Capa from '../assets/images/vit_1204_capa_1797733352677.jpg';
+import vit1205Capa from '../assets/images/vit_1205_capa_1797733352976.jpg';
+import vit1206Capa from '../assets/images/vit_1206_capa_1797733354243.jpg';
+
 export interface ModelExtraPhotoSlide {
   shortLabel: string;
   title: string;
@@ -568,6 +580,78 @@ export const MODEL_MEDIA_REGISTRY: Record<string, ModelMediaBundle> = {
     coverUrl: fac1105Capa,
     coverAlt:
       'Fachada comercial de dois pavimentos combinando vidro laminado de controle solar, folhas maxim-ar ocultas integradas à modulação e brises solares em alumínio amadeirado.',
+  },
+
+  // 12 · Vitrines Comerciais
+  '12.01': {
+    coverUrl: vit1201Capa,
+    coverAlt:
+      'Vitrine fixa panorâmica térrea em vidro laminado Extra Clear 12 mm montada em junta seca sem montantes metálicos verticais com perfis U slim em alumínio preto fosco.',
+    extraSlides: [
+      {
+        shortLabel: 'Galeria Extra Clear',
+        title: 'Vitrine de Galeria em Esquina com Vidro Extra Clear',
+        caption:
+          'Fechamento piso-teto contínuo sem colunas verticais, perfis U em alumínio champanhe e visibilidade limpa em corredores comerciais.',
+        imageUrl: vit1201Var2,
+        imageAlt:
+          'Vitrine fixa panorâmica de galeria comercial em esquina com vidro laminado Extra Clear 12 mm em junta seca e perfis U em alumínio champanhe escovado.',
+      },
+      {
+        shortLabel: 'Junta Seca & Perfil U',
+        title: 'Detalhe Técnico da Junta Seca Transparente e Perfil U de Base',
+        caption:
+          'Encontro limpo em silicone neutro translúcido entre painéis de vidro laminado 12 mm apoiados em perfil U preto fosco com guarnição EPDM.',
+        imageUrl: vit1201Var3,
+        imageAlt:
+          'Detalhe aproximado da junta seca vertical em silicone translúcido entre dois painéis de vidro laminado 12 mm assentados em perfil U preto fosco com borracha EPDM.',
+      },
+    ],
+  },
+  '12.02': {
+    coverUrl: vit1202Capa,
+    coverAlt:
+      'Vitrine comercial térrea em vidro temperado 10 mm alinhada no mesmo plano de porta pivotante manual com mola hidráulica de piso em aço inox, ferragens pretas e puxador tubular.',
+    extraSlides: [
+      {
+        shortLabel: 'Giro Manual Prata',
+        title: 'Vitrine com Porta de Giro 90° Manual em Alumínio Anodizado Prata',
+        caption:
+          'Acesso comercial manual com dobradiças reforçadas em aço inox, fechadura dedicada e puxador tubular alinhado aos painéis fixos.',
+        imageUrl: vit1202Var2,
+        imageAlt:
+          'Vitrine comercial térrea com painéis fixos de vidro e porta de giro 90 graus manual em perfil anodizado prata fosco, dobradiças inox e puxador tubular.',
+      },
+      {
+        shortLabel: 'Mola de Piso Inox',
+        title: 'Detalhe Técnico da Mola Hidráulica de Piso e Pivô Inferior',
+        caption:
+          'Mola hidráulica embutida no piso com espelho em aço inox escovado e ferragem pivotante preta fosca calibrada para fechamento suave.',
+        imageUrl: vit1202Var3,
+        imageAlt:
+          'Detalhe aproximado da mola hidráulica de piso em aço inox escovado embutida no porcelanato com ferragem pivotante preta fosca em porta de vidro temperado 10 mm.',
+      },
+    ],
+  },
+  '12.03': {
+    coverUrl: vit1203Capa,
+    coverAlt:
+      'Vitrine comercial em vidro temperado 10 mm com porta deslizante suspensa em sistema Roll Door de trilho tubular e roldanas aparentes em aço inox escovado mantendo o piso livre.',
+  },
+  '12.04': {
+    coverUrl: vit1204Capa,
+    coverAlt:
+      'Vitrine comercial totalmente recolhível em 90 graus sistema HSW com seis painéis em vidro temperado 10 mm suspensos no trilho superior e estacionados lateralmente sem trilho no piso.',
+  },
+  '12.05': {
+    coverUrl: vit1205Capa,
+    coverAlt:
+      'Vitrine articulada camarão para café e loja térrea em perfis slim de alumínio preto fosco e vidro temperado 10 mm dobrada em zigue-zague para integração com a calçada coberta.',
+  },
+  '12.06': {
+    coverUrl: vit1206Capa,
+    coverAlt:
+      'Guichê de atendimento em vidro temperado 10 mm emoldurado em alumínio grafite fosco sobre balcão de quartzo e madeira com passa-volumes inferior, furos acústicos e portinhola lateral.',
   },
 };
 

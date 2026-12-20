@@ -8,7 +8,7 @@ Desenvolvido sob o **Manual de Identidade Visual v1.0/V1.1** (Paleta Azul Instit
 
 ## Documentação Principal do Repositório
 
-- **[`doc/PLANO_MESTRE_E_CHECKLIST.md`](doc/PLANO_MESTRE_E_CHECKLIST.md)** — Estado exato do projeto (**96/118 capas `4:3` concluídas** e **22 capas pendentes** em `12` a `15`), guia de integração em arquivo único (`src/domain/modelMediaRegistry.ts`) e prompt pronto para continuar no VS Code / Antigravity.
+- **[`doc/PLANO_MESTRE_E_CHECKLIST.md`](doc/PLANO_MESTRE_E_CHECKLIST.md)** — Estado exato do projeto (**102/118 capas `4:3` concluídas** e **16 capas pendentes** em `13` a `15`), guia de integração em arquivo único (`src/domain/modelMediaRegistry.ts`) e prompt pronto para continuar no VS Code / Antigravity.
 - **[`doc/diretriz-observacoes-vl.md`](doc/diretriz-observacoes-vl.md)** — Normas ABNT por especialidade, textos oficiais de rodapé (`*`, `**`, `***`) e travas comerciais/técnicas.
 
 ---
@@ -88,7 +88,7 @@ bun run build
 | `09` | Cobertura de Vidro | `/servicos/cobertura-de-vidro` | 5 (`09.01`, `09.02`, `09.04`–`09.06`) | ✅ 5/5 capas + variações principais (`09.03` oculto) |
 | `10` | Divisórias de Vidro | `/servicos/divisorias-de-vidro` | 7 (`10.01`–`10.07`) | ✅ 7/7 capas + 4 variações principais |
 | `11` | Fachadas de Vidro | `/servicos/fachadas-de-vidro` | 5 (`11.01`–`11.05`) | ✅ 5/5 capas + 4 variações principais |
-| `12` | Vitrines Comerciais | `/servicos/vitrines-comerciais` | 6 (`12.01`–`12.06`) | ⏳ Pendente (Fase 10) |
+| `12` | Vitrines Comerciais | `/servicos/vitrines-comerciais` | 6 (`12.01`–`12.06`) | ✅ 6/6 capas + 4 variações principais |
 | `13` | Manutenção de Vidros | `/servicos/manutencao-de-vidros` | 4 (`13.01`–`13.04`) | ⏳ Pendente (Fase 11) |
 | `14` | Muro de Vidro | `/servicos/muro-de-vidro` | 5 (`14.01`–`14.05`) | ⏳ Pendente (Fase 12) |
 | `15` | Revestimento em ACM | `/servicos/revestimento-acm` | 7 (`15.01`–`15.07`) | ⏳ Pendente (Fase 13) |
