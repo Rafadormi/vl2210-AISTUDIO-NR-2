@@ -27,14 +27,14 @@
 | ✅ | `07` Janelas e Troca de Vidro | `/servicos/janelas-e-troca-de-vidro` | **18 / 18** | 18/18 capas + 6 variações (`07.03`, `07.04`, `07.07`); opcional: +2 variações (`07.14`) |
 | ✅ | `08` Esquadrias de Alumínio | `/servicos/esquadrias-de-aluminio` | **5 / 5** | **5/5 capas + 4 variações (`08.01`, `08.03`) — Fase 6 concluída** |
 | ✅ | `09` Cobertura de Vidro | `/servicos/cobertura-de-vidro` | **5 / 5** | **5/5 capas ativas + 2 variações (`09.01`)**; opcional: +2 variações (`09.04`) · `09.03` oculto |
-| ⏳ | `10` Divisórias de Vidro | `/servicos/divisorias-de-vidro` | **0 / 7** | Pendente (7 capas + 4 variações em `10.02`, `10.05`) |
-| ⏳ | `11` Fachadas de Vidro | `/servicos/fachadas-de-vidro` | **0 / 5** | Pendente (5 capas + 4 variações em `11.01`, `11.02`) |
+| ✅ | `10` Divisórias de Vidro | `/servicos/divisorias-de-vidro` | **7 / 7** | **7/7 capas + 4 variações (`10.02`, `10.05`) — Fase 8 concluída** |
+| ✅ | `11` Fachadas de Vidro | `/servicos/fachadas-de-vidro` | **5 / 5** | **5/5 capas + 4 variações (`11.01`, `11.02`) — Fase 9 concluída** |
 | ⏳ | `12` Vitrines Comerciais | `/servicos/vitrines-comerciais` | **0 / 6** | Pendente (6 capas + 4 variações em `12.01`, `12.02`) |
 | ⏳ | `13` Manutenção de Vidros | `/servicos/manutencao-de-vidros` | **0 / 4** | Pendente (4 capas + 4 variações em `13.01`, `13.02`) |
 | ⏳ | `14` Muro de Vidro | `/servicos/muro-de-vidro` | **0 / 5** | Pendente (5 capas + 4 variações em `14.01`, `14.04`) |
 | ⏳ | `15` Revestimento em ACM | `/servicos/revestimento-acm` | **0 / 7** | Pendente (7 capas + 4 variações em `15.01`, `15.05`) |
 
-> **Total atual:** **84 / 118 capas `4:3` concluídas** · **34 capas `4:3` pendentes** nas especialidades `10` a `15` (+ variações `var2`/`var3` nos modelos `⭐`).
+> **Total atual:** **96 / 118 capas `4:3` concluídas** · **22 capas `4:3` pendentes** nas especialidades `12` a `15` (+ variações `var2`/`var3` nos modelos `⭐`).
 
 ---
 
@@ -137,21 +137,21 @@ import jan0703Var3 from '../assets/images/jan_0703_var3.webp';
 - [x] `09.05` — Claraboia / Zenital Fixa ou Basculante / Maxim-ar (`cob_0905_capa_1797729985320.jpg`)
 - [x] `09.06` — Configurações Especiais — Controle Solar, Acústico, Autolimpante e Insulado (`cob_0906_capa_1797729986555.jpg`)
 
-### Fase 8 — `10 · Divisórias de Vidro` (7 capas + 4 variações opcionais)
-- [ ] `10.01` — Fixa Piso-Teto Contínua (`div_1001_capa`)
-- [ ] `10.02` ⭐ — Piso-Teto com Porta de Abrir / Giro 90° / Pivotante (`div_1002_capa` + `var2` + `var3`)
-- [ ] `10.03` — Piso-Teto com Vai-e-Vem 180° ou Portinhola de Recepção (`div_1003_capa`)
-- [ ] `10.04` — Piso-Teto com Correr Convencional, Telescópica ou Roll Door (`div_1004_capa`)
-- [ ] `10.05` ⭐ — Móvel Recolhível em 90° sem Trilho no Piso — HSW (`div_1005_capa` + `var2` + `var3`)
-- [ ] `10.06` — Estilo Industrial / Quadriculada (`div_1006_capa`)
-- [ ] `10.07` — Acústica, Controle de Privacidade e Cabines Sanitárias Coletivas (`div_1007_capa`)
+### Fase 8 — `10 · Divisórias de Vidro` (**7/7 capas + 4 variações concluídas — 100%**)
+- [x] `10.01` — Fixa Piso-Teto Contínua (`div_1001_capa_1797731000677.jpg`)
+- [x] `10.02` ⭐ — Piso-Teto com Porta de Abrir / Giro 90° / Pivotante (`div_1002_capa_1797731001250.jpg` + `var2` + `var3`)
+- [x] `10.03` — Piso-Teto com Vai-e-Vem 180° ou Portinhola de Recepção (`div_1003_capa_1797731002499.jpg`)
+- [x] `10.04` — Piso-Teto com Correr Convencional, Telescópica ou Roll Door (`div_1004_capa_1797731005158.jpg`)
+- [x] `10.05` ⭐ — Móvel Recolhível em 90° sem Trilho no Piso — HSW (`div_1005_capa_1797731005770.jpg` + `var2` + `var3`)
+- [x] `10.06` — Estilo Industrial / Quadriculada (`div_1006_capa_1797731006795.jpg`)
+- [x] `10.07` — Acústica, Controle de Privacidade e Cabines Sanitárias Coletivas (`div_1007_capa_1797731271363.jpg`)
 
-### Fase 9 — `11 · Fachadas de Vidro` (5 capas + 4 variações opcionais)
-- [ ] `11.01` ⭐ — Pele de Vidro Sistema Stick e Sistema Unitizado (`fac_1101_capa` + `var2` + `var3`)
-- [ ] `11.02` ⭐ — Structural Glazing (SSG) e Fachada Grid (`fac_1102_capa` + `var2` + `var3`)
-- [ ] `11.03` — Spider Glass e Vidro Estrutural Portante (`fac_1103_capa`)
-- [ ] `11.04` — Fachada Inclinada (> 15°) e Fachada Ventilada (`fac_1104_capa`)
-- [ ] `11.05` — Aberturas Integradas (Maxim-ar Oculta) e Brises Fixos ou Móveis (`fac_1105_capa`)
+### Fase 9 — `11 · Fachadas de Vidro` (**5/5 capas + 4 variações concluídas — 100%**)
+- [x] `11.01` ⭐ — Pele de Vidro Sistema Stick e Sistema Unitizado (`fac_1101_capa_1797731788131.jpg` + `var2` + `var3`)
+- [x] `11.02` ⭐ — Structural Glazing (SSG) e Fachada Grid (`fac_1102_capa_1797731789922.jpg` + `var2` + `var3`)
+- [x] `11.03` — Spider Glass e Vidro Estrutural Portante (`fac_1103_capa_1797731790149.jpg`)
+- [x] `11.04` — Fachada Inclinada (> 15°) e Fachada Ventilada (`fac_1104_capa_1797731789383.jpg`)
+- [x] `11.05` — Aberturas Integradas (Maxim-ar Oculta) e Brises Fixos ou Móveis (`fac_1105_capa_1797731790450.jpg`)
 
 ### Fase 10 — `12 · Vitrines Comerciais` (6 capas + 4 variações opcionais)
 - [ ] `12.01` ⭐ — Vitrine Fixa Panorâmica Térrea ou de Galeria (`vit_1201_capa` + `var2` + `var3`)
@@ -208,5 +208,5 @@ import jan0703Var3 from '../assets/images/jan_0703_var3.webp';
 ```text
 Leia primeiro `doc/PLANO_MESTRE_E_CHECKLIST.md`, `doc/diretriz-observacoes-vl.md` e `src/domain/modelMediaRegistry.ts`.
 Toda a arquitetura, textos ABNT e auditoria global (Fases 1–14) já estão prontos.
-Quero que você continue a partir da Fase 8 (`10 · Divisórias de Vidro`) até a Fase 13 (`15 · Revestimento em ACM`), seguindo exatamente as regras de direção de arte regionalizada (Umuarama-PR), proporção 4:3, salvando as fotos em `src/assets/images/`, registrando cada código em `src/domain/modelMediaRegistry.ts`, atualizando os `[x]` em `doc/PLANO_MESTRE_E_CHECKLIST.md` e a tabela de status em `README.md`, e rodando `npx tsc --noEmit && bun run build` ao final de cada especialidade concluída.
+Quero que você continue a partir da Fase 10 (`12 · Vitrines Comerciais`, mantendo `12.02` estritamente manual sem porta automática) até a Fase 13 (`15 · Revestimento em ACM`), seguindo exatamente as regras de direção de arte regionalizada (Umuarama-PR), proporção 4:3, salvando as fotos em `src/assets/images/`, registrando cada código em `src/domain/modelMediaRegistry.ts`, atualizando os `[x]` em `doc/PLANO_MESTRE_E_CHECKLIST.md` e a tabela de status em `README.md`, e rodando `npx tsc --noEmit && bun run build` ao final de cada especialidade concluída.
 ```

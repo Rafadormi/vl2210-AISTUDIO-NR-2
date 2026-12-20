@@ -66,6 +66,30 @@ import cob0904Capa from '../assets/images/cob_0904_capa_1797729983230.jpg';
 import cob0905Capa from '../assets/images/cob_0905_capa_1797729985320.jpg';
 import cob0906Capa from '../assets/images/cob_0906_capa_1797729986555.jpg';
 
+// Fase 8 — 10 · Divisórias de Vidro (7/7 capas concluídas + 4 variações principais)
+import div1001Capa from '../assets/images/div_1001_capa_1797731000677.jpg';
+import div1002Capa from '../assets/images/div_1002_capa_1797731001250.jpg';
+import div1002Var2 from '../assets/images/div_1002_var2_1797731271355.jpg';
+import div1002Var3 from '../assets/images/div_1002_var3_1797731273039.jpg';
+import div1003Capa from '../assets/images/div_1003_capa_1797731002499.jpg';
+import div1004Capa from '../assets/images/div_1004_capa_1797731005158.jpg';
+import div1005Capa from '../assets/images/div_1005_capa_1797731005770.jpg';
+import div1005Var2 from '../assets/images/div_1005_var2_1797731273275.jpg';
+import div1005Var3 from '../assets/images/div_1005_var3_1797731275122.jpg';
+import div1006Capa from '../assets/images/div_1006_capa_1797731006795.jpg';
+import div1007Capa from '../assets/images/div_1007_capa_1797731271363.jpg';
+
+// Fase 9 — 11 · Fachadas de Vidro (5/5 capas concluídas + 4 variações principais)
+import fac1101Capa from '../assets/images/fac_1101_capa_1797731788131.jpg';
+import fac1101Var2 from '../assets/images/fac_1101_var2_1797732018411.jpg';
+import fac1101Var3 from '../assets/images/fac_1101_var3_1797732020632.jpg';
+import fac1102Capa from '../assets/images/fac_1102_capa_1797731789922.jpg';
+import fac1102Var2 from '../assets/images/fac_1102_var2_1797732020967.jpg';
+import fac1102Var3 from '../assets/images/fac_1102_var3_1797732021238.jpg';
+import fac1103Capa from '../assets/images/fac_1103_capa_1797731790149.jpg';
+import fac1104Capa from '../assets/images/fac_1104_capa_1797731789383.jpg';
+import fac1105Capa from '../assets/images/fac_1105_capa_1797731790450.jpg';
+
 export interface ModelExtraPhotoSlide {
   shortLabel: string;
   title: string;
@@ -400,6 +424,150 @@ export const MODEL_MEDIA_REGISTRY: Record<string, ModelMediaBundle> = {
     coverUrl: cob0906Capa,
     coverAlt:
       'Cobertura fixa inclinada em vidro laminado refletivo de controle solar com perfis em alumínio grafite fosco e calha frontal reduzindo calor solar sobre deck gourmet.',
+  },
+
+  // 10 · Divisórias de Vidro
+  '10.01': {
+    coverUrl: div1001Capa,
+    coverAlt:
+      'Divisória fixa piso-teto contínua em vidro temperado 10 mm com junta seca transparente, perfis U slim em alumínio preto fosco e faixa discreta de sinalização em escritório.',
+  },
+  '10.02': {
+    coverUrl: div1002Capa,
+    coverAlt:
+      'Divisória piso-teto corporativa em vidro temperado 10 mm com porta de abrir em giro 90 graus integrada no mesmo plano, marco slim preto fosco e puxador tubular em aço inox.',
+    extraSlides: [
+      {
+        shortLabel: 'Pivotante Prata',
+        title: 'Divisória Piso-Teto com Porta Pivotante em Alumínio Prata',
+        caption:
+          'Integração limpa em escritórios e consultórios com perfis anodizados prata, pivô discreto e puxador tubular em aço inox escovado.',
+        imageUrl: div1002Var2,
+        imageAlt:
+          'Divisória piso-teto em vidro temperado 10 mm com perfis anodizados prata fosco e porta pivotante integrada com puxador tubular em aço inox em escritório.',
+      },
+      {
+        shortLabel: 'Dobradiça & EPDM',
+        title: 'Detalhe Técnico da Dobradiça Inox, Batente Slim e Vedação EPDM',
+        caption:
+          'Fechamento perimetral com borracha EPDM de compressão no batente preto fosco, dobradiça em aço inox e vidro temperado 10 mm.',
+        imageUrl: div1002Var3,
+        imageAlt:
+          'Detalhe aproximado da borda de porta em vidro temperado 10 mm mostrando dobradiça em aço inox, batente slim preto com borracha EPDM e puxador tubular.',
+      },
+    ],
+  },
+  '10.03': {
+    coverUrl: div1003Capa,
+    coverAlt:
+      'Divisória piso-teto em vidro temperado 10 mm com porta vai-e-vem 180 graus montada sobre mola hidráulica de piso em aço inox ao lado de recepção com balcão envidraçado.',
+  },
+  '10.04': {
+    coverUrl: div1004Capa,
+    coverAlt:
+      'Divisória piso-teto em vidro temperado 10 mm com porta de correr suspensa em sistema Roll Door com trilho tubular e roldanas aparentes em aço inox mantendo o piso livre.',
+  },
+  '10.05': {
+    coverUrl: div1005Capa,
+    coverAlt:
+      'Divisória móvel recolhível em 90 graus sistema HSW em vidro temperado 10 mm com painéis suspensos no trilho superior e estacionados lateralmente sem trilho no piso.',
+    extraSlides: [
+      {
+        shortLabel: 'Piso 100% Livre',
+        title: 'Parede Móvel HSW Alinhada com Continuidade Total do Piso',
+        caption:
+          'Painéis independentes suspensos exclusivamente no teto com travas pontuais discretas, preservando o piso porcelanato sem canais nem degraus.',
+        imageUrl: div1005Var2,
+        imageAlt:
+          'Parede móvel HSW em vidro temperado 10 mm fechada dividindo salas de reunião com piso contínuo sem trilhos inferiores e travas pontuais discretas.',
+      },
+      {
+        shortLabel: 'Trilho HSW 90°',
+        title: 'Detalhe Técnico do Trilho Superior HSW e Carro Articulado',
+        caption:
+          'Canal estrutural em alumínio anodizado com curva de estacionamento em 90 graus e carros de roldanas articuladas de alta carga.',
+        imageUrl: div1005Var3,
+        imageAlt:
+          'Detalhe técnico do trilho superior estrutural HSW em alumínio anodizado com curva de estacionamento 90 graus e carro de roldanas articuladas em aço inox.',
+      },
+    ],
+  },
+  '10.06': {
+    coverUrl: div1006Capa,
+    coverAlt:
+      'Divisória estilo industrial quadriculada em perfis slim de alumínio preto fosco com vidro temperado incolor e porta de correr integrando sala de jantar e cozinha.',
+  },
+  '10.07': {
+    coverUrl: div1007Capa,
+    coverAlt:
+      'Divisória acústica em vidro duplo laminado com persiana interna manual de controle de privacidade, perfis grafite fosco com vedação EPDM e porta integrada em sala corporativa.',
+  },
+
+  // 11 · Fachadas de Vidro
+  '11.01': {
+    coverUrl: fac1101Capa,
+    coverAlt:
+      'Fachada comercial de dois pavimentos em pele de vidro sistema Stick com colunas e travessas em alumínio grafite fosco e vidro laminado refletivo de controle solar.',
+    extraSlides: [
+      {
+        shortLabel: 'Refletivo Champanhe',
+        title: 'Pele de Vidro Sistema Stick em Refletivo Champanhe (Entardecer)',
+        caption:
+          'Envoltória contínua de dois pavimentos em vidro laminado de controle solar com colunas esbeltas, marquise de acesso e conforto visual.',
+        imageUrl: fac1101Var2,
+        imageAlt:
+          'Fachada comercial de dois pavimentos em pele de vidro sistema Stick com vidro laminado refletivo champanhe e iluminação interna suave ao entardecer.',
+      },
+      {
+        shortLabel: 'Coluna & Travessa',
+        title: 'Detalhe Técnico da Coluna, Travessa e Vedação EPDM (Sistema Stick)',
+        caption:
+          'Corte estrutural em alumínio anodizado grafite com câmara de drenagem, guarnições EPDM perimetrais e encaixe preciso do vidro laminado.',
+        imageUrl: fac1101Var3,
+        imageAlt:
+          'Detalhe técnico da interseção de coluna e travessa do sistema Stick em alumínio grafite fosco com guarnições EPDM e vidro laminado refletivo.',
+      },
+    ],
+  },
+  '11.02': {
+    coverUrl: fac1102Capa,
+    coverAlt:
+      'Fachada corporativa de dois pavimentos em Structural Glazing SSG com vidros laminados de controle solar colados estruturalmente sem perfis externos aparentes.',
+    extraSlides: [
+      {
+        shortLabel: 'Fachada Grid',
+        title: 'Fachada Grid com Tampas Lineares em Alumínio Preto Fosco',
+        caption:
+          'Modulação simétrica com tampas arquitetônicas externas aparentes combinada a moldura em pedra clara para clínicas e escritórios.',
+        imageUrl: fac1102Var2,
+        imageAlt:
+          'Fachada comercial de dois pavimentos no sistema Grid com tampas lineares em alumínio preto fosco e vidro laminado de controle solar.',
+      },
+      {
+        shortLabel: 'Junta SSG',
+        title: 'Detalhe Técnico da Junta Estrutural SSG em Silicone Neutro',
+        caption:
+          'Colagem estrutural homologada sem perfil externo aparente, com junta nivelada em silicone neutro UV e quadro oculto de alumínio.',
+        imageUrl: fac1102Var3,
+        imageAlt:
+          'Detalhe aproximado do encontro de quatro painéis de vidro laminado em fachada Structural Glazing SSG com junta nivelada de silicone estrutural preto.',
+      },
+    ],
+  },
+  '11.03': {
+    coverUrl: fac1103Capa,
+    coverAlt:
+      'Átrio comercial de pé-direito duplo em fachada Spider Glass com vidros laminados temperados fixados pontualmente por conectores aranha em aço inox 304 e aletas estruturais.',
+  },
+  '11.04': {
+    coverUrl: fac1104Capa,
+    coverAlt:
+      'Fachada inclinada acima de 15 graus em edificação comercial de dois pavimentos com vidro laminado de segurança de controle solar e colunas estruturais em alumínio grafite.',
+  },
+  '11.05': {
+    coverUrl: fac1105Capa,
+    coverAlt:
+      'Fachada comercial de dois pavimentos combinando vidro laminado de controle solar, folhas maxim-ar ocultas integradas à modulação e brises solares em alumínio amadeirado.',
   },
 };
 
