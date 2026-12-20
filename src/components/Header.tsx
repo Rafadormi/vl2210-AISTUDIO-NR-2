@@ -43,7 +43,7 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Filete do timbrado oficial v1.0 */}
       <div aria-hidden="true" className="h-[3px] w-full bg-[#45B8E8]" />
 
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-6 px-4 sm:px-6 lg:px-8 h-16 sm:h-20">
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-4 sm:gap-6 px-4 sm:px-6 lg:px-8 h-[72px] sm:h-[86px]">
         {/* Zone 1: Brand Logo Oficial */}
         <button
           type="button"
@@ -54,18 +54,20 @@ export const Header: React.FC<HeaderProps> = ({
           <img
             src={COMPANY_INFO.logoHorizontal}
             alt="Vidraçaria Liderança - Transparência que Transforma"
-            width={64}
-            height={64}
-            className="h-12 sm:h-15 w-auto object-contain shrink-0"
+            width={88}
+            height={88}
+            decoding="sync"
+            fetchPriority="high"
+            className="h-14 sm:h-[70px] w-auto object-contain shrink-0 contrast-[1.06] saturate-[1.04]"
           />
           <div className="hidden xl:flex flex-col leading-none">
-            <span className="text-[10px] font-bold tracking-[0.26em] text-[#343D46] uppercase">
+            <span className="text-[11px] font-bold tracking-[0.24em] text-[#343D46] uppercase">
               Vidraçaria
             </span>
-            <span className="text-base font-extrabold tracking-[0.04em] text-[#123B60] uppercase mt-0.5">
+            <span className="text-[18px] font-extrabold tracking-[0.03em] text-[#123B60] uppercase mt-0.5">
               Liderança
             </span>
-            <span className="text-[9px] font-semibold tracking-[0.12em] text-[#123B60]/80 uppercase mt-0.5">
+            <span className="text-[9.5px] font-semibold tracking-[0.11em] text-[#123B60]/85 uppercase mt-0.5">
               Transparência que Transforma.
             </span>
           </div>

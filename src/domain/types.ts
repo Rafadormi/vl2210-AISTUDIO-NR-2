@@ -90,6 +90,16 @@ export interface ServiceDefinition {
   media: ServiceMediaMetadata;
 }
 
+export type QuoteEnvironmentOption = 'Interno' | 'Externo';
+
+export type QuoteOpeningStatusOption =
+  | 'Vão acabado e pronto para medição'
+  | 'Obra em andamento';
+
+export type QuoteDropLevelOption =
+  | 'Não / Não se aplica'
+  | 'Sim — acima de 1,0 m (exige vidro laminado Classe 1)';
+
 export interface QuoteConfiguratorInput {
   serviceSlug: ServiceSlug;
   model: string;
@@ -100,6 +110,9 @@ export interface QuoteConfiguratorInput {
   glassColor: string;
   finishLine: string;
   quantity: number;
+  environment: QuoteEnvironmentOption;
+  openingStatus: QuoteOpeningStatusOption;
+  hasDropOver1m: QuoteDropLevelOption;
   floorNumber: string;
   cep: string;
   slopePercent: string;
@@ -129,6 +142,9 @@ export interface QuoteCartItem {
   glassColor: string;
   finishLine: string;
   quantity: number;
+  environment?: QuoteEnvironmentOption;
+  openingStatus?: QuoteOpeningStatusOption;
+  hasDropOver1m?: QuoteDropLevelOption;
   floorNumber?: string;
   cep?: string;
   slopePercent?: number;

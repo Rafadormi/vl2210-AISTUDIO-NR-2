@@ -867,13 +867,14 @@ export const SpecialtyPageEngine: React.FC<SpecialtyPageEngineProps> = ({
         </div>
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
-          <div className="max-w-lg space-y-4">
+          <div className="max-w-2xl space-y-4">
             <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#FFFFFF] leading-tight">
               {config.actionBannerTitle}
             </h2>
             <p className="text-sm text-[#F5F8FA]/85 leading-relaxed">
               {config.actionBannerDesc}
             </p>
+            <TechnicalDirectiveNotice variant="dark" specialtySlug={slug} className="pt-1" />
             <div className="pt-1">
               <button
                 type="button"

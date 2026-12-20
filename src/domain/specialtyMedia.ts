@@ -133,9 +133,9 @@ export const SPECIALTY_MEDIA_REGISTRY: Record<ServiceSlug, SpecialtyMediaRecord>
     provenance: 'ai-provisional',
     provenanceLabel: 'Referência arquitetônica',
     illustrativeCaption:
-      'Referência · Guarda-corpo laminado embutido · corrimão em aço inox',
-    alt: 'Guarda-corpo estrutural em vidro laminado de segurança embutido em perfil U de baixa altura com corrimão em aço inox escovado em escada externa e varanda no Paraná.',
-    regionalCaption: 'Guarda-corpo laminado embutido · corrimão em aço inox',
+      'Referência · Guarda-corpo em vidro laminado Classe 1 · corrimão em aço inox',
+    alt: 'Guarda-corpo em vidro laminado de segurança Classe 1 embutido em perfil U de baixa altura com corrimão em aço inox escovado em escada externa e varanda no Paraná.',
+    regionalCaption: 'Guarda-corpo em vidro laminado Classe 1 · corrimão em aço inox',
     fallbackToSvgSimulator: true,
   },
   'portas-de-vidro': {

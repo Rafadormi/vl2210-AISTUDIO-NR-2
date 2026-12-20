@@ -1,5 +1,9 @@
 export const COMPANY_INFO = {
   name: 'Vidraçaria Liderança',
+  legalName: '31.766.824 Jonathan Haubricht da Silva',
+  cnpj: '31.766.824/0001-09',
+  email: 'vidracarialiderancajd@gmail.com',
+  businessHours: 'Segunda a Sexta: 08:00 às 18:00',
   tagline: 'Transparência que Transforma.',
   foundedYear: 2018,
   regionServed: 'Atendimento em Umuarama e região',
@@ -16,7 +20,7 @@ export const COMPANY_INFO = {
     city: 'Umuarama',
     state: 'PR',
     zipCode: '87504-060',
-    full: 'Av. Rio Grande do Norte, 5543 - Zona V, Umuarama - PR, 87504-060',
+    full: 'Av. Rio Grande do Norte, 5543 - Zona V, Umuarama - PR, CEP 87504-060',
     googleMapsQuery: 'Av.+Rio+Grande+do+Norte,+5543+-+Zona+V,+Umuarama+-+PR,+87504-060',
   },
   contacts: {
@@ -44,11 +48,13 @@ export const COMPANY_INFO = {
     instagramUrl: 'https://www.instagram.com/vidracarialideranca',
   },
   logoHorizontal: '/assets/aistudio/logo-lideranca_f409e4ad.png',
-  illustrativeDisclaimer: 'Projetos personalizados sob medida com avaliação técnica em Umuarama.',
+  illustrativeDisclaimer: 'Soluções personalizadas sob medida com avaliação técnica em Umuarama.',
 };
 
-export const TECHNICAL_DIRECTIVE_VL =
-  'Consulte a disponibilidade e as configurações compatíveis com seu ambiente. Medidas, ferragens, materiais e desempenho são definidos na avaliação técnica, e todo pedido só é efetivado após medição in loco. A Vidraçaria Liderança atua exclusivamente na venda e instalação sob medida, não se responsabilizando por projetos arquitetônicos, estruturais ou de engenharia, que devem contar com responsável técnico próprio (ART/RRT).';
+export const OFFICIAL_TECHNICAL_NOTE_VL =
+  '* Nota Técnica · Diretriz VL (ABNT NBR 7199:2025 · CDC Art. 39, VIII): Consulte a disponibilidade e as configurações compatíveis com seu ambiente. Medidas, ferragens, materiais e desempenho são definidos na avaliação do projeto, e todo e qualquer pedido só será efetivado após medição técnica in loco, com o local devidamente preparado, nivelado e estruturado. Nossas soluções seguem rigorosamente as normas técnicas vigentes da ABNT — incluindo a ABNT NBR 7199:2025 — e o disposto no art. 39, VIII do Código de Defesa do Consumidor. Garantia estritamente conforme a legislação vigente (CDC, art. 26). A Vidraçaria Liderança atua exclusivamente na venda e instalação sob medida, não se responsabilizando por projetos arquitetônicos, estruturais, alvenaria, impermeabilização ou engenharia, os quais devem contar com responsável técnico próprio (ART/RRT). Imagens meramente ilustrativas.';
+
+export const TECHNICAL_DIRECTIVE_VL = OFFICIAL_TECHNICAL_NOTE_VL;
 
 export const ILLUSTRATIVE_IMAGES_NOTE =
   'As imagens representam modelos de referência para instalações sob medida. Tonalidades, perfis e ferragens variam conforme disponibilidade e especificação final do projeto.';
@@ -59,7 +65,7 @@ export const SPECIALTY_ABNT_NORMS: Partial<Record<string, string>> = {
   'espelhos-sob-medida': 'ABNT NBR 15198',
   'fechamento-de-sacada': 'ABNT NBR 16259 · NBR 6123 · NBR 7199:2025',
   'guarda-corpo-de-vidro': 'ABNT NBR 14718 · NBR 7199:2025',
-  'portas-de-vidro': 'ABNT NBR 7199:2025 · NBR 10821',
+  'portas-de-vidro': 'ABNT NBR 7199:2025 · NBR 14698 · NBR 10821',
   'janelas-e-troca-de-vidro': 'ABNT NBR 10821 · NBR 7199:2025 · NBR 6123',
   'esquadrias-de-aluminio': 'ABNT NBR 10821 · NBR 6123',
   'cobertura-de-vidro': 'ABNT NBR 7199:2025 · NBR 6123',
@@ -79,26 +85,25 @@ export const SPECIALTY_EXTRA_FOOTNOTES: Partial<Record<string, string>> = {
   'fechamento-de-sacada':
     'Dimensionamento sujeito à carga de vento local e regras do condomínio, exigindo autorização prévia e laudo/ART ou RRT estrutural emitida por profissional responsável pelo imóvel.',
   'guarda-corpo-de-vidro':
-    'Altura mínima de 1,10 m e vidro laminado de segurança obrigatório em desníveis conforme ABNT NBR 14718; a resistência estrutural da laje ou mureta de fixação deve contar com validação técnica (ART/RRT) própria da obra.',
+    'Altura mínima de 1,10 m e uso obrigatório de vidro laminado de segurança Classe 1 em desníveis conforme ABNT NBR 14718 e ABNT NBR 7199:2025; a resistência estrutural da laje ou mureta de fixação deve contar com validação técnica (ART/RRT) própria da obra.',
   'portas-de-vidro':
-    'Vidro de segurança obrigatório em portas e faixas laterais até 600 mm do piso acabado conforme ABNT NBR 7199:2025.',
+    'Vidro de segurança obrigatório em portas e faixas laterais até 600 mm do piso acabado conforme ABNT NBR 7199:2025 e ABNT NBR 14698.',
   'janelas-e-troca-de-vidro':
     'Janelas projetantes (maxim-ar e basculantes) em pavimentos elevados devem respeitar limitador de abertura de até 250 mm conforme critérios de segurança da ABNT NBR 10821.',
   'esquadrias-de-aluminio':
     'Esquadrias de alumínio sob medida conforme projeto, com dimensionamento de perfis, drenagem e vedação compatíveis com a região.',
   'cobertura-de-vidro':
-    'Vidro laminado de segurança obrigatório na face inferior de coberturas; a estrutura portante (pergolado, alvenaria ou metálica) requer dimensionamento e responsabilidade técnica (ART/RRT) próprios.',
+    'Vidro laminado de segurança Classe 1 obrigatório na face inferior de coberturas conforme ABNT NBR 7199:2025; a estrutura portante (pergolado, alvenaria ou metálica) requer dimensionamento e responsabilidade técnica (ART/RRT) próprios.',
   'divisorias-de-vidro':
     'Divisórias envidraçadas oferecem redução sonora variável conforme a espessura do vidro e vedações, não garantindo isolamento acústico total (100%).',
   'fachadas-de-vidro':
-    'Cálculo estrutural, dimensionamento à ação do vento (ABNT NBR 6123) e projeto executivo de fachada exigem responsável técnico próprio (ART/RRT).',
+    'Soluções com colagem estrutural, pele de vidro ou fachadas especiais exigem projeto executivo, cálculo à ação do vento (ABNT NBR 6123) e responsável técnico próprio (ART/RRT) contratado pela obra.',
   'vitrines-comerciais':
     'Vidro de segurança obrigatório em portas e painéis posicionados abaixo de 600 mm do piso acabado conforme ABNT NBR 7199:2025.',
   'manutencao-de-vidros':
     'Recomenda-se manutenção preventiva periódica de roldanas, guias e molas (ABNT PR 1010); diagnósticos dependem de vistoria presencial das ferragens e da estrutura existente.',
   'muro-de-vidro':
-    'Baldrame, mureta e pilares devem estar devidamente estruturados pelo cliente ou responsável técnico da obra.',
+    'Utiliza vidro de segurança (temperado ou laminado Classe 1 obrigatório quando houver desnível maior que 1,0 m entre pisos, conforme ABNT NBR 7199:2025). Baldrame, mureta e pilares devem estar devidamente estruturados pelo cliente ou responsável técnico da obra.',
   'revestimento-acm':
     'Projeto estrutural e sistema de fixação de fachada exigem responsável técnico próprio (ART/RRT), observando núcleos FR quando exigido.',
 };
-

@@ -1457,6 +1457,11 @@ export const SpecialtyTriageBot: React.FC<{
                 </div>
               )}
 
+              <TechnicalDirectiveNotice
+                specialtySlug={config.slug}
+                className="pt-1"
+              />
+
               <button
                 type="submit"
                 className="w-full py-3.5 px-6 rounded-xl bg-[#45B8E8] hover:bg-[#123B60] text-[#123B60] hover:text-white font-bold text-sm transition-colors shadow-sm inline-flex items-center justify-center gap-2 cursor-pointer"
@@ -1465,12 +1470,6 @@ export const SpecialtyTriageBot: React.FC<{
                 <span>Levar configuração para o orçamento*</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
-
-              <TechnicalDirectiveNotice
-                includeImageNote={false}
-                specialtySlug={config.slug}
-                className="pt-1"
-              />
             </form>
           </div>
         </div>

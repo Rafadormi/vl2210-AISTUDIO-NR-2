@@ -363,7 +363,13 @@ export const OpeningEffectsShowcase: React.FC<OpeningEffectsShowcaseProps> = ({
               ))}
             </ul>
 
-            <div className="pt-2 flex flex-wrap gap-3">
+            <TechnicalDirectiveNotice
+              variant="dark"
+              specialtySlug={selectedModel.serviceSlug}
+              className="pt-1"
+            />
+
+            <div className="pt-1 flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => {
@@ -387,8 +393,6 @@ export const OpeningEffectsShowcase: React.FC<OpeningEffectsShowcaseProps> = ({
             </div>
           </div>
         </div>
-
-        <TechnicalDirectiveNotice variant="dark" className="pt-8" />
       </div>
     </section>
   );

@@ -233,7 +233,7 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
       },
       {
         name: 'Piso de Vidro e Visor de Piscina',
-        description: 'Composições estruturais multilaminadas de alta resistência para projetos arquitetônicos surpreendentes.',
+        description: 'Composições multilaminadas de alta resistência para instalação sob medida conforme projeto técnico da obra.',
         applications: 'Residências de alto padrão e áreas de lazer',
       },
     ],
@@ -294,7 +294,7 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
       'Os Espelhos Sob Medida da Vidraçaria Liderança ampliam e iluminam salas de jantar, halls de entrada, lavabos, suítes, closets, academias e lojas em Umuarama. Utilizamos espelhos de primeira linha com reflexo nítido e sem distorções.',
       'Nosso rigoroso processo de instalação utiliza exclusivamente fixadores neutros especiais que protegem a camada refletiva do espelho, garantindo brilho impecável e livre de manchas por muitos anos.',
     ],
-    abntNormCode: 'Padrão VL · Espelhos & LED',
+    abntNormCode: 'ABNT NBR 15198 · Espelhos & LED',
     abntNormSummary:
       'Lapidação diamantada, bisotê de precisão, iluminação LED aconchegante e fixação especial anti-manchas.',
     models: [
@@ -419,12 +419,12 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     seoDescription:
       'Fechamento de sacada e cortina de vidro em Umuarama - PR: sistemas retráteis com ou sem roldanas e Roll Door para varandas gourmet.',
     heroSubtitle:
-      'Aproveite sua varanda o ano inteiro com sistemas de Cortina de Vidro que abrem totalmente, protegem da chuva e do vento e valorizam seu imóvel.',
+      'Aproveite sua varanda o ano inteiro com sistemas de Cortina de Vidro que abrem totalmente, ajudam a proteger contra chuva, vento e ruídos externos e valorizam seu imóvel.',
     fullDescription: [
-      'O Fechamento de Sacada (Cortina de Vidro) integra sua varanda gourmet à sala de estar, protegendo contra vento forte, chuva, poeira e barulho da rua sem perder a vista panorâmica.',
-      'Na Vidraçaria Liderança, cada sacada em Umuarama é projetada com perfis reforçados, roldanas em aço inox de deslize leve e vedação eficiente, permitindo recolher todas as folhas no canto quando você quiser a varanda 100% aberta.',
+      'O Fechamento de Sacada (Cortina de Vidro) integra sua varanda gourmet à sala de estar, ajudando a proteger contra chuva, vento, poeira e ruídos externos sem perder a vista panorâmica.',
+      'Na Vidraçaria Liderança, cada sacada em Umuarama é fornecida e instalada sob medida com perfis reforçados, roldanas em aço inox de deslize leve e vedação eficiente conforme ABNT NBR 16259, permitindo recolher todas as folhas no canto quando você quiser a varanda aberta.',
     ],
-    abntNormCode: 'Padrão VL · Sacadas Panorâmicas',
+    abntNormCode: 'ABNT NBR 16259 · Sacadas Panorâmicas',
     abntNormSummary:
       'Sistemas retráteis com abertura total de canto, alta resistência ao vento e compatibilidade com o padrão do seu condomínio.',
     models: [
@@ -544,14 +544,14 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     seoDescription:
       'Guarda-corpo de vidro embutido, torre, botões e inox em Umuarama - PR. Elegância minimalista e segurança rigorosa para escadas, mezaninos e sacadas.',
     heroSubtitle:
-      'Proteção elegante com máxima transparência para escadas, mezaninos, varandas e piscinas: modelos embutidos, em torres de inox ou botões.',
+      'Guarda-corpo em vidro laminado de segurança Classe 1 obrigatório para escadas, mezaninos, varandas e piscinas, com instalação sob medida conforme ABNT NBR 14718 e NBR 7199:2025.',
     fullDescription: [
-      'O Guarda-Corpo de Vidro valoriza a arquitetura da sua escada, mezanino, varanda ou área de piscina sem bloquear a visão e a luminosidade. Na Vidraçaria Liderança, unimos design minimalista a um rigoroso padrão de fixação e segurança.',
-      'Trabalhamos com vidros laminados de alta resistência, altura segura a partir de 1,10m e ferragens maciças em aço inox 304 ou perfis estruturais embutidos no piso.',
+      'O Guarda-Corpo em Vidro Laminado de Segurança Classe 1 valoriza escadas, mezaninos, varandas e áreas de piscina sem bloquear a visão e a luminosidade, atendendo rigorosamente às normas ABNT NBR 14718 e ABNT NBR 7199:2025.',
+      'Trabalhamos com uso obrigatório de vidro laminado de segurança Classe 1, altura mínima de 1,10 m e ferragens em aço inox 304 ou perfis em alumínio sob medida, mediante validação estrutural da laje ou mureta pelo responsável técnico da obra (ART/RRT).',
     ],
-    abntNormCode: 'Padrão VL · Alta Segurança',
+    abntNormCode: 'ABNT NBR 14718 · NBR 7199:2025',
     abntNormSummary:
-      'Fixação estrutural reforçada, vidros laminados de segurança e acabamento impecável em inox ou alumínio.',
+      'Uso obrigatório de vidro laminado de segurança Classe 1 (ABNT NBR 14718 · NBR 7199:2025), altura mínima de 1,10 m e fixação sob medida em inox ou alumínio.',
     models: [
       '05.01 · Autoportante com Perfil U Embutido no Piso',
       '05.02 · Autoportante com Perfil U Aparente Sobreposto',
@@ -673,9 +673,9 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
       '16 sistemas de abertura sob medida em vidro temperado e esquadrias de alumínio para integrar ambientes residenciais e comerciais.',
     fullDescription: [
       'As Portas de Vidro da Vidraçaria Liderança integram salas, áreas gourmet, entradas sociais e acessos comerciais em Umuarama e região com 16 sistemas de abertura sob medida em vidro temperado e esquadrias de alumínio sob medida conforme projeto.',
-      'Cada sistema é dimensionado na avaliação técnica in loco considerando largura útil do vão, carga de vento (ABNT NBR 6123), vidro de segurança (ABNT NBR 7199 e NBR 14698) e ferragens de precisão em aço inox e alumínio.',
+      'Cada sistema é avaliado na medição técnica in loco considerando largura útil do vão, carga de vento (ABNT NBR 6123), vidro de segurança (ABNT NBR 7199:2025 e NBR 14698) e ferragens de precisão em aço inox e alumínio.',
     ],
-    abntNormCode: 'ABNT NBR 7199 & NBR 14698',
+    abntNormCode: 'ABNT NBR 7199:2025 & NBR 14698',
     abntNormSummary:
       'Vidro de segurança temperado e laminado, esquadrias de alumínio sob medida conforme projeto e ferragens de precisão dimensionadas após medição in loco.',
     models: [
@@ -898,16 +898,16 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     h1Title: 'Janelas de Vidro e Troca de Vidros em Umuarama | Vidraçaria Liderança',
     seoTitle: 'Janelas de Vidro e Troca de Vidro em Umuarama | Sob Medida',
     seoDescription:
-      'Janelas de vidro sob medida (correr, abrir, maxim-ar, basculante, pivotante), janelas acústicas e troca rápida de vidros em Umuarama - PR.',
+      'Janelas de vidro sob medida (correr, abrir, maxim-ar, basculante, pivotante), janelas acústicas e reposição de vidros quebrados mediante avaliação técnica em Umuarama - PR.',
     heroSubtitle:
-      'Janelas de correr, maxim-ar, basculante e panorâmicas com vedação perfeita, além de troca rápida de vidros quebrados em Umuarama.',
+      'Janelas de correr, maxim-ar, basculante e panorâmicas com vedação sob medida, além de reposição de vidros quebrados mediante avaliação técnica em Umuarama.',
     fullDescription: [
-      'Projetamos e instalamos Janelas de Vidro e Alumínio sob medida para construções e reformas em Umuarama, trabalhando com todos os efeitos de abertura: correr, maxim-ar, basculante, abrir (giro), pivotante e janelas panorâmicas piso-teto.',
-      'Também contamos com atendimento ágil para Troca de Vidros trincados ou quebrados em janelas, portas e estruturas existentes, além de atualização para vidros acústicos e de controle solar.',
+      'Fornecemos e instalamos Janelas de Vidro e Alumínio sob medida para construções e reformas em Umuarama, trabalhando com todos os efeitos de abertura: correr, maxim-ar, basculante, abrir (giro), pivotante e janelas panorâmicas.',
+      'Também realizamos reposição de vidros trincados ou quebrados em janelas, portas e estruturas existentes mediante avaliação técnica in loco, além de atualização para vidros de segurança, acústicos e de controle solar.',
     ],
-    abntNormCode: 'Padrão VL · Ventilação e Conforto',
+    abntNormCode: 'ABNT NBR 10821 · NBR 7199:2025',
     abntNormSummary:
-      'Excelente vedação contra chuva e vento, deslize silencioso e reposição rápida de vidros sob medida.',
+      'Vedação sob medida contra chuva e vento, deslize silencioso e reposição de vidros mediante avaliação técnica.',
     models: [
       '07.01 · Fixa Retangular (1F) e Bandeira Fixa Superior',
       '07.02 · Fixa Especial / Geométrica (Arco, Triangular, Trapezoidal, Óculo)',
@@ -1046,7 +1046,7 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     heroSubtitle:
       'Esquadrias de alumínio sob medida conforme projeto: perfis para pequenos e grandes vãos, linhas minimalistas, persianas integradas, portas em ACM e ripados de alumínio.',
     fullDescription: [
-      'As Esquadrias de Alumínio da Vidraçaria Liderança são fabricadas sob medida para obras residenciais e comerciais em Umuarama que buscam vedação perfeita, durabilidade e acabamento sofisticado.',
+      'As Esquadrias de Alumínio da Vidraçaria Liderança são fornecidas e instaladas sob medida para obras residenciais e comerciais em Umuarama que buscam vedação sob medida, durabilidade e acabamento refinado.',
       'Trabalhamos com esquadrias de alumínio sob medida conforme projeto — de perfis versáteis de 25mm a estruturas robustas de 32mm a 42mm para grandes vãos, design minimalista, persianas integradas com acionamento manual, portas em ACM e ripados.',
     ],
     abntNormCode: 'Padrão VL · Esquadrias Premium',
@@ -1175,14 +1175,14 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     seoDescription:
       'Cobertura de vidro fixa, retrátil manual, telescópica e claraboias em Umuarama - PR com vidro laminado de controle solar.',
     heroSubtitle:
-      'Proteja seu pergolado, área gourmet ou jardim da chuva sem perder a luz natural, com opções fixas, retrátil manual, telescópica e controle de calor solar.',
+      'Proteja seu pergolado, área gourmet ou jardim com vidro laminado de segurança Classe 1 conforme ABNT NBR 7199:2025, em opções fixas, retrátil manual, telescópica e controle solar.',
     fullDescription: [
-      'As Coberturas de Vidro e Pergolados da Vidraçaria Liderança transformam áreas externas, corredores, jardins de inverno e espaços gourmet em ambientes iluminados e protegidos contra a chuva.',
-      'Trabalhamos com vidros laminados de segurança com tecnologia de Controle Solar (que reduzem o calor do sol) e opções de cobertura fixa, retrátil manual deslizante, telescópica e claraboia zenital.',
+      'As Coberturas de Vidro e Pergolados da Vidraçaria Liderança transformam áreas externas, corredores, jardins de inverno e espaços gourmet em ambientes iluminados e protegidos contra a chuva, utilizando obrigatoriamente vidro laminado de segurança Classe 1 (ABNT NBR 7199:2025).',
+      'Trabalhamos com vidros laminados de segurança Classe 1 com tecnologia de Controle Solar e opções de cobertura fixa, retrátil manual deslizante, telescópica e claraboia zenital; a estrutura portante exige responsável técnico próprio da obra (ART/RRT).',
     ],
-    abntNormCode: 'Padrão VL · Coberturas & Pergolados',
+    abntNormCode: 'ABNT NBR 7199:2025 · Coberturas',
     abntNormSummary:
-      'Vidros laminados de proteção solar, vedação completa contra infiltrações e opção de abertura retrátil manual ou telescópica.',
+      'Uso obrigatório de vidro laminado de segurança Classe 1 conforme ABNT NBR 7199:2025, controle solar e vedação sob medida.',
     models: [
       '09.01 · Cobertura Fixa Plana Inclinada / Sobre Pergolado',
       '09.02 · Cobertura Retrátil Manual de Correr (2 a 4+ módulos)',
@@ -1428,14 +1428,14 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     seoDescription:
       'Fachadas de vidro comerciais e residenciais em Umuarama - PR: Pele de Vidro (Glazing), Spider Glass, Estrutural, ACM e Brise de Alumínio.',
     heroSubtitle:
-      'Valorize seu imóvel ou empresa com fachadas modernas em Pele de Vidro (Glazing), Spider Glass, revestimento em ACM e Brises de Alumínio.',
+      'Venda e instalação sob medida de fachadas em Pele de Vidro (Glazing), Spider Glass, ACM e Brises — soluções com colagem estrutural exigem projeto e ART/RRT próprios da obra.',
     fullDescription: [
-      'Uma fachada imponente destaca sua empresa e valoriza residências de alto padrão. A Vidraçaria Liderança executa projetos completos de Fachadas de Vidro e Alumínio em Umuarama com acabamento arquitetônico de excelência.',
-      'Trabalhamos com Pele de Vidro (Glazing) onde o alumínio fica oculto por trás do vidro, Fachada Spider Glass com suportes em inox, painéis residenciais de pé-direito duplo, revestimento em ACM e Brises de controle solar.',
+      'A Vidraçaria Liderança atua exclusivamente na venda e instalação sob medida de Fachadas de Vidro e Alumínio em Umuarama, executando a montagem conforme projeto executivo e responsável técnico próprio (ART/RRT) contratado pela obra.',
+      'Trabalhamos com Pele de Vidro (Glazing), Fachada Spider Glass com suportes em inox, painéis residenciais de pé-direito duplo, revestimento em ACM e Brises de controle solar. Soluções com colagem estrutural e fachadas especiais exigem projeto e cálculo estrutural próprios (ART/RRT).',
     ],
-    abntNormCode: 'Padrão VL · Fachadas Arquitetônicas',
+    abntNormCode: 'ABNT NBR 7199:2025 · Fachadas',
     abntNormSummary:
-      'Sistemas Pele de Vidro, Spider Glass e ACM com vidros laminados de proteção solar e alta resistência.',
+      'Instalação sob medida de Pele de Vidro e fachadas em vidro de segurança, exigindo projeto executivo e ART/RRT próprios da obra.',
     models: [
       '11.01 · Pele de Vidro Sistema Stick e Sistema Unitizado',
       '11.02 · Structural Glazing (SSG) e Fachada Grid',
@@ -1800,14 +1800,14 @@ const RAW_SERVICES_CATALOG: Omit<ServiceDefinition, 'media'>[] = [
     seoDescription:
       'Muro de vidro temperado e laminado sob medida em Umuarama - PR: valorize o jardim e a fachada da sua casa com perfil U embutido, botões inox, montantes e portões integrados.',
     heroSubtitle:
-      'Valorize a fachada e o paisagismo da sua residência em Umuarama com Muros de Vidro de alta resistência e portões sociais ou veiculares integrados.',
+      'Muro de vidro de segurança sob medida (temperado ou laminado Classe 1 obrigatório quando houver desnível maior que 1,0 m entre pisos, conforme ABNT NBR 7199:2025).',
     fullDescription: [
-      'O Muro de Vidro transforma a frente da residência ao substituir paredes fechadas por painéis estruturais de alta resistência que deixam a arquitetura e o jardim em evidência, mantendo a segurança e a delimitação clara do terreno.',
-      'Na Vidraçaria Liderança, dimensionamos cada vão considerando a altura da mureta, incidência de vento, tipo de fixação (perfil U embutido no baldrame, botões/spigots em inox 304 ou montantes verticais) e portões sociais e veiculares integrados em vidro.',
+      'O Muro de Vidro substitui paredes fechadas por painéis em vidro de segurança — temperado ou laminado Classe 1 obrigatório sempre que houver desnível maior que 1,0 m entre pisos, conforme ABNT NBR 7199:2025 — valorizando a fachada e o jardim da residência.',
+      'Na Vidraçaria Liderança, realizamos a venda e instalação sob medida considerando a altura da mureta, incidência de vento, tipo de fixação (perfil U embutido no baldrame, botões/spigots em inox 304 ou montantes verticais) e portões integrados, com mureta e baldrame estruturados sob responsabilidade técnica da obra.',
     ],
-    abntNormCode: 'Padrão VL · Fechamento Perimetral',
+    abntNormCode: 'ABNT NBR 7199:2025 · Muro de Vidro',
     abntNormSummary:
-      'Vidros temperados 10mm ou laminados de segurança com colunas estruturais e chumbamento reforçado para área externa.',
+      'Vidro de segurança temperado ou laminado Classe 1 obrigatório em desníveis acima de 1,0 m (ABNT NBR 7199:2025).',
     models: [
       '14.01 · Muro Fixo com Perfil U Embutido no Baldrame / Mureta',
       '14.02 · Muro Fixo com Botões / Spigots de Aço Inox',

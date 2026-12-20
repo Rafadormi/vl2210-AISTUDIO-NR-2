@@ -9,6 +9,7 @@ import { QuoteCartProvider, useQuoteCart } from './context/QuoteCartContext';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
+import { LgpdCookieConsent, LgpdExternalModal } from './components/LgpdCookieConsent';
 import { HomePage } from './pages/HomePage';
 import { ServiceSlug } from './domain/types';
 
@@ -41,6 +42,7 @@ const AppRouter: React.FC = () => {
     return '/';
   });
 
+  const [lgpdModal, setLgpdModal] = useState<LgpdExternalModal>('none');
   const { setActiveServiceSlug } = useQuoteCart();
 
   useEffect(() => {
@@ -159,8 +161,16 @@ const AppRouter: React.FC = () => {
         currentRoute={currentRoute}
         onNavigate={handleNavigate}
         onOpenQuoteSection={handleOpenQuoteSection}
+        onOpenPrivacyPolicy={() => setLgpdModal('privacy')}
+        onOpenCookiePreferences={() => setLgpdModal('preferences')}
       />
       <FloatingWhatsApp onOpenBot={() => handleOpenQuoteSection()} />
+      <LgpdCookieConsent
+        externalModal={lgpdModal}
+        onCloseExternalModal={() => setLgpdModal('none')}
+        onOpenPrivacy={() => setLgpdModal('privacy')}
+        onOpenPreferences={() => setLgpdModal('preferences')}
+      />
     </div>
   );
 };

@@ -10,7 +10,7 @@ export function generateProtocolNumber(): string {
 
 export function buildWhatsappN8nPayload(
   items: QuoteCartItem[],
-  protocolNumber: string,
+  _protocolNumber: string,
   customerName?: string,
   customerNeighborhood?: string
 ): string {
@@ -22,6 +22,9 @@ export function buildWhatsappN8nPayload(
       item.glassType,
       `Cor: ${item.glassColor}`,
       `Acabamento: ${item.finishLine}`,
+      `Ambiente: ${item.environment || 'Interno'}`,
+      `Status do vão/obra: ${item.openingStatus || 'Vão acabado e pronto para medição'}`,
+      `Desnível > 1,0 m: ${item.hasDropOver1m || 'Não / Não se aplica'}`,
     ].filter(Boolean);
 
     if (item.quantity > 1) {
@@ -40,13 +43,16 @@ export function buildWhatsappN8nPayload(
   const clientHeader =
     customerName && customerName.trim()
       ? `Cliente: ${customerName.trim()}${customerNeighborhood ? ` (${customerNeighborhood.trim()})` : ''}`
+      : customerNeighborhood && customerNeighborhood.trim()
+      ? `Local / Bairro: ${customerNeighborhood.trim()}`
       : null;
 
   const message = [
-    `Olá equipe Vidraçaria Liderança! Sou de Umuarama/Região e gostaria de solicitar o orçamento para o seguinte projeto sob medida:`,
+    `PRÉ-ORÇAMENTO ESTIMATIVO (sujeito à confirmação após medição técnica in loco)`,
+    `Olá equipe Vidraçaria Liderança! Sou de Umuarama/Região e gostaria de solicitar um pré-orçamento estimativo para os itens sob medida abaixo:`,
     clientHeader,
     ...itemLines,
-    `Aguardo o retorno de um consultor para avaliação técnica e medição in loco!`,
+    `Aguardo o retorno da equipe para avaliação técnica e agendamento da medição técnica in loco (ABNT NBR 7199:2025).`,
   ]
     .filter(Boolean)
     .join('\n');

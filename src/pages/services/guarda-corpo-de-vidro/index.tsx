@@ -20,6 +20,7 @@ import {
   type ModelVariationSlide,
 } from '../../../components/ModelVariationCarouselModal';
 import { TechnicalQuoteCart } from '../../../components/TechnicalQuoteCart';
+import { TechnicalDirectiveNotice } from '../../../components/TechnicalDirectiveNotice';
 import { useQuoteCart } from '../../../context/QuoteCartContext';
 import { useServiceScrollTrigger } from '../../../hooks/useMobileScrollTrigger';
 
@@ -1033,14 +1034,20 @@ export const GuardaCorpoDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
         </div>
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
-          <div className="max-w-lg space-y-4">
+          <div className="max-w-2xl space-y-4">
             <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#FFFFFF] leading-tight">
               Vamos proteger sua escada, sacada ou piscina?
             </h2>
             <p className="text-sm text-[#F5F8FA]/85 leading-relaxed">
-              Guarda-corpo em vidro laminado sob medida com medição e instalação pela Vidraçaria
-              Liderança em Umuarama e região.
+              Guarda-corpo em vidro laminado de segurança Classe 1 obrigatório (ABNT NBR 14718 · NBR
+              7199:2025) com medição e instalação sob medida pela Vidraçaria Liderança em Umuarama e
+              região.
             </p>
+            <TechnicalDirectiveNotice
+              variant="dark"
+              specialtySlug="guarda-corpo-de-vidro"
+              className="pt-1"
+            />
             <div className="pt-1">
               <button
                 type="button"
@@ -1057,28 +1064,8 @@ export const GuardaCorpoDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
 
       {/* 4. RODAPÉ DE NOTAS TÉCNICAS (DIRETRIZ VL · ABNT NBR 14718 & NBR 7199:2025) */}
       <div className="bg-[#FFFFFF] pt-8 pb-10">
-        <div
-          role="note"
-          aria-label="Notas técnicas e comerciais"
-          className="text-[10px] leading-snug text-[#64748B] border-t border-gray-200 pt-4 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-1"
-        >
-          <p>
-            * Nota Técnica · Diretriz VL (ABNT NBR 14718 · NBR 7199:2025): Consulte a
-            disponibilidade e as configurações compatíveis com seu ambiente. Medidas, ferragens,
-            materiais e desempenho são definidos na avaliação técnica, e todo pedido só é efetivado
-            após medição in loco. A Vidraçaria Liderança atua exclusivamente na venda e instalação
-            sob medida, não se responsabilizando por projetos arquitetônicos, estruturais ou de
-            engenharia, que devem contar com responsável técnico próprio (ART/RRT).
-          </p>
-          <p>
-            ** As imagens representam modelos de referência para instalações sob medida. Tonalidades,
-            perfis e ferragens variam conforme disponibilidade e especificação final do projeto.
-          </p>
-          <p>
-            *** Altura mínima de 1,10 m e vidro laminado de segurança obrigatório em desníveis
-            conforme ABNT NBR 14718 e NBR 7199:2025; a resistência estrutural da laje, viga ou
-            mureta de ancoragem deve contar com validação técnica própria (ART/RRT).
-          </p>
+        <div className="border-t border-gray-200 pt-4 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <TechnicalDirectiveNotice specialtySlug="guarda-corpo-de-vidro" />
         </div>
       </div>
 

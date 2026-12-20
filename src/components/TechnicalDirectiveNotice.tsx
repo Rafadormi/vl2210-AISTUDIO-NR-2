@@ -1,7 +1,6 @@
 import React from 'react';
 import {
-  TECHNICAL_DIRECTIVE_VL,
-  ILLUSTRATIVE_IMAGES_NOTE,
+  OFFICIAL_TECHNICAL_NOTE_VL,
   SPECIALTY_ABNT_NORMS,
   SPECIALTY_EXTRA_FOOTNOTES,
 } from '../domain/companyData';
@@ -16,40 +15,41 @@ interface TechnicalDirectiveNoticeProps {
 }
 
 /**
- * Notas de Rodapé Comerciais com Asteriscos Progressivos (*, **, ***)
- * Padrão limpo: sem caixas, sem fundos, sem bordas e sem ícones.
+ * Nota Técnica Oficial Padronizada — Diretriz VL (ABNT NBR 7199:2025 · CDC Art. 39, VIII)
+ * Posicionada imediatamente antes dos CTAs de solicitação de orçamento e no rodapé.
  */
 export const TechnicalDirectiveNotice: React.FC<TechnicalDirectiveNoticeProps> = ({
   variant = 'light',
-  includeImageNote = true,
   specialtySlug,
   extraNotes = [],
   className = '',
 }) => {
   const isDark = variant === 'dark';
-  const specialtyNorm =
-    (specialtySlug && SPECIALTY_ABNT_NORMS[specialtySlug]) || 'ABNT NBR 7199:2025 · NBR 14207';
+  const specialtyNorm = specialtySlug ? SPECIALTY_ABNT_NORMS[specialtySlug] : undefined;
   const specialtyNote = specialtySlug ? SPECIALTY_EXTRA_FOOTNOTES[specialtySlug] : undefined;
 
   const additionalNotes = [
-    ...(specialtyNote ? [specialtyNote] : []),
+    ...(specialtyNote
+      ? [
+          specialtyNorm
+            ? `Especificidade Técnica (${specialtyNorm}): ${specialtyNote}`
+            : specialtyNote,
+        ]
+      : []),
     ...extraNotes.filter(Boolean),
   ];
 
-  const baseTextClass = isDark ? 'text-white/55' : 'text-[#64748B]';
+  const baseTextClass = isDark ? 'text-white/70' : 'text-[#64748B]';
 
   return (
     <div
       role="note"
-      aria-label="Notas técnicas e comerciais"
-      className={`space-y-1 text-[10px] leading-snug ${baseTextClass} ${className}`}
+      aria-label="Nota Técnica Obrigatória — Diretriz VL"
+      className={`space-y-1.5 text-[10px] sm:text-[11px] leading-snug ${baseTextClass} ${className}`}
     >
-      <p>
-        * Nota Técnica · Diretriz VL ({specialtyNorm}): {TECHNICAL_DIRECTIVE_VL}
-      </p>
-      {includeImageNote && <p>** {ILLUSTRATIVE_IMAGES_NOTE}</p>}
+      <p>{OFFICIAL_TECHNICAL_NOTE_VL}</p>
       {additionalNotes.map((note, idx) => {
-        const stars = '*'.repeat((includeImageNote ? 3 : 2) + idx);
+        const stars = '*'.repeat(2 + idx);
         return (
           <p key={idx}>
             {stars} {note}
@@ -59,4 +59,3 @@ export const TechnicalDirectiveNotice: React.FC<TechnicalDirectiveNoticeProps> =
     </div>
   );
 };
-

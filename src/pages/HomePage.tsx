@@ -124,7 +124,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           { id: 'todas', label: 'Todas' },
           { id: 'residencial', label: 'Para Casa' },
           { id: 'comercial', label: 'Empresas & ACM' },
-          { id: 'estrutural', label: 'Estrutural & Fachadas' },
+          { id: 'estrutural', label: 'Fachadas, Coberturas & Segurança' },
         ] as const
       ).map((tab) => ({
         ...tab,
@@ -750,8 +750,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                 Conte com a Vidraçaria Liderança em Umuarama
               </h2>
               <p className="text-sm sm:text-base text-[#343D46] leading-relaxed">
-                Estamos na {COMPANY_INFO.address.full}. Entre em contato pelo nosso WhatsApp para tirar dúvidas, enviar medidas ou agendar uma visita técnica sem compromisso.
+                Estamos na {COMPANY_INFO.address.full}. Entre em contato pelo nosso WhatsApp para tirar dúvidas, enviar medidas, solicitar seu pré-orçamento ou agendar sua medição técnica in loco.
               </p>
+
+              <TechnicalDirectiveNotice className="pt-1" />
 
               <div className="pt-2 flex flex-wrap items-center gap-4">
                 <a
@@ -787,8 +789,8 @@ export const HomePage: React.FC<HomePageProps> = ({
               <p className="text-sm text-[#ADB8C2]">
                 {COMPANY_INFO.address.city} - {COMPANY_INFO.address.state}, CEP {COMPANY_INFO.address.zipCode}
               </p>
-              <p className="text-xs text-[#ADB8C2]/85">
-                Segunda a Sexta: 08:00 às 18:00 · Sábado: 08:00 às 12:00
+              <p className="text-xs text-[#ADB8C2]/90">
+                {COMPANY_INFO.businessHours}
               </p>
 
               <div className="pt-2">
@@ -803,8 +805,6 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
             </div>
           </motion.div>
-
-          <TechnicalDirectiveNotice className="pt-8" />
         </div>
       </section>
     </motion.div>

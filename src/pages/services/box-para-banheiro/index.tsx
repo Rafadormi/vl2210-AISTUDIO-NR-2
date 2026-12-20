@@ -1345,7 +1345,7 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
             </span>
             <span className="flex items-center gap-1.5">
               <Clock className="w-4 h-4 text-[#45B8E8]" />
-              Seg a Sex 08h às 18h · Sáb 08h às 12h
+              {COMPANY_INFO.businessHours}
             </span>
           </div>
         </div>
@@ -1476,6 +1476,12 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
               Box em vidro temperado sob medida com medição e instalação pela Vidraçaria
               Liderança em Umuarama e região.
             </p>
+            <TechnicalDirectiveNotice
+              variant="dark"
+              specialtySlug="box-para-banheiro"
+              includeImageNote={false}
+              className="pt-1"
+            />
             <div className="pt-1">
               <button
                 type="button"

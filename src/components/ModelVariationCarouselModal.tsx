@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { SpecialtyKinematicSimulator } from './SpecialtyVisualizers';
 import { ModelTechnicalPreviewSvg, type ModelTechnicalCode } from './ModelTechnicalPreviewSvg';
+import { TechnicalDirectiveNotice } from './TechnicalDirectiveNotice';
 import type { SimulatorFamily } from '../domain/specialtyConfigs';
 
 export interface TechnicalSpecItem {
@@ -635,30 +636,34 @@ export const ModelVariationCarouselModal: React.FC<ModelVariationCarouselModalPr
                   })}
                 </div>
 
-                {/* Footer Row: Summary + Quote CTA */}
-                <div className="pt-3 border-t border-[#ADB8C2]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="flex items-start gap-2 text-xs text-[#343D46]">
-                    <Layers className="w-4 h-4 text-[#45B8E8] shrink-0 mt-0.5" />
-                    <p className="leading-relaxed">
-                      <span className="font-semibold text-[#123B60]">{model.subtitle}</span>
-                      <span className="text-[#64748B]">
-                        {' '}
-                        · Clique fora ou em ← Voltar para retornar ao catálogo.**
-                      </span>
-                    </p>
-                  </div>
+                {/* Nota Técnica Obrigatória imediatamente antes do CTA */}
+                <div className="pt-3 border-t border-[#ADB8C2]/30 space-y-3">
+                  <TechnicalDirectiveNotice />
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onClose();
-                      onRequestQuote(model);
-                    }}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#45B8E8] hover:bg-[#123B60] text-[#123B60] hover:text-[#FFFFFF] text-xs font-bold rounded-sm transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                  >
-                    <span>Solicitar orçamento*</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="flex items-start gap-2 text-xs text-[#343D46]">
+                      <Layers className="w-4 h-4 text-[#45B8E8] shrink-0 mt-0.5" />
+                      <p className="leading-relaxed">
+                        <span className="font-semibold text-[#123B60]">{model.subtitle}</span>
+                        <span className="text-[#64748B]">
+                          {' '}
+                          · Clique fora ou em ← Voltar para retornar ao catálogo.
+                        </span>
+                      </p>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onClose();
+                        onRequestQuote(model);
+                      }}
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#45B8E8] hover:bg-[#123B60] text-[#123B60] hover:text-[#FFFFFF] text-xs font-bold rounded-sm transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    >
+                      <span>Solicitar orçamento*</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>

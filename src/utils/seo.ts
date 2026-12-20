@@ -33,12 +33,14 @@ export function applyPageSeo({ title, description, path = '/', serviceName, faqs
         '@type': 'HomeAndConstructionBusiness',
         '@id': `${baseUrl}/#organization`,
         name: COMPANY_INFO.name,
+        legalName: COMPANY_INFO.legalName,
         url: baseUrl,
         image: `${baseUrl}${COMPANY_INFO.logoHorizontal}`,
         description:
-          'Vidros e esquadrias sob medida em Umuarama - PR. Box, espelhos, fachadas, portas, janelas e guarda-corpos com validação técnica ABNT.',
+          'Venda e instalação sob medida de vidros de segurança, ACM e esquadrias de alumínio em Umuarama - PR conforme normas ABNT NBR 7199:2025.',
         foundingDate: '2018',
-        telephone: '+55-44-99800-8515',
+        telephone: '+55-44-98415-2049',
+        email: COMPANY_INFO.email,
         address: {
           '@type': 'PostalAddress',
           streetAddress: `${COMPANY_INFO.address.street} - ${COMPANY_INFO.address.neighborhood}`,

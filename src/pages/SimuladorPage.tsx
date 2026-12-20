@@ -609,6 +609,11 @@ export const SimuladorPage: React.FC<SimuladorPageProps> = ({ onNavigate }) => {
                 />
               </div>
 
+              <TechnicalDirectiveNotice
+                specialtySlug={selectedSlug}
+                className="pt-1"
+              />
+
               <button
                 type="submit"
                 className="w-full py-3.5 px-5 rounded-xl bg-[#45B8E8] hover:bg-[#123B60] text-[#123B60] hover:text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-[0_6px_20px_rgba(69,184,232,0.25)] transition-all cursor-pointer"
@@ -625,12 +630,6 @@ export const SimuladorPage: React.FC<SimuladorPageProps> = ({ onNavigate }) => {
                   </>
                 )}
               </button>
-
-              <TechnicalDirectiveNotice
-                includeImageNote={false}
-                specialtySlug={selectedSlug}
-                className="pt-1"
-              />
             </form>
           </div>
         </div>

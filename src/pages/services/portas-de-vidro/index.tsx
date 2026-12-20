@@ -1022,7 +1022,7 @@ export const PortasDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
         </div>
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
-          <div className="max-w-lg space-y-4">
+          <div className="max-w-2xl space-y-4">
             <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#FFFFFF] leading-tight">
               Vamos transformar seu espaço com portas de vidro?
             </h2>
@@ -1030,6 +1030,11 @@ export const PortasDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
               Portas em vidro temperado e esquadrias sob medida com medição e instalação pela
               Vidraçaria Liderança em Umuarama e região.
             </p>
+            <TechnicalDirectiveNotice
+              variant="dark"
+              specialtySlug="portas-de-vidro"
+              className="pt-1"
+            />
             <div className="pt-1">
               <button
                 type="button"

@@ -14,7 +14,13 @@ import {
 } from 'lucide-react';
 import { SERVICES_CATALOG, getServiceBySlug } from '../domain/catalogData';
 import { validateAbntConfiguration, calculateEstimatedRange } from '../domain/abntValidator';
-import { QuoteConfiguratorInput, ServiceSlug } from '../domain/types';
+import {
+  QuoteConfiguratorInput,
+  QuoteDropLevelOption,
+  QuoteEnvironmentOption,
+  QuoteOpeningStatusOption,
+  ServiceSlug,
+} from '../domain/types';
 import { useQuoteCart } from '../context/QuoteCartContext';
 import { TechnicalDirectiveNotice } from './TechnicalDirectiveNotice';
 
@@ -57,6 +63,9 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
     glassColor: currentService.glassColors[0] || '',
     finishLine: currentService.finishLines[0] || '',
     quantity: 1,
+    environment: 'Interno',
+    openingStatus: 'Vão acabado e pronto para medição',
+    hasDropOver1m: 'Não / Não se aplica',
     floorNumber: '',
     cep: '',
     slopePercent: '6',
@@ -154,8 +163,11 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
       glassColor: formState.glassColor,
       finishLine: formState.finishLine,
       quantity: Math.max(1, formState.quantity),
+      environment: formState.environment,
+      openingStatus: formState.openingStatus,
+      hasDropOver1m: formState.hasDropOver1m,
       notes: formState.notes.trim() || undefined,
-      abntNorm: 'Padrão VL',
+      abntNorm: activeCatalogService.abntNormCode || 'ABNT NBR 7199:2025',
       abntTechnicalNotes: [
         ...validation.technicalAdjustments,
         ...validation.mandatoryWarnings,
@@ -431,6 +443,88 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                   </div>
                 </div>
 
+                {/* Triagem Técnica Compacta para Pré-Orçamento */}
+                <div className="pt-1 border-t border-[#ADB8C2]/40 space-y-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <span className="block text-xs font-semibold text-[#123B60] mb-1.5">
+                        Ambiente
+                      </span>
+                      <div className="grid grid-cols-2 gap-1.5" role="radiogroup" aria-label="Ambiente da instalação">
+                        {(['Interno', 'Externo'] as QuoteEnvironmentOption[]).map((opt) => {
+                          const active = formState.environment === opt;
+                          return (
+                            <button
+                              key={opt}
+                              type="button"
+                              role="radio"
+                              aria-checked={active}
+                              onClick={() => setFormState((p) => ({ ...p, environment: opt }))}
+                              className={`py-2 px-2.5 text-xs font-semibold rounded-sm border transition-colors cursor-pointer ${
+                                active
+                                  ? 'bg-[#123B60] text-white border-[#123B60]'
+                                  : 'bg-white text-[#343D46] border-[#ADB8C2] hover:border-[#45B8E8]'
+                              }`}
+                            >
+                              {opt}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="quote-opening-status"
+                        className="block text-xs font-semibold text-[#123B60] mb-1.5"
+                      >
+                        Status do vão / obra
+                      </label>
+                      <select
+                        id="quote-opening-status"
+                        value={formState.openingStatus}
+                        onChange={(e) =>
+                          setFormState((p) => ({
+                            ...p,
+                            openingStatus: e.target.value as QuoteOpeningStatusOption,
+                          }))
+                        }
+                        className="w-full border border-[#ADB8C2] rounded-sm px-2.5 py-2 text-xs text-[#123B60] focus:outline-none focus:border-[#45B8E8] bg-white"
+                      >
+                        <option value="Vão acabado e pronto para medição">
+                          Vão acabado e pronto para medição
+                        </option>
+                        <option value="Obra em andamento">Obra em andamento</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="quote-drop-level"
+                      className="block text-xs font-semibold text-[#123B60] mb-1.5"
+                    >
+                      Desnível maior que 1,0 m?
+                    </label>
+                    <select
+                      id="quote-drop-level"
+                      value={formState.hasDropOver1m}
+                      onChange={(e) =>
+                        setFormState((p) => ({
+                          ...p,
+                          hasDropOver1m: e.target.value as QuoteDropLevelOption,
+                        }))
+                      }
+                      className="w-full border border-[#ADB8C2] rounded-sm px-2.5 py-2 text-xs text-[#123B60] focus:outline-none focus:border-[#45B8E8] bg-white"
+                    >
+                      <option value="Não / Não se aplica">Não / Não se aplica</option>
+                      <option value="Sim — acima de 1,0 m (exige vidro laminado Classe 1)">
+                        Sim — acima de 1,0 m (exige vidro laminado Classe 1)
+                      </option>
+                    </select>
+                  </div>
+                </div>
+
                 {errorMsg && (
                   <div
                     role="alert"
@@ -599,6 +693,18 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                               Medidas: {item.widthMeters.toFixed(2)}m (L) x{' '}
                               {item.heightMeters.toFixed(2)}m (A) — {item.quantity} peça(s)
                             </div>
+                            <div className="text-[11px] text-[#343D46]/90 mt-1 space-y-0.5">
+                              <div>
+                                Ambiente: <strong className="text-[#123B60]">{item.environment || 'Interno'}</strong> ·{' '}
+                                Obra: <strong className="text-[#123B60]">{item.openingStatus || 'Vão acabado e pronto para medição'}</strong>
+                              </div>
+                              <div>
+                                Desnível &gt; 1,0 m:{' '}
+                                <strong className="text-[#123B60]">
+                                  {item.hasDropOver1m || 'Não / Não se aplica'}
+                                </strong>
+                              </div>
+                            </div>
                           </div>
 
                           <button
@@ -638,6 +744,12 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                   </div>
                 )}
 
+                <TechnicalDirectiveNotice
+                  includeImageNote={false}
+                  specialtySlug={activeCatalogService.slug}
+                  className="pt-1"
+                />
+
                 <motion.button
                   whileHover={items.length > 0 ? { scale: 1.01 } : undefined}
                   whileTap={items.length > 0 ? { scale: 0.99 } : undefined}
@@ -653,12 +765,6 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                   <Send size={20} className={items.length > 0 ? 'text-[#45B8E8]' : ''} />
                   <span>Enviar Projeto para Consultor*</span>
                 </motion.button>
-
-                <TechnicalDirectiveNotice
-                  includeImageNote={false}
-                  specialtySlug={activeCatalogService.slug}
-                  className="pt-1"
-                />
 
                 <div className="flex items-center justify-between text-xs text-[#343D46]">
                   <span>Envio direto para atendimento via WhatsApp</span>
