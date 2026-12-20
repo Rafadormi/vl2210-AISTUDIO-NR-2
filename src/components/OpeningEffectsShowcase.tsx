@@ -109,15 +109,15 @@ export const OpeningEffectsShowcase: React.FC<OpeningEffectsShowcaseProps> = ({
   const ratio = openPercent / 100;
 
   return (
-    <section className="py-16 sm:py-22 bg-[#123B60] text-[#FFFFFF] border-y border-[#ADB8C2]/20">
+    <section className="py-14 sm:py-20 bg-[#123B60] text-[#FFFFFF] border-y border-[#ADB8C2]/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Cabeçalho */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-10">
           <div className="max-w-2xl">
             <span className="text-xs font-semibold text-[#45B8E8] tracking-wider uppercase">
               Experiência Interativa · Modelos e Movimentos
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-1">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mt-1">
               Explore os Modelos e Efeitos de Abertura
             </h2>
             <p className="text-sm sm:text-base text-[#ADB8C2] mt-2 leading-relaxed">
@@ -129,7 +129,7 @@ export const OpeningEffectsShowcase: React.FC<OpeningEffectsShowcaseProps> = ({
             <button
               type="button"
               onClick={() => setIsAutoPlaying((p) => !p)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-[#343D46] hover:bg-[#45B8E8] hover:text-[#123B60] text-xs font-bold text-white transition-colors cursor-pointer border border-white/10"
+              className="min-h-[40px] inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-[#343D46] hover:bg-[#45B8E8] hover:text-[#123B60] text-xs font-bold text-white transition-colors cursor-pointer border border-white/10 whitespace-nowrap"
             >
               {isAutoPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
               <span>{isAutoPlaying ? 'Pausar Movimento' : 'Animar Abertura'}</span>
@@ -137,8 +137,8 @@ export const OpeningEffectsShowcase: React.FC<OpeningEffectsShowcaseProps> = ({
           </div>
         </div>
 
-        {/* Seletor de Modelos */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-8">
+        {/* Seletor de Modelos (altura uniforme) */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-7 sm:mb-8 items-stretch">
           {OPENING_MODELS.map((m) => {
             const active = m.id === selectedModel.id;
             return (
@@ -146,7 +146,7 @@ export const OpeningEffectsShowcase: React.FC<OpeningEffectsShowcaseProps> = ({
                 key={m.id}
                 type="button"
                 onClick={() => setSelectedModel(m)}
-                className={`p-3.5 rounded-sm text-left border transition-all cursor-pointer ${
+                className={`h-full min-h-[56px] p-3 sm:p-3.5 rounded-sm text-left border transition-all cursor-pointer flex items-center ${
                   active
                     ? 'bg-[#45B8E8] border-[#45B8E8] text-[#123B60] shadow-lg'
                     : 'bg-[#0E2E4B] border-white/10 text-[#ADB8C2] hover:border-[#45B8E8]/50 hover:text-white'
@@ -159,7 +159,7 @@ export const OpeningEffectsShowcase: React.FC<OpeningEffectsShowcaseProps> = ({
         </div>
 
         {/* Palco Interativo de Abertura */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#0E2E4B] border border-white/10 rounded-md p-6 sm:p-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center bg-[#0E2E4B] border border-white/10 rounded-md p-4 sm:p-6 lg:p-8">
           {/* Visualizador Animado em Tempo Real */}
           <div className="lg:col-span-7 space-y-4">
             <div className="relative rounded-sm overflow-hidden bg-[#0A2238] border border-white/15 aspect-16/10">
@@ -368,7 +368,7 @@ export const OpeningEffectsShowcase: React.FC<OpeningEffectsShowcaseProps> = ({
             </ul>
 
             <div className="pt-2 space-y-2.5">
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                 <button
                   type="button"
                   onClick={() => {
@@ -376,16 +376,16 @@ export const OpeningEffectsShowcase: React.FC<OpeningEffectsShowcaseProps> = ({
                     const el = document.getElementById('orcador-tecnico');
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="px-5 py-3 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] text-xs sm:text-sm font-bold rounded-sm transition-colors inline-flex items-center gap-2 cursor-pointer"
+                  className="w-full sm:w-auto min-h-[42px] justify-center px-5 py-3 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] text-xs sm:text-sm font-bold rounded-sm transition-colors inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
                 >
                   <span>Simular este Modelo no Orçador*</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onNavigate(`/servicos/${selectedModel.serviceSlug}`)}
-                  className="px-4 py-3 border border-[#45B8E8]/50 hover:border-[#45B8E8] text-white text-xs sm:text-sm font-semibold rounded-sm transition-colors cursor-pointer"
+                  className="w-full sm:w-auto min-h-[42px] justify-center px-4 py-3 border border-[#45B8E8]/50 hover:border-[#45B8E8] text-white text-xs sm:text-sm font-semibold rounded-sm transition-colors inline-flex items-center cursor-pointer whitespace-nowrap"
                 >
                   Ver Página Completa
                 </button>

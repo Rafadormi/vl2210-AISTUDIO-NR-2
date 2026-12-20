@@ -600,23 +600,23 @@ export const PortasDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
             </p>
 
             <div className="pt-3 space-y-2.5">
-              <div className="flex flex-wrap items-center gap-3.5">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5">
                 <button
                   type="button"
                   onClick={() => handleSelectForQuote(selectedModel, 'orcador-portas')}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#45B8E8] hover:bg-[#FFFFFF] text-[#123B60] font-bold text-sm rounded-sm transition-colors shadow-md cursor-pointer whitespace-nowrap"
+                  className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#45B8E8] hover:bg-[#FFFFFF] text-[#123B60] font-bold text-sm rounded-sm transition-colors shadow-md cursor-pointer whitespace-nowrap"
                 >
                   <span>Solicitar orçamento*</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => scrollToSection('modelos-portas')}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-white/55 bg-[#123B60]/45 hover:bg-white/10 text-[#FFFFFF] font-semibold text-sm rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+                  className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 border border-white/55 bg-[#123B60]/45 hover:bg-white/10 text-[#FFFFFF] font-semibold text-sm rounded-sm transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <span>Ver 16 modelos</span>
-                  <ArrowDown className="w-4 h-4 text-[#45B8E8]" />
+                  <ArrowDown className="w-4 h-4 text-[#45B8E8] shrink-0" />
                 </button>
               </div>
               <CtaMicroLegend variant="dark" />
@@ -641,7 +641,7 @@ export const PortasDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
           </p>
         </div>
 
-        <div data-st-group>
+        <div data-st-group className="space-y-5 sm:space-y-6">
           {config.models.map((card) => {
             const isExpanded = expandedSpecId === card.id;
             const imgFailed = Boolean(failedCardImages[card.id]);
@@ -653,7 +653,7 @@ export const PortasDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
               <article
                 key={card.id}
                 data-st-card
-                className="group bg-[#FFFFFF] border border-[#ADB8C2]/40 rounded-lg overflow-hidden mb-6 hover:shadow-md hover:border-[#45B8E8] transition-all"
+                className="group bg-[#FFFFFF] border border-[#ADB8C2]/40 rounded-lg overflow-hidden hover:shadow-md hover:border-[#45B8E8] transition-all"
               >
                 <div
                   role="button"
@@ -709,14 +709,14 @@ export const PortasDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3.5 sm:gap-4 pt-1">
+                    <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 pt-3.5 mt-1 border-t border-[#ADB8C2]/25">
                       <button
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
                           handleSelectForQuote(card, 'orcador-portas');
                         }}
-                        className="px-4 py-2 bg-[#45B8E8] hover:bg-[#123B60] text-[#123B60] hover:text-[#FFFFFF] text-xs font-bold rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+                        className="min-h-[40px] px-4 py-2 bg-[#45B8E8] hover:bg-[#123B60] text-[#123B60] hover:text-[#FFFFFF] text-xs font-bold rounded-sm transition-colors cursor-pointer whitespace-nowrap"
                       >
                         Solicitar orçamento*
                       </button>
@@ -727,9 +727,9 @@ export const PortasDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
                           e.stopPropagation();
                           openCarouselForPorta(card);
                         }}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-[#45B8E8]/70 bg-[#F5F8FA] hover:bg-[#45B8E8] text-[#123B60] text-xs font-semibold rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+                        className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 border border-[#45B8E8]/70 bg-[#F5F8FA] hover:bg-[#45B8E8] text-[#123B60] text-xs font-semibold rounded-sm transition-colors cursor-pointer whitespace-nowrap"
                       >
-                        <Images className="w-3.5 h-3.5 text-[#45B8E8] group-hover:text-[#123B60] transition-colors" />
+                        <Images className="w-3.5 h-3.5 text-[#45B8E8] group-hover:text-[#123B60] transition-colors shrink-0" />
                         <span>Ver 3 variações</span>
                       </button>
 
@@ -740,7 +740,7 @@ export const PortasDeVidroPage: React.FC<PageProps> = ({ onNavigate }) => {
                           setExpandedSpecId(isExpanded ? null : card.id);
                         }}
                         aria-expanded={isExpanded}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#123B60] hover:text-[#45B8E8] underline underline-offset-4 transition-colors cursor-pointer"
+                        className="min-h-[38px] inline-flex items-center gap-1 text-xs font-semibold text-[#123B60] hover:text-[#45B8E8] underline underline-offset-4 transition-colors cursor-pointer"
                       >
                         <span>
                           {isExpanded

@@ -43,7 +43,7 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Filete do timbrado oficial v1.0 */}
       <div aria-hidden="true" className="h-[3px] w-full bg-[#45B8E8]" />
 
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-4 sm:gap-6 px-4 sm:px-6 lg:px-8 h-[72px] sm:h-[86px]">
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-2.5 sm:gap-6 px-3.5 sm:px-6 lg:px-8 h-[72px] sm:h-[86px]">
         {/* Zone 1: Brand Logo Oficial */}
         <button
           type="button"
@@ -192,14 +192,14 @@ export const Header: React.FC<HeaderProps> = ({
         </nav>
 
         {/* Zone 3: 1 Primary CTA Button (Navy #123B60 + Acento #45B8E8) + Mobile Hamburger */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <button
             type="button"
             onClick={() => {
               setMobileMenuOpen(false);
               onOpenQuoteSection();
             }}
-            className="px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold text-[#FFFFFF] bg-[#123B60] hover:bg-[#343D46] border border-[#45B8E8]/50 rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
+            className="min-h-[40px] px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-[#FFFFFF] bg-[#123B60] hover:bg-[#343D46] border border-[#45B8E8]/50 rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
           >
             Pré-Orçamento{items.length > 0 ? ` (${items.length})` : ''}
           </button>

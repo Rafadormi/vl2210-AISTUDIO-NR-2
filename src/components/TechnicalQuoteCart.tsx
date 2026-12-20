@@ -220,7 +220,7 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
   return (
     <section
       id={sectionId}
-      className="py-20 bg-[#F5F8FA] border-y border-[#ADB8C2]/60 scroll-mt-16"
+      className="py-14 sm:py-20 bg-[#F5F8FA] border-y border-[#ADB8C2]/60 scroll-mt-16"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Título com Efeito Fade-In e Slide-Up */}
@@ -229,15 +229,15 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center mb-12 max-w-2xl mx-auto"
+          className="text-center mb-10 sm:mb-12 max-w-2xl mx-auto"
         >
           <span className="text-xs font-bold uppercase tracking-widest text-[#123B60] block mb-2">
             Simulador de Projeto Sob Medida
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#123B60] tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#123B60] tracking-tight">
             Orçador Inteligente
           </h2>
-          <p className="mt-3 text-base text-[#343D46] leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-[#343D46] leading-relaxed">
             Monte seu projeto adicionando as peças abaixo. Atendemos Umuarama, Porto Camargo
             (Icaraíma — Rio Paraná) e região com corte e montagem própria de esquadrias e vidros de
             segurança ABNT NBR 7199:2025.
@@ -245,14 +245,14 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
         </motion.div>
 
         {/* Layout de 2 Colunas Animadas */}
-        <div className="flex flex-col lg:flex-row gap-8 items-stretch">
+        <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-stretch">
           {/* Lado Esquerdo: Adicionar Peça ao Projeto */}
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.55, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full lg:w-1/2 bg-white p-6 sm:p-8 border border-[#ADB8C2]/80 shadow-xs rounded-sm flex flex-col justify-between"
+            className="w-full lg:w-1/2 bg-white p-5 sm:p-7 lg:p-8 border border-[#ADB8C2]/80 shadow-xs rounded-sm flex flex-col justify-between"
           >
             <div>
               <h3 className="text-xl font-bold text-[#123B60] mb-6 flex items-center gap-2">
@@ -708,9 +708,9 @@ export const TechnicalQuoteCart: React.FC<TechnicalQuoteCartProps> = ({
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, x: -20 }}
                           transition={{ duration: 0.28 }}
-                          className="border border-[#ADB8C2]/80 bg-[#F5F8FA] p-4 rounded-sm flex justify-between items-center hover:border-[#45B8E8] transition-colors"
+                          className="border border-[#ADB8C2]/80 bg-[#F5F8FA] p-4 rounded-sm flex justify-between items-start gap-3 hover:border-[#45B8E8] transition-colors"
                         >
-                          <div>
+                          <div className="min-w-0">
                             <div className="font-bold text-[#123B60] text-sm sm:text-base">
                               <span className="text-[#123B60] mr-2 font-mono-tech">
                                 #{idx + 1}

@@ -1,6 +1,6 @@
 # Manual Técnico & Inventário Completo do Projeto — Vidraçaria Liderança (Umuarama-PR)
 
-Este manual consolida as instruções operacionais de desenvolvimento, padrões de governança técnica, a **Relação Oficial de Nomes** (especialidades, rotas, slugs, componentes e variáveis) e o **Inventário Integral do Repositório por Pasta, Subpasta e Arquivo** no estado pós-saneamento (**278 arquivos totais no projeto**, incluindo os 6 documentos oficiais em `doc/` e **221 fotografias ativas com 0 imagens órfãs**).
+Este manual consolida as instruções operacionais de desenvolvimento, padrões de governança técnica e compliance (**ABNT NBR 7199:2025 · CDC · LGPD**), a **Relação Oficial de Nomes** (especialidades, rotas, slugs, componentes e variáveis) e o **Inventário Integral do Repositório por Pasta, Subpasta e Arquivo** atualizado em **20/12/2026** (**284 arquivos totais no projeto**: `47` arquivos de código em `src/`, `221` fotografias ativas com **0 imagens órfãs**, `2` ativos em `public/`, `6` documentos oficiais em `doc/` e `8` arquivos na raiz).
 
 ---
 
@@ -24,13 +24,16 @@ Este manual consolida as instruções operacionais de desenvolvimento, padrões 
 
 ## 2. Governança, Convenções & Guias Operacionais
 
-### 2.1 Regras Inegociáveis do Projeto (Manual V1.1 & Diretriz VL)
+### 2.1 Regras Inegociáveis do Projeto (Manual V1.1 & Diretriz VL v1.2)
 1. **Paleta Oficial V1.0:** `#123B60` (Azul Profundo), `#45B8E8` (Azul Vidro), `#343D46` (Grafite), `#ADB8C2` (Cinza Técnico), `#F5F8FA` (Fundo Suave) e `#FFFFFF` (Branco). **Proibido:** tons vermelhos na UI, caixas `border-l-4` pesadas, pílulas decorativas sobre cards e selos `"Imagem ilustrativa"` sobre fotografias.
 2. **Preservação dos 16 Heroes `16:9`:** Nunca remover ou sobrescrever os 16 arquivos `hero_*.jpg` mapeados em `src/domain/specialtyMedia.ts`.
 3. **Blindagem de Códigos Ocultos (`ativo: false`):** `06.17` (Portas Automáticas) e `09.03` (Cobertura Retrátil Motorizada) devem permanecer ocultos em catálogo, simulador, menu, rodapé, carrinho e SEO.
 4. **Rotas Reais Imutáveis:** Nunca alterar os caminhos `/servicos/*` existentes em `src/App.tsx` e `src/domain/catalogData.ts`. Os slugs curtos do JSON (`box`, `sacadas`, `acm`, etc.) funcionam apenas como referência de dados.
-5. **Dados da Empresa:** Endereço, WhatsApp e normas ABNT devem ser mantidos exclusivamente em `src/domain/companyData.ts`.
-6. **Jornada Pública Limpa:** Não exibir `"Triagem Interna VL-"` nem protocolos `VL-` no site público ou na mensagem de WhatsApp.
+5. **Dados Cadastrais e Terminologia (Single Source of Truth):** Razão social (`31.766.824 Jonathan Haubricht da Silva`), CNPJ (`31.766.824/0001-09`), e-mail, WhatsApp `(44) 98415-2049`, endereço locado (`Loja e oficina na Zona V em Umuarama - PR`, sem `"sede própria"` ou `"estrutura própria"`), horários e normas ABNT são mantidos exclusivamente em `src/domain/companyData.ts`.
+6. **Regra dos 2 Pontos Fixos da Nota Técnica:** `<TechnicalDirectiveNotice />` aparece **apenas** no Orçador (`TechnicalQuoteCart` / `MaintenanceQuoteCart`) e no Rodapé global (`Footer.tsx`). Demais CTAs com asterisco exibem apenas `<CtaMicroLegend />` (1 linha).
+7. **Jornada Pública Limpa & Especialidade 13 Dedicada:** Não exibir `"Triagem Interna VL-"` nem protocolos `VL-` no site público ou na mensagem de WhatsApp. A Especialidade `13 · Manutenção de Vidros` não renderiza simulador de abertura e utiliza o orçador exclusivo `MaintenanceQuoteCart.tsx`.
+8. **LGPD e Assinatura Institucional:** Preservar `LgpdCookieConsent.tsx` (`cookieConsent.ts`), os links `"Política de Privacidade (LGPD)"` e `"Preferências de Cookies"` e o sub-rodapé discreto da consultoria **ΛMΛRO | PΛRΛCΛ** (`(16) 99637-2399`) em `Footer.tsx`.
+9. **Alinhamento Responsivo:** Manter `max-w-7xl` nas seções da Home (incluindo `RegionalConversionBanner`) e `max-w-6xl` em todas as seções das 15 páginas de especialidades, com alvos de toque `>= 40–44px` no mobile.
 
 ### 2.2 Como Adicionar ou Substituir Fotos de Modelos (Fluxo em 1 Arquivo)
 Para as 11 especialidades geridas pelo motor compartilhado (`02`, `03` e `07`–`15`):
@@ -41,11 +44,10 @@ Para as 11 especialidades geridas pelo motor compartilhado (`02`, `03` e `07`–
 3. Para as 4 especialidades dedicadas (`01`, `04`, `05`, `06`), registre o import diretamente no bundle da respectiva página em `src/pages/services/<slug>/index.tsx`.
 4. Valide sempre com `bun run lint && bun run build`.
 
-### 2.3 Como Atualizar Normas ABNT ou Textos da Diretriz VL
-- Normas por especialidade: `SPECIALTY_ABNT_NORMS` em `src/domain/companyData.ts`
-- Notas específicas (`***`): `SPECIALTY_EXTRA_FOOTNOTES` em `src/domain/companyData.ts`
-- Texto padrão `*` e `**`: `TECHNICAL_DIRECTIVE_VL` e `ILLUSTRATIVE_IMAGES_NOTE` em `src/domain/companyData.ts`
-- Componente visual do rodapé `10px`: `src/components/TechnicalDirectiveNotice.tsx`
+### 2.3 Como Atualizar Normas ABNT, Textos da Diretriz VL ou LGPD
+- Dados oficiais e textos normativos: `COMPANY_INFO`, `OFFICIAL_TECHNICAL_NOTE_VL`, `CTA_MICRO_LEGEND_VL`, `SPECIALTY_ABNT_NORMS` e `SPECIALTY_EXTRA_FOOTNOTES` em `src/domain/companyData.ts`
+- Componentes de exibição normativa: `TechnicalDirectiveNotice` e `CtaMicroLegend` em `src/components/TechnicalDirectiveNotice.tsx`
+- Consentimento LGPD e Política de Privacidade: `src/utils/cookieConsent.ts` e `src/components/LgpdCookieConsent.tsx`
 
 ---
 
@@ -53,16 +55,16 @@ Para as 11 especialidades geridas pelo motor compartilhado (`02`, `03` e `07`–
 
 | Cód. | Nome Oficial da Especialidade | Rota Real (URL) | Slug JSON (Alias) | Arquivo da Página | Componente Exportado | Prefixo de Mídia | Norma ABNT Oficial |
 | :---: | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
-| `00` | Home / Catálogo Geral | `/` (ou `/inicio`) | `home` | `src/pages/HomePage.tsx` | `HomePage` | `hero_home_*` | Diretriz VL Geral |
-| `—` | Simulador Interativo | `/simulador` | `simulador` | `src/pages/SimuladorPage.tsx` | `SimuladorPage` | — | Todas as 15 normas |
+| `00` | Home / Catálogo Geral | `/` (ou `/inicio`) | `home` | `src/pages/HomePage.tsx` | `HomePage` | `hero_home_*` | ABNT NBR 7199:2025 · CDC · LGPD |
+| `—` | Simulador Interativo | `/simulador` | `simulador` | `src/pages/SimuladorPage.tsx` | `SimuladorPage` | — | Normas das especialidades simuláveis |
 | `01` | Box para Banheiro | `/servicos/box-para-banheiro` | `box` | `src/pages/services/box-para-banheiro/index.tsx` | `BoxParaBanheiroPage` | `box_01*` | ABNT NBR 14207 · NBR 7199:2025 |
 | `02` | Vidro Temperado | `/servicos/vidro-temperado` | `vidro-temperado` | `src/pages/services/vidro-temperado/index.tsx` | `VidroTemperadoPage` | `vt_02*` | ABNT NBR 7199:2025 |
 | `03` | Espelhos Sob Medida | `/servicos/espelhos-sob-medida` | `espelhos` | `src/pages/services/espelhos-sob-medida/index.tsx` | `EspelhosSobMedidaPage` | `espelho_03*` | ABNT NBR 15198 |
 | `04` | Fechamento de Sacada | `/servicos/fechamento-de-sacada` | `sacadas` | `src/pages/services/fechamento-de-sacada/index.tsx` | `FechamentoDeSacadaPage` | `sacada_0*` | ABNT NBR 16259 · NBR 6123 · NBR 7199:2025 |
 | `05` | Guarda-Corpo de Vidro | `/servicos/guarda-corpo-de-vidro` | `guarda-corpos` | `src/pages/services/guarda-corpo-de-vidro/index.tsx` | `GuardaCorpoDeVidroPage` | `guarda_05*` | ABNT NBR 14718 · NBR 7199:2025 |
-| `06` | Portas de Vidro | `/servicos/portas-de-vidro` | `portas` | `src/pages/services/portas-de-vidro/index.tsx` | `PortasDeVidroPage` | `porta_06*` | ABNT NBR 7199:2025 · NBR 10821 |
+| `06` | Portas de Vidro | `/servicos/portas-de-vidro` | `portas` | `src/pages/services/portas-de-vidro/index.tsx` | `PortasDeVidroPage` | `porta_06*` | ABNT NBR 7199:2025 · NBR 14698 · NBR 10821 |
 | `07` | Janelas e Troca de Vidro | `/servicos/janelas-e-troca-de-vidro` | `janelas` | `src/pages/services/janelas-e-troca-de-vidro/index.tsx` | `JanelasETrocaDeVidroPage` | `jan_07*` | ABNT NBR 10821 · NBR 7199:2025 · NBR 6123 |
-| `08` | Esquadrias de Alumínio | `/servicos/esquadrias-de-aluminio` | `esquadrias` | `src/pages/services/esquadrias-de-aluminio/index.tsx` | `EsquadriasDeAluminioPage` | `esq_08*` | ABNT NBR 10821 · NBR 6123 |
+| `08` | Esquadrias de Alumínio | `/servicos/esquadrias-de-aluminio` | `esquadrias` | `src/pages/services/esquadrias-de-aluminio/index.tsx` | `EsquadriasDeAluminioPage` | `esq_08*` | ABNT NBR 10821 · NBR 6123 · NBR 7199:2025 |
 | `09` | Cobertura de Vidro | `/servicos/cobertura-de-vidro` | `coberturas` | `src/pages/services/cobertura-de-vidro/index.tsx` | `CoberturaDeVidroPage` | `cob_09*` | ABNT NBR 7199:2025 · NBR 6123 |
 | `10` | Divisórias de Vidro | `/servicos/divisorias-de-vidro` | `divisorias` | `src/pages/services/divisorias-de-vidro/index.tsx` | `DivisoriasDeVidroPage` | `div_10*` | ABNT NBR 7199:2025 |
 | `11` | Fachadas de Vidro | `/servicos/fachadas-de-vidro` | `fachadas` | `src/pages/services/fachadas-de-vidro/index.tsx` | `FachadasDeVidroPage` | `fac_11*` | ABNT NBR 7199:2025 · NBR 6123 |
@@ -75,11 +77,11 @@ Para as 11 especialidades geridas pelo motor compartilhado (`02`, `03` e `07`–
 
 ## 4. Inventário Completo por Pasta, Subpasta e Arquivos (Código, Configs, Docs e Públicos)
 
-### 4.1 Raiz do Repositório (`/`)
+### 4.1 Raiz do Repositório (`/` — 8 arquivos)
 | Arquivo | Tipo | Tamanho | Linhas | Função / Responsabilidade |
 | :--- | :---: | :---: | :---: | :--- |
 | `.gitignore` | Config | 0,1 KB | — | Regras de exclusão Git (`node_modules`, `dist`, `.env`, etc.) |
-| `README.md` | Doc | ~6 KB | — | Portal principal do repositório com índice de toda a documentação |
+| `README.md` | Doc | ~5 KB | — | Portal principal do repositório com índice de toda a documentação |
 | `bun.lock` | Lockfile | 70,6 KB | — | Árvore travada de dependências (Bun) |
 | `index.html` | HTML | 2,8 KB | 61 | Documento raiz SPA, meta tags SEO/OG, JSON-LD inicial e Google Fonts |
 | `metadata.json` | JSON | 0,4 KB | 7 | Metadados oficiais da aplicação (nome e descrição) |
@@ -87,43 +89,46 @@ Para as 11 especialidades geridas pelo motor compartilhado (`02`, `03` e `07`–
 | `tsconfig.json` | JSON | 0,6 KB | 29 | Configuração do compilador TypeScript (`tsc --noEmit`) |
 | `vite.config.ts` | TS | 0,7 KB | 23 | Configuração Vite 8 + React plugin + `@tailwindcss/vite` |
 
-### 4.2 Pasta `doc/` (Documentação Oficial e Fontes Normativas)
+### 4.2 Pasta `doc/` (6 Arquivos de Documentação Oficial e Fontes Normativas)
 | Arquivo | Tipo | Função / Responsabilidade |
 | :--- | :---: | :--- |
-| `doc/RELATORIO_STATUS_PROJETO.md` | Markdown | Relatório executivo de status, KPIs, matriz das 15 especialidades e log de saneamento |
-| `doc/ARQUITETURA_DO_SISTEMA.md` | Markdown | Documento de arquitetura completa com diagrama em camadas e caminho ponta a ponta |
-| `doc/PLANO_MELHORIAS_DESIGN_UX_UI.md` | Markdown | Auditoria de Design/UX/UI (6 pilares) e matriz priorizada P0/P1/P2 |
-| `doc/MANUAL_TECNICO_E_INVENTARIO.md` | Markdown | Este manual operacional com relação nominal e inventário integral do projeto |
-| `doc/diretriz-observacoes-vl.md` | Markdown | Fonte normativa oficial da Diretriz VL e notas ABNT por especialidade (preservado) |
+| `doc/RELATORIO_STATUS_PROJETO.md` | Markdown | Relatório executivo de status, KPIs atualizados, matriz das 15 especialidades, compliance e saneamento |
+| `doc/ARQUITETURA_DO_SISTEMA.md` | Markdown | Documento de arquitetura completa com diagrama em camadas e caminho ponta a ponta (inclui LGPD, Manutenção e Conversão Regional) |
+| `doc/PLANO_MELHORIAS_DESIGN_UX_UI.md` | Markdown | Auditoria de Design/UX/UI (6 pilares), entregas consolidadas e matriz priorizada P0/P1/P2 |
+| `doc/MANUAL_TECNICO_E_INVENTARIO.md` | Markdown | Este manual operacional com relação nominal e inventário integral de todos os 284 arquivos do projeto |
+| `doc/diretriz-observacoes-vl.md` | Markdown | Fonte normativa oficial v1.2 da Diretriz VL, compliance ABNT/CDC/LGPD e Regra dos 2 Pontos Fixos |
 | `doc/Cat_logo_Completo_de_Servi_os_e_Produtos_de_Vidro_e_Alum_nio_-_Table_1_6e5e088f.csv` | CSV | Planilha-mãe oficial do catálogo de 120 códigos (`118` ativos + `2` ocultos) (preservado) |
 
-### 4.3 Pasta `public/` e Subpasta `public/assets/aistudio/`
+### 4.3 Pasta `public/` e Subpasta `public/assets/aistudio/` (2 arquivos)
 | Caminho Completo | Tipo | Tamanho | Função / Responsabilidade |
 | :--- | :---: | :---: | :--- |
 | `public/favicon.ico` | ICO | 801,1 KB | Ícone do navegador (candidato P0 à otimização `< 15 KB`) |
 | `public/assets/aistudio/logo-lideranca_f409e4ad.png` | PNG | 801,1 KB | Logotipo oficial horizontal utilizado em Header, Footer, OG Image e JSON-LD |
 
-### 4.4 Pasta `src/` (Núcleo da Aplicação)
+### 4.4 Pasta `src/` (Núcleo da Aplicação — 3 arquivos)
 | Caminho Completo | Linhas | Tamanho | Símbolos Principais / Função |
 | :--- | :---: | :---: | :--- |
 | `src/main.tsx` | 6 | 0,2 KB | Bootstrap React (`createRoot` em `#root`) |
-| `src/App.tsx` | 175 | 7,1 KB | `App`, `AppRouter` — Roteamento SPA das 15 especialidades + Home + `/simulador` |
+| `src/App.tsx` | 185 | 7,6 KB | `App`, `AppRouter` — Roteamento SPA das 15 especialidades + Home + `/simulador` + casca institucional (`Header`, `Footer`, `FloatingWhatsApp`, `LgpdCookieConsent`) |
 | `src/index.css` | 81 | 1,9 KB | `@import "tailwindcss"`, tokens `--color-vl-*`, utilitários tipográficos e `@keyframes kenburns` |
 
-### 4.5 Subpasta `src/components/` (11 Componentes Compartilhados)
+### 4.5 Subpasta `src/components/` (14 Componentes Compartilhados)
 | Arquivo | Linhas | Tamanho | Símbolos Exportados / Responsabilidade |
 | :--- | :---: | :---: | :--- |
 | `ArchitecturalIllustration.tsx` | 600 | 24,2 KB | `ArchitecturalIllustration` — Ilustrações arquitetônicas SVG interativas para Home e Box |
-| `FloatingWhatsApp.tsx` | 37 | 1,2 KB | `FloatingWhatsApp` — Botão flutuante fixo `"Simular / Orçar"` |
-| `Footer.tsx` | 129 | 5,4 KB | `Footer` — Rodapé institucional com endereço, WhatsApp, Instagram e links das 15 especialidades |
-| `Header.tsx` | 304 | 12,3 KB | `Header` — Barra fixa superior com marca, mega-menu desktop das 15 especialidades, menu mobile e CTA do carrinho |
+| `FloatingWhatsApp.tsx` | 37 | 1,3 KB | `FloatingWhatsApp` — Botão flutuante fixo `"Simular / Orçar"` com ajuste responsivo mobile/desktop |
+| `Footer.tsx` | 207 | 9,6 KB | `Footer` — Rodapé institucional com CNPJ/Razão Social, endereço, contatos, links das 15 especialidades, Ponto Fixo #2 da Nota Técnica, links LGPD e sub-rodapé discreto **ΛMΛRO \| PΛRΛCΛ** |
+| `Header.tsx` | 306 | 12,5 KB | `Header` — Barra fixa superior com logo aprimorado, mega-menu desktop das 15 especialidades, menu mobile e botão `"Pré-Orçamento"` |
+| `LgpdCookieConsent.tsx` | 480 | 21,9 KB | `LgpdCookieConsent` — Banner compacto LGPD (`sm:max-w-[360px]`), modal de Preferências de Cookies e modal de Política de Privacidade |
+| `MaintenanceQuoteCart.tsx` | 714 | 30,9 KB | `MaintenanceQuoteCart` — Orçador dedicado exclusivo da Especialidade `13 · Manutenção de Vidros` com ambiente/observação livre, Cidade / Local da Obra e Ponto Fixo #1 da Nota Técnica |
 | `ModelTechnicalPreviewSvg.tsx` | 751 | 41,1 KB | `ModelTechnicalPreviewSvg`, `ModelTechnicalCode` — Fallback técnico vetorial `4:3` por código |
-| `ModelVariationCarouselModal.tsx` | 673 | 29,9 KB | `ModelVariationCarouselModal`, `CarouselModelItem`, `ModelVariationSlide` — Painel deslizante direito com carrossel `4000ms` `#45B8E8`, pausa explícita e explicação técnica expansível |
-| `OpeningEffectsShowcase.tsx` | 396 | 17,0 KB | `OpeningEffectsShowcase` — Vitrine interativa de mecânicas de abertura na Home |
-| `SpecialtyPageEngine.tsx` | 917 | 39,4 KB | `SpecialtyPageEngine` — Motor editorial unificado de 9 faixas para as 11 especialidades (`02`, `03` e `07`–`15`) |
-| `SpecialtyVisualizers.tsx` | 1.482 | 67,3 KB | `SpecialtyKinematicSimulator` — Simulador cinemático parametrizado (modo compacto e tela cheia) |
-| `TechnicalDirectiveNotice.tsx` | 63 | 1,7 KB | `TechnicalDirectiveNotice` — Rodapé comercial `10px` das notas técnicas `*`, `**` e `***` (Diretriz VL) |
-| `TechnicalQuoteCart.tsx` | 683 | 28,5 KB | `TechnicalQuoteCart` — Orçador multi-itens com validação ABNT, cálculo de estimativa e envio WhatsApp |
+| `ModelVariationCarouselModal.tsx` | 677 | 30,1 KB | `ModelVariationCarouselModal`, `CarouselModelItem`, `ModelVariationSlide` — Painel deslizante direito com carrossel `4000ms` `#45B8E8`, pausa explícita e explicação técnica expansível |
+| `OpeningEffectsShowcase.tsx` | 401 | 17,7 KB | `OpeningEffectsShowcase` — Vitrine interativa de mecânicas de abertura na Home com seletores alinhados e responsivos |
+| `RegionalConversionBanner.tsx` | 137 | 5,7 KB | `RegionalConversionBanner` — Faixa regional de conversão (Umuarama, Porto Camargo / Icaraíma — PR / Rio Paraná e região) com rail configurável (`max-w-7xl` / `max-w-6xl`) |
+| `SpecialtyPageEngine.tsx` | 887 | 38,3 KB | `SpecialtyPageEngine` — Motor editorial unificado (`max-w-6xl`) para as 11 especialidades (`02`, `03` e `07`–`15`), omitindo simulador e acionando `MaintenanceQuoteCart` em `13 · Manutenção` |
+| `SpecialtyVisualizers.tsx` | 1.477 | 67,1 KB | `SpecialtyKinematicSimulator` — Simulador cinemático parametrizado (modo compacto e tela cheia) |
+| `TechnicalDirectiveNotice.tsx` | 83 | 2,2 KB | `TechnicalDirectiveNotice`, `CtaMicroLegend` — Nota Técnica oficial (2 pontos fixos) e micro-legenda discreta de 1 linha |
+| `TechnicalQuoteCart.tsx` | 826 | 35,5 KB | `TechnicalQuoteCart` — Orçador multi-itens com validação ABNT, seletor **"Cidade / Local da Obra"**, Ponto Fixo #1 da Nota Técnica e envio WhatsApp |
 
 ### 4.6 Subpasta `src/context/` (1 Contexto Global)
 | Arquivo | Linhas | Tamanho | Símbolos Exportados / Responsabilidade |
@@ -133,40 +138,41 @@ Para as 11 especialidades geridas pelo motor compartilhado (`02`, `03` e `07`–
 ### 4.7 Subpasta `src/domain/` (7 Módulos de Domínio)
 | Arquivo | Linhas | Tamanho | Símbolos Exportados / Responsabilidade |
 | :--- | :---: | :---: | :--- |
-| `abntValidator.ts` | 137 | 4,7 KB | `validateAbntConfiguration`, `calculateEstimatedRange` — Regras dimensionais orientativas e faixa de referência |
-| `catalogData.ts` | 2.038 | 100,8 KB | `SERVICES_CATALOG`, `getServiceBySlug` — Catálogo das 15 especialidades, metadados, modelos e FAQs |
-| `companyData.ts` | 105 | 5,8 KB | `COMPANY_INFO`, `TECHNICAL_DIRECTIVE_VL`, `ILLUSTRATIVE_IMAGES_NOTE`, `SPECIALTY_ABNT_NORMS`, `SPECIALTY_EXTRA_FOOTNOTES` — Fonte única de dados oficiais e normas |
+| `abntValidator.ts` | 137 | 4,8 KB | `validateAbntConfiguration`, `calculateEstimatedRange` — Regras dimensionais orientativas e faixa de referência |
+| `catalogData.ts` | 2.038 | 102,3 KB | `SERVICES_CATALOG`, `getServiceBySlug` — Catálogo das 15 especialidades, selos ABNT atualizados, metadados, modelos e FAQs |
+| `companyData.ts` | 113 | 7,1 KB | `COMPANY_INFO`, `OFFICIAL_TECHNICAL_NOTE_VL`, `CTA_MICRO_LEGEND_VL`, `TECHNICAL_DIRECTIVE_VL`, `ILLUSTRATIVE_IMAGES_NOTE`, `SPECIALTY_ABNT_NORMS`, `SPECIALTY_EXTRA_FOOTNOTES` — Fonte única cadastral e normativa |
 | `modelMediaRegistry.ts` | 902 | 45,3 KB | `MODEL_MEDIA_REGISTRY`, `getModelMediaBundle` — Registro central de capas `4:3` e variações das especialidades `02`, `03` e `07`–`15` |
-| `specialtyConfigs.ts` | 4.100 | 208,0 KB | `SPECIALTY_PAGE_CONFIGS`, `SpecialtyModelCard` — Fichas técnicas, acabamentos, variantes de simulador e mecânica dos modelos |
+| `specialtyConfigs.ts` | 4.101 | 209,6 KB | `SPECIALTY_PAGE_CONFIGS`, `SpecialtyModelCard` — Fichas técnicas, acabamentos, variantes de simulador e posicionamento real (ex.: esquadrias até 12 m) |
 | `specialtyMedia.ts` | 299 | 14,4 KB | `HOME_HERO_MEDIA`, `SPECIALTY_MEDIA_REGISTRY`, `getSpecialtyMedia`, `EDITORIAL_FEATURED_ORDER` — Registro dos 16 Heroes `16:9` e ordem editorial |
-| `types.ts` | 159 | 3,3 KB | `ServiceSlug`, `QuoteCartItem`, `ProtocolRecord`, `ConsultantOption`, `FAQItem`, `AbntValidationResult`, etc. |
+| `types.ts` | 182 | 4,1 KB | `ServiceSlug`, `QuoteCartItem`, `ProtocolRecord`, `ConsultantOption`, `FAQItem`, `AbntValidationResult`, etc. |
 
-### 4.8 Subpastas `src/hooks/` e `src/utils/` (3 Módulos Auxiliares)
+### 4.8 Subpastas `src/hooks/` e `src/utils/` (4 Módulos Auxiliares)
 | Caminho Completo | Linhas | Tamanho | Símbolos Exportados / Responsabilidade |
 | :--- | :---: | :---: | :--- |
 | `src/hooks/useMobileScrollTrigger.ts` | 115 | 3,4 KB | `useServiceScrollTrigger` — Hook GSAP ScrollTrigger para revelação 3D dos cards respeitando `prefers-reduced-motion` |
-| `src/utils/seo.ts` | 91 | 2,7 KB | `applyPageSeo` — Atualização dinâmica de `<title>`, meta tags OG/Twitter e `@graph` JSON-LD |
-| `src/utils/whatsappPayload.ts` | 61 | 1,9 KB | `buildWhatsappN8nPayload`, `buildWhatsappUrl`, `generateProtocolNumber` — Formatação do pedido de orçamento e link `wa.me` |
+| `src/utils/cookieConsent.ts` | 95 | 2,7 KB | `getStoredCookieConsent`, `saveCookieConsent`, `openCookiePreferencesModal`, `openPrivacyPolicyModal` — Persistência LGPD e barramento de eventos dos modais |
+| `src/utils/seo.ts` | 103 | 3,1 KB | `applyPageSeo` — Atualização dinâmica de `<title>`, meta tags OG/Twitter e `@graph` JSON-LD com telefone `+55-44-98415-2049`, Razão Social e `areaServed` regional |
+| `src/utils/whatsappPayload.ts` | 68 | 2,4 KB | `buildWhatsappN8nPayload`, `buildWhatsappUrl`, `generateProtocolNumber` — Formatação do pedido com Cidade / Local da Obra e link `wa.me` |
 
 ### 4.9 Subpasta `src/pages/` e Subpastas `src/pages/services/*` (18 Arquivos de Página)
 | Caminho Completo | Linhas | Tamanho | Tipo / Papel |
 | :--- | :---: | :---: | :--- |
-| `src/pages/HomePage.tsx` | 813 | 36,7 KB | Página Inicial (`/`): Hero cinemático, busca/filtros, vitrine 15 especialidades, showcase, portfólio e orçador |
-| `src/pages/SimuladorPage.tsx` | 646 | 28,7 KB | Rota `/simulador`: Estúdio interativo em tela cheia com seletor livre das 15 especialidades |
-| `src/pages/services/box-para-banheiro/index.tsx` | 1.596 | 69,0 KB | `01 · Box para Banheiro` — Página dedicada (18 modelos + 30 fotos locais) |
-| `src/pages/services/box-para-banheiro/BoxVisualizerStudio.tsx` | 1.694 | 62,6 KB | Estúdio visual cinemático dedicado de Box para Banheiro (usado em `01` e `/simulador`) |
+| `src/pages/HomePage.tsx` | 834 | 38,8 KB | Página Inicial (`/` — rail `max-w-7xl`): Hero + 4 pilares alinhados, busca/filtros (`Fachadas, Coberturas & Segurança`), vitrine 15 especialidades, showcase, portfólio regional, `RegionalConversionBanner` e `TechnicalQuoteCart` |
+| `src/pages/SimuladorPage.tsx` | 641 | 28,6 KB | Rota `/simulador`: Estúdio interativo em tela cheia com seletor livre das especialidades |
+| `src/pages/services/box-para-banheiro/index.tsx` | 1.557 | 67,5 KB | `01 · Box para Banheiro` — Página dedicada unificada em `max-w-6xl` (18 modelos + 30 fotos locais) |
+| `src/pages/services/box-para-banheiro/BoxVisualizerStudio.tsx` | 1.689 | 62,5 KB | Estúdio visual cinemático dedicado de Box para Banheiro (usado em `01` e `/simulador`) |
 | `src/pages/services/vidro-temperado/index.tsx` | 13 | 0,4 KB | `02 · Vidro Temperado` — Wrapper `SpecialtyPageEngine` |
 | `src/pages/services/espelhos-sob-medida/index.tsx` | 13 | 0,4 KB | `03 · Espelhos Sob Medida` — Wrapper `SpecialtyPageEngine` |
-| `src/pages/services/fechamento-de-sacada/index.tsx` | 1.062 | 48,6 KB | `04 · Fechamento de Sacada` — Página dedicada (6 modelos × 3 fotos = 18 fotos locais) |
-| `src/pages/services/guarda-corpo-de-vidro/index.tsx` | 1.099 | 51,1 KB | `05 · Guarda-Corpo de Vidro` — Página dedicada Referência-Ouro (6 modelos × 3 fotos = 18 fotos locais) |
-| `src/pages/services/portas-de-vidro/index.tsx` | 1.068 | 46,4 KB | `06 · Portas de Vidro` — Página dedicada (16 modelos ativos `06.01`–`06.16`, 29 fotos locais) |
+| `src/pages/services/fechamento-de-sacada/index.tsx` | 1.023 | 47,1 KB | `04 · Fechamento de Sacada` — Página dedicada `max-w-6xl` (6 modelos × 3 fotos = 18 fotos locais) |
+| `src/pages/services/guarda-corpo-de-vidro/index.tsx` | 1.042 | 48,5 KB | `05 · Guarda-Corpo de Vidro` — Página dedicada Referência-Ouro `max-w-6xl` (6 modelos × 3 fotos = 18 fotos locais) |
+| `src/pages/services/portas-de-vidro/index.tsx` | 1.029 | 44,8 KB | `06 · Portas de Vidro` — Página dedicada `max-w-6xl` (16 modelos ativos `06.01`–`06.16`, 29 fotos locais) |
 | `src/pages/services/janelas-e-troca-de-vidro/index.tsx` | 13 | 0,4 KB | `07 · Janelas e Troca de Vidro` — Wrapper `SpecialtyPageEngine` |
-| `src/pages/services/esquadrias-de-aluminio/index.tsx` | 13 | 0,4 KB | `08 · Esquadrias de Alumínio` — Wrapper `SpecialtyPageEngine` |
+| `src/pages/services/esquadrias-de-aluminio/index.tsx` | 13 | 0,4 KB | `08 · Esquadrias de Alumínio` — Wrapper `SpecialtyPageEngine` (corte e montagem até 12 m) |
 | `src/pages/services/cobertura-de-vidro/index.tsx` | 13 | 0,4 KB | `09 · Cobertura de Vidro` — Wrapper `SpecialtyPageEngine` (`09.03` oculto) |
 | `src/pages/services/divisorias-de-vidro/index.tsx` | 13 | 0,4 KB | `10 · Divisórias de Vidro` — Wrapper `SpecialtyPageEngine` |
 | `src/pages/services/fachadas-de-vidro/index.tsx` | 13 | 0,4 KB | `11 · Fachadas de Vidro` — Wrapper `SpecialtyPageEngine` |
 | `src/pages/services/vitrines-comerciais/index.tsx` | 13 | 0,4 KB | `12 · Vitrines Comerciais` — Wrapper `SpecialtyPageEngine` |
-| `src/pages/services/manutencao-de-vidros/index.tsx` | 13 | 0,4 KB | `13 · Manutenção de Vidros` — Wrapper `SpecialtyPageEngine` |
+| `src/pages/services/manutencao-de-vidros/index.tsx` | 13 | 0,4 KB | `13 · Manutenção de Vidros` — Wrapper `SpecialtyPageEngine` (sem simulador + `MaintenanceQuoteCart`) |
 | `src/pages/services/muro-de-vidro/index.tsx` | 13 | 0,4 KB | `14 · Muro de Vidro` — Wrapper `SpecialtyPageEngine` |
 | `src/pages/services/revestimento-acm/index.tsx` | 13 | 0,4 KB | `15 · Revestimento em ACM` — Wrapper `SpecialtyPageEngine` |
 
@@ -174,7 +180,7 @@ Para as 11 especialidades geridas pelo motor compartilhado (`02`, `03` e `07`–
 
 ## 5. Inventário Completo do Acervo Fotográfico (`src/assets/images/` — 221 Arquivos Ativos)
 
-> **Auditoria de Integridade:** 100% dos **221 arquivos** desta pasta estão ativamente importados em código (**0 imagens órfãs**). Peso total bruto em disco: **~153,5 MB** (conversão recomendada para WebP documentada em `doc/PLANO_MELHORIAS_DESIGN_UX_UI.md`).
+> **Auditoria de Integridade:** 100% dos **221 arquivos** desta pasta estão ativamente importados em código (**0 imagens órfãs**). Peso total bruto em disco: **~153,46 MB** (conversão recomendada para WebP documentada em `doc/PLANO_MELHORIAS_DESIGN_UX_UI.md`).
 
 ### 00 · Hero Banners 16:9 (Preservados) (16 arquivos · 12.33 MB)
 

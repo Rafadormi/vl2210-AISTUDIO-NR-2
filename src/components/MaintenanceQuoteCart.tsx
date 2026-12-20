@@ -220,7 +220,7 @@ export const MaintenanceQuoteCart: React.FC<MaintenanceQuoteCartProps> = ({
   return (
     <section
       id={sectionId}
-      className="py-20 bg-[#F5F8FA] border-y border-[#ADB8C2]/60 scroll-mt-16"
+      className="py-14 sm:py-20 bg-[#F5F8FA] border-y border-[#ADB8C2]/60 scroll-mt-16"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -228,28 +228,28 @@ export const MaintenanceQuoteCart: React.FC<MaintenanceQuoteCartProps> = ({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center mb-12 max-w-2xl mx-auto"
+          className="text-center mb-10 sm:mb-12 max-w-2xl mx-auto"
         >
           <span className="text-xs font-bold uppercase tracking-widest text-[#123B60] block mb-2">
             Atendimento Dedicado · Manutenção &amp; Reformas
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#123B60] tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#123B60] tracking-tight">
             Solicitar Manutenção ou Reforma
           </h2>
-          <p className="mt-3 text-base text-[#343D46] leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-[#343D46] leading-relaxed">
             Não precisa informar medidas técnicas. Escolha o serviço, indique o cômodo se desejar e
             descreva livremente o que precisa no campo de observação para nossa equipe avaliar.
           </p>
         </motion.div>
 
-        <div className="flex flex-col lg:flex-row gap-8 items-stretch">
+        <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-stretch">
           {/* Lado Esquerdo: Formulário Livre de Manutenção / Reforma */}
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.55, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full lg:w-1/2 bg-white p-6 sm:p-8 border border-[#ADB8C2]/80 shadow-xs rounded-sm flex flex-col justify-between"
+            className="w-full lg:w-1/2 bg-white p-5 sm:p-7 lg:p-8 border border-[#ADB8C2]/80 shadow-xs rounded-sm flex flex-col justify-between"
           >
             <div>
               <h3 className="text-xl font-bold text-[#123B60] mb-6 flex items-center gap-2">

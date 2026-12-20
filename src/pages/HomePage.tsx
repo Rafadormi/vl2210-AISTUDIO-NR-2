@@ -275,13 +275,13 @@ export const HomePage: React.FC<HomePageProps> = ({
             </p>
 
             <div className="pt-1 space-y-2.5">
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
                 <motion.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   type="button"
                   onClick={scrollToOrcador}
-                  className="px-7 py-4 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] font-bold text-sm sm:text-base rounded-sm transition-colors inline-flex items-center gap-2 whitespace-nowrap cursor-pointer shadow-lg"
+                  className="w-full sm:w-auto justify-center px-6 sm:px-7 py-3.5 sm:py-4 bg-[#45B8E8] hover:bg-[#F5F8FA] text-[#123B60] font-bold text-sm sm:text-base rounded-sm transition-colors inline-flex items-center gap-2 whitespace-nowrap cursor-pointer shadow-lg"
                 >
                   <span>Solicitar orçamento*</span>
                   <ArrowRight className="w-4 h-4" />
@@ -292,7 +292,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   whileTap={{ scale: 0.98 }}
                   type="button"
                   onClick={scrollToServices}
-                  className="px-7 py-4 border border-[#45B8E8]/60 bg-[#123B60]/60 hover:bg-[#45B8E8]/15 text-[#FFFFFF] font-semibold text-sm sm:text-base rounded-sm transition-colors whitespace-nowrap cursor-pointer"
+                  className="w-full sm:w-auto justify-center px-6 sm:px-7 py-3.5 sm:py-4 border border-[#45B8E8]/60 bg-[#123B60]/60 hover:bg-[#45B8E8]/15 text-[#FFFFFF] font-semibold text-sm sm:text-base rounded-sm transition-colors inline-flex items-center whitespace-nowrap cursor-pointer"
                 >
                   Conhecer serviços
                 </motion.button>
@@ -315,43 +315,43 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* FAIXA DE DIFERENCIAIS AMIGÁVEL (Navy Liderança #123B60) */}
       <section className="bg-[#123B60] text-[#FFFFFF] border-y border-[#ADB8C2]/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-14 md:pb-12">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-white/15">
-            <div className="pt-3 sm:pt-0 sm:px-4 first:pl-0 first:pt-0">
-              <p className="text-xs text-[#45B8E8]">Experiência Local</p>
-              <p className="text-base font-bold text-white mt-0.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-5 lg:gap-x-0 lg:divide-x lg:divide-white/15">
+            <div className="pb-4 sm:pb-0 border-b border-white/15 sm:border-b-0 lg:pr-6">
+              <p className="text-xs font-semibold text-[#45B8E8]">Experiência Local</p>
+              <p className="text-base font-bold text-white mt-1 leading-snug">
                 {COMPANY_INFO.historyMetric}
               </p>
-              <p className="text-xs text-[#ADB8C2] mt-0.5">
+              <p className="text-xs text-[#ADB8C2] mt-1 leading-relaxed">
                 Loja e oficina na Zona V em Umuarama - PR
               </p>
             </div>
 
-            <div className="pt-3 sm:pt-0 sm:px-4">
-              <p className="text-xs text-[#45B8E8]">Cobertura Regional</p>
-              <p className="text-base font-bold text-white mt-0.5">
+            <div className="pb-4 sm:pb-0 border-b border-white/15 sm:border-b-0 lg:px-6">
+              <p className="text-xs font-semibold text-[#45B8E8]">Cobertura Regional</p>
+              <p className="text-base font-bold text-white mt-1 leading-snug">
                 {COMPANY_INFO.regionServed}
               </p>
-              <p className="text-xs text-[#ADB8C2] mt-0.5">
+              <p className="text-xs text-[#ADB8C2] mt-1 leading-relaxed">
                 Residências, empresas e casas de veraneio às margens do Rio Paraná
               </p>
             </div>
 
-            <div className="pt-3 sm:pt-0 sm:px-4">
-              <p className="text-xs text-[#45B8E8]">Corte e Montagem Própria</p>
-              <p className="text-base font-bold text-white mt-0.5">
+            <div className="pb-4 sm:pb-0 border-b border-white/15 sm:border-b-0 lg:px-6">
+              <p className="text-xs font-semibold text-[#45B8E8]">Corte e Montagem Própria</p>
+              <p className="text-base font-bold text-white mt-1 leading-snug">
                 Perfis de até 12 m · ABNT NBR 7199:2025
               </p>
-              <p className="text-xs text-[#ADB8C2] mt-0.5">
+              <p className="text-xs text-[#ADB8C2] mt-1 leading-relaxed">
                 Esquadrias 25 mm e grandes vãos 32–42 mm + vidros de segurança
               </p>
             </div>
 
-            <div className="pt-3 sm:pt-0 sm:px-4">
-              <p className="text-xs text-[#45B8E8]">Atendimento Direto</p>
-              <p className="text-base font-bold text-white mt-0.5">
+            <div className="lg:pl-6">
+              <p className="text-xs font-semibold text-[#45B8E8]">Atendimento Direto</p>
+              <p className="text-base font-bold text-white mt-1 leading-snug">
                 WhatsApp {COMPANY_INFO.whatsapp.displayPhone}
               </p>
-              <p className="text-xs text-[#ADB8C2] mt-0.5">
+              <p className="text-xs text-[#ADB8C2] mt-1 leading-relaxed">
                 Pré-orçamento online e agendamento de medição técnica in loco
               </p>
             </div>
@@ -497,7 +497,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
             <AnimatePresence mode="popLayout">
               {filteredServices.map((service, idx) => {
                 const media = SPECIALTY_MEDIA_REGISTRY[service.slug];
@@ -595,17 +595,17 @@ export const HomePage: React.FC<HomePageProps> = ({
                         )}
                       </div>
 
-                      <div className="p-6 space-y-3">
-                        <div className="flex items-center justify-between text-xs text-[#343D46]">
-                          <span className="font-mono-tech font-bold text-[#123B60] tabular-nums">
+                      <div className="p-5 sm:p-6 space-y-3">
+                        <div className="flex items-center justify-between gap-2 text-xs text-[#343D46]">
+                          <span className="font-mono-tech font-bold text-[#123B60] tabular-nums truncate">
                             {service.indexNumber} · {service.abntNormCode.replace('Padrão VL · ', '')}
                           </span>
-                          <span className="tabular-nums text-[#343D46]/80">
+                          <span className="tabular-nums text-[#343D46]/80 shrink-0 whitespace-nowrap">
                             {service.models.length} modelos
                           </span>
                         </div>
 
-                        <h3 className="text-xl font-bold text-[#123B60] group-hover:text-[#45B8E8] transition-colors duration-200">
+                        <h3 className="text-lg sm:text-xl font-bold text-[#123B60] group-hover:text-[#45B8E8] transition-colors duration-200 leading-snug">
                           {service.shortName}
                         </h3>
 
@@ -613,14 +613,14 @@ export const HomePage: React.FC<HomePageProps> = ({
                           {service.heroSubtitle}
                         </p>
 
-                        <div className="pt-3 border-t border-[#ADB8C2]/40 text-xs text-[#343D46]/90">
+                        <div className="pt-3 border-t border-[#ADB8C2]/40 text-xs text-[#343D46]/90 leading-relaxed">
                           <span className="font-semibold text-[#123B60]">Opções: </span>
                           {service.models.slice(0, 2).join(' · ')}
                         </div>
                       </div>
                     </div>
 
-                    <div className="px-6 py-4 bg-[#F5F8FA] group-hover:bg-[#123B60]/5 border-t border-[#ADB8C2]/60 flex items-center justify-between gap-3 transition-colors duration-200">
+                    <div className="px-5 sm:px-6 py-3.5 sm:py-4 bg-[#F5F8FA] group-hover:bg-[#123B60]/5 border-t border-[#ADB8C2]/60 flex items-center justify-between gap-3 transition-colors duration-200">
                       <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#123B60] group-hover:text-[#45B8E8] transition-colors whitespace-nowrap shrink-0">
                         <span>Ver Modelos e Detalhes</span>
                         <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />
@@ -633,7 +633,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                           onSelectServiceForQuote(service.slug);
                           scrollToOrcador();
                         }}
-                        className="relative z-10 px-4 py-2 rounded-xs bg-[#123B60] hover:bg-[#45B8E8] text-white hover:text-[#123B60] text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                        className="relative z-10 min-h-[38px] px-4 py-2 rounded-xs bg-[#123B60] hover:bg-[#45B8E8] text-white hover:text-[#123B60] text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         + Simular
                       </button>
@@ -685,7 +685,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7 items-stretch">
           {portfolioShowcases.map((item, idx) => (
             <motion.div
               key={idx}
@@ -703,7 +703,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.5, delay: (idx % 2) * 0.1 }}
-              className="group relative cursor-pointer border border-[#ADB8C2]/80 hover:border-[#45B8E8] rounded-sm overflow-hidden bg-[#FFFFFF] flex flex-col justify-between transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-[0_18px_38px_-10px_rgba(18,59,96,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#45B8E8]"
+              className="group relative h-full cursor-pointer border border-[#ADB8C2]/80 hover:border-[#45B8E8] rounded-sm overflow-hidden bg-[#FFFFFF] flex flex-col transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-[0_18px_38px_-10px_rgba(18,59,96,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#45B8E8]"
             >
               <span
                 aria-hidden="true"
@@ -717,17 +717,19 @@ export const HomePage: React.FC<HomePageProps> = ({
                 variantIndex={idx}
                 interactiveOpening={true}
                 showDisclaimer={true}
-                className="aspect-16/10"
+                className="aspect-16/10 shrink-0"
               />
-              <div className="p-6 space-y-3 group-hover:bg-[#F5F8FA]/50 transition-colors duration-200">
-                <div className="text-xs text-[#343D46]/80">{item.location}</div>
-                <h3 className="text-xl font-bold text-[#123B60] group-hover:text-[#45B8E8] transition-colors duration-200">
-                  {item.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-[#343D46] font-medium">
-                  {item.specs}
-                </p>
-                <div className="pt-2">
+              <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4 group-hover:bg-[#F5F8FA]/50 transition-colors duration-200">
+                <div className="space-y-2">
+                  <div className="text-xs text-[#343D46]/80">{item.location}</div>
+                  <h3 className="text-lg sm:text-xl font-bold text-[#123B60] group-hover:text-[#45B8E8] transition-colors duration-200 leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#343D46] font-medium leading-relaxed">
+                    {item.specs}
+                  </p>
+                </div>
+                <div className="pt-3 border-t border-[#ADB8C2]/35">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#123B60] group-hover:text-[#45B8E8] transition-colors">
                     <span>Ver todos os modelos desta linha</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />
@@ -740,10 +742,13 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* FAIXA DE CONVERSÃO REGIONAL — UMUARAMA, PORTO CAMARGO (ICARAÍMA/PR) E REGIÃO */}
-      <RegionalConversionBanner onPreQuoteClick={scrollToOrcador} />
+      <RegionalConversionBanner
+        containerClassName="max-w-7xl"
+        onPreQuoteClick={scrollToOrcador}
+      />
 
       {/* SEÇÃO SOBRE NÓS, CONTATO E LOCALIZAÇÃO EM UMUARAMA */}
-      <section id="sobre-nos" className="py-16 bg-[#F5F8FA] border-t border-[#ADB8C2] scroll-mt-16">
+      <section id="sobre-nos" className="py-14 sm:py-16 bg-[#F5F8FA] border-t border-[#ADB8C2] scroll-mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -756,7 +761,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <span className="text-xs font-semibold text-[#123B60]">
                 {COMPANY_INFO.historyMetric} · {COMPANY_INFO.regionServed}
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#123B60]">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#123B60] leading-tight">
                 Conte com a Vidraçaria Liderança em Umuarama, Porto Camargo e Região
               </h2>
               <p className="text-sm sm:text-base text-[#343D46] leading-relaxed">
@@ -769,12 +774,12 @@ export const HomePage: React.FC<HomePageProps> = ({
               </p>
 
               <div className="pt-2 space-y-2.5">
-                <div className="flex flex-wrap items-center gap-4">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
                   <a
                     href={`https://wa.me/${COMPANY_INFO.whatsapp.number}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-3 px-6 py-4 rounded-sm bg-[#123B60] hover:bg-[#343D46] text-white font-bold text-sm transition-colors shadow-md border border-[#45B8E8]/50"
+                    className="w-full sm:w-auto justify-center inline-flex items-center gap-2.5 px-6 py-3.5 rounded-sm bg-[#123B60] hover:bg-[#343D46] text-white font-bold text-sm transition-colors shadow-md border border-[#45B8E8]/50 whitespace-nowrap"
                   >
                     <Phone className="w-4 h-4 text-[#45B8E8]" />
                     <span>Chamar no WhatsApp {COMPANY_INFO.whatsapp.displayPhone}*</span>
@@ -784,7 +789,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     href={COMPANY_INFO.social.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-4 rounded-sm bg-white border border-[#ADB8C2] hover:border-[#45B8E8] text-[#123B60] font-semibold text-sm transition-colors"
+                    className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-5 py-3.5 rounded-sm bg-white border border-[#ADB8C2] hover:border-[#45B8E8] text-[#123B60] font-semibold text-sm transition-colors whitespace-nowrap"
                   >
                     <Instagram className="w-4 h-4 text-[#123B60]" />
                     <span>{COMPANY_INFO.social.instagramHandle}</span>

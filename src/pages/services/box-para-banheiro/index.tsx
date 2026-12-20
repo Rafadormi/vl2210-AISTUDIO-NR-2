@@ -853,7 +853,7 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
           />
         </div>
 
-        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 lg:px-8 py-12 md:py-16">
+        <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
           <div className="max-w-2xl flex flex-col justify-center items-start gap-5">
             <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.06em] text-[#45B8E8]">
               <span>Vidraçaria Liderança</span>
@@ -915,37 +915,37 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
 
       {/* Barra Única de Indicadores */}
       <div className="w-full bg-[#F5F8FA] border-b border-[#ADB8C2]/40 py-6">
-        <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 bg-[#FFFFFF] p-5 sm:p-6 rounded-2xl border border-[#ADB8C2]/60">
+        <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 bg-[#FFFFFF] p-5 sm:p-6 rounded-2xl border border-[#ADB8C2]/60">
             <div className="flex flex-col">
-              <span className="text-xl sm:text-2xl font-bold text-[#45B8E8] tabular-nums">
+              <span className="text-lg sm:text-2xl font-bold text-[#45B8E8] tabular-nums">
                 18 Modelos
               </span>
-              <span className="text-xs font-semibold text-[#343D46] mt-0.5">
+              <span className="text-xs font-semibold text-[#343D46] mt-0.5 leading-snug">
                 Soluções para Vãos Padrão e Especiais
               </span>
             </div>
             <div className="flex flex-col">
-              <span className="text-xl sm:text-2xl font-bold text-[#123B60] tabular-nums">
+              <span className="text-lg sm:text-2xl font-bold text-[#123B60] tabular-nums">
                 ABNT NBR 14207
               </span>
-              <span className="text-xs font-semibold text-[#343D46] mt-0.5">
+              <span className="text-xs font-semibold text-[#343D46] mt-0.5 leading-snug">
                 Norma Técnica de Segurança em Box
               </span>
             </div>
             <div className="flex flex-col">
-              <span className="text-xl sm:text-2xl font-bold text-[#45B8E8] tabular-nums">
+              <span className="text-lg sm:text-2xl font-bold text-[#45B8E8] tabular-nums">
                 8mm &amp; 10mm
               </span>
-              <span className="text-xs font-semibold text-[#343D46] mt-0.5">
+              <span className="text-xs font-semibold text-[#343D46] mt-0.5 leading-snug">
                 Vidro Temperado Certificado 650°C
               </span>
             </div>
             <div className="flex flex-col">
-              <span className="text-xl sm:text-2xl font-bold text-[#123B60] tabular-nums">
+              <span className="text-lg sm:text-2xl font-bold text-[#123B60] tabular-nums">
                 Sob Medida
               </span>
-              <span className="text-xs font-semibold text-[#343D46] mt-0.5">
+              <span className="text-xs font-semibold text-[#343D46] mt-0.5 leading-snug">
                 Medição e Instalação Conferida In Loco
               </span>
             </div>
@@ -957,9 +957,9 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
       <section
         id="seguranca-abnt"
         data-st-section
-        className="w-full bg-[#FFFFFF] py-16 lg:py-20 border-y border-[#ADB8C2]/40"
+        className="w-full bg-[#FFFFFF] py-14 lg:py-20 border-y border-[#ADB8C2]/40"
       >
-        <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-8">
+        <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Coluna Esquerda: Carrossel Comparativo de Roldanas */}
             <div className="lg:col-span-5 order-2 lg:order-1">
@@ -1091,7 +1091,7 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
                         </p>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-3 pt-1">
+                      <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 pt-3.5 mt-1 border-t border-[#ADB8C2]/25">
                         <button
                           type="button"
                           onClick={(e) => {
@@ -1103,7 +1103,7 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
                               'orcador-box'
                             );
                           }}
-                          className="px-4 py-2 bg-[#45B8E8] hover:bg-[#123B60] text-[#123B60] hover:text-[#FFFFFF] text-xs font-bold rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+                          className="min-h-[40px] px-4 py-2 bg-[#45B8E8] hover:bg-[#123B60] text-[#123B60] hover:text-[#FFFFFF] text-xs font-bold rounded-sm transition-colors cursor-pointer whitespace-nowrap"
                         >
                           Solicitar orçamento*
                         </button>
@@ -1114,9 +1114,9 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
                             e.stopPropagation();
                             openCarouselForBox(model);
                           }}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-[#45B8E8]/70 bg-[#F5F8FA] hover:bg-[#45B8E8] text-[#123B60] text-xs font-semibold rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+                          className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 border border-[#45B8E8]/70 bg-[#F5F8FA] hover:bg-[#45B8E8] text-[#123B60] text-xs font-semibold rounded-sm transition-colors cursor-pointer whitespace-nowrap"
                         >
-                          <Images className="w-3.5 h-3.5 text-[#45B8E8] group-hover:text-[#123B60] transition-colors" />
+                          <Images className="w-3.5 h-3.5 text-[#45B8E8] group-hover:text-[#123B60] transition-colors shrink-0" />
                           <span>Ver 3 variações</span>
                         </button>
 
@@ -1127,7 +1127,7 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
                             setExpandedSpecId(isExpanded ? null : model.id);
                           }}
                           aria-expanded={isExpanded}
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#123B60] hover:text-[#45B8E8] underline underline-offset-4 transition-colors cursor-pointer"
+                          className="min-h-[38px] inline-flex items-center gap-1 text-xs font-semibold text-[#123B60] hover:text-[#45B8E8] underline underline-offset-4 transition-colors cursor-pointer"
                         >
                           <span>
                             {isExpanded
@@ -1229,12 +1229,12 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
           className="absolute top-0 right-1/4 w-96 h-96 rounded-full bg-[#45B8E8]/12 blur-[100px] pointer-events-none"
         />
 
-        <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-8 relative z-10">
-          <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-14">
+        <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-10 sm:mb-12">
             <span className="text-xs font-bold uppercase tracking-[0.08em] text-[#45B8E8] mb-2">
               Alta Demanda · Umuarama e Região
             </span>
-            <h2 className="text-3xl sm:text-[40px] font-bold text-[#FFFFFF] tracking-[-0.025em]">
+            <h2 className="text-2xl sm:text-[38px] font-bold text-[#FFFFFF] tracking-[-0.025em]">
               Os Mais Procurados em Umuarama
             </h2>
             <p className="text-[15px] text-[#F5F8FA]/90 mt-2 leading-relaxed">
@@ -1243,7 +1243,7 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
             </p>
           </div>
 
-          <div data-st-group className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+          <div data-st-group className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7 mb-12 sm:mb-14 items-stretch">
             {MOST_WANTED_UMUARAMA.map((card) => {
               const mwPhoto = BOX_MEDIA_BUNDLES[card.modelCode];
               const mwFailed = Boolean(failedCardImages[card.id]);
@@ -1252,7 +1252,7 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
                 <div
                   key={card.id}
                   data-st-card
-                  className="bg-[#FFFFFF]/8 backdrop-blur-md p-6 rounded-2xl border border-[#ADB8C2]/25 flex flex-col justify-between hover:bg-[#FFFFFF]/12 transition-all"
+                  className="h-full bg-[#FFFFFF]/8 backdrop-blur-md p-5 sm:p-6 rounded-2xl border border-[#ADB8C2]/25 flex flex-col justify-between hover:bg-[#FFFFFF]/12 transition-all"
                 >
                   <div>
                     <div className="w-full aspect-[4/3] rounded-xl overflow-hidden mb-5 bg-[#0D2B47] border border-[#ADB8C2]/25">
@@ -1369,7 +1369,7 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
       <section
         id="duvidas-frequentes"
         data-st-section
-        className="py-16 lg:py-20 max-w-5xl mx-auto px-6 lg:px-8 space-y-8"
+        className="py-14 lg:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8"
       >
         <div className="text-center max-w-2xl mx-auto">
           <span className="text-xs font-bold uppercase tracking-[0.08em] text-[#123B60]">
@@ -1460,7 +1460,7 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
 
       {/* 7. EXPLORE OUTRAS ESPECIALIDADES */}
       <section data-st-section className="w-full bg-[#FFFFFF] border-t border-[#ADB8C2]/50 py-14">
-        <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-8">
+        <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <span className="text-xs font-bold uppercase tracking-[0.08em] text-[#123B60]">
@@ -1473,14 +1473,14 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
             <button
               type="button"
               onClick={() => onNavigate('/simulador')}
-              className="inline-flex items-center gap-2 text-xs font-bold text-[#123B60] hover:text-[#45B8E8] transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-2 text-xs font-bold text-[#123B60] hover:text-[#45B8E8] transition-colors cursor-pointer whitespace-nowrap self-start sm:self-auto"
             >
               <span>Abrir Simulador Interativo das 15 Especialidades</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 shrink-0" />
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
             {crossNavServices.map((item) => {
               const itemMedia = SPECIALTY_MEDIA_REGISTRY[item.slug];
               return (
@@ -1488,7 +1488,7 @@ export const BoxParaBanheiroPage: React.FC<PageProps> = ({ onNavigate }) => {
                   key={item.slug}
                   type="button"
                   onClick={() => onNavigate(`/servicos/${item.slug}`)}
-                  className="group text-left bg-[#F5F8FA] rounded-xl overflow-hidden border border-[#ADB8C2]/60 hover:border-[#123B60] hover:shadow-md transition-all flex flex-col justify-between cursor-pointer"
+                  className="group h-full text-left bg-[#F5F8FA] rounded-xl overflow-hidden border border-[#ADB8C2]/60 hover:border-[#123B60] hover:shadow-md transition-all flex flex-col justify-between cursor-pointer"
                 >
                   <div>
                     <div className="aspect-[16/10] w-full overflow-hidden bg-[#123B60]">
