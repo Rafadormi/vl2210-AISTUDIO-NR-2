@@ -123,6 +123,19 @@ import muro1404Var2 from '../assets/images/muro_1404_var2_1797736347007.jpg';
 import muro1404Var3 from '../assets/images/muro_1404_var3_1797736346059.jpg';
 import muro1405Capa from '../assets/images/muro_1405_capa_1797735692188.jpg';
 
+// Fase 13 — 15 · Revestimento em ACM (7/7 capas concluídas + 4 variações principais)
+import acm1501Ref from '../assets/images/revestimento_acm_umuarama_1795653079530.jpg';
+import acm1501Var2 from '../assets/images/acm_1501_var2_1797736962366.jpg';
+import acm1501Var3 from '../assets/images/acm_1501_var3_1797736964554.jpg';
+import acm1502Capa from '../assets/images/acm_1502_capa_1797736574312.jpg';
+import acm1503Capa from '../assets/images/acm_1503_capa_1797736575227.jpg';
+import acm1504Capa from '../assets/images/acm_1504_capa_1797736576685.jpg';
+import acm1505Capa from '../assets/images/acm_1505_capa_1797736578389.jpg';
+import acm1505Var2 from '../assets/images/acm_1505_var2_1797736965011.jpg';
+import acm1505Var3 from '../assets/images/acm_1505_var3_1797736965039.jpg';
+import acm1506Capa from '../assets/images/acm_1506_capa_1797736578837.jpg';
+import acm1507Capa from '../assets/images/acm_1507_capa_1797736579771.jpg';
+
 export interface ModelExtraPhotoSlide {
   shortLabel: string;
   title: string;
@@ -802,6 +815,83 @@ export const MODEL_MEDIA_REGISTRY: Record<string, ModelMediaBundle> = {
     coverUrl: muro1405Capa,
     coverAlt:
       'Portão veicular de correr em estrutura perimetral reforçada de alumínio preto fosco com painéis de vidro laminado fumê integrado ao muro de vidro de sobrado residencial.',
+  },
+
+  // 15 · Revestimento em ACM
+  '15.01': {
+    coverUrl: acm1501Ref,
+    coverAlt:
+      'Fachada comercial de dois pavimentos em ACM 4 mm PVDF sistema bandeja cassete parafusada em grafite fosco e champanhe metálico com juntas técnicas alinhadas.',
+    extraSlides: [
+      {
+        shortLabel: 'Azul & Prata',
+        title: 'Fachada Bandeja em ACM Azul Profundo e Prata (Entardecer)',
+        caption:
+          'Modulação corporativa de dois pavimentos com juntas técnicas contínuas de 12 mm, marquise iluminada e esquadrias piso-teto integradas.',
+        imageUrl: acm1501Var2,
+        imageAlt:
+          'Fachada comercial de dois pavimentos ao entardecer em ACM bandeja azul profundo metálico e prata acetinado com juntas alinhadas e iluminação de destaque.',
+      },
+      {
+        shortLabel: 'Subestrutura & Junta',
+        title: 'Detalhe Técnico da Bandeja Dobrada, Cantoneira e Junta Neutra',
+        caption:
+          'Fixação mecânica oculta da aba usinada em CNC sobre subestrutura de alumínio com cantoneira, parafuso inox e selagem neutra UV.',
+        imageUrl: acm1501Var3,
+        imageAlt:
+          'Detalhe técnico em corte de fachada ACM sistema bandeja mostrando dobra CNC grafite, cantoneira em alumínio com parafuso inox, subestrutura e junta de silicone neutro.',
+      },
+    ],
+  },
+  '15.02': {
+    coverUrl: acm1502Capa,
+    coverAlt:
+      'Retrofit de loja térrea com revestimento plano em ACM grafite fosco e prata acetinado montado com fita estrutural VHB e juntas neutras alinhadas em torno da vitrine.',
+  },
+  '15.03': {
+    coverUrl: acm1503Capa,
+    coverAlt:
+      'Encamisamento de marquise em balanço, platibanda e pilares externos em ACM champanhe escovado e grafite fosco com dobras CNC contínuas e iluminação embutida no forro.',
+  },
+  '15.04': {
+    coverUrl: acm1504Capa,
+    coverAlt:
+      'Fachada ventilada em ACM de edificação comercial de dois pavimentos com volumetria modular 3D em branco pérola e bronze metálico, juntas técnicas abertas e janelas em fita.',
+  },
+  '15.05': {
+    coverUrl: acm1505Capa,
+    coverAlt:
+      'Porta social pivotante em ACM preto fosco com frisos horizontais CNC, puxador tubular longo em aço inox escovado e pórtico residencial em concreto e painel ripado.',
+    extraSlides: [
+      {
+        shortLabel: 'ACM Amadeirado',
+        title: 'Porta Pivotante em ACM Amadeirado com Visor Fixo Lateral',
+        caption:
+          'Acabamento amadeirado PVDF imune a sol e chuva sobre estrutura de alumínio com marco preto fosco, puxador longo e visor lateral.',
+        imageUrl: acm1505Var2,
+        imageAlt:
+          'Porta social pivotante residencial revestida em ACM amadeirado freijó com marco preto fosco, puxador longo preto e visor lateral de vidro em pórtico de concreto.',
+      },
+      {
+        shortLabel: 'Friso CNC & Inox',
+        title: 'Detalhe Técnico do Puxador Inox 304, Frisos CNC e Vedação EPDM',
+        caption:
+          'Usinagem limpa de frisos no ACM PVDF grafite, puxador tubular em aço inox 304, cilindro multiponto e borracha perimetral de vedação.',
+        imageUrl: acm1505Var3,
+        imageAlt:
+          'Detalhe aproximado de porta pivotante em ACM preto fosco destacando frisos horizontais CNC, puxador tubular em aço inox 304, fechadura e borracha EPDM no batente.',
+      },
+    ],
+  },
+  '15.06': {
+    coverUrl: acm1506Capa,
+    coverAlt:
+      'Emolduramento arquitetônico de janelas em bandejas dobradas de ACM grafite fosco e amadeirado integrando esquadrias de alumínio preto e vidro em fachada de sobrado.',
+  },
+  '15.07': {
+    coverUrl: acm1507Capa,
+    coverAlt:
+      'Portão veicular e portão social adjacente revestidos em ACM grafite fosco com frisos horizontais alinhados e puxador tubular inox integrados ao muro frontal da residência.',
   },
 };
 

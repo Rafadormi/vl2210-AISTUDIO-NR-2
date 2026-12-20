@@ -8,7 +8,7 @@ Desenvolvido sob o **Manual de Identidade Visual v1.0/V1.1** (Paleta Azul Instit
 
 ## Documentação Principal do Repositório
 
-- **[`doc/PLANO_MESTRE_E_CHECKLIST.md`](doc/PLANO_MESTRE_E_CHECKLIST.md)** — Estado exato do projeto (**111/118 capas `4:3` concluídas** e **7 capas pendentes** apenas em `15`), guia de integração em arquivo único (`src/domain/modelMediaRegistry.ts`) e prompt pronto para continuar no VS Code / Antigravity.
+- **[`doc/PLANO_MESTRE_E_CHECKLIST.md`](doc/PLANO_MESTRE_E_CHECKLIST.md)** — Estado exato do projeto (**118/118 capas `4:3` concluídas — 100% dos modelos ativos**), guia de integração em arquivo único (`src/domain/modelMediaRegistry.ts`) e checklist final de validação.
 - **[`doc/diretriz-observacoes-vl.md`](doc/diretriz-observacoes-vl.md)** — Normas ABNT por especialidade, textos oficiais de rodapé (`*`, `**`, `***`) e travas comerciais/técnicas.
 
 ---
@@ -91,7 +91,7 @@ bun run build
 | `12` | Vitrines Comerciais | `/servicos/vitrines-comerciais` | 6 (`12.01`–`12.06`) | ✅ 6/6 capas + 4 variações principais |
 | `13` | Manutenção de Vidros | `/servicos/manutencao-de-vidros` | 4 (`13.01`–`13.04`) | ✅ 4/4 capas + 4 variações principais |
 | `14` | Muro de Vidro | `/servicos/muro-de-vidro` | 5 (`14.01`–`14.05`) | ✅ 5/5 capas + 4 variações principais |
-| `15` | Revestimento em ACM | `/servicos/revestimento-acm` | 7 (`15.01`–`15.07`) | ⏳ Pendente (Fase 13) |
+| `15` | Revestimento em ACM | `/servicos/revestimento-acm` | 7 (`15.01`–`15.07`) | ✅ 7/7 capas + 4 variações principais |
 
 > **Códigos ocultos (`ativo: false`):** `06.17` (Portas Automáticas) e `09.03` (Cobertura Retrátil Motorizada) devem permanecer ocultos em todo o site.
 

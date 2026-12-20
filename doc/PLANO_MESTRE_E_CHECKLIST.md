@@ -32,9 +32,9 @@
 | ✅ | `12` Vitrines Comerciais | `/servicos/vitrines-comerciais` | **6 / 6** | **6/6 capas + 4 variações (`12.01`, `12.02`) — Fase 10 concluída** |
 | ✅ | `13` Manutenção de Vidros | `/servicos/manutencao-de-vidros` | **4 / 4** | **4/4 capas + 4 variações (`13.01`, `13.02`) — Fase 11 concluída** |
 | ✅ | `14` Muro de Vidro | `/servicos/muro-de-vidro` | **5 / 5** | **5/5 capas + 4 variações (`14.01`, `14.04`) — Fase 12 concluída** |
-| ⏳ | `15` Revestimento em ACM | `/servicos/revestimento-acm` | **0 / 7** | Pendente (7 capas + 4 variações em `15.01`, `15.05`) |
+| ✅ | `15` Revestimento em ACM | `/servicos/revestimento-acm` | **7 / 7** | **7/7 capas + 4 variações (`15.01`, `15.05`) — Fase 13 concluída** |
 
-> **Total atual:** **111 / 118 capas `4:3` concluídas** · **7 capas `4:3` pendentes** apenas na especialidade `15` (+ variações `var2`/`var3` nos modelos `⭐`).
+> **Total atual:** **118 / 118 capas `4:3` concluídas (100% dos modelos ativos)** · **Fases 5 a 13 100% concluídas** em todas as 15 especialidades oficiais.
 
 ---
 
@@ -174,14 +174,14 @@ import jan0703Var3 from '../assets/images/jan_0703_var3.webp';
 - [x] `14.04` ⭐ — Portão Social Integrado — Giro 90° / Pivotante (`muro_1404_capa_1797735690458.jpg` + `var2` + `var3`)
 - [x] `14.05` — Portão Veicular Integrado em Vidro (`muro_1405_capa_1797735692188.jpg`)
 
-### Fase 13 — `15 · Revestimento em ACM` (7 capas + 4 variações opcionais)
-- [ ] `15.01` ⭐ — Fachada em ACM Sistema Bandeja / Cassete Parafusada (`acm_1501_capa` + `var2` + `var3`)
-- [ ] `15.02` — Revestimento em ACM com Fixação por Fita Estrutural VHB (`acm_1502_capa`)
-- [ ] `15.03` — Encamisamento de Platibandas, Marquises, Testeiras e Pilares (`acm_1503_capa`)
-- [ ] `15.04` — Fachada Ventilada em ACM e Núcleos Retardantes ao Fogo FR / Minerais (`acm_1504_capa`)
-- [ ] `15.05` ⭐ — Porta Social em ACM — Pivotante ou Giro (`acm_1505_capa` + `var2` + `var3`)
-- [ ] `15.06` — Janela com Acabamento / Emolduramento em ACM (`acm_1506_capa`)
-- [ ] `15.07` — Portão Veicular e Social em ACM (`acm_1507_capa`)
+### Fase 13 — `15 · Revestimento em ACM` (**7/7 capas + 4 variações concluídas — 100%**)
+- [x] `15.01` ⭐ — Fachada em ACM Sistema Bandeja / Cassete Parafusada (`revestimento_acm_umuarama_1795653079530.jpg` + `var2` + `var3`)
+- [x] `15.02` — Revestimento em ACM com Fixação por Fita Estrutural VHB (`acm_1502_capa_1797736574312.jpg`)
+- [x] `15.03` — Encamisamento de Platibandas, Marquises, Testeiras e Pilares (`acm_1503_capa_1797736575227.jpg`)
+- [x] `15.04` — Fachada Ventilada em ACM e Núcleos Retardantes ao Fogo FR / Minerais (`acm_1504_capa_1797736576685.jpg`)
+- [x] `15.05` ⭐ — Porta Social em ACM — Pivotante ou Giro (`acm_1505_capa_1797736578389.jpg` + `var2` + `var3`)
+- [x] `15.06` — Janela com Acabamento / Emolduramento em ACM (`acm_1506_capa_1797736578837.jpg`)
+- [x] `15.07` — Portão Veicular e Social em ACM (`acm_1507_capa_1797736579771.jpg`)
 
 ### Complementos Opcionais (Variações Extras de `02` e `03`)
 - [ ] `02.01` (`vt_0201_var2`, `vt_0201_var3`) e `02.02` (`vt_0202_var2`, `vt_0202_var3`)
@@ -191,22 +191,18 @@ import jan0703Var3 from '../assets/images/jan_0703_var3.webp';
 
 ---
 
-## 5. Checklist de Validação Antes de Enviar de Volta ao GitHub
+## 5. Checklist de Validação Final (GitHub & Produção)
 
-- [ ] Todas as imagens geradas estão em `src/assets/images/` (proporção `4:3`, sem textos distorcidos, sem marcas d'água).
-- [ ] Todas as imagens novas foram importadas e mapeadas no `MODEL_MEDIA_REGISTRY` em `src/domain/modelMediaRegistry.ts` com `coverAlt` descritivo.
-- [ ] Os 16 Heroes em `public/assets/images/heroes/` continuam intocados.
-- [ ] Os códigos `06.17` e `09.03` permanecem ocultos.
-- [ ] `npx tsc --noEmit` passou com **0 erros**.
-- [ ] `bun run build` (ou `npm run build`) concluiu com **0 erros**.
-- [ ] Este checklist (`doc/PLANO_MESTRE_E_CHECKLIST.md`) foi atualizado marcando `[x]` nas fases concluídas.
+- [x] Todas as 118 capas `4:3` e variações principais das Fases 5–13 estão em `src/assets/images/` (sem textos distorcidos, sem marcas d'água, sem tons vermelhos).
+- [x] Todas as imagens novas foram importadas e mapeadas no `MODEL_MEDIA_REGISTRY` em `src/domain/modelMediaRegistry.ts` com `coverAlt` descritivo.
+- [x] Os 16 Heroes em `public/assets/images/heroes/` continuam intocados.
+- [x] Os códigos `06.17` e `09.03` permanecem ocultos em todo o site público.
+- [x] `npx tsc --noEmit` passou com **0 erros**.
+- [x] `bun run build` concluiu com **0 erros**.
+- [x] Este checklist (`doc/PLANO_MESTRE_E_CHECKLIST.md`) e o `README.md` foram atualizados para **100% das 15 especialidades concluídas**.
 
 ---
 
-## 6. Prompt Pronto para Colar no Antigravity (VS Code)
+## 6. Estado Final & Complementos Opcionais Futuros
 
-```text
-Leia primeiro `doc/PLANO_MESTRE_E_CHECKLIST.md`, `doc/diretriz-observacoes-vl.md` e `src/domain/modelMediaRegistry.ts`.
-Toda a arquitetura, textos ABNT e auditoria global (Fases 1–14) já estão prontos.
-Quero que você conclua a última especialidade pendente — Fase 13 (`15 · Revestimento em ACM` — fachadas térreas ou até 2 pavimentos, juntas alinhadas, zero textos/logotipos distorcidos), seguindo exatamente as regras de direção de arte regionalizada (Umuarama-PR), proporção 4:3, salvando as fotos em `src/assets/images/`, registrando cada código em `src/domain/modelMediaRegistry.ts`, atualizando os `[x]` em `doc/PLANO_MESTRE_E_CHECKLIST.md` e a tabela de status em `README.md`, e rodando `npx tsc --noEmit && bun run build` ao final.
-```
+Todas as **15 especialidades (118/118 modelos ativos)** e as **Fases 5 a 13** do Plano Mestre estão **100% concluídas e validadas**. Caso deseje expandir futuramente com variações extras opcionais (`02.01`, `02.02`, `03.01`, `03.03`, `07.14`, `09.04`), basta adicionar `extraSlides` em `src/domain/modelMediaRegistry.ts` seguindo o modelo da Seção 2.
